@@ -1,86 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.193
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797602060;
-	b=VoQIuyDDZv+Lp+aFlPBrkOSbmsy8F4mtG9Fuzy2Mgn5G4uxblgMESj7T0D1/SRMZh83r
-	 30ONRZNDolpi+5KB7fmvaSNAYzkv7U9XsHcnOVF2KqHVK4Hbj0tOkGrdOE6PMM6IeppWm
-	 lhKtYOMUWGfCp/b6/JdlvsA0RyoNIBsg2CGOfgOXHkxn+u5Mh1MNoYnjzsOj0f6rThuRV
-	 ZKTmyUEGfiqq0B9///BaBvpdiXrM3DhEAxz3RDJL7/SjjagXiUIXTBUzee5pcXL2vptiB
-	 BlBVe8Ll5Lx2SWyakysZa4id36H7zuXyOy+znuLRp17MFh0397ogaRggtT98MMRJ2YQ==
+	t=1797602574;
+	b=mGrPm61Qa6dufByUu++qFxDZl5K8WkJVitNjZhgIdlEMnOk5Qh+34ooSku1uoccTYAPE
+	 JbgV5j1ovTC62EjBmeu8MJ5f0BC5zRmVrQ/X84Q07LIxJZjXFpK618SsodRoDTc+FWW5w
+	 e4/hNf0D2c7nbEDM7rSZjqrWJaoRhXeX/tKjxcacN2I3IAgSaLmBwsJoCiAuYoHeIleOb
+	 XynI0nSooAiibvdcHg0ddewCUb/GqhOf6ZnbRDgaF/soDUamfwFa9aEDFG4UkyyHTJULU
+	 Nz9/btyNRAy2Wc3tku+/oPwb2RliTaHXtWwRyXUdsfMSEF4VtWAeJkDjP77K5TCDWDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797602060;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797602574;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
 	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Nk99h0uy9GXhN4JnwuDEtaNaagR5HcSfRTV8wUOG8bg=;
-	b=eob+p1xF6E94RzPrBwN9xaeTSmxZ3T/leXW+lvS0La+/fB3kCdDJpINRQ7gl/HSd2QO4
-	 HDdAADT444/XVdWtwOqVEQKbubSVKjT/WMnD5EJnd3qkyPBG9uPwtcB3qdIgAbB3JBHfR
-	 iTtcHaeMsZX2GUytihWDTzfbZx1FQtl/OevfXr3qxc/KYxUbsTDPZjKfqEXrSjCPveTyv
-	 0OPhys8X2RbVTbu6cG8SJkT3/7i03nGJSH43gjaif6WBcX+Uig9HXENafpm/Vi7XTA/L5
-	 Wlq4p/PJJfrsZjtWaMXNp0S68JHO6XYv6AujaPL86WhFID//dt7RWjFwaQ7L3OxYZgg==
+	bh=IPW7DPSmO+74set325yKIg4T1n5Ktql98Q/8133cd4w=;
+	b=UwMfCeYAlHPo8xSgZXgcwG5Z8HVmULkn145Zf1toGdt5kgBKY/F1bYts+DmfcretfP1T
+	 6R48v1Oqwrssy9NAjYZiXrm7HvX222l8LBygQ9XVWuL28sEIVZ3b16Qhc8ZkUVJ1fv6Tr
+	 qBv95ddcEGULqJjKZoyhlLHAKDglDVd1oiLLkX1M5HImlYs6c+Zaz1gZiks3QMSCaqccE
+	 0FsP2yWqqi4RmIjwNSAg8s4Qd27iC0lhZeyttCI2Myt74ex0kbg2ThoIiRV8auV5G1YlB
+	 vLhWBmV/mNpj2cnhUdrKVcM4jhlSGE4nh4b24eKesu9Tu4UahKKzgL9OeZr0OdQqW3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uQhAETMB;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xUVMrfDJ;
+	arc=none smtp.remote-ip=209.85.128.193
+Received: from mail-yw1-f193.google.com (mail-yw1-f193.google.com [209.85.128.193])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F2ED606A32F
-	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 13:54:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F2ED606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A449606A32E
+	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 14:02:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A449606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uQhAETMB
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f02f04a426so14433435ad.1
-        for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 05:54:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xUVMrfDJ
+Received: by mail-yw1-f193.google.com with SMTP id 00721157ae682-8b7bf894fecso5872407b3.0
+        for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 06:02:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797602059; x=1798206859; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797602573; x=1798207373; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Nk99h0uy9GXhN4JnwuDEtaNaagR5HcSfRTV8wUOG8bg=;
-        b=uQhAETMBemDpqWSYGtF+ldUXVMaOXK+7bk4AShkqpptYNsE/Nh7+l1o+N2MvAY8Nfr
-         xKU94UJtPDgh487mtSjoKGtaFm347aMh0u8+u+sKnlrij/Dp4kEYFwYJfsYZUNKdGaZq
-         H3iUrR2r3MEYg7fR7Gci+andTsOOThBu2phb8ZGKijIY4q/80qDMIfuTrHUhJ5fxIOSL
-         5MKiM2CFHSlclN582cuIotLodFI/0SaVz4hy0rdo9PXzyNPQGRih/ptk9kmEeaXqHcyA
-         759ISM0UXqXH/IkUjvvwsAifDyKE+utGIVdPdZQGZKj8TGd7FbRISFxNs+uwDduB2rPj
-         jY5w==
+        bh=IPW7DPSmO+74set325yKIg4T1n5Ktql98Q/8133cd4w=;
+        b=xUVMrfDJu+VNcrA+RJldjWRInVPMfAv4lvrYnG191bO3QWvHzkb+purCsy6hP+eKK/
+         kKkVmLbGGi7ZpczUz2P+czWAJ22B2hLQ6R+vjSWnxtNEGGOsWPTDBoqNQ3YULWkkUvDX
+         2eXXpBMygCFbFS4KrqABjZ4yvt3dEaj5hwAqXHkRxU+isrNFrj68eBQooLmvldnvSm4V
+         8LTeBzeKpC0Fk6bvmAVxfj1V5ldMfW1XgPS2kIvX581qh/+k+MvU+rOWBS63YTOhY7Eg
+         +5ZJBypFfBc/xhIp2RLLYV7RPwB9AYqH+htWem0lIG3YRIeEcFhT21657HsFSgRrcNSR
+         Isbw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797602059; x=1798206859;
+        d=1e100.net; s=20260707; t=1797602573; x=1798207373;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Nk99h0uy9GXhN4JnwuDEtaNaagR5HcSfRTV8wUOG8bg=;
-        b=t7iT6DaiA6gP07VG2VEw54tAMSkIrqtphzHcFmt+TY//evqOZ0yYAF9A75pB4yIfFT
-         MZ8rNeRhmZqXxJobX84p9EtfSD66lQcxH7TY5N9Kvo/AMHMftHjhH5O5UeMff5Dl9rvC
-         LqjNJ8qHqBjtbyHGd2rHCS55QizASoY5z4JrcWrH7r+20bAQTkKAqusDxMx491TgPcT3
-         f2XXEMWbQ85033H6ELyKl706KlyqqmCZ+A0s1l2DxdMv4D+Nbo3mru0WthIRkjiZHH6m
-         7pfkSpbafLRu0jDAIjn0F+KfojXUT9pPBdaWDiV1r3WnvxOdowB3hawpvyP9rDBTpcdM
-         leCA==
-X-Gm-Message-State: AB4q+uFzZ+dCePeVn/vSqlIEgcnGY73dQVnZVy6TAuwFjYCHJ4Nh+leU
-	EI8+r0qFlloNqtZif8XDyUQ/1L2CKzgof0ONajSu4/Q2Z6p9NNbDU4JumMj+2049GdM=
-X-Gm-Gg: AZFdTZfMwzcvAVF+KCBgOGbUrOt33zcqIIY0TdOPTqvlwEgwhHGDm21ojp+XwJxZ8j2
-	cDAxOZSrov63KrI3nLL9ZoQDSoe74U4RsqbcpruKG+yIC5wXqXBEAOAAjIfadKu3jU00VFikjSv
-	Mj668HEiFHxpHZ3UNItnAqkC9AAZwU0YkTGZV1rs0zdtmk4bhGX8g5UO6kzhzV6y8zlGBbJy9Lc
-	xnct+dDn4DlC1b3AmqmvP4va+WVKDt8YrHFmthruGzJqmsRNCC0zodJZ4esSRrGDrxu6i2Dqun8
-	SEHyyhQwHHY+qMRYWK2OtI9mde2TjTNQ4RvIB7UWw4zjRglvb05QH7k+j010BrqOAvWIZ2FOAFj
-	WmpoGClpditlfUo5kHr81hFSYnuJ5MbyHpsFV9q3Wfruh7BbfIrj/Kl6fnRMHJeNb628oK2qMg6
-	S7QbUfNMqqWUXg2tYY84o2HlWoaT9NpQ9E7ZL3oUfBKm3agG9hW8ZxUhXnmGhfZHhpL78xPCjzo
-	MY3l/7inGw97M0iITZ4dku3s4LizpPe6l3RioQ2KSwWuH/XWd98ZSAnyYCKX+CdHaVhTP3doie0
-	jwICQ7SQF60TbQhLklvUbaOe/OIoI7pPEPUbh70BGU60L10q3Kh/ikEaockofzNoeRwK0Q==
-X-Received: by 2002:a17:902:e5cf:b0:2f0:dbe8:bb7d with SMTP id d9443c01a7336-2f56b692d15mr26187035ad.53.1797602059267;
-        Fri, 18 Dec 2026 05:54:19 -0800 (PST)
-Received: from [192.168.50.131] ([101.71.39.207])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509b9adbdsm97525705ad.49.2026.12.18.05.54.14
+        bh=IPW7DPSmO+74set325yKIg4T1n5Ktql98Q/8133cd4w=;
+        b=t0MWdavwdpQX5ixlGAo7xAevCYOkesErHzMA53qZww9ZPLnnhJUu0DZSmdNjwDtk14
+         W43M7SNj1vQVYvN5vmHjEbEScaGhxv6uKUh7EQaCabKFK27HDdOXe1n+xe8NRdMKkzF3
+         jFUWXl1YYF+pWwF3xTJycvBBJ1xgt89wP5s/L8w0PKEuglmlGq+Qei/jOnsfK82NSmyY
+         ScUun6SR3XK1eKHuaeeKnZDZwvSywgna/YfhMd0a2EmegAH3Yaf7p7YdtJVZmH/tanfA
+         kDWXoYWAZCRUUkANMceJNByJMwY3IH3dTtxM9D98O8JBSQblscnWnYDbiVRikSAaFAdw
+         E79A==
+X-Gm-Message-State: AB4q+uEeOHGs4kPzZxfDFtKE1tBKdNy4hcfQw7jpNZrhyzD4/WF/lQi8
+	OIOExM5nlaQAppnKrW0s7nnSwFEtgyes3oXyrd7bHSW7745pu3K9U4/9oZEGzgpFQ3Y=
+X-Gm-Gg: AZFdTZco5GZexP2pP1zjcZ3PrrHwgMVX+ZOioC+yBQNvxI+xkCplimYX/ehPcFNNLE2
+	JNDcFm/Bh014SW55kYj7EEvOaS/jqoL51v7mdm8IYTCtAOnRmzMl40Rn08+WyIhWcbBM3n3Gnwb
+	oTbI9f1fZrb9Qnb+P5TzKPNq8MdlS7aPnnvqkNiFBHqLZLmFzFomkBlCndDOB+tWLWfeIkxSm2N
+	tvzz/vsJYvpklVFTrU0n+fKSvHGCztznHk3dfBsioYVl/RQ+q6TowdAu/z7OIJdGeSuOKgZC3yk
+	hCcpHX7QyolnxNWWBn6AFLMuQ6azCfU0WJEjL0KWjzKnN+6BVtb8h0MMMyeUEh8xC+rSOSY/P6k
+	wbWqsHvyGwQWVW/R9GhqeEXw/YWryvDBPThN7Ch06NwIs3vldYqLf425o5U6frGPegOIjPhT8oL
+	DZkNCKbJ/2+Ml0taQ1ZMSwWbMl+rsoU0+5kJsijHshGKFnWxtSzfUJs6PrijmpsOKb21gwRgT9r
+	AibrP3G+GsUf/dNsb7g9d9bJRAUqsxe2Ko8G8j6wFXHb1bEAj+mqD4pmzavIz7pMPPJau+yha+o
+	DPDMLmMiNCHAfmdDOHbZQbKrcBK2p1jVnYDfGHJQ6TI2Wy4HhByMbgitMQLg/YZtyPEOfB6jDrl
+	vtg==
+X-Received: by 2002:a05:690c:450e:b0:8b3:4dd:5fb5 with SMTP id 00721157ae682-8b7ce8a7ee4mr29753857b3.27.1797602573045;
+        Fri, 18 Dec 2026 06:02:53 -0800 (PST)
+Received: from [10.0.0.48] ([71.69.222.122])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a8355f7fsm54077957b3.3.2026.12.18.06.02.52
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 05:54:18 -0800 (PST)
-Message-ID: <8487dd75-d1d4-493d-9a75-8b5ab3c1bc99@gmail.com>
-Date: Fri, 18 Dec 2026 21:54:06 +0800
+        Fri, 18 Dec 2026 06:02:52 -0800 (PST)
+Message-ID: <cfdf6de1-55f5-4980-892c-c37529826628@gmail.com>
+Date: Fri, 18 Dec 2026 09:02:51 -0500
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -91,108 +92,75 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/3] ext4: drop the punch hole writeback drain on the
- iomap path
-To: sashiko-reviews@lists.linux.dev
-Cc: Zhang Yi <yi.zhang@huaweicloud.com>, linux-ext4@vger.kernel.org,
- linux-xfs@vger.kernel.org, tytso@mit.edu
-References: <20261216103911.3301249-1-yi.zhang@huaweicloud.com>
- <20261216103911.3301249-4-yi.zhang@huaweicloud.com>
- <sashiko-outbox-272893@kernel.org>
+Subject: Re: [PATCH RFC net-next v3 2/4] tls: let an in-kernel handler perform
+ KeyUpdate
+To: sashiko-reviews@lists.linux.dev, Sabrina Dubroca <sd@queasysnail.net>,
+ John Fastabend <john.fastabend@gmail.com>, Jakub Kicinski <kuba@kernel.org>,
+ Chuck Lever <cel@kernel.org>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>
+Cc: Willem de Bruijn <willemb@google.com>,
+ Donald Hunter <donald.hunter@gmail.com>,
+ =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
+ Hannes Reinecke <hare@kernel.org>,
+ =?UTF-8?Q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>,
+ Eric Biggers <ebiggers@kernel.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>,
+ Ard Biesheuvel <ardb@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>,
+ Alistair Francis <alistair.francis@wdc.com>,
+ David Laight <david.laight.linux@gmail.com>, linux-nvme@lists.infradead.org,
+ linux-crypto@vger.kernel.org, Martin Belanger <martin.belanger@dell.com>
+References: <20261217-keyupdate-handshake-rfc-v3-0-e45efc101fde@gmail.com>
+ <20261217-keyupdate-handshake-rfc-v3-2-e45efc101fde@gmail.com>
+ <sashiko-outbox-277784@kernel.org>
 Content-Language: en-US
-From: Zhang Yi <yizhang089@gmail.com>
-In-Reply-To: <sashiko-outbox-272893@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+From: Martin Belanger <martin.nvme.dev@gmail.com>
+In-Reply-To: <sashiko-outbox-277784@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/16/2026 7:28 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Critical] ext4: dropping punch-hole drain in ext4_punch_hole()
->    corrupts freed blocks
-> --
-> 
-> commit b961dc46e1ed725d2e5140aca2eff14586a97ddf
-> Author: Zhang Yi <yi.zhang@huawei.com>
-> 
-> ext4: drop the punch hole writeback drain on the iomap path
-> 
-> This commit removes the unconditional filemap_write_and_wait_range() call in
-> ext4_punch_hole() on the buffered iomap path, relying on AS_RELEASE_ALWAYS
-> and iomap_invalidate_folio() to clear the dirty bits of punched blocks.
-> 
->> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
->> index 0a4793c7f71b9..24bffa6534995 100644
->> --- a/fs/ext4/inode.c
->> +++ b/fs/ext4/inode.c
->> @@ -5397,14 +5397,7 @@ int ext4_punch_hole(struct file *file, loff_t offset, loff_t length)
->>   	ret = ext4_zero_partial_blocks(inode, offset, length, &partial_zeroed);
->>   	if (ret)
->>   		return ret;
->> -	/*
->> -	 * On the iomap path, partial invalidate of a folio without an ifs
->> -	 * leaves sub-block dirty bits uncleared.  Drain writeback before
->> -	 * removing extents so that any bio in flight on a partial folio
->> -	 * completes against blocks still owned by this inode.
->> -	 */
->> -	if (ext4_inode_buffered_iomap(inode) ||
->> -	    (((file->f_flags & O_SYNC) || IS_SYNC(inode)) && partial_zeroed)) {
->> +	if (((file->f_flags & O_SYNC) || IS_SYNC(inode)) && partial_zeroed) {
->>   		ret = filemap_write_and_wait_range(inode->i_mapping, offset,
->>   						   end - 1);
->>   		if (ret)
-> 
-> [Severity: Critical]
-> Can dropping this writeback drain allow writeback to corrupt freed blocks
-> when a partially punched large folio is writably mapped?
-> 
-> When a dirty large folio has a dirty PTE on an unpunched subpage and a
-> page-aligned subpage is punched, truncate_pagecache_range() leaves that PTE
-> mapped.  truncate_inode_partial_folio() clears the punched block's dirty bit
-> in iomap_invalidate_folio(), then immediately calls folio_split_or_unmap().
-> 
-> Because iomap_release_folio() returns false for dirty folios, folio_split()
-> fails with -EBUSY and falls back to try_to_unmap().  try_to_unmap_one() sees
-> the dirty PTE and calls folio_mark_dirty() -> iomap_dirty_folio(), which
-> sets dirty bits across the entire folio and re-dirties the punched block:
 
-This does look like a valid issue. It can be triggered when punching out
-part of a dirty large folio for pages that contain full blocks and then
-failing to split the folio, though the conditions are fairly strict.
 
-However, this should be a pre-existing issue, as the traditional ext4
-buffer_head path can also trigger it. I believe it should be a problem
-in truncate_inode_partial_folio() in mm/truncate that needs to be fixed
-separately.
+On 12/18/26 08:29, sashiko-bot@kernel.org wrote:
+> Should the kernel-doc for send_key_update() and struct
+> tls_handshake_ops note that send_key_update() can sleep and
+> temporarily drop the socket lock?
 
-Thanks,
-Yi.
+Yes. hs_ku_tx_record() already handles it: it clears ku->reply before
+the send, so a request that rx_record() takes in the meantime is kept.
+v4 will say in the kernel-doc that send_key_update() can sleep and
+release the socket lock.
 
-> 
-> CPU0                                CPU1
-> ext4_punch_hole()
->    truncate_inode_partial_folio()
->      iomap_invalidate_folio()
->        clear punched block dirty
->      folio_split_or_unmap()
->        folio_split() -> -EBUSY
->        try_to_unmap()
->          iomap_dirty_folio()
->            re-dirties entire folio
->    folio_unlock()
->                                      ext4_iomap_writepages()
->                                        ext4_map_blocks() -> extent valid
->                                        submit bio for punched block
->    down_write(&i_data_sem)
->    ext4_ext_remove_space()
->      frees physical block
->    [block reallocated]
->                                      [bio writes to reallocated block]
->                                        <-- silent data corruption
-> 
-> Because ext4_iomap_writepages() takes neither i_rwsem nor invalidate_lock,
-> it can submit a bio for the re-dirtied block before ext4_punch_hole() takes
-> i_data_sem and removes the extent.  If the freed block is reallocated before
-> the bio completes, writeback silently overwrites another file or metadata.
-> 
+> Does placing handshake at the cache-cold tail of struct tls_context
+> pull cold cache lines on every SW kTLS transmit?
 
+I measured no slowdown against net-next (9 rounds, all differences
+about 1% or less). I will check if the ops pointer fits in the
+read-mostly cache line for v4.
+
+> Can a concurrent getsockopt(SO_ERROR) clear sk->sk_err between the
+> two loads in the ternary, causing ret to become 0?
+
+Yes. v4 will read sk->sk_err once with READ_ONCE().
+
+> Can sk_stream_error() in tls_sw_sendmsg_locked() clear sk->sk_err
+> and hide KeyUpdate send failures?
+
+sk_stream_error() clears sk_err on -EPIPE for every kTLS sendmsg()
+today, so this is not specific to the KeyUpdate. In the case
+described, tls_tx_records() has already called tls_err_abort(), so the
+connection is broken whatever key is installed. I will not change
+this.
+
+> When rx_record() returns a negative error, does leaving
+> ctx->strp.msg_ready set cause the next read to re-decrypt the
+> already-processed record?
+
+The connection is already aborted at that point, and the next read
+fails too. But the error code changes to EBADMSG and the decrypt error
+counter goes up. v4 will finish the record on this error path.
+
+> Can a remote peer bypass the 128-record ctx->empty_run burst limit
+> by interleaving KeyUpdate records with empty data records?
+
+Yes. v2 counted consumed handshake records toward empty_run, and v3
+lost this. v4 will count them again.
