@@ -1,93 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.223
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797617651;
-	b=kmUaoFiE+xa8Fr+OwrJXThyTELAdT+iWglKQdVTHpg81bdM/GGLQxSgmerfL9BV0kp+f
-	 Rteg4V2Yo1FWQ48OJvbN7Y7tbq0kane5R2o1h8j/TP5APQ/QMiZ6AATb+XyNQedJ8sMAg
-	 boskh4yqoceRdTa5tcrvKkyEXidL1vQ2JMcg6iKajZ3OAEyvMKI0r6LV2DSHFVHg8sz3f
-	 hAubEFAfx+rz4le+oZiYRlVrFYpcJUU+EAnQFuM3banfcln2f3UJvPkB7VnWUB+Z+d/2W
-	 FOM2jvl4WbOHb/gg4d84yqG7ZFZ3s+5eZeevKtXFcezTZNcVgaFpjx+fDZ25r8RKeuQ==
+	t=1797617672;
+	b=4YrJ3x0Pr+yPdBQenffiGUPNOCroekFjf6Jan+weSoVU1w59T8G91/d7j2fzD5Evz64R
+	 45op13G+dHo82MlLhhweA8QzewEla3SodjlEKk01gryvcgaxfbtUQobUYbEf3dEw9bV0o
+	 AEcLAfJUw5s2eoP/NUl05a/W1wiYik7zVVARI+C2T6d4OCTJ4xNkI0N9GC0SKlHFoIWc+
+	 yWHCTM+WhvaOWw3dWPir1vkLfuQSzI1KmdOBLezZvMTBtpis/bQgT7SaSYkWiKKQe4zY9
+	 qrfZL4fYlhlYl5A8SG/R4u2RsGL7zGJmsic+h75ncH+hWZ6opRmrLtk9lPwsxsCNJsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617651;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=EtpTMYmnhgZZlAhzn/OOkuia8hj10VCnJiyJX5MlM1w=;
-	b=R+9ZLhFucHlG9+SiYniZE9k4WwsRQWYfF/7XZCT0q7mwqoYjLnzfKOJT+rOy95dgQz2r
-	 L1aAva9B7nWHjjcHS8pGdduoOyngfkepNmBNdXnSJoZhVSm0FgVyArZMmliAdpgIepbS+
-	 jYrc0tUQcccADm1odae0IQWAC3frKJFsskuU5+uO+2j/WyqkhveREUqcvcLVg/VXFKk3F
-	 XArC3fdJTAMURBRgJd06zeYvcBePzchUWtHM5Q+ufM0Ih0oMfszStNeLsxnYO3oxAtG49
-	 VHCdkqDzbVem1YBeW6LDKyQ1N7LZdzItAky9R7oA9MuCb+RwiVOXvwcPB8jyIB23krw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797617672;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
+	 In-Reply-To;
+	bh=2sPfX3tAmvOArdmHM8qWeGCVXbAWM/XF+6zHecRYs9M=;
+	b=QP/G3oHfRDD5wnXFgpK3jg9i70KOJ6AmA1Cs0CXvDDFV0tiD4FJMKQSof22avFH3c7+p
+	 vKgBhl12iRpsFGI3N50J2Vclk/JFW/52XGn3mxV6TLwd+3hP774rDRpu0Td8Nk71/obxd
+	 sNhYf3Q4MVd1zumu7XQNqg9tea/6ZrQA7RDkNLdbmuV52HP8RCI8CMliLnEzHRhGfwlgZ
+	 0Zi7rC94LjluKg2bOsuGpOZGtqpN6AJuL3/E2cS8JUItQhsNNPBYFKkYjJEdbhx3fB9CY
+	 vJMToiXIsDj1QmSkEeWcqyK5NiB/o2Qzh4xs3v104Rp+bkW+DqZDlTPhQZr0oSBhcag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=cUbqxvoY;
-	arc=none smtp.remote-ip=209.85.216.43
-Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=awENZ9b5;
+	arc=none smtp.remote-ip=91.218.175.223
+Received: from mta0.migadu.com (out-223.mta0.migadu.com [91.218.175.223])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67037606A332
-	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 18:14:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67037606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01FDC606A32D
+	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 18:14:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01FDC606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=cUbqxvoY
-Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b95681ea37so1179431a91.2
-        for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 10:14:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797617651; x=1798222451; darn=lists.linux.dev;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EtpTMYmnhgZZlAhzn/OOkuia8hj10VCnJiyJX5MlM1w=;
-        b=cUbqxvoYPGpkSJTUcHrg3uPs5g0PK7Pth52DwRnBoRdwjWs1e4uPro8Cni8hHr5qg3
-         LrlxCHALu4bvoDMX8X5iT3zP46Ti1fFR7h9pchhqUBDEDZkHk/CS3iBmAV/OqNm+fs4/
-         bqyQ0Atko5Q10/icyMNrHGG2GnHwji47WBS9+scFCqaSLp92HtYDQTxkBSBcWCuR4W8g
-         bd0RQADcrnWQhs4LrMPsOX+TgEbj3YkLCluULdaP9QQy0uQyVSS021HTSaHa+/C5Nh95
-         rHhweqi+yg/rwpCXTbry7OiesxI1DbDt5zf6LYvCwBmKFZSpV6UrvOW0v5IYW+qUuKNK
-         GsSw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797617651; x=1798222451;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=EtpTMYmnhgZZlAhzn/OOkuia8hj10VCnJiyJX5MlM1w=;
-        b=j+7ikY3Evf3yrOnWTEjmuKnPLHPv7JHAX8WRG6JPHQVsaNlZbmvQzAB2/zMNdyoTRW
-         8A0POUiiD8wCw7sJ0C2PXr6HcJXOcxkoA0hOR0sV31CBtgEdsw69Ua/MAS8y1UqjgBP3
-         y3rj6WzfQv2/GKlao2vbGBpCDmSY2f3f+GCPR7BOuVGP7g7+RS+zQ0a+LZ71jBju5ONC
-         H7BDHNJu0yh3gGUeyViyWFUEDIg7828CTviQ9LqxRm8MvsPzAL6M7UkObpRNgJCl6Lr0
-         F3Hc8wtX6X2WUe0beV7DJXgJYeMO2YIePARebuS+yw1LDBQ+qQkrhnxZMY66r21n/qRS
-         wg+g==
-X-Gm-Message-State: AB4q+uHkW7ItDRv/zEPq2TXej8hYl+2/wvJhis7TIhD1JTuQ6k7yWwxV
-	utnlItpFvOdCAL7p0ePpQQ3uB1+jXUjHG7KZygV3o8S30wyiowIIhM/sTFWFVuop5EX2GvMWGms
-	cA8W9
-X-Gm-Gg: AZFdTZe/0obPhXOwSvk0bt9xbo68Etjbcx8psdazZAGPt5RnGJzxVV/xK1ky5E8bSa7
-	XaQoRkmuXCB+s539SX3XjsV4rRXuypu1nNn/NxIXGAfE0/AlF579kdsSceCGS+rgQfYNGeUvpg8
-	RYYXlta0/npFaghhTDgVV1pbxEMoG7jfeJAtHP/1DbV4HXK+SPJHp7OvtX8/c7SPHnJvt8wVUDw
-	oui1XSBXNc538Ap9BgIjGgzFa5zcp9fHZwRiKhMteWL+i6kdj4eluJCSDHN4B5wGsZFOBXS1cTM
-	RB44aSQYoTXQjSXmjWGfaQHpUjoVp7JCaI++mw4Grm+KSwn/nZKPUe+iWyFcfg5mhrLGCoM7via
-	oenozX1uTup89wACXgen8Q3+qY2Cjz5j/7q/jlnw4xmY/r2EYIJbf+hPDUBk+wNp+dLf505tlYU
-	kz2HUmWn03aTlgXf67vX2ab43X9e/whLnRWrADjWtwpK7p4l5NmH4wPxno6GWglUfkHrGNXrWXv
-	5iyDLDeqangSXh/qsrKumVt2NvzgjbvUt/Yq5PrDZdf349jdRwOid21XvQk7Xua6p5BG15R/UNT
-	MRO1ZYNFB9VmtS/ZCcm7BnlwYty6OxEl5RYiYzlA7lKn0Y8=
-X-Received: by 2002:a17:90b:4c52:b0:3b5:3606:510d with SMTP id 98e67ed59e1d1-3b96fad0f3bmr5267690a91.4.1797617650646;
-        Fri, 18 Dec 2026 10:14:10 -0800 (PST)
-Received: from localhost ([71.212.200.170])
-        by smtp.gmail.com with UTF8SMTPSA id 98e67ed59e1d1-3b9a691f610sm612083a91.0.2026.12.18.10.14.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 10:14:10 -0800 (PST)
-From: Kevin Hilman <khilman@baylibre.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: dmaengine@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org,
- Sai Sree Kartheek Adivi <s-adivi@ti.com>
-Subject: Re: [PATCH v3] dmaengine: ti: k3-udma-v2: wait for channel teardown
- on suspend
-In-Reply-To: <sashiko-outbox-278307@kernel.org>
-References: <20261218-k3-udma-v2-suspend-teardown-v3-1-a3d50dc98c51@baylibre.com>
- <sashiko-outbox-278307@kernel.org>
-Date: Fri, 18 Dec 2026 10:14:08 -0800
-Message-ID: <7h7bh6jw27.fsf@baylibre.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=awENZ9b5
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=vOPuLohR0mIj8B8D7clFFbxL23Jmre+5iiVzU367ZsY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797617669; v=1; x=1798222469;
+ b=awENZ9b5BX+Nzh4fqk8z1Uwqur36Hp+Zgckq5JRnEOpZtxdI1EHjMLrcI2Gu0vlA4dARGITh
+ CDF9VFWvB/i1tj0/WfTJHL95vy0u0mHBGyYW/85rQhF9mrNbN0rsKrAxv9qL7gMPJAmhlCWQ9yv
+ 8RtZed/wL8QI69e2XbGRwxOc=
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id af068ef499e9212a;
+	Fri, 18 Dec 2026 18:14:29 +0000
+X-Mizu-Trace-ID: af068ef499e9212a
+X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -96,31 +55,96 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Sat, 19 Dec 2026 02:13:48 +0800
+Message-Id: <DNO29M6EGXJD.2MGAUWBNB9459@linux.dev>
+Cc: <linux-gpio@vger.kernel.org>, <devicetree@vger.kernel.org>,
+ <robh@kernel.org>, <conor+dt@kernel.org>
+Subject: Re: [PATCH v2 4/4] riscv: dts: canaan: Enable gpio for CanMV-K230
+ board
+From: "Ze Huang" <huang.ze@linux.dev>
+To: <sashiko-reviews@lists.linux.dev>, "Ze Huang" <huang.ze@linux.dev>
+X-Mailer: aerc 0.22.1.r2.gd81c772c
+References: <20261217-zehuang-k230-b4-gpio-v2-0-e12d4ad43fe9@linux.dev>
+ <20261217-zehuang-k230-b4-gpio-v2-4-e12d4ad43fe9@linux.dev>
+ <sashiko-outbox-273573@kernel.org>
+In-Reply-To: <sashiko-outbox-273573@kernel.org>
 
-sashiko-bot@kernel.org writes:
-
-> Can device_free_chan_resources() start a second, unwaited teardown if the
-> channel refuses to stop during udma_synchronize()?
+On Thu Dec 17, 2026 at 1:11 AM CST, sashiko-bot wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] riscv: dts: canaan: GPIO debounce reset RST_GPIO_DB omitted
+>   and unmanaged
+> - [Medium] riscv: dts: canaan: uart0 omits uart0_pins, allowing gpio1
+>   console remux
+> --
 >
-> udma_synchronize() calls uc->ud->reset_chan(uc, false), which unconditionally
-> sets uc->state to UDMA_CHAN_IS_IDLE even if UDMA_CHAN_RT_CTL_EN remains set
-> in hardware, and udma_reset_rings() clears uc->terminated_desc.
+> commit 064dee991a5ca1c31ab52b437d955cf9bea7a011
+> Author: Ze Huang <huang.ze@linux.dev>
 >
-> When udma_free_chan_resources() then calls udma_terminate_all(),
-> udma_is_chan_running(uc) is still true while uc->state is no longer
-> UDMA_CHAN_IS_TERMINATING, so uc->ud->stop(uc) runs again.
+> riscv: dts: canaan: Enable gpio for CanMV-K230 board
+>
+> This commit enables the gpio0 and gpio1 controllers in the CanMV-K230
+> board device tree.
+>
+>> diff --git a/arch/riscv/boot/dts/canaan/k230-canmv.dts b/arch/riscv/boot=
+/dts/canaan/k230-canmv.dts
+>> index 2ba555f6de131..8b9c30ca2846b 100644
+>> --- a/arch/riscv/boot/dts/canaan/k230-canmv.dts
+>> +++ b/arch/riscv/boot/dts/canaan/k230-canmv.dts
+>> @@ -29,6 +29,14 @@ timerx_pulse_in: clock-50000000 {
+>>  	};
+>>  };
+>> =20
+>> +&gpio0 {
+>> +	status =3D "okay";
+>> +};
+>> +
+>> +&gpio1 {
+>> +	status =3D "okay";
+>> +};
+>
+> [Severity: Medium]
+> Can hardware input debounce on gpio0 and gpio1 fail silently because
+> RST_GPIO_DB is never deasserted?
+>
+> drivers/reset/reset-k230.c defines a separate active-low debounce reset
+> (RST_GPIO_DB) alongside RST_GPIO_APB, and k230.dtsi supplies the "db"
+> clock so gpio-dwapb exposes debounce via dwapb_gpio_set_debounce().
+>
+> However, k230.dtsi only specifies RST_GPIO_APB and dwapb_get_reset() only
+> acquires a single unnamed shared reset.  If cold reset or firmware leaves
+> RST_GPIO_DB asserted, hardware debounce will not work.
 
-reset_chan(uc, false) writes 0 to CHAN_RT_CTL, and udma_is_chan_running()
-only checks the EN bit there, so the channel can only still look running
-if the hardware ignored that write. udma_synchronize() already reports
-that case ("refused to stop!"), and the channel is broken however suspend
-handles it.
+I replied question on patch 3
 
-This is the same path every client takes with dmaengine_terminate_sync()
-followed by releasing the channel, and the check added in this patch
-doesn't change it, since the state is IDLE there. So I don't plan to
-change anything for this one.
+>
+>> +
+>>  &uart0 {
+>>  	status =3D "okay";
+>>  };
+>
+> [Severity: Medium]
+> Does enabling gpio1 allow requesting gpio1 offsets 6 or 7 to remux IO38
+> or IO39 away from the active UART0 console?
+>
+> uart0_pins (IO38 and IO39) is defined under &pinctrl in k230-canmv.dts,
+> but &uart0 omits pinctrl-names and pinctrl-0.  With gpio1 enabled,
+> gpio-ranges in k230.dtsi maps IO38 and IO39 to gpio1 lines 6 and 7.
+>
+> Because uart0 never claimed those pins, pin_request() sees mux_usecount
+> as 0 and does not enforce k230_pmxops.strict.  Requesting either line
+> runs k230_gpio_request_enable() and switches the pin to GPIO mode,
+> breaking the serial console.
+>
+> Adding pinctrl-names =3D "default" and pinctrl-0 =3D <&uart0_pins> to &ua=
+rt0
+> would let strict pinmux reject conflicting GPIO requests.
 
-Kevin
+I'll add uart0_pins as UART0's default pinctrl state so that UART0
+claims those pins.
+
+Thanks,
+Ze
