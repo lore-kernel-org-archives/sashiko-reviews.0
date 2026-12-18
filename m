@@ -1,99 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797568173;
-	b=WlWo1IhgfUrw1P+lTHJbHlFp5CNBDsd6i6kStzm8jm5rprC55eNN19t8TQXdth/34W7s
-	 FO7fwK3XQWI1lwTOmgB+Cy42cmYRq+J3vcVe3i0zzaev9RMOrF8ewwegUvSwCHtMeePAl
-	 rb2rbEFwEfSBwV7mlekpj0OxbFd926CpgPzYaT002b6WyCM1nNdVT4lpJCLboi5fjaScx
-	 eVkAYP+R2k5UF9GZgs/tFwmSKMqFV+E+GXGqmR/HGTUnzCR7OoKwiaacBc5JoejU/uOT/
-	 /rqt9cPw7iB5Wr+NR+rmePATPAXSJBfSlMOum+S0XrEs9NA9byepw80VZoxiQPUE89g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797568173;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=5hueIba+j9DrNvXBulKYeJayCZW1DWqVNZc8Rs/30UA=;
-	b=T/1FBzP28d1Xmz9QpxJ2q5nxJpf7zc1M9uiZ3VcTljpXhrz0lY2aIcWRMorgb3mwryyH
-	 1xlw5k/n6hjMQFoPLhVUoeM6bfnH3hO15mGj8LSC70ZQLB6yTFvlA7yTlp8OmdSsEBcu9
-	 vqS6EjjXRurE9cbe4vqF1YoP0fMRzb18olsB5Ik81EJfro5MCN498bsOkw8CZQWXz0Mx7
-	 1RBNQ5qI9cn+LAfT/szutQ+BGq1cnzeXlQ0BbpANmqhfoiOOYkVO/aE8NwMPv/f+Gbgof
-	 WIlYOZL9qn9p6H7lLrdb46bvrbn+y/Gl5I0gCvT3RuQ5/O+sImHo5e9i3YnWyprKUkA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YrVaIXHC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797571490;
+	b=facT4AfA6Iajdgm+PVg73fJ4EYMGSWrJz70D6vw3ORjU7x7zAvSVyup8QucU+OC905m0
+	 /v+pc4qL6sva+ntxTwa4el6QhP7ltUkv/6hgqIRNae4FNv2SNGfIqn68e+z7pN3OwCZFm
+	 5PuCUTQnhxaX47VRb6weBEXvDomcwml4gWRyJ0zciGaW8rS5lzi8ussv0CmrVOzqLzZH3
+	 48vhk3izIjKL6/BpwVkaPwl1ct0k8CdIIaztTvfRSM1GHE3CKbrIaljPftZ9YslNlbeGm
+	 DqxBeI9m6GUqODzXewMKbhhHRzCAK8JJ+mtQKsi8J+AWyr9jxHDmRYSpzh4us2mGnqw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797571490;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=xz43XkKaIOaIOOWajeMTgODWVvmImE7WlkxjMvgJkX4=;
+	b=qG4kSdGs2SMlXXwFKRT0di5wnx5eccmJgi4McyMYhUAEK6Q/wpFBjr7PEmCeY355sSn9
+	 2+URpCBtcJFKUHPsB7IVM+pUyOkoMLi7LPJj0tRJDdDMn84fqoulgUGQn0w1MPu0gQIC8
+	 7+76ucNfE8cKLNqkK54Jv/KoBXuYoU1PVt7CrLtyAoQWt+4DDQaxJKLhy4LnEZxQgL0yZ
+	 N6aVoQb3XJT6FxoiS4d3Zr80tz13u8UL/xXfo/45xTy6txtnek5xHjdriZwICtys8Pxjr
+	 of11nE8EIIde36ar5BKTDsBbsZq7Yuy2/nwpbUObex8r3j5O5pNd+AmSM/O+2uiLn0Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R99OIZlt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0CE1606A331
-	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 04:29:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0CE1606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3490C606A68D;
+	Fri, 18 Dec 2026 05:24:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YrVaIXHC
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4ed55f28ac3so134189f8f.2
-        for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 20:29:32 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797568171; cv=none;
-        d=google.com; s=arc-20260327;
-        b=CTl0HXX+VqidEsAEQHSd8DlcVFuf0ReMkkZA+f+wBwojgqEzkO8GFxjW4euWQyzEEx
-         0IdX6fcOtnMn3O9lvyesUAWsmHKylpPsY1Qlh8XAW3Ew5gQp0jRBbL/mOI47WN6MCr/G
-         Kenn0vqCNzj9uc0Re86MOE0S6RY9N3Sx+OJtMb1xEwZ2k538GiOLP7/RA+VTCFRqdQJV
-         6cgxwINGjtg2avnHUAifawTUZcwXOxXqDSTcUzBnhF2Zyfvi9QCrKl1Y+N8j5UqfQP1c
-         rY+mAm0icvq3cmsm6t7OOjDqyuts2SgMLfQHgeMCGDpflnuaIHo0QRHGht/T8SVbD5cd
-         djeA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=5hueIba+j9DrNvXBulKYeJayCZW1DWqVNZc8Rs/30UA=;
-        fh=HfbmM3TlcNx3gF4wTtZbxErbT9nmrA26tLxTPVZdZP4=;
-        b=oFZnLBfj3YrcnsdMa2ZdmJunjLHqA8WOjDqUdVZ7LHyLW5qqelAR+YnmL65QB1dDPT
-         vrrbfylwu7MSr9gCkuquaj4om6Oy75R/N1OHk0GWfEpJ7tHo96tOMvz9GklB1SDFt/ao
-         fefOtzUEE18Eo4kqwujfWWnVcclELmtXxJ62MrSRes3Q0FTjFn/r4Ocr0M9kZiImPi7f
-         ASlIEUk9JpuIi/lMajLZBFrK8RcKLjB1nrP5Y4fPClw0kvmBUzBa+JvV81vkXaTw5u/j
-         BB5TXPKgGzbxpplh86vOHoiXqpjj9UAn9WN7NVWPtMlfnW+YBUJ8+Ew9UeMFY/X/ExJy
-         HwJg==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797568171; x=1798172971; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5hueIba+j9DrNvXBulKYeJayCZW1DWqVNZc8Rs/30UA=;
-        b=YrVaIXHCYqWDNLqQkZrVNMB9shsIJvaBT/rtfWFIIwkHzvxYjCuKZoKhsd2J7u7OnI
-         /DMNse/o+gd9XohGoGP+6GPrhacmnmI6RaNaxZb6ixpV0W31cDGT4GnuCtz7o81mOmDN
-         kG2j6uGrmHVh1O0x9U/czFU8VhuT21QAOGi/qWtv8tGzWQUWujc61Zoc3NDu16F90TJp
-         rE4uq555lyvJ9AOKzXmJ6ZYDnVCZMQFaSUpIY5uisn7mMewFptm7SqPlAPl5tgeCa+Ke
-         32rtP7Ao2HyJunm4UlOuQiVov0i/jFNeleaJk6bYXqOxF3tMy8x1OTQXTeoDM7wmuS78
-         OS3g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797568171; x=1798172971;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5hueIba+j9DrNvXBulKYeJayCZW1DWqVNZc8Rs/30UA=;
-        b=gMjCb1c7UaLLa0JhB5r8uyh+EF5KtdQgqZJUqzNlX/JJYQpsjYFjLEKoGGhb2tGI+s
-         jat2vEUYyhwrWBzmHZseLc7E7DWNEMr7ueMuA+GEPr1X9I1Kl6yCcubi2Mb0+nqtiowC
-         6yHHQ5dv8Yyzb5rpGlQIGfX26w1VF7S6+jeVqmVZiZjO2Wkb+5eViiZOrxkxQIutqWYI
-         elcsCyk1YKtaK4LjVbrN4cuHtXNHfERTfHgD7cffzQFZ/Uzn1RS1rFI8Jlwaah1Gz7Fb
-         QJdtfbMfT7qzKIlZ6cKWVpKs3GcHOt1vKh7o3fGFO5v8cOIT3BMBb6QMecOcXlrQt2AG
-         yIKg==
-X-Gm-Message-State: AB4q+uF2UrwYW+RjbzzlS+MMA/VyHwRdXNc9nABZpJZvWG9jwPKMIFwo
-	57JaV/hb4YvT49VUxxJy0qZaJwsRNmCkh+IQbZiSf9MQ6zNVKdXFL/+ByhVwJMPnR7Seae1AzFA
-	/R05Mj55adn6n0r3HedIVVEqXhIuc+BI=
-X-Gm-Gg: AZFdTZcU4Evb9QGQHYqMioHRFNecFDfZCzUmS4dMLigr+pwGv5FXODvzSTiSTDXKdfh
-	mxIGyAz+9CJ2L2ciKbrM11qSXvqKlw5eSkUYygCL0vIBfh1lHO9Nljdw12fWroyMtdAszVFIOXV
-	f9WQU4rlrfDG9cle9inudEN2xlYnLqxpWS1Fa3KU+vDWCirTtkxAlB2Lapa99fqYQf/aTAcwuxe
-	pUGhZbi0oHHxx8yTk6duer7tCMk/LlP3AimfMo0D9V68qNb85ipK0fslphQlWTqRPkPauzYDw+7
-	qaVhBNuED+qeuEw4b7F3IE+baH26KGTimZQyhZIzR9Qn9PIUXqRg4Yy4BCs5jaYjbiRxdGHzD4S
-	+MjSzyM+35SarKte+hQINAO7AVvJ9N9/r4r7pKDOkyPQaYLeqc2sZ84jREIg=
-X-Received: by 2002:a05:6000:2311:b0:4a7:518f:bea6 with SMTP id
- ffacd0b85a97d-4ec1edcba8bmr6632739f8f.28.1797568170817; Thu, 17 Dec 2026
- 20:29:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R99OIZlt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A162B1F000D9;
+	Fri, 18 Dec 2026 05:24:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797571489;
+	bh=xz43XkKaIOaIOOWajeMTgODWVvmImE7WlkxjMvgJkX4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=R99OIZltjVkjtOJnB+FLE2pJyDsplzY9AhdpZdyTjMGKUYE2oMZM7o6Tdq3bgdMZD
+	 Ne8EYZ8l8nH4hnGEz2pKwq3VZTr67rBDYwdR8acntmnZoCKu/UQh7IRNC3S8gR2Ma4
+	 BOQxR1O0dJ3etDLUynIHuE8j00lIFvSYig38FqKLOHjh219XT/8kNAq86vJSPASVN6
+	 HcACthV8UI0E2L8wKyoUwtGimM8VibD6rw1tGFa27cu+LhXGP+8SdKWqrC8baqw8aM
+	 0/QV9V2jYFhH6o5Jsl01VZhtCQTVSOxzXpt8KEn35EeUXfgaKZY5K+PN85ObRx2GKC
+	 D3fJb1aMrwYGg==
+Date: Thu, 17 Dec 2026 21:24:46 -0800
+From: Namhyung Kim <namhyung@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-perf-users@vger.kernel.org
+Subject: Re: [PATCH v8 02/19] perf dso: Maintain separate fd and cache per
+ binary type
+Message-ID: <ayTDnmsnoio3gTLz@google.com>
+References: <20261217231703.1736290-1-namhyung@kernel.org>
+ <20261217231703.1736290-3-namhyung@kernel.org>
+ <sashiko-outbox-276383@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -103,215 +58,70 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207115609.384-1-charlesyeh522@gmail.com> <sashiko-outbox-253985@kernel.org>
- <CAAZvQQ7iUa7bWGfxcFJ2OuBw3O1xRWOtOq2-NfFgfKHVabF72g@mail.gmail.com> <20261217002821.6c89442a.michal.pecio@gmail.com>
-In-Reply-To: <20261217002821.6c89442a.michal.pecio@gmail.com>
-From: Charles Yeh <charlesyeh522@gmail.com>
-Date: Fri, 18 Dec 2026 12:29:17 +0800
-X-Gm-Features: Aa3M54oaTm9RyFLOziwGpTKqrLjaAfPuOO2U0f3oep99opgiwS0Q74wCUZ9s0SM
-Message-ID: <CAAZvQQ66WtQJb2OMaq+B1VOnvZU8eq7mpeXSPtkN_kJQBSL2Ww@mail.gmail.com>
-Subject: Re: [PATCH] USB: serial: pl2303: limit HXN bulk-out transfers at 1.5 Mbps
-To: Michal Pecio <michal.pecio@gmail.com>, 
-	=?UTF-8?B?WWVoLkNoYXJsZXMgW+iRieamrumRq10=?= <charles-yeh@prolific.com.tw>
-Cc: sashiko-reviews@lists.linux.dev, linux-usb@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-276383@kernel.org>
 
-Thank you for your questions.
+On Thu, Dec 17, 2026 at 11:28:56PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] perf dso: struct dso_data_entry doc comment misstates locking
+>   for fd
+> --
+> 
+> commit d112dea3c52d86c7eac22b71837510c4044b29ff
+> Author: Namhyung Kim <namhyung@kernel.org>
+> 
+> perf dso: Maintain separate fd and cache per binary type
+> 
+> This commit moves per-file DSO state (fd, cache rb-tree, and file_size) into
+> a list of struct dso_data_entry objects keyed by binary type, allowing a
+> single DSO to maintain separate file descriptors and data caches for
+> different binary types.
+> 
+> > diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
+> > index 617604700c25a..f478a9621fe46 100644
+> > --- a/tools/perf/util/dso.c
+> > +++ b/tools/perf/util/dso.c
+> > @@ -523,6 +523,24 @@ void dso__set_module_info(struct dso *dso, struct kmod_path *m,
+> >  	dso__set_short_name(dso, strdup(m->name), true);
+> >  }
+> >  
+> > +/**
+> > + * struct dso_data_entry - Per-binary-type file descriptor and data cache state
+> > + * @node: List node linking this entry into &struct dso_data.entries
+> > + * @cache: RB-tree root of cached data blocks (&struct dso_cache) for @type
+> > + * @type: Binary type of the backing file (e.g., executable, debuginfo, symtab)
+> > + * @fd: Open file descriptor for @type, or -1 if closed
+> > + * @file_size: Cached size in bytes of the backing file for @type, or 0 if unset
+> > + *
+> > + * Protected by &struct dso_data.lock.
+> > + */
+> > +struct dso_data_entry {
+> > +	struct list_head	node;
+> > +	struct rb_root		cache;
+> > +	enum dso_binary_type	type;
+> > +	int			fd;
+> > +	u64			file_size;
+> > +};
+> 
+> [Severity: Low]
+> Does this comment misstate the locking for fd?
+> 
+> open_dso(), try_to_open_dso(), __dso__data_get_fd(), file_read(), and
+> file_size() all read or write entry->fd under dso__data_open_lock without
+> holding dso_data->lock, so a future caller following this comment and
+> accessing entry->fd under dso_data->lock alone would introduce a data race.
+> 
+> Updating the comment to state that node, cache, and file_size are protected
+> by struct dso_data.lock while fd is protected by dso__data_open_lock would
+> match the actual locking rules.
 
-First, I would like to clarify that I am an R&D engineer at Prolific
-Technology.
+Good point, I'll update it like this.
 
-Both of the following email addresses belong to me:
+  Protected by &struct dso_data.lock except for fd which is proctected
+  by dso__data_open_lock.
 
-    charles-yeh@prolific.com.tw
-    charlesyeh522@gmail.com
+Thanks,
+Namhyung
 
-Due to our corporate email firewall restrictions, I submit all patches
-using Gmail rather than my Prolific email account.
-My Prolific email address is also included in this patch.
-
-Reproducing this issue requires a specific MCU, a specific USB hub
-(VID: 05E3, PID: 0610), and a specific firmware update application
-running at 1500000 baud. The issue is only observed after 2-3 days
-of continuous stress testing.
-
-The stress test procedure is as follows:
-
-1. Open the serial port and set the baud rate to 1500000.
-2. Update the MCU with a test firmware image of approximately 2 MB.
-3. Wait for the firmware update to complete.
-4. Close the serial port.
-5. Wait for 60 seconds.
-6. Repeat steps 1 through 5.
-
-During step 2, a USB protocol analyzer is placed between the USB hub
-and the HXN device.
-
-The following USB bulk-out (host -> device) DATA packet payload sizes
-are normally observed:
-
-    64, 64, 64, 64, 64, 64, ...
-
-When the issue occurs, the USB protocol analyzer shows an abnormal
-bulk-out (host -> device) DATA packet with a payload of 65 bytes
-among the normal 64-byte DATA packets, for example:
-
-    64, 64, 64, 64, 65, 64, 64, 64, 64, 64, ...
-
-The HXN endpoint descriptor is as follows:
-
-    bLength                  : 0x07 (7 bytes)
-    bDescriptorType          : 0x05 (Endpoint Descriptor)
-    bEndpointAddress         : 0x02 (Direction=3DOUT, EndpointID=3D2)
-    bmAttributes             : 0x02 (TransferType=3DBulk)
-    wMaxPacketSize           : 0x40 (64 bytes)
-    bInterval                : 0x00 (ignored)
-
-As shown above, wMaxPacketSize is 0x0040 (64 bytes).
-According to Section 5.8.3 of the USB 2.0 specification, the host
-must not send a DATA packet with a payload larger than 64 bytes
-to this bulk-out endpoint.
-
-It has not yet been determined whether the abnormal 65-byte DATA
-packet originates from the USB hub or the USB host controller.
-
-This is because reproducing the issue requires a specific MCU,
-a specific USB hub, and a specific firmware update application
-running at 1500000 baud, together with 2-3 days of continuous
-stress testing. All of these conditions have been required to
-reproduce the issue in our tests.
-
-When the abnormal 65-byte DATA packet is observed, the transfer
-is interrupted, resulting in a failed firmware update.
-
-The following test results are currently known:
-
-A: Specific firmware update application (1500000 baud)
-   + specific USB hub
-   + specific MCU
-   Result: The issue was observed.
-
-B: Specific firmware update application at baud rates other than
-   1500000 (e.g. 1000000, 1400000, 1600000, 2000000, 6000000,
-   or 12000000 baud)
-   + specific USB hub
-   + specific MCU
-   Result: The issue was not observed.
-
-C: Specific firmware update application (1500000 baud)
-   + a different USB hub
-   + specific MCU
-   Result: The issue was not observed.
-
-D: Similar general-purpose application (1500000 baud)
-   + specific USB hub
-   Result: The issue was not observed.
-
-E: Specific firmware update application (1500000 baud)
-   + specific USB hub
-   + a different MCU
-   Result: The issue was not observed.
-
-As shown by the above test results, using the specific USB hub
-(VID: 05E3, PID: 0610) at 1500000 baud alone is not sufficient
-to reproduce the issue. The issue was not observed even after
-one month of continuous stress testing without the full set of
-reproduction conditions.
-
-The issue was first reported by the customer approximately two years
-ago in their Windows application.
-
-After modifying the Windows driver to reduce the maximum bulk-out
-payload size from 64 bytes to 60 bytes, the customer performed
-continuous stress testing for one month without observing the
-issue again.
-
-Furthermore, the customer's customers have not reported any related
-issues during the past two years.
-
-The customer and their customers have now encountered the same issue
-on Linux. The customer therefore requested that the same workaround
-used in the Windows driver be applied to the Linux driver, reducing
-the maximum bulk-out payload size from 64 bytes to 60 bytes.
-
-Before submitting this patch, we provided the same patch to the
-customer for validation. The customer performed continuous stress
-testing on Linux for one month without observing the issue again.
-
-Regarding the potential reduction in throughput, both the customer
-and Prolific evaluated the transfer performance before and after
-the modification, on Windows two years ago and on Linux recently.
-
-The evaluations were performed using USB protocol analyzers and
-statistical comparisons of the time required to complete each
-firmware update cycle (steps 1 through 4 of the stress test
-procedure).
-
-The results showed that the reduction in transfer performance
-was negligible.
-
-I hope the above answers your questions.
-
-Charles
-
-Michal Pecio <michal.pecio@gmail.com> =E6=96=BC 2026=E5=B9=B412=E6=9C=8817=
-=E6=97=A5=E9=80=B1=E5=9B=9B =E4=B8=8A=E5=8D=887:28=E5=AF=AB=E9=81=93=EF=BC=
-=9A
->
-> Hi,
->
-> I'm not the pl2303 maintainer, but I think that some information about
-> the bug and its impact would be in order if you want a change there.
->
-> On Wed, 16 Dec 2026 18:48:32 +0800, Charles Yeh wrote:
-> > The original issue was reported by a customer using PL2303 HXN devices
-> > at 1500000 baud with certain USB hubs.
->
-> Why 1500000 baud? Are other rates known to work properly?
->
-> Any chancee you can disclose what are those "certain" hubs?
->
-> > Although the bulk-out endpoint has a wMaxPacketSize of 64 bytes,
-> > occasional abnormal 65-byte USB data packets were observed during
-> > transmission, resulting in data corruption.
-> >
-> > Both the customer and Prolific independently captured and confirmed
-> > these individual 65-byte USB data packets on the USB bus using USB
-> > protocol analyzers.
-> >
-> > Normal packet sequence:
-> >     64, 64, 64, 64, ...
-> >
-> > Abnormal packet sequence:
-> >     64, 64, 65, 64, ...
-> >
-> > After limiting the bulk-out payload to 60 bytes:
-> >     60, 60, 60, 60, ...
-> >
-> > The abnormal 65-byte packets were no longer observed.
->
-> At which place are the abnormal packets observed, what is sending them
-> and in which direction? Is the OUT endpoint causing the device to send
-> wrong IN packets, or is the host sending them or perhaps the hub?
->
-> > This workaround was implemented in the Prolific Windows driver at
-> > least two years ago and was tested and validated by both the customer
-> > and Prolific using HXN devices at 1500000 baud.
->
-> Is this a silicon erratum acknowledged by Prolific?
-> Do they believe it to be unique to HXN and 1.5Mbaud specifically?
->
-> Has the proposed patch been tested on affected systems?
->
-> > Both parties evaluated the throughput before and after the
-> > modification using USB protocol analyzers and actual data transfer
-> > time measurements. The results confirmed that the throughput
-> > reduction was negligible.
->
-> It may be OK if enough URBs are submitted in advance, but the Linux
-> driver only submits two AFAIK, which is less than 1ms worth of queued
-> data at this line speed and URB size. Seems potentially sensivite.
->
-> Regards,
-> Michal
