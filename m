@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797602686;
-	b=pYkFy+jmg2M+lSEiS15vbt9xpHqTciKDg+BfSUovpYP1559OrFq7666931Hgqo9mecXI
-	 V2TpIBXZ1dKF0VDaK3nOBF/lIrec56oHpXSPTpCkSR28rle8o1twTiRsr/ZfK++II7m4L
-	 lLRmGOatnfro0bYBtCTTdX1+m5wPiMpHuzvuLQO9uR5P3ZwxxglGHIu5ZbFA39pQYZ1hE
-	 kKPEhpW73hl3WgTyQOl2g8TzpWuDPk024Q4lBZj7dWT7CN5LZKUfMcvp8dprWMLhhkzT1
-	 LjZLSHRGUyHGtkbLCCSlh4sw/WH9L7c2SHuFQ+mel7N2LpRKFiTk78DtJPvx7y0GUsA==
+	t=1797602772;
+	b=uuhTMF5muDOCBqIFHvj0dTldR+aFsAMq+4pDUs+pYkmDa8hnb3HcUJniZTwjBDCftIVY
+	 HSZDxtJDAni44upnMiGzV9x5ahdA+9Y8WoEdIGXxece/UeD1cvKeHaWLycRYm+v53lrGb
+	 AaOjT0Q3CvLNHjuBYPp/6tRLPpHAn9R4Wr9Bd+mBc8EglLTPzvSVOJMhd41GYpxlMNGVR
+	 YT7+RDkMgBr/RlZOEIfKabIRtiyJ8A6aOkEzqFMs6HHtGBM3idPlqalfGLczh2B/rHbYN
+	 um1GQr24taFPwBIYHkjwb3Y+Ko/2jC13sr9PebOxPVf7wFtWLrZ0zxVByH0XtVT5MDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797602686;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797602772;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
 	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=2VhW+zTR+pLaExcV7VZ5L6NjpOhxAKoENTHN4JPb/z4=;
-	b=XcaDAZuQt/cfUPX7iU2Yru5xMw1jxnDrrL9fEFOr1V4pNAjmgtQIKkdUeqSAWOMwOR/S
-	 4OA4GfEqSBLitvH+1K6OBqM4w6qdh+fD023rVV+GUELGMbs/VXkuPRjH2WsxKoM85AIoE
-	 9qqirRYccOW3JIOcZVk1kKMUWtn3hnTDTBYJtZnmnkhF8YGJQB3BKRDniDPgJSslolYGq
-	 uZvm2S+ZgDpPPlI+1VnZJQRQrNIiutLKgd3sBobUz9BTkHzLmcDRZyxaF5AWtpEqjLBre
-	 J9GCiNbbwLoytxToE4IoYvJvnbU8NT9pb/ISzZP6K35lesMFx0UgeBngkZcm/LjCAtQ==
+	bh=VvZE4m9Ke14U8OHzNmHsryY3u/ROZesvkC1yBhllcZ4=;
+	b=IBXGceLxiSCr3bNFRo+tlMhkD+VcLlXKeHVN8hxZSBMjLuJg7LDr88h7UT45TXcUCri7
+	 A3eh5PZt/BKOkFHqUqcIEAmkwXKj0thHcAbnkol/JeLbAPmL23lbP5oF6RpgVoatXlCx3
+	 AIxJl6MjdJQcjwsV6TMxZQr6ry3CWTfIkW/aauGst7bYcnBXnd3t0mYpOPdgM4kJ4BjXa
+	 8tN4CN2EjqZH0LkVGPxt4Jwx5u2u0slTgAYoapI2JC93ttLAZnWf2QFRHesRMWmgbfZBw
+	 NIGaIuzQb5C6OzUuwLo0+BzvdGXJeAGqhna6bWl4k38cMwQlWbEWxqzxOfais6BFTRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="xTwZSR/x";
-	arc=none smtp.remote-ip=74.125.224.130
-Received: from mail-yx2-f2.google.com (mail-yx2-f2.google.com [74.125.224.130])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fOlV1z3n;
+	arc=none smtp.remote-ip=74.125.224.135
+Received: from mail-yx2-f7.google.com (mail-yx2-f7.google.com [74.125.224.135])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84E48606A339
-	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 14:04:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84E48606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6868606A331
+	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 14:06:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6868606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xTwZSR/x
-Received: by mail-yx2-f2.google.com with SMTP id 00721157ae682-8b72a042330so5691867b3.1
-        for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 06:04:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fOlV1z3n
+Received: by mail-yx2-f7.google.com with SMTP id 00721157ae682-8b7f2d4fe24so2393757b3.0
+        for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 06:06:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797602685; x=1798207485; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797602771; x=1798207571; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=2VhW+zTR+pLaExcV7VZ5L6NjpOhxAKoENTHN4JPb/z4=;
-        b=xTwZSR/xoG0ud1ejoLzeCcdS6PF7wF7XrGkZ88hf/dCOl2jAGnVVsFJQrE7glHmeU7
-         hqL8dh9K9Wfp81Xa4foCwL8NEst9QWWYdPa+MGUJpJz3eKE42NAH+/2hurk64bb2MatS
-         pDOP4g1IPsi7oSJuxkIZnvm7IYs8+sbsQghx4sEbmLoUvjgR39tJErUO4MjNOw+9zg7W
-         MWq8+F9908TEboXaV4J9ujByaGrXLH5ewYQAtiXh/UAZ+XoEn+J+kydiNGS/T1peDAav
-         RSl1Sb7xhnk7q7Wur+c6DO+VDJlAjvQ/jpZDGzKwLwJ+m+yPNbsvZYtRTphXu3IEuMvE
-         izzw==
+        bh=VvZE4m9Ke14U8OHzNmHsryY3u/ROZesvkC1yBhllcZ4=;
+        b=fOlV1z3nIO2qWZPX5fJ4Npjj/kWv4uigBDhGOBvcTeLkN6ldjcC4egw9lj+/KXDINp
+         ZIdHAHBMmymY1R6pSQkzWTgXmk9z6oTbATr71R8PvZzv7OKq+wbKaeDzyXzBSwxBS/8x
+         ZJxGy6kzdIWCLfhg+OyEG0wjSGSJ5xb0fmSAtbPiDQwFR9woOFPOMI1eYw9Siar8SEVD
+         fnT+Lnd4DYKGOXIezfccMinkO9rj+qKvGCGKY9z2zokVlv5KrxyhNkOSS2AxDAXjruk1
+         P+lezp4rASWFJWh/HmaA5yuK3PNS/D7lwk00xbxChIlkBcfFNHjdmGoZjAKcraaZsxYy
+         FIlQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797602685; x=1798207485;
+        d=1e100.net; s=20260707; t=1797602771; x=1798207571;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2VhW+zTR+pLaExcV7VZ5L6NjpOhxAKoENTHN4JPb/z4=;
-        b=BMhO8ZNJ3ImEFE4FH1Lk3vFyXH6uQkAp8RHEds/b8NLflBhp8f+65XajbFeIeXazEq
-         OpSjha9Tqp/zC9pL/UERDKxrLIuXzw/iKJXyO2kb72rH5b3B3yBMY4fWPlhg3r6mhot/
-         KRXQfSnrvflGRvXjoqMBzKIlgKG/zmZeeGl2GGd9tziv95S3P8EtR+HS5mUqDssLRHAi
-         H6oSF+1bjg/2iZucOUJQNHT643UhC1UcZgrI5xfVbafQwIYuYbpt4HBRvohjcOpkyPGf
-         bIa22VtFb0NVPqqxYUXMhu8HN9t4URssbR4Y8SGnxGweYzpwZke1jgmvizy8yLuDjnG/
-         6oTQ==
-X-Gm-Message-State: AB4q+uGLChDFoi91R8wnUmWQImQMgvibyhET/PViCcktE1COHzDrM8ai
-	jtBU0fgTFJuesMIat/tb8U4TVGbmQlTuTVQKJLh31B0wud6vhHdRAHSh0nCy3DxPKtQ=
-X-Gm-Gg: AZFdTZcwidQWv3d/RAnms85rLbAU4BOLrxI/KMdtRywKzKLkQ7hrH2CEoIut0Tf1Uus
-	xmk3YCXm9qgbTCNAMocvt2Y1UweMhfLDbBEFsE5fFC7DoUQE6MJ1iRHubXcJFOc/ImlbcBHoXyE
-	bjMSbEso7AMPZtFH2II4Fu2zWs9a7gtncL1lf3DIkmw7TUQHxKycPkrv0o3e80Qn+CgVPYBn8Cl
-	tBxszzrzgiqXtCGUhtMOgiztC/XjGGX5fezBSHiheGY7qZuvQQHsek50JPQ7G9aeR079+BwnThy
-	RpbyToCZZ6j5SKE9WLUOdRdzXo+p7fdqjf1ItiMS81yE0aMys1yHizCiI/P9C8aGdkHiKYLp+ce
-	sjrQpbFwe2RpF0igHBx4Yyy4fwIoOTNLLKR1b4EBO9VdA3HDHb5W/q5bJ8klkQ25OcVCCHJQG4R
-	Mn7gvK42YoaFG7ujCwQ1BD/ydHiTdJ5WWy8TzfiZ6bU+iPu//LZQCm5g/PcZ1lNMrabsry5zTfF
-	w+q9HWcsC8KNmOPrPa29FaAjYvNXqR1TEcBm1fompmT1viJwURGHMXJcyaEhlB6mdBtlpS+vCT9
-	Io5Cy0U1PvLy4HgMz8tn0iPiC7m8ywNs2J73q/DVFttKCoTy9IaivAaKOEWFpBwWbzNaGqQNFcT
-	VqHbr
-X-Received: by 2002:a05:690c:a08b:b0:8b5:27f1:6889 with SMTP id 00721157ae682-8b7d89e929bmr19481777b3.30.1797602685508;
-        Fri, 18 Dec 2026 06:04:45 -0800 (PST)
+        bh=VvZE4m9Ke14U8OHzNmHsryY3u/ROZesvkC1yBhllcZ4=;
+        b=bXrfJ9JGXl1FgyDj8mGPDNDYmVcATMmu9Y2j244nkwz4ag2/vtZI7bu1eTlUA1+p4y
+         GxhErfjPEvCylT2JEWTOr3LYEQ+oyslFscbokJ76jQlAdZDktGKNU7NuHsX8MVWWGJDe
+         nM4QvjbEqKnYAMDxwsvNmTV5bcY4Olc3igUIEPCvf7Ajbp4Jke/W8jQPzWv1z246Mf/Z
+         iAja7qhuxujBUIlhgh4BCVibQvFW4ojZrtEZ6ALU6a9uy++VzxejnklEoCzlhGSg9KxB
+         R1J3ye5j32jmeMtoiWa1IuzyeLPWSvb02L8rXJEPPnvqYTbrkURtFP0POB6aJ1isx3e1
+         5kEg==
+X-Gm-Message-State: AB4q+uFa2p261nYMmtx9ciw1N0fkOTxsInbnz6nOPngmj7LBVyu1K+dE
+	RURWL6yG7wOsyEM0HoP79gJr4lnsYN5oP5BV6MpzbUazTwBK8sRv1k+oJF1KUPxMetU=
+X-Gm-Gg: AZFdTZfG4k2FcE84bPXcx1PB9A/FbScQibLMDvkVA6BZKB38zK2OEER0AW2Q1UOKdFM
+	7WEaeahgj9IaIMW0VxohZoKrge2gXh606vbD0wsVs2otUKB5a/FYZrgXktUt8hzLOoyebA0H3sU
+	UIEND30C+9WAvkuT87Q8Cw/SCwRuS6KxQmzh2fmH7QhGvGsnhz8K6Mc2dc+PlZ4xmz5CiE8FuQh
+	VFjj5n1uc/cj/5EwT7+nZqh9tBumTxzdt3khlT+rgIa+p1ib1i8pCQhamWBFpePNWxBasNOp7cQ
+	SAUl4s+QN45sRLXdM5/UoO3cIUW9oDqIK94mfJfBqU3i7K1valOVrLRPUy63ApkFFAcr1MGseJO
+	L6IIRNf4l4uMaYFa+RvrVBIoH20uTBeRuS5lt5sNnsshpM/szaF0MysBUFy5PeZ0QIsEkdYPO/P
+	In38uPld+GpkO+iD6/WDXhvFIM9huDO0P35LXonKtpOZmbeHHfLDa95BZgBi2R1JpMWT4hoamiA
+	r42CrEGBG8620Yhou13hCedqw1lFkVQgcJb7iVDzX5b6Q7vKok6Bl72VmHfRg+/f0OUIKVMQ+7o
+	QsjhPWk4gr1qYQDLaJMMMAe6H4jiV9RZURE499mFeYbB7iia4ItHR3WUyANsNm1WPUwOCI8k+IU
+	s8g==
+X-Received: by 2002:a05:690c:e155:b0:8b4:f6c0:c80a with SMTP id 00721157ae682-8b7d8a177dcmr10971747b3.79.1797602770809;
+        Fri, 18 Dec 2026 06:06:10 -0800 (PST)
 Received: from [10.0.0.48] ([71.69.222.122])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a843394asm54257787b3.13.2026.12.18.06.04.44
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a8430cb7sm54575407b3.10.2026.12.18.06.06.09
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 06:04:45 -0800 (PST)
-Message-ID: <1f533a4b-aa21-4afc-a17d-73f92afae3bf@gmail.com>
-Date: Fri, 18 Dec 2026 09:04:44 -0500
+        Fri, 18 Dec 2026 06:06:10 -0800 (PST)
+Message-ID: <65823af1-620a-4dc6-b704-2f38ea5f758a@gmail.com>
+Date: Fri, 18 Dec 2026 09:06:09 -0500
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -92,8 +92,7 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC net-next v3 3/4] handshake: pass the traffic secrets
- in the DONE command
+Subject: Re: [PATCH RFC net-next v3 4/4] handshake: perform TLS 1.3 KeyUpdate
 To: sashiko-reviews@lists.linux.dev, Sabrina Dubroca <sd@queasysnail.net>,
  John Fastabend <john.fastabend@gmail.com>, Jakub Kicinski <kuba@kernel.org>,
  Chuck Lever <cel@kernel.org>, "David S. Miller" <davem@davemloft.net>,
@@ -110,43 +109,32 @@ Cc: Willem de Bruijn <willemb@google.com>,
  David Laight <david.laight.linux@gmail.com>, linux-nvme@lists.infradead.org,
  linux-crypto@vger.kernel.org, Martin Belanger <martin.belanger@dell.com>
 References: <20261217-keyupdate-handshake-rfc-v3-0-e45efc101fde@gmail.com>
- <20261217-keyupdate-handshake-rfc-v3-3-e45efc101fde@gmail.com>
- <sashiko-outbox-277785@kernel.org>
+ <20261217-keyupdate-handshake-rfc-v3-4-e45efc101fde@gmail.com>
+ <sashiko-outbox-277786@kernel.org>
 Content-Language: en-US
 From: Martin Belanger <martin.nvme.dev@gmail.com>
-In-Reply-To: <sashiko-outbox-277785@kernel.org>
+In-Reply-To: <sashiko-outbox-277786@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 
 
 On 12/18/26 08:29, sashiko-bot@kernel.org wrote:
-> Does passing tx-secret and rx-secret over generic netlink expose
-> plaintext traffic secrets to nlmon tap listeners before
-> handshake_nl_done_doit() can wipe them?
+> Does hs_ku_rx_record() handle coalesced or fragmented TLS 1.3
+> handshake records?
 
-HANDSHAKE_CMD_DONE uses GENL_ADMIN_PERM, which needs CAP_NET_ADMIN in
-the initial user namespace. An nlmon device sees only the netlink
-traffic of its own network namespace. A user who owns a network
-namespace through a user namespace does not see the DONE command of
-a handshake agent that runs in another network namespace.
+No. The cover letter lists this as an open point. Mainline
+tls_check_pending_rekey() also looks only at the first byte of a
+handshake record. GnuTLS and OpenSSL send a KeyUpdate in a record of
+its own.
 
-WireGuard passes its private key the same way (WGDEVICE_A_PRIVATE_KEY,
-also wiped in place in wg_set_device_doit()), with the weaker
-GENL_UNS_ADMIN_PERM. Keeping secrets away from nlmon taps would need a
-change in af_netlink for all users, not in this series.
+> Can handshake_keyupdate_attach() wedge RX if a peer KeyUpdate was
+> already received before HANDSHAKE_CMD_DONE runs?
 
-> Can handshake_wipe_attr() mutate a shared sk_buff data buffer while
-> another context is reading it?
+Yes. v4 will refuse to attach when key_update_pending is set.
 
-WireGuard wipes its key attributes in place in the same way. The wipe
-reduces the time the secret stays in memory. It does not protect
-against a privileged tap, see above.
+> Can READ_ONCE(keyupdate_records) race with sysfs updates to the
+> module parameter?
 
-> Can traffic secrets remain unwiped in freed slab memory if generic
-> netlink rejects the message before handshake_nl_done_doit() runs?
-
-True for messages that fail validation, and for duplicate attributes.
-The sender is the privileged handshake agent, so these are its own
-malformed messages. WireGuard has the same limits. I will not change
-this in the series.
+Yes. All limits that the parameter can lower are at most 2^24, so v4
+will make it a uint.
