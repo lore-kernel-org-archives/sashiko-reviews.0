@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797626839;
-	b=SUuynMTDeWfGL2oqgr0m5MvIAQ4nOs0BaF0epbJfffS3K+OD9k71KomQay8n22cB6Few
-	 ypjZ6KagTpbNjaibWMP3FAd6njakM8U0ptGiTNVgiYrt7GH6wddRZ+kWk3vIpRavZBZd8
-	 AGNtWvKIKDlsBy4aGpnN67nacDiqSf8uYJH9BBj1+dtudGMZPwudVdiF82ufX957OC0lN
-	 I6Y2uFcnj/z4XEtBYUoQPKm7r7JYXu/VHlKI0B7BRcXsX9lQzHkXav/ZRL5Sk3hQtNfMB
-	 GDZlHpAsuuVJeDYXlm45qJOx2hLTHZ9b8GDdOKOk6wt/35BlOZs2tofX1VzIQxqFb1w==
+	t=1797627101;
+	b=ibzhAo4XHPKlczd/fTFO6kSdJ8d95qUA84uALlBLaVuw1ptsxmE8sw5lp0jwI+/0pl9m
+	 9newEDKqXigbDuxY1dd/6E6bwTi9mfTHXRUllyqAMdyiOWZEAgq1V95qW/+Qvm4ys5Cb0
+	 P2t5utC5HfBaJaNuBq2tFVT6cBZYJr60hOxJe1Hdi1kkdSOznjA7ft2JdhPn55XyFxr/n
+	 JTOJt91PFKrB9zW0G1unAelt7AzFgYdzzvxEqox4vrh49IlUiNzBqHF9GOM2aYYmtLUKe
+	 hpQyv/mhAO6H6UupnW1yR5tiK0Mx3MibcwhhgJzbXqRBB5SnfpBYBnEXhadoWawNA+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797626839;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797627101;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
 	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
 	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
@@ -15,37 +15,37 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
 	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
 	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=16OrYiPfTNtL8VdDiy0YWXV9QQfZIPWZ9Kq00L+v9VM=;
-	b=WKYDb8/eWKXy8zLIM5PgMcfl9g3f5bO1MVVANZKCnVYuq9HwVcl0nAOMhzqbwxp0CJ4R
-	 Uzqr9/HnhbIzTOxM2k07FoktH7KMeJn9XXn10IawErwwo1Dkt2KRv+rX+0H3kYI8NRb/0
-	 FIoe3yY+Jp+r3s37qTN1MJWnmin6trm7rD5eH3jZPrJpv/HgKxr9WHXloN9VtG1McGAfN
-	 jXR1QjtaGGjaUDahsmMNoCxI9Z0oFX5NPR06+9HXpUDGYztoVb0MEdniX+RM50w0wXR2R
-	 2PJReV6SbLKfRvvyctF4pcPnwx6GPzBDLxmcMD4YTrhBLRim7/5LjkCiTcb8i4l4brw==
+	bh=vhknIvyrpkFJB9ktj/0yK9l1J/uelMVDZcsq/LrsFHI=;
+	b=C+LyhksZppLjNO7afZ78boWomWid4p/ohj/jYYIafCanXaYERXUAWouVD57blBZqK22a
+	 H53khsJkBiGjrNv0fYW2BAQvVkcK5xXCCHtN4ioyz60Ng33gRoxDEgPOWIBRkAUYr2GCj
+	 Uj+0vjALh7P0Zmu46QVTeEHgyqFa6bQSRmYcZxYYHJU8dyEOYeORUBRGvS3dDgwa0AJN9
+	 qeBy8xCrzd4XI4v01oLagTIStbtAc9TUnDt3nYs323hNN+rfvk6BOsYoFy9cEVBXWCRxE
+	 RtlEc0Eac8XqRkmiE+so1NkPG7dG5VMbS9nHhzo4V2jdOS8lFuY2aF/8DLSH2ZbGO8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=RWteJPgL;
-	arc=none smtp.remote-ip=35.89.44.37
-Received: from omta38.uswest2.a.cloudfilter.net (omta38.uswest2.a.cloudfilter.net [35.89.44.37])
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Q8vQgbmI;
+	arc=none smtp.remote-ip=35.89.44.33
+Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B5F1606A32D
-	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 20:47:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B5F1606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D571E606A32D
+	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 20:51:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D571E606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=RWteJPgL
-Received: from eig-obgw-5005b.ext.cloudfilter.net ([10.0.29.189])
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Q8vQgbmI
+Received: from eig-obgw-5004b.ext.cloudfilter.net ([10.0.29.208])
 	by cmsmtp with ESMTPS
-	id eR0dx6tVtVK9UeerGxUzZh; Fri, 18 Dec 2026 20:47:19 +0000
+	id ebJNxNA33AR1ieevUx70il; Fri, 18 Dec 2026 20:51:40 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id eerGx3pdkl0cZeerGxWulU; Fri, 18 Dec 2026 20:47:18 +0000
-X-Authority-Analysis: v=2.4 cv=JNI7s9Kb c=1 sm=1 tr=0 ts=6b259bd6
+	id eevTxCmxFDPUgeevUxPKuM; Fri, 18 Dec 2026 20:51:40 +0000
+X-Authority-Analysis: v=2.4 cv=LeQ86ifi c=1 sm=1 tr=0 ts=6b259cdc
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=IpJZQVW2AAAA:8 a=DUJH0woFoWTjQRqiAvIA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=IpJZQVW2AAAA:8 a=34xq4C1K1VH6csXc824A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
  a=IawgGOuG5U0WyFbmm1f5:22 a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
@@ -53,20 +53,20 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=16OrYiPfTNtL8VdDiy0YWXV9QQfZIPWZ9Kq00L+v9VM=; b=RWteJPgLT/tl
-	fsKi83RbWyiWBu6diDwexbL9W32RvDkQ4daVgiTcLI1r9mbmLHYwDMZAJTwATF4X9ow5SliQndrHV
-	x3YFEkKCdU/wSZlYpK0vLui4615sntoqDeeMCkSNeVAdQLMI1W4isJLWM8fUZ9N+lq69oHpcq+SM9
-	OAXR4QPeBVB+pFB7SK6f0QA/DM2JJC3knYEZOz2kqKjzYJXGfDX33Q8G6XNbVsOEkG8JYnYbfFNIc
-	8LXShMS+3i/gjtsDb1fJcDWNoy95dXbc1p0TK4wLUrBvgCmPMpbVUwvb4hYahdixFV/9RPVo9n5oZ
-	EC9U2PbnNfTSeHqBndD7QA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:57682)
+	List-Archive; bh=vhknIvyrpkFJB9ktj/0yK9l1J/uelMVDZcsq/LrsFHI=; b=Q8vQgbmIgt3S
+	mki4/iRRf5F1zjjlLBlWbFUyxkArd8WfszvZJE7JbuJZHJFva92CVhK41dJotlpr2XZKWH5raDqsX
+	b1mBS7E1hVdH2eqcD2HPkkFg+zFWw07EyC+zQOYCTsg8NkVrNl5NcSN7kA/PPAqWQcReyjgioM+rV
+	mbQnvm+n6RGB5caLiDNheR6UB7qQI+0cRG4IvPyECfN+rcWsDA8yc6JDLqIZcvH1z9wMiWEMg2QF/
+	gCN3jTbcGItkNv0NwPV/2gi8dKRpsFMCKaQc3oe7B1nx8kkX1pczTtZKJppoM9t14lvhqx845vRCU
+	oSDxei90NMHj9bbeRUNlcw==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:58576)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xeerF-00000002SRS-3c8a;
-	Sat, 19 Dec 2026 02:17:17 +0530
-Message-ID: <c68e962d-4150-4275-99ea-1cad85e574f6@roeck-us.net>
-Date: Fri, 18 Dec 2026 12:47:17 -0800
+	id 1xeevT-00000002U0C-2iNl;
+	Sat, 19 Dec 2026 02:21:39 +0530
+Message-ID: <48d7ce47-98b3-45af-8e70-056e37a26e05@roeck-us.net>
+Date: Fri, 18 Dec 2026 12:51:38 -0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -77,14 +77,14 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 03/20] hwmon: (pmbus/max20751) Unconditionally reference
- of_device_id array
+Subject: Re: [PATCH 04/20] hwmon: (isl28022) Reference of device table in
+ driver struct
 To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
  sashiko-reviews@lists.linux.dev
 Cc: linux-hwmon@vger.kernel.org
 References: <cover.1797606280.git.u.kleine-koenig@baylibre.com>
- <2ae9f7d56c598661367e9af104704591ce0d6c75.1797606280.git.u.kleine-koenig@baylibre.com>
- <sashiko-outbox-278044@kernel.org> <ayVlBdWsdALPe8MR@monoceros>
+ <7b2395dc225c4c37bf8c268560322b404299e5be.1797606280.git.u.kleine-koenig@baylibre.com>
+ <sashiko-outbox-278043@kernel.org> <ayVjtwFpFEMKE51h@monoceros>
 Content-Language: en-US
 From: Guenter Roeck <linux@roeck-us.net>
 Autocrypt: addr=linux@roeck-us.net; keydata=
@@ -130,7 +130,7 @@ Autocrypt: addr=linux@roeck-us.net; keydata=
  F0WaMvQMNrk9UAUziVcUkLU52NS9SXqpVg8vgrO0JKx97IXFPcNh0DWsSj/0Y8HO/RDkGXYn
  FDMj7fZSPKyPQPmEHg+W/KzxSSfdgWIHF2QaQ0b2q1wOSec4Rti52ohmNSY+KNIW/zODhugJ
  np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <ayVlBdWsdALPe8MR@monoceros>
+In-Reply-To: <ayVjtwFpFEMKE51h@monoceros>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
@@ -141,53 +141,57 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xeerF-00000002SRS-3c8a
+X-Exim-ID: 1xeevT-00000002U0C-2iNl
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:57682
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:58576
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 14
+X-Email-Count: 17
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfBwuBg5sSL0nhwxOahXYvyz9kTHacXl0V4WFrPlt+XGNbF2uMQ8sNDKXCCzLThh/XUz/xBJMg0abc7O0ir5FAM2eumTGlbGOqV2NQ3Gsm8vr2Tlvj1tB
- /gDy8EQ62FBcPQ1UQr1SQ5YWc5qh5I23JNYRja4vhLOHnpX7w+TOknVezXTdh3UFS2OAi7/9jStHli1SPCbJv2mv/YA8r9PLnTCqvH547Gg1crlG9maPnz8p
+X-CMAE-Envelope: MS4xfLa6eBGpX4QkDAosvd84ZoG7PwcgrI1XL0wQvf/ZgCHGBI8CoLKVX5ZgxM3QO3m6pX2gz27iGxZdmFhDcEpd1LL7yevHM1I52zoK+4RP932lf2+WWCbt
+ LNJtqCoufOk17yPRQwKTPJniS/LOzWUPJePlVbvJ8R4hvq6Qgg/3pt90Qabb1mizfgltk/VfjpUIe/AQ4PZN2dIg3Zbajz1j+MlvdgGDRqm7NSlSyBjRcp+q
 
-On 12/18/26 08:56, Uwe Kleine-König wrote:
-> On Fri, Dec 18, 2026 at 03:34:48PM +0000, sashiko-bot@kernel.org wrote:
+On 12/18/26 08:51, Uwe Kleine-König wrote:
+> On Fri, Dec 18, 2026 at 03:34:26PM +0000, sashiko-bot@kernel.org wrote:
 >> Thank you for your contribution! Sashiko AI review found 1 potential
 >> issue to consider:
->> - [Low] hwmon: commit message references stale rebased commit SHA
->>    bbb8f767c345
+>> - [Low] hwmon: (isl28022) missing Fixes trailer for commit 39671a14df4f
 >> --
 >>
->> commit 3de37bbeb756a86a362c690ff4c3d54c5d4b56f8
+>> commit b942b2d48250d79eabd820f4ff44116ae7951824
 >> Author: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
 >>
->> hwmon: (pmbus/max20751) Unconditionally reference of_device_id array
->>
->> This commit drops of_match_ptr() around max20751_of_match in
->> max20751_driver so the OF device ID table is always referenced.
->>
->>> Commit bbb8f767c345 ("hwmon: (max20751): Add OF device ID table") added
+>>> hwmon: (isl28022) Reference of device table in driver struct
+>>>
+>>> If a driver is loaded due to a given device's compatible, the driver
+>>> should also match that device. So link the of_device_id table in the
+>>> driver's driver struct.
+>>>
+>>> Signed-off-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
 >>
 >> [Severity: Low]
->> Should this reference 517ea86ac675 ("hwmon: (max20751): Add OF device ID
->> table") instead?  Commit bbb8f767c345 ("hwmon: (max20751): Add OF device
->> ID table") is from a rebased branch and is not in the ancestry of this
->> tree.
+>> This fixes an omission from when isl28022_of_match was first added
+>> without setting .of_match_table on isl28022_driver.  Should this
+>> include:
+>>
+>>    Fixes: 39671a14df4f ("hwmon: (isl28022) new driver for ISL28022 power monitor")
 > 
-> Oh indeed. I initially started to create this series on top of
-> next-20261216 and failed to notice this change when rebasing to
-> next-20261217.
+> I considered that but was unsure about it because i2c drivers (also?)
+> match via the i2c_device_id table. So I'm not sure how critical that is
+> and if backporting to stable is sensible.
 > 
-> I will wait with a resend until the offending commit makes it into
-> Linus's tree and fix accordingly.
+> The reference to 39671a14df4f is the right one if a Fixes: trailer is
+> deemed sensible. I'd ask Guenter to do the judgement here.
 > 
-I already prepared the pull request, so whatever is in the hwmon-next
-tree (tag: hwmon-for-v7.5-rc1) is stable. As far as I can see the code
-is already in next-20261218.
+I don't have a strong opinion. I guess anyone who wants it can request
+a backport, so given the low severity feel free to ignore it.
+
+Either case, I would not apply the patch through a bug fix release
+and would not add a Cc: stable myself, so at least in theory the patch
+should not make it into a stable release even if it has a Fixes: tag.
 
 Thanks,
 Guenter
