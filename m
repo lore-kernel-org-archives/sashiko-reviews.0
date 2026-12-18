@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797604823;
-	b=5T0hFAZAqL/Ro3tA0HnRX0doZR8qVYzPq2YNGfKE5yCO7+Tm5+v5rLFCRtmMxQ6CBEbu
-	 Nwdv+qz6tHYRJQKq+Vva1ckk7g1R1RD9pa/gVayWiW+AgsVkH8rbIzNVlwkRgbGpAbIQ1
-	 0jcer+kKZL8vajxXE8dQp8Gwt6NhV8Byrcy52Wooww9LoVix7GUf5yJyJLBNZt3XRiAb2
-	 QX/qkwsvxevV2xEagwfjjdXeJrYCLWMR6s+fIJL+Ij3uIiveSJOzs0DSrRKP4WmBgorSl
-	 jtrVS3t/U5gJrSvfAfKbgI5R8TD/QetCsFVJYGdPI3fOphokBi5wGlp7+fDEPnEd9FQ==
+	t=1797604875;
+	b=qY7eTacK0aYU+vF6VArl6kBOLcwhomZt6Yz+4clZh866WFcoRX09iBqOqQsHtuMY/1qb
+	 SyRudUZyZZx9KB9/im4dKwaAja659MEXlRqyJ5LsjoEj5r+DJU9/9RkwgEPGCgsg2UijD
+	 lRuvGTCrjMTfQA14GbAiYaweNjwE6IjYhLOFZumtXQHVphYKvaClUt8SbjXybIiMgjCGa
+	 Tw7B3oZc34lPYfXy1woCiG93Wo2XWm+S1TjqViR7sNBiusJcqoAp83kH2bfo+KwqAX5DR
+	 7XIqZqQZUHdmUcT8xfu9sPjp7T8LW2Qd0RDHs/tEElKnvCfkxlfRVGelEBMo1gsg58Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797604823;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797604875;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
 	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:Cc:
 	 From:To:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=a2kQWC2t/SvoQqxzxLxlv+i5G5I/8ryzPHxNNnfIjGU=;
-	b=OwS3UnVVB1yOEkobud270dLIUsSVc1a7PAlnmp0/EDMWIADZiss3y//ylhcrBiy04jg5
-	 4c8p4l1Be1FFNELm5B9HtDlXKGYI4kTuMYLZC0/T4YyPurrPa2fAYeeTo4U7wzXW+i1xR
-	 jVUHmdGbj4BiQm0uJO9QbRQX3b+0fCvhGr5CHHNL5hPksfE7yiTKUiGdxbzggISmUkKJw
-	 zL5kbfSVyqhqhegLLFZMLhSLthO3Md2Xveqjcl/CH/tF1a4FyLvAPAjiofhmOtQiJzpfs
-	 5acSM1fkzB1vFLoOopeDUGF6qF3lumygT9qgiNQqooaPvaptOnelBHJJXB8MCX9uP6Q==
+	bh=XMZFb8Am47Ksfgep9gbLq4OCqreyuorGiE97tj1jYZQ=;
+	b=G1CZnumSUNbROeGUORVd8FltqmtpFaYunrMDuD+YadljvU9JVNvSUkiT7sRL+WtVnDxU
+	 xxQHFdKRv7FX78XEqq7Niwfmzni6qQXr9+Nd5oD/xuW6xoAjTKPyWAnbNtO6BsRpeNac7
+	 bY9Uk4kxniYvmDTmnq2L+AEKPtpbXyKZzmnB6Xgut/yRdPD6qaAqxbKod+gFRn2VETl2u
+	 61GzcnYWxuJnwXLsvUAs6i7A0MccpQMtW0UXwaVDhhN+KLZFbooItzobNviZfQ31efDD2
+	 t5a8ZGQ7TmK0U5Zc6FhaVUgWkkHH2sTpMZo3gzuOUGltg/vA7Hr/dvgkQMYe2d1j0hQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ji0EO9aI;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=NXDclZtx;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 960D3606A32E
-	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 14:40:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 960D3606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1A7C606A32E
+	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 14:41:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1A7C606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ji0EO9aI
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=NXDclZtx
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id D3317C072B9;
-	Fri, 18 Dec 2026 14:40:38 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 2F2F74E41A20
+	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 14:41:13 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id D15996044E;
-	Fri, 18 Dec 2026 14:40:20 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A7001103C1017;
-	Fri, 18 Dec 2026 15:40:19 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id E9DBC6044E;
+	Fri, 18 Dec 2026 14:41:12 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 11402103C11C4;
+	Fri, 18 Dec 2026 15:41:07 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797604820; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797604868; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=a2kQWC2t/SvoQqxzxLxlv+i5G5I/8ryzPHxNNnfIjGU=;
-	b=ji0EO9aIzsf+19A7OXKdfhzFKRPvnhovxJS9wM+0/tfF/uuqAqQYFNlrLFnPTdC4Pm87dC
-	XL0GAdHOcZlGp8u1Gtsat70u47pyOH3fLreh/gKp4oYV3d24aVgbFiUHjrOo7tRz3+fu5/
-	XpBHtYgCiLieSjDFa0f4gOr6JW8YrKs4rQYQyd4jTz+jU0IOfE8Bg9QVZI0ND6W/YuJ9t8
-	GAe4dHGEnKbnEkoQZPKE2aPY5JeHlmvmIvImGnVZo/xZU/Ww0IOpGZRtVPuB090p0HzVFr
-	buTJPh9mnOjIpTVJ0aCMWm20o767ZXNlpElw5IsTzl6Fuil+MavvSmiBUB87Ug==
+	bh=XMZFb8Am47Ksfgep9gbLq4OCqreyuorGiE97tj1jYZQ=;
+	b=NXDclZtxIXDccrL5nGwj2U2PIwPHVzSZWYeJdqqLaWG15SPeq1Px2wjRviQekk7CA9UDBU
+	ubuhdVq7+8XFTd2mqGTZp2dCdpFHC2EOTcEyRHbNIIJaYRa28sPRPZC4+rHP21Za2KBGN0
+	rVEncjyenSLTdaHZMjVRdpBMnT/5VtnLApbeMFUEUS8NOfJEasd2aRZxcjNW6XY/SZapaY
+	ioBzEj8yNej8dzhYUZXoqRgoR4CASHeCvV1PT8vp97KZD7OZjJKLYWllHgHQFETtEfxJdM
+	Gr6qMqxxYx3s4tSbUjJ9NPw3qEZ4lmsfXvKLTkexJc7dnZCRU1jodRyblKeZBA==
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -61,9 +61,10 @@ Precedence: list
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Fri, 18 Dec 2026 15:40:18 +0100
-Message-Id: <DNNXQ59B1PYX.KXN9G1VYRSI1@bootlin.com>
-Subject: Re: [PATCH bpf-next 2/8] samples/bpf: drop the trace_output sample
+Date: Fri, 18 Dec 2026 15:41:06 +0100
+Message-Id: <DNNXQRHGCNJ9.2M9M8GA0TVH88@bootlin.com>
+Subject: Re: [PATCH bpf-next 1/8] samples/bpf: remove already dropped tests
+ from gitignore
 Cc: <bpf@vger.kernel.org>
 From: =?utf-8?q?Alexis_Lothor=C3=A9?= <alexis.lothore@bootlin.com>
 To: <sashiko-reviews@lists.linux.dev>,
@@ -71,88 +72,74 @@ To: <sashiko-reviews@lists.linux.dev>,
  <alexis.lothore@bootlin.com>
 X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
 References: <20261217-drop_kprobe_samples-v1-0-561ac9b1a3b9@bootlin.com>
- <20261217-drop_kprobe_samples-v1-2-561ac9b1a3b9@bootlin.com>
- <sashiko-outbox-275559@kernel.org>
-In-Reply-To: <sashiko-outbox-275559@kernel.org>
+ <20261217-drop_kprobe_samples-v1-1-561ac9b1a3b9@bootlin.com>
+ <sashiko-outbox-275562@kernel.org>
+In-Reply-To: <sashiko-outbox-275562@kernel.org>
 X-Last-TLS-Session-Version: TLSv1.3
 
 On Thu Dec 17, 2026 at 4:23 PM CET, sashiko-bot wrote:
 > Thank you for your contribution! Sashiko AI review found 2 potential
 > issues to consider:
-> - [Low] samples/bpf: commit message misdescribes deleted trace_output
->   sample
-> - [Low] bpf: dangling trace_output paths in bpf_perf_event_output() docs
+> - [Low] samples/bpf: incomplete cleanup of stale entries in .gitignore
+> - [Low] samples/bpf: commit message omits tracex7 removal from
+>   .gitignore
 > --
 >
-> commit ebe4155ac03671ebc25be634b6fcd595a134cc36
+> commit fd319b4f1563a068d1a8b8067fd5ce1ea52d7232
 > Author: Alexis Lothor=C3=A9 (eBPF Foundation) <alexis.lothore@bootlin.com=
 >
 >
-> samples/bpf: drop the trace_output sample
+> samples/bpf: remove already dropped tests from gitignore
 >
-> This commit removes the trace_output BPF sample program along with its
-> Makefile and .gitignore entries.
+> This commit removes the tracex2 and tracex7 entries from
+> samples/bpf/.gitignore after those samples were previously deleted.
 >
->> The trace_output sample showcases how to attach a kprobe program to a
->> system calls (through a kprobe) to monitor on which CPU a specific PID
->> emits system calls. The selftests already cover all those aspects:
->> - syscalls attachment is covered in test_attach_probe or
->>   bpf_syscall_macro
->> - processor id and comm retrieval are used in a lot of selftests
->> - data passing through a perf event array map is covered in
->>   test_perf_buffer
+>> Remove tracex2 from the .gitignore file as it is not part of the samples
+>> anymore.
 >
 > [Severity: Low]
-> Is this description of trace_output accurate?
+> This paragraph mentions removing only tracex2, whereas the diff removes b=
+oth
+> tracex2 and tracex7.
 >
-> In trace_output.bpf.c, bpf_prog1() attaches to ksyscall/write without PID
-> filtering and never retrieves the processor ID or comm.  It only records
-> bpf_get_current_pid_tgid() and a fixed cookie, then sends them with
-> bpf_perf_event_output() to map index 0.
->
-> In trace_output_user.c, print_bpf_output() ignores the cpu argument, chec=
-ks
-> the cookie, and prints event throughput.
->
-> [ ... ]
-
-Yes, I mixed it up as well, will be fixed.
->
->> diff --git a/samples/bpf/trace_output.bpf.c b/samples/bpf/trace_output.b=
-pf.c
->> deleted file mode 100644
->> index 565a73b51b04a..0000000000000
->> --- a/samples/bpf/trace_output.bpf.c
->> +++ /dev/null
->> @@ -1,29 +0,0 @@
->> -#include "vmlinux.h"
->
-> [ ... ]
->
->> diff --git a/samples/bpf/trace_output_user.c b/samples/bpf/trace_output_=
-user.c
->> deleted file mode 100644
->> index d316fd2c8e245..0000000000000
->> --- a/samples/bpf/trace_output_user.c
->> +++ /dev/null
->> @@ -1,105 +0,0 @@
->> -// SPDX-License-Identifier: GPL-2.0-only
+>> diff --git a/samples/bpf/.gitignore b/samples/bpf/.gitignore
+>> index 298124e90c041..b5b2ba63bea65 100644
+>> --- a/samples/bpf/.gitignore
+>> +++ b/samples/bpf/.gitignore
+>> @@ -28,11 +28,9 @@ test_map_in_map
+>>  test_probe_write_user
+>>  trace_output
+>>  tracex1
+>> -tracex2
+>>  tracex3
+>>  tracex4
+>>  tracex5
+>> -tracex7
 >
 > [Severity: Low]
-> Does removing these files leave dangling references in the UAPI header
-> documentation for bpf_perf_event_output()?
+> Should test_probe_write_user and testfile.img also be removed here?
 >
-> Both include/uapi/linux/bpf.h and tools/include/uapi/linux/bpf.h still po=
-int
-> readers to samples/bpf/trace_output_user.c and samples/bpf/trace_output.b=
-pf.c
-> in the comment block used to generate the bpf-helpers(7) man page.  Shoul=
-d
-> those references be removed or updated to the perf_buffer selftest?
+> Commit 118740b87015 ("samples/bpf: remove obsolete tracing related tests"=
+)
+> removed test_probe_write_user and test_override_return.sh alongside trace=
+x7,
+> and testfile.img was added by commit 14846dda634e ("samples, bpf: Add tra=
+cex7
+> test file to .gitignore") specifically for those tests.
+>
+> Six other stale cgroup sample entries also remain in samples/bpf/.gitigno=
+re
+> after their sources were removed: test_cgrp2_array_pin, test_cgrp2_attach=
+,
+> test_cgrp2_attach2, test_cgrp2_sock, test_cgrp2_sock2, and
+> test_current_task_under_cgroup.
 
-Indeed. I'll drop the samples mention from the headers.
+True, and true, both the missing test_override_return and all the cgrp2
+files will be dropped from gitignore in next version.
 
-Alexis
+
+
+
 
 --=20
 Alexis Lothor=C3=A9, Bootlin
