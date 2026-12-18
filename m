@@ -1,97 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797577799;
-	b=RopLqj4xkJ7OR3RCrkNFNtoY/c42luo7a9wn2Xm7H+3ORBDqxFpjbjpyTfE+EQVdRwTy
-	 GUWAoY0Gd3W8OfHrEIOECUtmrFXL1VWeKdFa3ahPXDcTwCsTm5ZbyAtMiQKEEBbEqFM7N
-	 fwP4XqpyhWa5IprRqUgKQoO1Qs/kFJ6wecPo+E7g863MOFKsg8rtt7XH7MsPpx6CFo5lZ
-	 yRh9/eyRJq13K/SgJFah+kGuspoZ9i2/JPxjLf5hqfQUdn4XP8dgLyNyKuPpBkSCyPUtG
-	 Ihq9QZ1bAIWTp0hOI4nwqgAvZQZMaMKg7a3duSQFiupN3a2ptDAB3x2Kn3iorwR96Ew==
+	t=1797579755;
+	b=GDF6N3H23Uyy/cYxHwvQq7fP/mLBYO/HZ85e3X4rC5fxZ3QTJOYRH//ditFX0fZlq3J9
+	 kKlzBegdy9IFNhsZqd2J6RTEuy77Xuf6qaHqwUOuvW6j+ggqbTKu97UlykMrdRSP/8ilO
+	 KpFFQIY1qdcJzAIRU9Xkiec78xR7W8UqXMydJqGsIUV6ENo4zhUi0V9CLFX6H1WwoZtTP
+	 Y3HPs/4eCMxUXPy1yn4TB1CrwrziBcsbgHI6dflAuHz1LDzyYHRhVNdmdFpCuOqDQxwmZ
+	 JcFjfUcykOcZCdaBm2ArzUpqWwHJG6imGx3D4HtRiE2z5QpbK/1qvzCFayMxXetaD/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797577799;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=YBiIovPTYRaet4c8ThS7Ou7KjOeY0o9cRXlZBmyMGJY=;
-	b=jE2gOKr0yDP309CIxxiN3NANO0JQWmToo5EfDlpsAWPJv6O9tTHcMY2GqZ/Bn2hhCN1b
-	 25OLK7+TJneZykwedD33iYE3wLFZYJ/Qt8YkBlmvC+mE56Rr26rdKgUc2kZlhhVx6UgVL
-	 INBis7YHwsRHwPhAlj8GmM/UxHf8mltyTM6V6KLbMY9T5YT3C12FS03TJmEv5gn+btkXr
-	 uH2g82UBJsw+W76w1URGwcsI43GfnLnEyLr1nSdrK8v3AdXyOheJidWPKeFdQtZXPT1aW
-	 Z+EJTQBfSGr7J5Ud9FsqNybTnbJB7o3nKYdoSvn1mDUuhnC/qF2j3CL9kPk7Cl2mP8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797579755;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=rXerwiqMNrZYB59+wQ/xH70Ygp2HbEs3vVDKUfXV6hk=;
+	b=o3mS8CsPSfC3ssdDOZFh7bKbKhI2erOZDPGi5QoqCF/9wzetKQMQc2bjZ2OUf8Gj+GW7
+	 YbrTjPod6B1csx/GqPuQW2cE2jhTmWSDfDt7mIm/61oIgnHsjRqOw2tN62ehnkqZ1v4Io
+	 OVCpaj2szITMtapGaDECIgiNt3CCHPQ5vMnIpnZeiq9uDsBStMuNJbgr6YRdqzWKt37cE
+	 rrFQrqokYtpOYCydwFJcm31ps8dsezPDulBspRi9IS6ZSxRd8Bfrmey4i1bub0uRR9Wna
+	 pzvgBx9KTeGVbL6IX1fXH8ZQZcs7EHdlm9TBJ5Jq8VKgnQAe5AJiHfzxpMjV5S74WHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=iHSb7o0S;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o1JGqY3b;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97DE9606A32E
-	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 07:09:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97DE9606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB774606A32D;
+	Fri, 18 Dec 2026 07:42:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=iHSb7o0S
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so12634625e9.3
-        for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 23:09:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797577798; x=1798182598; darn=lists.linux.dev;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=YBiIovPTYRaet4c8ThS7Ou7KjOeY0o9cRXlZBmyMGJY=;
-        b=iHSb7o0S66JaRVfgI6vZllMCphohr4Q1TB1huMYV3mnVg16X/jGD/WUPwlmvyzpk57
-         eV39WDjHED5DVZkmPVVmmQro6XL3BzwVhIV8SGWqjjp0b7EA0aYRAE+ujqxRpjBPggk2
-         KMTpKvVyP8DzxF3bRo0fi/hfFwokSuU/uCNxY/cjxG2puRSNDn9JOqBMqGp9ZGuY1GLc
-         HB4DCkndqT5CihEe2teFCT+g3AohZh9mLM/t8GdOq2TbSV/7n4sybr4U9QWCm9xKARuW
-         REImSm5Tqg1oFWrxcDVCY93GUZuEEKiHPNwM58YKTotkCoJrYtef9a/zBlmp3a0xtuKy
-         fe4g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797577798; x=1798182598;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YBiIovPTYRaet4c8ThS7Ou7KjOeY0o9cRXlZBmyMGJY=;
-        b=P7LmklVyF4nhmby2ybrgqXlnPq4gn+7DWNP0hAHwnunMHg2BjjRHknIMAYEuVDZKnG
-         jNfSjQJVgio2GvZE0BLXgpDNCOYuC8XwfCJ/Vq4+muStGy8PMV5Enr8UX6lO7N5k0oMc
-         TpkUoz3V5lvH7KQMUXJxaxfn/V+OMns6VavhV8ZM2pDMC2R+cY4ed8zqSb7SCzpROjb8
-         HY60FA2v0za8NV8pMM/rcHmtAR2tffYhI0jY3QfaEv3vr56xmEulPfxtOeBY/Iyskp1E
-         IsvzQhBANaFnjcunL569VlxWLXXib2tUh0KpbWmsjPnkV0v0o/BuRufM2jiS/5esq7ao
-         ZPrw==
-X-Gm-Message-State: AB4q+uEQClVhfBNiW/CnHlbsPBbRVmNGpHTwamgI4UzhzR0xAnCJstUR
-	/nKfztRqMn12wv83zcI+WY1lLV3d+3SdQmQswISHAD7RAtqHe9vNEUywgNgg+Mfh13ATON8eXXj
-	LAbc45/Gnhw==
-X-Gm-Gg: AZFdTZd6jCVzUo2ujkC/4bZmc8VelCcEH/V8IcQabTKPb+BIK8Xk56GQRmp5t4DSmfA
-	5eHdJdjeiqb47aHRdqonscAZc5V13puPfe/lCPIBBQvMJW5KhcJqwJ3UpMldbJH9FwldTVAJ1Mf
-	5XXcjOtIuUZ3WsZhI/xAi/0XJNOR9EAJzB6Vr+RPjjf6HAUgbd7ybk+iBED6+s1N5QB2K11RqZ1
-	H13fNaqECtdh7uNJcuC1/ElyZUPSE0p++R5bG1oFwkPSAIlVufNR6aHRPUvF59hTMWWywbjvbhS
-	xWbfd+r/7BqTDr3HqLt+dW4cBwK1fwto0sUL69KW6fohsS92O9FdPsClvIcJUxhdHtkEWWMa+et
-	gOhYNq3S+64C7j9Pr0ORQfD21HAmWxRgTybZ4zqp1ED9PMN4R75x4z4SQh/s+felCdBmsE0c/Q6
-	vUY4bUs61Wb1Uqdtls6mAMvSSaVVlivs+HIhOBonh7iuFUERutclFxhZAC4QD1lFFUkAg9K1S1E
-	0phLJQzCjExL/2OAA+uWCRmE36Se11jUGuCRIY74TgGMUunTUwJGNbsyRepYm+f98nh+a3vEdcc
-	E+OOHBCJ5Zx1f0X4oZ/xRc3H8OaXYkRoBaTRjId1uz4vBqgaWXNvfOg=
-X-Received: by 2002:a05:600c:8b09:b0:4a6:eca1:7d5c with SMTP id 5b1f17b1804b1-4bd9e0dc0cdmr70750765e9.32.1797577798033;
-        Thu, 17 Dec 2026 23:09:58 -0800 (PST)
-Received: from [10.1.1.59] ([109.255.181.4])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4ae2b32sm28950535e9.4.2026.12.17.23.09.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 23:09:57 -0800 (PST)
-Message-ID: <4cd0a00d88b4de55304c3471abd9e1c8c25d8f09.camel@linaro.org>
-Subject: Re: [PATCH v2 00/18] iio: adc: add Samsung S2MPG10/S2MPG11 power
- meter
-From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o1JGqY3b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C1E61F000D9;
+	Fri, 18 Dec 2026 07:42:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797579754;
+	bh=rXerwiqMNrZYB59+wQ/xH70Ygp2HbEs3vVDKUfXV6hk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=o1JGqY3bO6psmyJ5HsWP02R2GCkrkRhC/JjQgI2IT/73OtsPbEPxffYnvrkKVShMH
+	 2Ivh028Bjd9JT8He3oF4QFyDksbrYFltjUEJRw6qpAtBdLldg3kHQjxdLq4vFdMcJo
+	 Yrbgb77UPmNg+NONe6jQZ2o/wLNKOlEg/8colRFqH/uVVJGnnuNuJSJQWv3fYk97oD
+	 /vj9+KZoR2uQdNX+9KGIQaoCdc7Z6SPuXoRVE4qjgIKcMe1igK18T4MoTWr0dz8EBw
+	 VUkeVNreTpTaIMC2Yfl69bHsEMVlRzU8OvF/gfSPPuknVmuiZcbGXmnPXXVJRPNUTT
+	 qjzrdYQn2h5dw==
+Date: Thu, 17 Dec 2026 23:42:32 -0800
+From: Namhyung Kim <namhyung@kernel.org>
 To: sashiko-reviews@lists.linux.dev
-Cc: mfd@lists.linux.dev, lee@kernel.org
-Date: Fri, 18 Dec 2026 07:10:39 +0000
-In-Reply-To: <sashiko-outbox-276349@kernel.org>
-References: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
-	 <sashiko-outbox-276349@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9+build1 
+Cc: Ian Rogers <irogers@google.com>, linux-perf-users@vger.kernel.org
+Subject: Re: [PATCH v5 04/16] perf pmu: Add from_env parameter to
+ perf_pmu__init()
+Message-ID: <ayTj6MmztDq4Sp8h@google.com>
+References: <20261215234834.2625121-1-irogers@google.com>
+ <20261215234834.2625121-5-irogers@google.com>
+ <sashiko-outbox-271649@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -101,60 +59,74 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-271649@kernel.org>
 
-Hi,
+On Tue, Dec 15, 2026 at 11:59:20PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] perf evsel: missing from_env guards in prepare_open, enable, and
+>   disable
+> --
+> 
+> commit 25e5b4cf49a7fcada35f2cf076e7fdca49300a91
+> Author: Ian Rogers <irogers@google.com>
+> 
+> perf pmu: Add from_env parameter to perf_pmu__init()
+> 
+> This commit adds a from_env flag to struct perf_pmu via perf_pmu__init()
+> so PMUs reconstructed from perf_env headers do not probe live host sysfs
+> or dispatch to live hardware, hwmon, drm, or tool PMU operations.
+> 
+> > diff --git a/tools/perf/util/evsel.c b/tools/perf/util/evsel.c
+> > index 72f34098e1e56..e8b030438eb88 100644
+> > --- a/tools/perf/util/evsel.c
+> > +++ b/tools/perf/util/evsel.c
+> > @@ -2303,6 +2303,9 @@ bool __evsel__match(const struct evsel *evsel, u32 type, u64 config)
+> >  
+> >  int evsel__read_counter(struct evsel *evsel, int cpu_map_idx, int thread)
+> >  {
+> > +	if (evsel->pmu && evsel->pmu->from_env)
+> > +		return -EINVAL;
+> > +
+> >  	if (evsel__is_tool(evsel))
+> >  		return evsel__tool_pmu_read(evsel, cpu_map_idx, thread);
+> >  
+> > @@ -3027,6 +3030,11 @@ static int evsel__open_cpu(struct evsel *evsel, struct perf_cpu_map *cpus,
+> >  	enum rlimit_action set_rlimit = NO_CHANGE;
+> >  	struct perf_cpu cpu;
+> >  
+> > +	if (evsel->pmu && evsel->pmu->from_env) {
+> > +		err = -EINVAL;
+> > +		goto out;
+> > +	}
+> > +
+> >  	/*
+> >  	 * A failed attempt being retried after evsel__fallback() would
+> >  	 * otherwise keep group members out of their group in get_group_fd().
+> 
+> [Severity: Low]
+> Should __evsel__prepare_open(), evsel__enable_cpu(), evsel__enable(),
+> evsel__disable_cpu(), and evsel__disable() also reject from_env PMUs with
+> -EINVAL?
 
-On Thu, 2026-12-17 at 22:48 +0000, sashiko-bot@kernel.org wrote:
-> Sashiko has finished reviewing this 18-patch series:
->=20
-> - Patches 1-6, 10, 13, and 15-18: no issues found.
-> - Patch 7 ("iio: adc: s2mpg10-meter: add external shunt channels"): 1
-> =C2=A0 potential issue (1 Medium)
-> - Patch 8 ("iio: adc: s2mpg10-meter: apply DSM offset trim worka..."): 1
-> =C2=A0 potential issue (1 Medium)
-> - Patch 9 ("iio: adc: s2mpg10-meter: add sampling frequency control"): 1
-> =C2=A0 potential issue (1 Low)
-> - Patch 11 ("iio: adc: s2mpg10-meter: add accumulated energy chan..."):
-> =C2=A0 1 potential issue (1 High)
-> - Patch 12 ("iio: adc: s2mpg10-meter: add suspend and resume support"):
-> =C2=A0 2 potential issues (2 High)
-> - Patch 14 ("iio: adc: s2mpg10-meter: add S2MPG11 support"): 2 potential
-> =C2=A0 issues (2 High)
->=20
-> Detailed reviews have been sent as separate replies to patches 7-9, 11,
-> 12, and 14.
+I think it's enough to reject it from open.  Without open, it cannot
+enable or disable the event.
 
-These break down into three categories, and two are covered by the=20
-separate sec-acpm MFD prerequisite series referenced as [2] in the
-cover letter:
-  https://lore.kernel.org/r/20261217-sec-acpm-fixes-v3-0-4eb28709fbfa@linar=
-o.org
+Thanks,
+Namhyung
 
-1. cache poisoning, CTRL2 is non-volatiloe (patches 8, 11, 12 a&b,
-   14 a&b):
-  * patch 8 (medium): failed DSM trim write poisons REGCACHE_FLAT
-    =E2=86=92 fixed by REGCACHE_FLAT_S.
-  * patches 11, 12, 14 (high): non-volatile METER_CTRL2 breaks
-    s2mpg10_meter_latch() =E2=86=92 fixed by marking METER_CTRL2 volatile.
-  * patches 12, 14 (high): regcache_drop_region() returns -EINVAL
-    on REGCACHE_FLAT =E2=86=92 fixed by REGCACHE_FLAT_S.
-
-2. updates bypass ACPM masked RMW when non-volatile (patches 7, 12, 14):
-  * METER_CTRL2 is volatile already with the fixes above
-
-  * METER_CTRL1 (0x00) is still cached: any future Linux NTC driver will
-    share the same meter regmap (so Linux-side NTC_SAMP_RATE updates are
-    preserved), and only ACPM firmware changing NTC_SAMP_RATE behind
-    Linux's back after probe would be clobbered. I have no reason to
-    believe that that's the case at this stage. If the firmware turns out
-    to modify NTC_SAMP_RATE at runtime, METER_CTRL1 can be marked volatile
-    in the future in sec-acpm as well
-
-3. torn snapshot of st->int_rate and st->ext_rate (patch 9)
-  * valid concern, but
-  * the torn snapshot only occurs on concurrent writes to both rate domains
-    during a read, if preempted across two separate concurrent sysfs writes
-
-Cheers,
-Andr=C3=A9
-
+> 
+> The tool PMU callbacks for prepare_open, enable, and disable guard on
+> pmu->from_env, but these central dispatchers do not.  When evsel->core.fd
+> is NULL on a non-tool from_env PMU, xyarray__max_x(NULL) is 0, so
+> evsel__enable() and evsel__disable() return 0 and flip evsel->disabled.
+> 
+> Similarly, __evsel__prepare_open() allocates evsel->core.fd and sets
+> evsel->open_flags even for from_env PMUs, and public evsel__prepare_open()
+> succeeds and mutates evsel->core.attr for non-tool from_env PMUs.
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261215234834.2625121-1-irogers@google.com?part=4
