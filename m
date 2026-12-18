@@ -1,53 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797579959;
-	b=bNGVKMxspEIUimSfm5/dKTCBY1wukpwcl+LIa91ucsvj/Xin2fVVhwoR+PjqkN/lrVLp
-	 l8bI2+LFt04ng0ecL5gc/vDlAeUQ1TvAYwkVwOmUFRLBMg6pjgNUj+1h7BJaD+taLlLOC
-	 WwS7h6gjlQmOB4A47Lzur14raK4hL6mBtso270ZXvZZoHNKpaZWhavNTCWSyORXhF5iZg
-	 GAhWE1rbJJevtcALzha6l77ujcvF9wpqT94ioE99E0X1bN8zsxGk9h+gBBCgdcLWopE4o
-	 xYOyX/xOFWlURBu0Glg4XHnxUKvymZkCJFXY6izNLvQR4w+ATdpAYJ/1ttRZtgOM3hw==
+	t=1797580499;
+	b=a9cgMZVhV68AJNBBirmE807Ea3FnKPvd86JxEagiXA1Og6nvlTCmqKm83fTZMSzM+o07
+	 fhHwSD/i9Q/QBrYxNW1q2HHfvfPS3/jX5FedPcV3RvWyQAbgPQiyKfk66lQS/s0KOfupV
+	 lDmdSL/6Z0HsYQR1JvPynXT7RhcdAAJav39+CXma1yWWUOHZHLRAA4MlhSDZn1sUImV4s
+	 TYbsY9S+EsXRZwJ1fuXrDWwbcu2OB8Cb0VrP7FQDPKnWtabLZCUZ7yJYGUDD9SO0zTtA4
+	 cqRFq6d5XpEq2TGNjiRIum4tjsF7ac8DNyusDNRx1sJr6rl2snIu/yGeqcyICVkvqYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797579959;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=yZtibaK5tOXKjiDlstFn1T2IOiQ7/rR+sWnG0DLfytg=;
-	b=z/J7VcfmA4tHln7MF4hor1p3DbQlf98hN58+F8BeMzw7dbXAw8opLkIJFeNmebYoA8uI
-	 Rnlfe41oR/E1ILB37XcAGEA8Td2ORWGrm6ZGSFoCu2qagoq3lcWHflL+gTJjYCHq5KgHc
-	 HMQ2GPHM66kPLzZaIygcP2vr5NDt5768jf8nT9REjsWJ9aaJmDCGCrUEeQbcvsumiHA3X
-	 e0CZRXm5A8HOrD17pQxQuMpr7f3abR++xr8prf5QFVHkGVa4C5JkDhjevG3JfmHCOwQq9
-	 HjXSXa78pSy1kQ2RPiZ2bVUhUqiGoINlZ0W8YgNaOupch3ZtoFtCCARKhGa4p40D8ZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797580499;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=JrtIHpPXbTRLPXiQ3RvZe/rwx9fWiQGXaHNIF+6IKMs=;
+	b=m8Rl0rWL+iznkOjkpA/U1fq0r9QUVX1ARb5RSA1lrAKBZv+D7NBwYeBafFqmsePdZnaW
+	 YjOPhP04P7m1toEGwrDPn3I8VXqIOJDTxAud9op+qSeCiMnydUncq1PL5/1raOQX6DLXa
+	 UYsjHkkrQtbJSIWZjCogcuzrlbv9nv4MBkjhHJNu4Ra5dKP+jTapFUFC3zbiFi70b2vzv
+	 2t1mtov7lBrmVHsZ5PUNIcNJFuNeX+VYAB67zC1t+b7g7NZHVpSzGtKwD9VNmG3ffYFdi
+	 jpEO9lkJHur1aemzCLlWgSS8+ZlUdWAzKCRnf5n6DuEmRY9kn/jMB4Z4VRytLSfd21Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yhs9PgJi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b="Z/njIkjj";
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F28DA606A32F;
-	Fri, 18 Dec 2026 07:45:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 176BD606A32D
+	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 07:54:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 176BD606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yhs9PgJi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 380C11F000DA;
-	Fri, 18 Dec 2026 07:45:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797579958;
-	bh=yZtibaK5tOXKjiDlstFn1T2IOiQ7/rR+sWnG0DLfytg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Yhs9PgJiGdZmSvvW97P+9CXxcz7k7vcBHOEIL6Uexcd7ZlngDhV8BW6XiqsyyEq7L
-	 QkFdWvYXzGTZPHeO/PBbx3Tf1ZvbHO1yTNcNTE7z/4VbVnqb0vEz+Jfkp2zKhz2Fdq
-	 dsSr3LviSvGu8+1Q0fsoflLxipeCa19/bY2w0PM09lmW6BcsHZkJJIoYEsaabE8KBy
-	 eQB9ueiJ7ihJvH8zlFjybpDBpkJJW26pFffvRQnnXQ8ltg9pRUJsPDJ9t4RNUXaCja
-	 TWJAH/QON/MZc+MsMELTdsUdE8oZ2Jwhx/+mxjzE59oM+/jaSiq9uT+hcHUODIUQUA
-	 muqpv2ImEXPJQ==
-Date: Thu, 17 Dec 2026 23:45:56 -0800
-From: Namhyung Kim <namhyung@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: Ian Rogers <irogers@google.com>, linux-perf-users@vger.kernel.org
-Subject: Re: [PATCH v5 06/16] perf pmus: Pass struct perf_pmus to find helpers
-Message-ID: <ayTktJLp_S8vu6t8@google.com>
-References: <20261215234834.2625121-1-irogers@google.com>
- <20261215234834.2625121-7-irogers@google.com>
- <sashiko-outbox-271647@kernel.org>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Z/njIkjj
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=JrtIHpPXbTRLPXiQ3RvZe/rwx9fWiQGXaHNIF+6IKMs=; b=Z/njIkjjWZb23C7/okcIsGYBmt
+	frn+VMB02hvTivnKQFtkjJl2E1m6H3WIcSvi3RtApVDgFz6bIGKrrn3Zgn60Hy8mjSH4m9L68/6s/
+	hlxW/T4KdTHkyk1wl9H56ippMxNeXN1ecBtyM0M4MWgZOZXrEArDTPGfhH1JAlKUw+kDAVSnhilOv
+	8tAxriWqJX1H2I8OnwN1He9vZslIXqF6rtJX7d29QlB3M79xPY5rGUY8nnAOv23lbB/ZIMgNKRr/a
+	i0c8Fg5FHHGdic+2YOSI+4AYUmfLJBh3kl8l4gMClf3qmqZ7gIMZuXG2eOYiYlKD/iIhGPLwoBzzw
+	z45feFeA==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xeSno-00000001Vd3-1DAF;
+	Fri, 18 Dec 2026 07:54:56 +0000
+Date: Thu, 17 Dec 2026 23:54:56 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
+Cc: sashiko-reviews@lists.linux.dev, linux-nvme@lists.infradead.org
+Subject: Re: [PATCH v4 3/3] nvmet-rdma: handle commands of established queue
+ outside the CM handler
+Message-ID: <ayTm0IFBDYF0m1Up@infradead.org>
+References: <20261216022639.1927754-1-shinichiro.kawasaki@wdc.com>
+ <20261216022639.1927754-4-shinichiro.kawasaki@wdc.com>
+ <sashiko-outbox-271896@kernel.org>
+ <ayISQB_nkmoNkgNa@shinmob>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -57,60 +66,21 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-271647@kernel.org>
+In-Reply-To: <ayISQB_nkmoNkgNa@shinmob>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-On Tue, Dec 15, 2026 at 11:58:19PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] perf trace: perf_event_attr___scnprintf() hardcodes host_pmus()
-> --
+On Wed, Dec 16, 2026 at 01:55:55PM +0900, Shin'ichiro Kawasaki wrote:
+> I think the change below will make the suggested improvement [*]. I confirmed
+> that this change does not re-introduce the deadlock or the lockdep WARN that
+> this patch addresses.
 > 
-> commit a546d783490948fa37b29decadfdd42b05004dce
-> Author: Ian Rogers <irogers@google.com>
-> 
-> perf pmus: Pass struct perf_pmus to find helpers
-> 
-> This commit updates perf_pmus__find(), perf_pmus__find_by_type(), and
-> perf_pmus__find_core_pmu() to accept a struct perf_pmus * argument, and
-> updates callers (including perf_event_attr__fprintf() and
-> perf_event__fprintf_attr()) to pass the appropriate environment's PMUs.
-> 
-> > diff --git a/tools/perf/trace/beauty/perf_event_open.c b/tools/perf/trace/beauty/perf_event_open.c
-> > index bfdf322c6ede7..5977c06f8da2c 100644
-> > --- a/tools/perf/trace/beauty/perf_event_open.c
-> > +++ b/tools/perf/trace/beauty/perf_event_open.c
-> 
-> [ ... ]
-> 
-> > @@ -75,7 +76,8 @@ static size_t perf_event_attr___scnprintf(struct perf_event_attr *attr, char *bf
-> >  		.bf	 = bf,
-> >  	};
-> >  
-> > -	perf_event_attr__fprintf(stdout, attr, attr__fprintf, &args);
-> > +	perf_event_attr__fprintf(stdout, attr, attr__fprintf, &args,
-> > +				 host_pmus());
-> >  	return args.printed + scnprintf(bf + args.printed, size - args.printed, " }");
-> >  }
-> 
-> [Severity: Low]
-> Should perf_event_attr___scnprintf() use the trace session's PMUs instead of
-> hardcoding host_pmus()?
-> 
-> During cross-machine perf trace -i replay, trace__replay() points trace->host
-> at &session->machines.host (whose env is &session->header.env), so passing
-> host_pmus() will resolve dynamic PMU types against the live analysis host
-> instead of the recorded environment once perf.data populates env->pmus.
-> 
-> Its sole caller, syscall_arg__scnprintf_augmented_perf_event_attr(), already
-> has arg->trace and can fetch the machine via trace__host(arg->trace) to pass
-> perf_env__pmus(machine ? machine->env : NULL).
+> Said that, I'm not sure if the change should be folded-in. It adds another
+> branch, and its performance gain does not look big enough: it is only for queue
+> connections. Unless experts recommend it, I would like to keep this patch in the
+> current form.
 
-I'm not sure if cross platform trace is ready.  For now, I guess we only
-support native syscall tracing.  This can be updated later with a new
-patchset for the cross platform support.
-
-Thanks,
-Namhyung
+I'd prefer to take this change.  Queue establishment isn't exactly a a
+fast path, so we might as well get this 110% correct.
 
