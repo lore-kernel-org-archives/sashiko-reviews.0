@@ -1,77 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797599634;
-	b=SW4WFvptNvhZUwf3yDGM2iCavrpAaSi/Dl61VG37A71OMSnedLozRU6R/5orgEF12hlT
-	 mWE2J+Zfg1dmuYnv5HfPXfsWBpcph70U7ofG4DJu2kevJl3WboR/Zl2DEfqaNW2CTuC2e
-	 ATAjTSBRRFTHe/5C/hmaCj5x3sXVT+jSyTHtzvMr3iYo7lclCCMjegplOE2L/lEkeB9Hi
-	 BggNp5lM9WHPnVPi+3EjKefckcE3XE9lg85MIlJ4G9x8SV6WR+QW4bwFo7r2IeMcyiA5Y
-	 WUnVrXZQE53jI8J9tWf0MV1M1jS29LWcagtJbUuXib65MizAk08wkO6GLkH9B3oe1Hg==
+	t=1797599826;
+	b=oE3IiCdDyH0PMEdLiR0IvELn0ZexOaotc/WtA2YrCpqMPD3pnM74SocNMyjQqcpnsWt4
+	 Apf1EBHGgRjF49d33KCkyBE7+t/MH1vo6MpJoST88D9Qyn6aGHaFRsL7ekVQKVPxCWgXK
+	 HLh6zlbpQOaAZ+fDJhQRlPt4Y6ANHriYH9gPvnhkuRf0pDPVBktVyuQ5aw9iu7vHQLlkP
+	 Hym5OJ+vvSS7vE/K2r+kAK535nVKpSG7vydNf1uIDLtdeG32zA20J6a7GeZmDewraJGvs
+	 MVbEVdoNmav6u4NaT3krwP4ZT1lJXWEPicjjf1anyxYRJZSHpmTx9908Q4B+QSbPZLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797599634;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:In-Reply-To:X-Scanned-By:
-	 X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
-	 Content-Type:Content-Disposition;
-	bh=mFaK84efU0hSnJ/03Ag4H0P2Raw7r1GxXzbYCJAZibo=;
-	b=mJpypbW5Cx93cghan7frg+w6Jt65mHM6xIxFQtBB1hD12HOb1WBbQgprTzzrqw08R+IX
-	 7hI7D2D1K7+cJkLnby1nky0CL5+yBoj/PY6ho2YkAd8/CLl46enWO1UzjxJMx9A1nQ3O/
-	 o4rX31WlGa4youaQh1qdRKSaJgSRgs6n+Mwb5W3EUxGeQ3CiN3BO3HrPHOETC/bqSj4op
-	 7x/FJIcoh2IErFYUSniREfJtBic7WfT16kI3yYlYJFD9JHBVCG+Ez/J/OnQYSXDPOEp1L
-	 vptOnNFckoox5pA9zWNdQ12myVKrzveYq7g/4OCWjJ17ZZwgUg6v6jCmTNg9+8FdmNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797599826;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=zCw45li5VgZE1372UjxGfrxNPZOu8NXvezFAQgmKztY=;
+	b=I/+FXGx/SIn/SSaQpzspfif5yvs9p0EgQakRv0LHXgZx3V6i/4RO8NBYcopkToF4pvLn
+	 SFIfI+BQsi09xTwTlO3fz/7tGYko9OIVoOTMrzsLZlAO2Bl+gBWQGKOgACcMiWn9FFOm2
+	 YehSinkspEXSKw0u8bQ09dPmVtDxJXfZLkbQPPujpUIsRNa2pMNni3As6t21JM+GoMEQh
+	 zGVPSbUIzcW2mPeBVFagYN9ZvehVAH+shhy5dtWlQDg1CR8y8kqFlZDLy/Ln/ucJ6ZdEQ
+	 OdTxU00FnyJN0086ejmPG8U/eCIsu0BAS29Des7UKpkPKmXSgx8TZQPzW3tokbwFlQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="Uo9l84/M";
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NkCf9Mdn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29802606A32D
-	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 13:13:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29802606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99DC6606A332
+	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 13:17:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Uo9l84/M
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797599631;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=mFaK84efU0hSnJ/03Ag4H0P2Raw7r1GxXzbYCJAZibo=;
-	b=Uo9l84/MK6ikCqz8fbK4KBgux8WiQhS3ST20W/bE5XM3w8BBuDUj5FWGP0xgiIu9BnKN+o
-	4oc0DmE9aq7bal/XxIdazLT7peHiW5fRPNesqF1smsLIOObzVWPWVdSIAiGPr5DL4b7uSm
-	ReKhArGEHz7XEb7EA4MwVDAG+zGUY1o=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-375-QtKfNNSIPAirPiRw2ol5qQ-1; Fri,
- 18 Dec 2026 13:13:49 +0000
-X-MC-Unique: QtKfNNSIPAirPiRw2ol5qQ-1
-X-Mimecast-MFC-AGG-ID: QtKfNNSIPAirPiRw2ol5qQ_1797599628
-Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 0A41019541A8;
-	Fri, 18 Dec 2026 13:13:48 +0000 (UTC)
-Received: from redhat.com (unknown [10.44.48.34])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 82B791801978;
-	Fri, 18 Dec 2026 13:13:45 +0000 (UTC)
-Date: Fri, 18 Dec 2026 14:13:43 +0100
-From: Kevin Wolf <kwolf@redhat.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NkCf9Mdn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0F431F000DE;
+	Fri, 18 Dec 2026 13:17:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797599826;
+	bh=zCw45li5VgZE1372UjxGfrxNPZOu8NXvezFAQgmKztY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=NkCf9MdnvAtROkuqJgminxHkolWkux1/xFWiB6acCbfVdROqGsAwIp3wbmJ0aG1SG
+	 wLQIHwtD0l2fzSoUmPfS3vPIEB4lZ5SjteeQ7jyu7tOzaa/7Y4DdM8HSNs8kaKL+8F
+	 G1adyljGRgsEKGyvB0KiBKHrCwXh/Mvg1hTQLrGTD2N4Jk8wvQ6mxD5FUWOPWY/UXQ
+	 k916rw6z4U2SqwfgsmRNViAsRwh4mW25tiAT8XG3GHFR/WBWitMU+UvPGfIb2+4qzB
+	 2iu48f4CaJ8LUtZQXGQENz+3UIVhCZAR1chRWOZSLdOye32yKLfY5OCjoj/xnbACSJ
+	 WAtRaDpAHPHZg==
+From: Sasha Levin <sashal@kernel.org>
 To: sashiko-reviews@lists.linux.dev
-Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>,
-	Eugenio Perez <eperezma@redhat.com>, jasowangio@gmail.com,
-	pbonzini@redhat.com, stefanha@redhat.com
-Subject: Re: [RFC PATCH 2/3] virtio-blk: Support long serials
-Message-ID: <ayUxhyICmABbpr36@redhat.com>
-References: <20261216220002.165095-1-kwolf@redhat.com>
- <20261216220002.165095-3-kwolf@redhat.com>
- <sashiko-outbox-274093@kernel.org>
- <ayPus0DFTi_IPNCG@redhat.com>
+Cc: amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org
+Subject: Re: [PATCH] drm/amdgpu: release the reset lock when PCI error recovery fails
+Date: Fri, 18 Dec 2026 08:17:04 -0500
+Message-ID: <20261218131704.2915898-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <sashiko-outbox-276512@kernel.org>
+References: <20261218011022.1678642-1-sashal@kernel.org> <sashiko-outbox-276512@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -81,141 +58,27 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <ayPus0DFTi_IPNCG@redhat.com>
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: D4IF4U8WNk5MvmCUOOA5mMP2tXoH39syD_xgWHpP3RU_1797599628
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-Am 17.12.2026 um 15:16 hat Kevin Wolf geschrieben:
-> Am 16.12.2026 um 23:10 hat sashiko-bot@kernel.org geschrieben:
-> > Thank you for your contribution! Sashiko AI review found 1 potential
-> > issue to consider:
-> > - [Medium] virtio_blk: serial_show() virtio_cread() races with PCI
-> >   device reset
-> > --
-> > 
-> > commit 8df581e75a803775d21691cc567f1a78aa91422f
-> > Author: Kevin Wolf <kwolf@redhat.com>
-> > 
-> > virtio-blk: Support long serials
-> > 
-> > This commit enables VIRTIO_BLK_F_EXT_GET_ID and reads serial_len from
-> > virtio config space in serial_show() so virtio-blk can retrieve serial
-> > numbers longer than 20 bytes.
-> > 
-> > > diff --git a/drivers/block/virtio_blk.c b/drivers/block/virtio_blk.c
-> > > index 9b51806489cd4..5eefd2ee7df2d 100644
-> > > --- a/drivers/block/virtio_blk.c
-> > > +++ b/drivers/block/virtio_blk.c
-> > 
-> > [ ... ]
-> > 
-> > > @@ -932,13 +932,25 @@ static ssize_t serial_show(struct device *dev,
-> > >  			   struct device_attribute *attr, char *buf)
-> > >  {
-> > >  	struct gendisk *disk = dev_to_disk(dev);
-> > > +	struct virtio_blk *vblk = disk->private_data;
-> > > +	struct virtio_device *vdev = vblk->vdev;
-> > > +	u8 len;
-> > >  	int err;
-> > >  
-> > >  	/* sysfs gives us a PAGE_SIZE buffer */
-> > > -	BUILD_BUG_ON(PAGE_SIZE < VIRTIO_BLK_ID_BYTES);
-> > > +	if (virtio_has_feature(vdev, VIRTIO_BLK_F_EXT_GET_ID))
-> > > +		virtio_cread(vdev, struct virtio_blk_config, serial_len,
-> > > +			     &len);
-> > > +	else
-> > > +		len = VIRTIO_BLK_ID_BYTES;
-> > > +	BUILD_BUG_ON(type_max(len) >= PAGE_SIZE);
-> > > +
-> > > +	/* Unsupported? Make it empty. */
-> > > +	if (!len)
-> > > +		return 0;
-> > >  
-> > > -	buf[VIRTIO_BLK_ID_BYTES] = '\0';
-> > > -	err = virtblk_get_id(disk, buf);
-> > > +	buf[len] = '\0';
-> > > +	err = virtblk_get_id(disk, buf, len);
-> > 
-> > [Severity: Medium]
-> > Can this virtio_cread() race with a PCI device reset?
-> > 
-> > During a PCI Function Level Reset, virtblk_freeze_priv() leaves the queue
-> > unfrozen (only quiesced) and resets the virtio device, after which
-> > pci_dev_save_and_disable() disables MMIO BAR decoding.  Without reset
-> > synchronization, a concurrent serial_show() reads the disabled BAR:
-> > 
-> > CPU0                             CPU1
-> > pci_reset_function()
-> >   pci_dev_save_and_disable()
-> >     virtio_pci_reset_prepare()
-> >       virtblk_freeze_priv()
-> >         blk_mq_quiesce_queue(q)
-> >         virtio_reset_device()
-> >       pci_disable_device()
-> >     pci_write_config_word(...)
-> >                                  serial_show()
-> >                                    virtio_cread(..., serial_len, &len)
-> >                                      vp_get() -> ioread8()  <-- reads 0xff
-> >                                    virtblk_get_id(disk, buf, 255)
-> > 
-> > Reading the disabled BAR violates PCI reset quiescing, can trigger PCIe
-> > Unsupported Request errors, and returns 0xff (255).  serial_show() then
-> > skips the !len check and queues a 255-byte VIRTIO_BLK_T_GET_ID request
-> > that fails once the queue unquiesces instead of returning an empty string.
-> 
-> This is not the only place that reads the config space from a sysfs
-> attribute function without synchronisation: The same pattern is
-> pre-existing for cache_type_show/store().
-> 
-> If reading 0xff is the only effect of an invalid access, serial_show()
-> still does the right thing. Requesting 255 bytes is allowed and a
-> correct device will supply a NUL terminator, too, that ensures that we
-> don't read garbage up to the 255 bytes limit where we put the NUL
-> ourselves.
-> 
-> It's worse in cache_type_show(), which will run into a BUG_ON(). I
-> suppose an ignored config space write in cache_type_store() could even
-> lead to an inconsistent state between device and driver/queue and
-> eventually data corruption on power loss.
+On Fri, Dec 18, 2026 at 01:23:43AM +0000, sashiko-bot@kernel.org wrote:
+> Does this compile?  struct amdgpu_pcie_reset_ctx in
+> drivers/gpu/drm/amd/amdgpu/amdgpu.h has no reset_prepared member, and
+> these two lines are the only references to it in the tree.
+>
+> Even with the field added, the pci_channel_io_frozen branch never sets
+> reset_prepared, and neither the failure path in amdgpu_pci_slot_reset()
+> nor amdgpu_pci_resume() clears it.  If reset_prepared is set on frozen
+> without being cleared when slot_reset() fails and unlocks,
+> pcie_do_recovery() subsequently calls error_detected() with
+> pci_channel_io_perm_failure and would double-unlock
+> adev->reset_domain->sem.
 
-After looking a bit at the reset mechanism (to see if there is already
-some kind of synchronisation mechanism that could be reused), it becomes
-apparent that getting such a cache mode inconsistency doesn't actually
-take a race condition - the reset itself will change the cache mode back
-to the default and nothing in the driver reset code brings it back in
-sync with the queue:
+reset_prepared came in with b9d588a01e5d ("drm/amdgpu: skip PCI slot
+reset and resume if the device was not prepared"), which is in v7.4-rc7
+and has been in linux-next since next-20261210. The frozen case sets it
+after taking the lock, and the slot_reset() failure path and resume()
+both clear it when they drop the lock, so there's no double unlock.
 
-# cat /sys/block/vda/{cache_type,queue/write_cache}
-write back
-write back
-# echo write through > /sys/block/vda/cache_type
-# cat /sys/block/vda/{cache_type,queue/write_cache}
-write through
-write through
-# echo 1 > /sys/block/vda/device/../reset
-# cat /sys/block/vda/{cache_type,queue/write_cache}
-write back
-write through
-
-Looks like the number of pre-existing bugs with reset is growing. :-/
-
-Kevin
-
-> > Caching serial_len during virtblk_probe() or synchronizing config reads
-> > with reset would avoid this race.
-> 
-> Caching serial_len would indeed be the easy solution here. Considering
-> that cache_type is affected, too, and it has a write side, for which
-> caching doesn't help, I suspect that we'll need a solution that actually
-> properly synchronises things and lets sysfs handlers wait until the
-> device is ready again. It feels a bit out of scope for this series,
-> though.
-> 
-> What is the preferred way forward here?
-> 
-> Kevin
-
+-- 
+Thanks,
+Sasha
