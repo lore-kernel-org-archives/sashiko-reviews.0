@@ -1,86 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797606460;
-	b=5jJKo4x5RFRQNWN0Qvyj+lprtSDD/Ik7qfsIKN1FYAIWrQXZppuGQrAxt/Lxont28Kod
-	 YOkupZr7SgIW1a8fWLK34+PgzlydFRo1+h//VMYIS2ssMEDCw0xE6/BZdVvzP6R1ek19A
-	 5+HOO2yVyi7bbAJefYUsZPaolxAJFJ5cHXLdADy6UbY7dVB5ph0M0u4wgfYAHDnMZhhlt
-	 NvcOK2hcn+jH4257jkzDu9tmq0WJ8juc+gurSfdAC0F2sULGhBEVFNclINkhr41eqyVR4
-	 GJLxTBcnYGHLxauwbl+yHJ5i8KpeZyeG9zNyLm/VqzRBIwnZqW6YE9Z/dWm9tQSTaXg==
+	t=1797607367;
+	b=qaaK3PKqHmX3tOLGtTdwhMa6WQXVtuknBm/nRxROQwdVIFA4sVNkAJr16Y5VBOvpViWF
+	 5RhN/fWPgncXi+p5kPywtZ4fpb0UoN2dcK9l0HRnSpz0tOXPudHQ1CcGYruakYnZRuIpv
+	 IdNuPdgRMIN5QVg3j+GDSndvmiMUUC3OcK69O47is7ksmtnpUgrg3kdf3OCzreYTCNocB
+	 hsUoRIyQvlsc1g6j7p9z/whG+4iCMOQ6IRjBXY95Jeddgs1avpNIC2i/1QD+zyuMm9PUA
+	 vpJw5Y8w0ZvYgXeccbWNklurnIaqr3Zxz0SJq1DW6B+/mgT47uckEcIaIWM+jYqPl8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797606460;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:From:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=rVDut4oOu4IHKDTvzn4gmgvqEVYISf9bDD1pABwBUPI=;
-	b=QWQymkcRaO0aCN7FFKOxXI2GnxRZ6sXU2oMOEjsvv9Ab/xipFXebUm45h6KTK4nM/zZK
-	 4N9gnHBGo+1LIRXF42sKtFeXkBdKj/dPrlDnovV9iwl9W1Bmr3pqlg6tbICrZ8Fk4m8E2
-	 aKeND6tvFeASuKDvncObZEVke+LvpI97A1aK33NmJvPnnmCucziFWb5IeVWWJZLfu1dvj
-	 7Mt/1KNN7i4sVdmnbk7plqMaqwf8DH7o9AVDQLqQ09No3+pVIO/T47UmcRIOrKSI5Zk6I
-	 RvgFSL8zLvxWiU2qrMvEqieIaOJqbNrtGzKGyzYZT0rmWGpbzD8J7HlqzwVpq5fDzPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797607367;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Spam-Flag:X-Spam-Score:
+	 X-Spamd-Result:X-Spam-Level;
+	bh=P859/I2Q/r8UagNMaaSQ6BNTbfEkxUbBkw/kQ3eHWk8=;
+	b=ZHIo90gHCtg7X0uVxt7W3Beskhw1hKZvtHatFKTgaFeQnHNpBwN5cwU2ructsaWnmlph
+	 NoqBIJv9B3dZYLHtHV7p7heZvvi2ooG0FGNARifOhdIyKOp5UeojXHSgXfl6yan09+cYi
+	 2h2DHrT/ZAgdBi+UI6WKqwniopxhzFcDe49lbNGiuAMdB3xP7N3JzKfLV77fseeVBexQ7
+	 nicDP0gqRxsP3rFW2zrqCPjq+b6TdP78vKPQGPV6RLtSc+dMPLaiIRyysluQgRnopAp+m
+	 Td4IkAGpNZeOqtR41WjZcy5Qnk+gpe4XK4WOj/1H3TgDwvdt3++EYBlxa7TKlKVfVLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F3UNPXUI;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=bfHhpGNB;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ngKDFqoH;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=bfHhpGNB;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ngKDFqoH;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05A64606A32E
-	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 15:07:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05A64606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9556606A6A5
+	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 15:22:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9556606A6A5
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F3UNPXUI
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bcb9d0f8c0so6483675e9.0
-        for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 07:07:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797606458; x=1798211258; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rVDut4oOu4IHKDTvzn4gmgvqEVYISf9bDD1pABwBUPI=;
-        b=F3UNPXUIz5hNAJR9niJz18EG8Fwr68ej4iU3oKOzt776BWxof5ycfF5u5NEvCp+RDE
-         to9qd8MpNf6j3qkcej2TjnH9IH2yKH/yZRpM6oEbwzSNQew+GJ56NnPQHt4+0NFqQ21U
-         rhDm1nxcZYbYrPxximL6Wd1jNZHez0wsPcjjLn/uLf1v7J38qqU7X/wgTGKimadozoj8
-         6P7j7mcgoAYp9kz5dCc/BftCXoH0hn0V/m4Cg3TRWgNdP9UEMZPNBdtrS+9jejv77tuR
-         cZu/P44nLB1NKej6Hbw8U3eacovOoWiIMklMNDPttfSC9h5iyu+Y/DdDnBe7My7C9/P4
-         ELhQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797606458; x=1798211258;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rVDut4oOu4IHKDTvzn4gmgvqEVYISf9bDD1pABwBUPI=;
-        b=aLyailcRjMyElAMBRoHdciMoDrrMa0HrtEnIIqefE3MUyr3682j/2tv55F5p2i+7A1
-         6vxGBlfNSYVZOJWWnwJyWpCXc323Gr/qITLrzgqADTLjz1Kgu+YOX+grD8ULBwd5uDXJ
-         50NLVrHn1Lb7irCPjpE1SLZRCponUNHaOku/EYNN5c+pcPCc1xr6hYT55ygallpKSarP
-         oPh4s3fz/SkhwnsNWLKHNK0mDRNawJKCu76MMe19xvLEa5m10V8OKJZJATNLYQF2/nhV
-         3l1pkxpmpaSsi18ysjMg9BB3LZ8+Xtr2l4Z8DvfMdJNm6qkCtmd0WUfY2wBDIvsREqsO
-         D3ww==
-X-Gm-Message-State: AB4q+uHdpq8g52ID7Cza0OjDoEpDytKQjUUVkDsvCLbFgvNFuVtIjZg1
-	v/8QQ667FH5pBprb9NJOjwCErhalkxsfM/bSCSrNk+wKqX+EVRt+FN6mSwwsZACpAvg=
-X-Gm-Gg: AZFdTZd7aXdAhtzxHW9RsIRljFD2vTklBMstzNfaopmDlW3uKkJJs5M0dz9/OjOTBlh
-	H6C/+GqADtoAmsHJNuciyHenIyUDAspTEXE56pfa1ZZMs6bp98+46TD7tCcRkaiBbIP3q9QOoC+
-	NtQxhg9cT6r4P8fnm/ti2n0/ywG07WLVz0U3fqii7RNJIqp23qsuy79ZDChzzScy9xvaWr7stGV
-	Ay1k2sWAhWknfqxuLtaJX9x7bZE9Dg5Yf3bb3qRSFLb28yg007JVqvaFxoA0sDF1hAfHmjCAH7P
-	EyrJS8I2oiojzOVWUo8o5hwJH4Mit6GSDsQFya9ixROb6m51cNYBupImUifXydCM1Wdx6uZ9LKP
-	G2M9jaaGuvaNit4JHnDSPxd4X7Ng6x05GJIm4zNokq/X2Vfrn2R5znEN8soxEWWZ83bLCn9FF7q
-	fS6dfdAbJIdbT0Di3/uCvF6T4PfQbdzEt/LAab0mzRvlZlWCG1481Zr6WjQ9VcpNw208b6FY8ZO
-	Qy9TMVpncbhoOl9IwooBv3ppTYCN0dX13L0m6OynOfd/FQ1zTB1V+M1DE3TiTW5VJUwOp9l3jPR
-	ODtV29SFPEFtmfBudJBGyD+YXQshKCd9Q55WMHvh52ab+CAaPkn0w62EtVcWT2hr2pn/1zdcSMO
-	nIlSJ7pKiaIZAaM0PkEtE7BX7NTisf3KO/A==
-X-Received: by 2002:a05:600c:502c:b0:4bd:895e:519d with SMTP id 5b1f17b1804b1-4bdaddfe684mr3194035e9.17.1797606458093;
-        Fri, 18 Dec 2026 07:07:38 -0800 (PST)
-Received: from ?IPV6:2a02:8109:a307:d900:a859:8482:6dd6:ec44? ([2a02:8109:a307:d900:a859:8482:6dd6:ec44])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda46e4c64sm27056065e9.3.2026.12.18.07.07.37
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 07:07:37 -0800 (PST)
-Message-ID: <84e23e43-59c1-4d3c-a0c2-6c7a35fd6db3@gmail.com>
-Date: Fri, 18 Dec 2026 15:07:36 +0000
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=bfHhpGNB;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ngKDFqoH;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=bfHhpGNB;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ngKDFqoH
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 1ACF01F7B6;
+	Fri, 18 Dec 2026 15:22:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797607355; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=P859/I2Q/r8UagNMaaSQ6BNTbfEkxUbBkw/kQ3eHWk8=;
+	b=bfHhpGNBcbcNeZOPsycL5Z6Q3s0kxRKnMLyB0fz5kIlbz2mNN8855U9SklBPJa0zQoe+lw
+	XdCGj9wKo+kzI6SFar86/4qB4rKYNzTEdB5GaZ7TzrD3pNF9LTurNJL3A6P41cNYGe7K7V
+	rWPs5MN16/THs9u8G8yka0Sl+pZUtZ4=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797607355;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=P859/I2Q/r8UagNMaaSQ6BNTbfEkxUbBkw/kQ3eHWk8=;
+	b=ngKDFqoHXV03OmirbKIxyn7bwlngIU9INDH0lQY9m5BDGQsC0dobRiWFbt7Oazoy1dQNGb
+	ykQbsdIHBKxTnSCg==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797607355; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=P859/I2Q/r8UagNMaaSQ6BNTbfEkxUbBkw/kQ3eHWk8=;
+	b=bfHhpGNBcbcNeZOPsycL5Z6Q3s0kxRKnMLyB0fz5kIlbz2mNN8855U9SklBPJa0zQoe+lw
+	XdCGj9wKo+kzI6SFar86/4qB4rKYNzTEdB5GaZ7TzrD3pNF9LTurNJL3A6P41cNYGe7K7V
+	rWPs5MN16/THs9u8G8yka0Sl+pZUtZ4=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797607355;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=P859/I2Q/r8UagNMaaSQ6BNTbfEkxUbBkw/kQ3eHWk8=;
+	b=ngKDFqoHXV03OmirbKIxyn7bwlngIU9INDH0lQY9m5BDGQsC0dobRiWFbt7Oazoy1dQNGb
+	ykQbsdIHBKxTnSCg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id D57111348F;
+	Fri, 18 Dec 2026 15:22:34 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id pg4WMbpPJWtyMwAAD6G6ig
+	(envelope-from <hare@suse.de>); Fri, 18 Dec 2026 15:22:34 +0000
+Message-ID: <59a3c7a3-46f2-4edf-b75d-6a0e73c548c4@suse.de>
+Date: Fri, 18 Dec 2026 16:22:34 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -91,137 +107,194 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next v2 5/6] bpf: tcp: Prefetch values of hot sk
- storage maps before transmit
-From: Mykyta Yatsenko <mykyta.yatsenko5@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: bpf@vger.kernel.org
-References: <20261217-sk_storage_prefetch-v2-0-20d342ea2f4f@meta.com>
- <20261217-sk_storage_prefetch-v2-5-20d342ea2f4f@meta.com>
- <sashiko-outbox-275796@kernel.org>
- <f3995464-8bbc-400c-bd1f-5402a90f309d@gmail.com>
+Subject: Re: [PATCH v11 11/11] nvme-auth: distinguish between generated and
+ pre-provisioned keys
+To: sashiko-reviews@lists.linux.dev, Hannes Reinecke <hare@kernel.org>,
+ Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+ Chaitanya Kulkarni <kch@nvidia.com>, Eric Biggers <ebiggers@kernel.org>,
+ David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org,
+ Martin Belanger <martin.nvme.dev@gmail.com>,
+ Martin Belanger <martin.belanger@dell.com>
+References: <20261218-dhchap-keyring-v4-v11-0-4f55c49de35a@kernel.org>
+ <20261218-dhchap-keyring-v4-v11-11-4f55c49de35a@kernel.org>
+ <sashiko-outbox-277814@kernel.org>
 Content-Language: en-US
-In-Reply-To: <f3995464-8bbc-400c-bd1f-5402a90f309d@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+From: Hannes Reinecke <hare@suse.de>
+In-Reply-To: <sashiko-outbox-277814@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Spam-Flag: NO
+X-Spam-Score: -11.79
+X-Spamd-Result: default: False [-11.79 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	XM_UA_NO_VERSION(0.01)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[19];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	RCVD_TLS_ALL(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[lists.infradead.org,vger.kernel.org,gmail.com,dell.com];
+	RCVD_COUNT_TWO(0.00)[2];
+	TAGGED_RCPT(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email]
+X-Spam-Level: 
 
+On 12/18/26 2:46 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [High] nvmet-auth: unsynchronized ctrl key release in
+>    nvmet_setup_auth() causes UAF
+> - [Low] nvme-auth: undocumented target configfs key serial ABI and
+>    format mismatch
+> - [Low] nvmet-auth: nvmet_setup_auth() returns 0 after clearing keys on
+>    re-auth
+> --
+> 
+> commit 64512fa198fc4a6d42a918fa36b05e3d11932b6c
+> Author: Hannes Reinecke <hare@kernel.org>
+> 
+> nvme-auth: distinguish between generated and pre-provisioned keys
+> 
+> This commit tracks whether DH-HMAC-CHAP keys were auto-generated or
+> pre-provisioned, adds host kxchap_host_key and kxchap_ctrl_key fabrics
+> connect options and sysfs re-authentication support, and allows target
+> configfs host attributes to accept pre-provisioned key serials.
+> 
+> [ ... ]
+> 
+>> diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
+>> index 02467180fabc1..0b2aad63c8c97 100644
+>> --- a/drivers/nvme/target/auth.c
+>> +++ b/drivers/nvme/target/auth.c
+> 
+> [ ... ]
+> 
+>> @@ -193,6 +205,10 @@ u8 nvmet_setup_auth(struct nvmet_ctrl *ctrl, struct nvmet_sq *sq, bool reset)
+>>   
+>>   	if (!host->dhchap_key) {
+>>   		pr_debug("No authentication provided\n");
+>> +		key_put(ctrl->host_key);
+>> +		ctrl->host_key = NULL;
+>> +		key_put(ctrl->ctrl_key);
+>> +		ctrl->ctrl_key = NULL;
+>>   		goto out_unlock;
+>>   	}
+>>   	host_key = key_get(host->dhchap_key);
+> 
+> [Severity: High]
+> Can dropping ctrl->host_key and ctrl->ctrl_key here cause a use-after-free
+> when an I/O queue authenticates concurrently?
+> 
+> nvmet_execute_auth_send() on qid 0 calls nvmet_setup_auth() while holding
+> only sq0->auth_lock and shared nvmet_config_sem.  An I/O queue (qid >= 1)
+> holds only its own sqN->auth_lock when nvmet_auth_reply() ->
+> nvmet_auth_host_hash() (or nvmet_auth_success1() -> nvmet_auth_ctrl_hash())
+> passes ctrl->host_key or ctrl->ctrl_key directly to nvme_auth_transform_key()
+> without taking a key reference.
+> 
+Added a mutex for the next version.
 
+> If the administrator clears or replaces the host key in configfs so that
+> ctrl holds the last reference, a remote initiator can trigger:
+> 
+> CPU0 (qid 0)                       CPU1 (qid >= 1)
+> nvmet_execute_auth_send()          nvmet_execute_auth_send()
+>    mutex_lock(&sq0->auth_lock)        mutex_lock(&sqN->auth_lock)
+>    nvmet_setup_auth(..., true)        nvmet_auth_reply()
+>      down_read(&nvmet_config_sem)       nvmet_auth_host_hash()
+>      key_put(ctrl->host_key)              nvme_auth_transform_key(
+>        /* last ref dropped */                 ctrl->host_key, ...)
+>      ctrl->host_key = NULL                  down_read(&key->sem)
+>                                               <-- use-after-free
+> 
+> The key replacement path later in nvmet_setup_auth() also calls key_put()
+> on the old ctrl->host_key and ctrl->ctrl_key without controller-wide
+> serialization, and nvmet_check_auth_status() reads ctrl->host_key
+> locklessly.  Pinning the key under a controller-wide lock (or holding
+> per-SQ key references) before calling nvme_auth_transform_key() would avoid
+> the race.
+> 
+> [Severity: Low]
+> Should nvmet_setup_auth() return an error when host->dhchap_key is NULL and
+> reset is true?
+> 
+> During admin queue re-authentication, nvmet_execute_auth_send() calls
+> nvmet_setup_auth(ctrl, req->sq, true) and checks dhchap_status to abort
+> immediately with NVME_AUTH_DHCHAP_MESSAGE_FAILURE1.  Returning 0 after
+> clearing ctrl->host_key lets the exchange proceed to a challenge only to
+> fail unconditionally in nvmet_auth_reply() when it sees !ctrl->host_key.
+> Returning NVME_AUTH_DHCHAP_FAILURE_NOT_USABLE when reset is true would
+> fail immediately while keeping ret == 0 for initial connect.
+> 
+> [ ... ]
+> 
+>> diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configfs.c
+>> index dc99478f8c0d1..3137d701420ea 100644
+>> --- a/drivers/nvme/target/configfs.c
+>> +++ b/drivers/nvme/target/configfs.c
+>> @@ -2248,11 +2248,15 @@ static ssize_t nvmet_host_dhchap_key_show(struct config_item *item,
+>>   	down_read(&key->sem);
+>>   	ret = nvme_dhchap_validate_key(key);
+>>   	if (!ret) {
+>> -		ret = key->type->read(key, page, PAGE_SIZE);
+>> -		if (ret > 0) {
+>> -			page[ret] = '\n';
+>> -			ret++;
+>> -		}
+>> +		if (host->dhchap_key_generated) {
+>> +			ret = key->type->read(key, page, PAGE_SIZE);
+>> +			if (ret > 0) {
+>> +				page[ret] = '\n';
+>> +				ret++;
+>> +			}
+>> +		} else
+>> +			ret = scnprintf(page, PAGE_SIZE,
+>> +					"%d\n", key_serial(key));
+>>   	}
+>>   	up_read(&key->sem);
+>>   	key_put(key);
+> 
+> [Severity: Low]
+> Should target configfs format pre-provisioned key serials consistently with
+> host sysfs and update Documentation/ABI/stable/configfs-nvmet?
+> 
+> nvmet_host_dhchap_key_show() and nvmet_host_dhchap_ctrl_key_show() emit
+> decimal ("%d\n"), whereas all four host sysfs attributes (dhchap_secret,
+> dhchap_ctrl_secret, kxchap_host_key, and kxchap_ctrl_key) emit 0x-prefixed
+> hexadecimal ("0x%08x\n").
+> 
+> Documentation/ABI/stable/configfs-nvmet was not updated and still states
+> that dhchap_key and dhchap_ctrl_key only accept "DHHC-1:" strings,
+> contradicting the numeric key serial input in nvmet_auth_set_key() and the
+> serial read-back here.  The commit message also omits the new
+> kxchap_host_key= and kxchap_ctrl_key= fabrics connect options, the host
+> dhchap_secret and dhchap_ctrl_secret hex serial read-back change, and the
+> target configfs key serial input and read-back changes.
+> 
+Fixed documentation and output stirngs for the next version.
 
-On 12/17/26 7:41 PM, Mykyta Yatsenko wrote:
-> 
-> 
-> On 12/17/26 5:40 PM, sashiko-bot@kernel.org wrote:
->> Thank you for your contribution! Sashiko AI review found 2 potential
->> issues to consider:
->> - [Medium] bpf: RFO prefetchw() in TCP sk_storage prefetch hooks bounces
->>   shared lines
->> - [Medium] bpf: unfiltered sk_storage marking adds per-TX overhead for
->>   non-egress progs
->> --
->>
->> commit 703e34748a6b72167d861da9d8f09b0969bedf3d
->> Author: Mykyta Yatsenko <yatsenko@meta.com>
->>
->> bpf: tcp: Prefetch values of hot sk storage maps before transmit
->>
->> This commit tracks per-CPU sk_storage cache[] slots accessed by
->> bpf_sk_storage_get() and prefetches the corresponding storage elements in
->> __tcp_transmit_skb() before ->queue_xmit(), clearing the per-CPU marks
->> every 256 transmits.
->>
->> Link: https://lore.kernel.org/bpf/DN8A36W906WG.1BTUYRC2FIIR@gmail.com/
->>
->>> diff --git a/net/core/bpf_sk_storage.c b/net/core/bpf_sk_storage.c
->>> index 875fff681869e..a98445e191e7f 100644
->>> --- a/net/core/bpf_sk_storage.c
->>> +++ b/net/core/bpf_sk_storage.c
->>> @@ -39,6 +39,45 @@ static void bpf_sk_storage_key_fn(struct work_struct *work)
->>
->> [ ... ]
->>
->>> +/* As in a lookup, the RCU read lock keeps the storage and the elements */
->>> +void bpf_sk_storage_prefetch_hot(const struct sock *sk, unsigned long hot)
->>> +{
->>> +	struct bpf_local_storage_data *sdata;
->>> +	struct bpf_local_storage *storage;
->>> +	int i;
->>> +
->>> +	guard(rcu)();
->>> +	storage = rcu_dereference(sk->sk_bpf_storage);
->>> +	if (!storage)
->>> +		return;
->>> +	for_each_set_bit(i, &hot, BPF_LOCAL_STORAGE_CACHE_SIZE) {
->>> +		sdata = rcu_dereference(storage->cache[i]);
->>> +		if (sdata)
->>> +			prefetchw(sdata);
->>> +	}
->>> +}
->>
->> [Severity: Medium]
->> Can prefetchw() here cause cross-CPU cacheline bouncing on read-only or
->> RX-only sk_storage elements?
->>
->> On x86-64 with X86_FEATURE_3DNOWPREFETCH and on arm64 (prfm pstl1keep),
->> prefetchw() issues a write-intent RFO that invalidates shared copies on
->> other CPUs.  The same applies to prefetchw() on storage->cache[] in
->> bpf_sk_storage_prefetch_cache(), which is read-only in steady state.
->>
->> In full-duplex multi-core TCP workloads where RX and TX run on different
->> CPUs, every TCP transmit steals exclusive ownership of these cachelines
->> from the RX CPU, defeating the prefetch and adding coherency traffic even
->> for maps that egress programs never modify or never read.
->>
->> [ ... ]
->>
->>> @@ -270,6 +309,7 @@ BPF_CALL_4(bpf_sk_storage_get, struct bpf_map *, map, struct sock *, sk,
->>>  	if (!sk || !sk_fullsock(sk) || flags > BPF_SK_STORAGE_GET_F_CREATE)
->>>  		return (unsigned long)NULL;
->>>  
->>> +	bpf_sk_storage_xmit_mark(map);
->>>  	sdata = bpf_sk_storage_lookup(sk, map, true);
->>>  	if (sdata)
->>>  		return (unsigned long)sdata->data;
->>
->> [Severity: Medium]
->> Does unconditionally calling bpf_sk_storage_xmit_mark() from
->> bpf_sk_storage_get() add per-packet overhead to __tcp_transmit_skb() when
->> no egress BPF program uses sk_storage?
->>
->> For example, a sock_ops program called from bpf_skops_write_hdr_opt()
->> just before bpf_sk_storage_prefetch_values() in __tcp_transmit_skb() keeps
->> bpf_sk_storage_xmit.seen permanently non-zero on that CPU even when no
->> egress program runs downstream of ->queue_xmit().
-> 
-> This is the limitation of the design at the moment. Potentially we can
-> set a different helper for the programs running on the transmit path.
-> 
+Cheers,
 
-Or we can set some flag in the egress programs window, so that all bpf_sk_storage_get()
-would mark map access.
->>
->> While seen is non-zero, every TCP transmit executes
->> this_cpu_inc_return(bpf_sk_storage_xmit.round) even on sockets without
->> sk_bpf_storage.  That disables and re-enables hard IRQs on architectures
->> using the generic per-CPU fallback (all except x86, arm64, and s390).
-> 
-> this problem can be fixed:
->  	seen = this_cpu_read(bpf_sk_storage_xmit.seen);
-> -	if (!seen)
-> +	if (!seen || !rcu_access_pointer(sk->sk_bpf_storage))
->  		return;
->  	if (unlikely(!this_cpu_inc_return(bpf_sk_storage_xmit.round)))
->  		this_cpu_write(bpf_sk_storage_xmit.seen, 0);
-> -	if (rcu_access_pointer(sk->sk_bpf_storage))
-> -		bpf_sk_storage_prefetch_hot(sk, seen);
-> +	bpf_sk_storage_prefetch_hot(sk, seen);
-> 
->>
->> When sk_bpf_storage is present, every transmit also makes an out-of-line
->> call to bpf_sk_storage_prefetch_hot(), enters an RCU read-side critical
->> section, and synchronously loads storage->cache[i], which stalls transmit
->> when storage is cold rather than costing just one prefetch.
-> 
-> storage->cache[i] should be prefetched by that time, so not cold.
->>
-> 
-
+Hannes
+-- 
+Dr. Hannes Reinecke                  Kernel Storage Architect
+hare@suse.de                                +49 911 74053 688
+SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
+HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
