@@ -1,101 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.78.192.140
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797588336;
-	b=DAwkPA3HSbzVj6JYyT4b2qONWTOzRvotpfepCU1+IkqC6g0nv+PholQbA2aR0q/ZrjsL
-	 YOokBlIo0FTbPTWQNceMRZmP5PI8g2MxsdMvpJJds2Bu39NwW+Cg+Nj3//G/YFuaQjnjE
-	 Kq7rBBre091KyqK9T2RcJFn3vWwnt8mK37BM0UJ3MWZfQZTVWen4GuJ4eBGeis8R2hFvV
-	 o4tQ4FfUUz6ai5diEd9W8LwXAWjvKTjFCFQG5tAev/DRZfgsPlLxR43VpVeSDW2yh5E3t
-	 YOJ1evXfFu35etSnomZ8iSKZnWXNBOqFOfr6VXIsnLMAYU3sUji3y7FluvBKTsy/YZQ==
+	t=1797588795;
+	b=am3pIFVaS7izPlj8LrbqYaPfo0jZqZtNB49hrn2riRL9NvXq4Smni+BixXpaFIF/NfB4
+	 Scdf4lwVz3CsB8cJfmvNg1NOFp+u699v9fJP9pBHLLcXHIYdOyEwUU9F0qb1Xe9RZoxF5
+	 LLTiQqSbFptCLlMRYjy3NhkEKHCoU33azwbHbCWAfEVY2Xg7FJG5Ths7vc+3k9JnRAeIn
+	 T39O1o93as83UQ6SRtbrTvJ8CA3poE6/2h6+5uLyETmRc0ismz+b/hEqabx9mxascULET
+	 wRMQgmJ2w8200mssdT3aIN+NeVpxO/WUVpdV942qmFjHDKT9wl0ebqeLvDuLA0HQBkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797588336;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=tyuhpX3Ax6fcyS60oU3jLnvqj8uHrrc0Lnh4x+whzCI=;
-	b=R1DpGATepYISaWy5IEIEnj19aYDnwywUSwuYGMnHEShDZKRCt3RKXLfl78ozWmQE5rry
-	 0vMfIQgw7q3W5uWB0WbjUiPHPmbAc1K0GkwDx9n+GRht95ddwXkfE7zqMkaDf05Lo1+Hn
-	 8sJdUKxsz2ghOOPJwR0fnUNoZ/5XATIGTcJ5vFmrixhHuSsH6kSJ4M85EokYQxigoUHVW
-	 KxgEACDP4PfWOzK2SZrX4RWu98v0z9teZjLlmsKjD2NtkJMKTEIOSeeE+3mkcAa0z6kMg
-	 KDxci9I54GuwiD1y+4ihznupxL3Ls43B0/fWnsWJMT/Eoru+2yXoqM0dD+YqxkL+F2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588795;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:In-Reply-To:
+	 Content-Type:References:Date:Cc:To:MIME-Version:Message-ID:Subject:
+	 User-Agent:Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=3cWZXgefOVu6SBt2uDkY9jan6WM3AF6mM2OOxsSOZgM=;
+	b=l329Dp5LqaOviXu3FR+I0v5yPvXIZOFUu3vzOdoybT9NmdiPEuwe6dPfGPocMNWNaiX6
+	 RN7TLDR9u6a5QkhR9ZcvX47mchVyCEIs2ikJ4leO02POwUfIZvB2qq127/B6WBgcwQw4/
+	 hMCp1qHlc1vaBg4XDWwvZl/S1vV9/ru1Bt+0ULPNkwoQpYg4GfNPMNF2dSG8cFpapGy8l
+	 TgyUzoEnStO7kZW6viwOJE0ihgs462fTBG5Nim1c9SGljYPGhtKpov46XskdSw5gGc39p
+	 tM/vD1mQvUL+t2Nv9/PPX3Ne0wUO4bsC/ILOGKOZHuEAhBNMEoleC67JKuqI2KWIp4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wF+4yfqh;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=queercoded.lgbt;
+	spf=pass smtp.mailfrom=queercoded.lgbt;
+	dkim=pass header.d=queercoded.lgbt header.i=@queercoded.lgbt header.a=rsa-sha256 header.s=dkim header.b=R6RH7xHi;
+	arc=none smtp.remote-ip=5.78.192.140
+Received: from mail.queercoded.lgbt (mail.queercoded.lgbt [5.78.192.140])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BD08606A32E
-	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 10:05:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BD08606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AFE9606A32E
+	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 10:13:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AFE9606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=queercoded.lgbt
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=queercoded.lgbt
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wF+4yfqh
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so13804945e9.0
-        for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 02:05:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797588334; x=1798193134; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=tyuhpX3Ax6fcyS60oU3jLnvqj8uHrrc0Lnh4x+whzCI=;
-        b=wF+4yfqhJSIR4eBfcjygdnh7KUW1pwPL4f574exl//VK4yct6Kaaen3UZN1vW2OyIW
-         8TBI3jbflDHc54QzLDn/RqmNennziqtaMHMvCmXlnE5VxlGBcCk/1gnEKsWNPrMvbEzm
-         BAEng2ZNnsTY986Ii1mpEwqu1pl6bHSZ+DZ9rlzV5pYo4iMfJyOFKCSSV7cya0GVtgME
-         l2Mh/YbbcL8tdobg4y6PP/Vyj2TvpNOQ8tLXC349ruGRqhmSWszfHtZD3xvQB3+HflUy
-         piP48fwsRXLiroov49WxfF/+T5KgLtijJrQV6IioBxHBGr5Kc0FHWne73Bdvtiafa4Y3
-         Rzbw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797588334; x=1798193134;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tyuhpX3Ax6fcyS60oU3jLnvqj8uHrrc0Lnh4x+whzCI=;
-        b=HVH/GN3i3hd9wQtMiE6ojKLJzJJwZoeccqY7fJl5+5P30kokDVXFNllLFGS5Y6+SmS
-         pmCMyvsS4C3Co26Fh4fUAcTEgsbvXfP2Mz13Lhlm8SuGZh7X5Al1UKoDy9T8GrIR8KLF
-         TCN6TZzg+YI9B9TTivmY1BI3Dn4cclMMo1cyrCHBRUAV5/Eem9VagXs1C1Ts6YRbtqLW
-         rYY6gLLysRn0Cqi0g3K4f7seSwxWI3Qsn0hGCqPlz9rSDwN+scb5Nosd8LvCf8L1y3vn
-         l6RpLF1aUFcUa3WzrKvHcyep94/qiieFSNLajRvKM3zKJcc70s/NAdjn7Cpc8sLhuXhX
-         0U7g==
-X-Forwarded-Encrypted: i=1; AL+hErFe6tuRnzRjo4Cgkj2Pglx4jA7+aXEDjyYsrdat9Z18L+GqltJ/ZvD97DX7ULVs0dwXh3vVfbdEToQdif12Rgs=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGyxqfeiCLyDTFqLcN1RxoAZf1dAjNDsIQ73qYwUQkcPoWqZVcA
-	JdXMnAlOvEkvv77W6OCYMBh002TWQnL+YujjcxD5K6Bcl2QzvfUyLAJ4
-X-Gm-Gg: AZFdTZf3Fu8NQykqPqRn4B7cQPRiblUuJWML8MUM8cpPmdSqnImyMv9doswRrJK/B7L
-	6F9589gyaXuCfYFSg1laitMT/7y4oijPDmRjb8QEjbJv8SraLKN+F/jKBiPBsZhQdo/K2IgQRYj
-	d73Kt4HTTMF3oIKKoKCaDFpZss5FzQ1CFfwOvsTNJ+V3ACKHBUOz5bhTTCo1ZC1Lzh1btxdBy4D
-	29TXY+2poUdhzOxGsVOolDTseZnL/7TuGwRwKIqcyAdgUwJV3DzqDXJiF7hfm4fF0283Er5xdPi
-	dXYyvXVALHiYfFWttQdXZClaCDi1siZpka1TC9KaLWQL8d/L9jsi60tZLKuGIToiWycJHI2GnZd
-	oQEBWGAVp8uouUGuCTazhaUJ8OmcmEP5OShXS5DWMlsl+mi2QHUf7sN8HQSS0Yw+LmGp0DAPDHO
-	LKAm9SMrleHX+9WpoNQcqsT2826lymfr1ykyrPYlBiCx2SiIYOfyNRFOqUCmCRMr7LPrUPs83Cy
-	RnPTlkyC9fXK/mXm0fvDtGhaKhJibomadnJPctMH6C4L2S4+bjATh2of4Nq46anCHTJoI8AsidR
-	ulpXZKQGsGxSdsMi0l+92fH0NTG0ZkKSicbP8CpyuFrfpXjkQyOXRWvc7JEO2UvNsHWVW40ja7z
-	4+RV5eTM=
-X-Received: by 2002:a05:600c:3b93:b0:4bd:92a2:7456 with SMTP id 5b1f17b1804b1-4bd9e1267c3mr66024655e9.32.1797588334307;
-        Fri, 18 Dec 2026 02:05:34 -0800 (PST)
-Received: from foxbook (bey248.neoplus.adsl.tpnet.pl. [83.28.36.248])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda37132a1sm42032365e9.2.2026.12.18.02.05.33
-        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
-        Fri, 18 Dec 2026 02:05:34 -0800 (PST)
-Date: Fri, 18 Dec 2026 11:05:41 +0100
-From: Michal Pecio <michal.pecio@gmail.com>
-To: Charles Yeh <charlesyeh522@gmail.com>, johan@kernel.org,
- gregkh@linuxfoundation.org
-Cc: "Yeh.Charles =?UTF-8?B?W+iRieamrumRq10=?="
- <charles-yeh@prolific.com.tw>, sashiko-reviews@lists.linux.dev,
- linux-usb@vger.kernel.org
-Subject: Re: [PATCH] USB: serial: pl2303: limit HXN bulk-out transfers at
- 1.5 Mbps
-Message-ID: <20261218110541.143cc6ec.michal.pecio@gmail.com>
-In-Reply-To: <CAAZvQQ66WtQJb2OMaq+B1VOnvZU8eq7mpeXSPtkN_kJQBSL2Ww@mail.gmail.com>
-References: <20261207115609.384-1-charlesyeh522@gmail.com>
-	<sashiko-outbox-253985@kernel.org>
-	<CAAZvQQ7iUa7bWGfxcFJ2OuBw3O1xRWOtOq2-NfFgfKHVabF72g@mail.gmail.com>
-	<20261217002821.6c89442a.michal.pecio@gmail.com>
-	<CAAZvQQ66WtQJb2OMaq+B1VOnvZU8eq7mpeXSPtkN_kJQBSL2Ww@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=queercoded.lgbt header.i=@queercoded.lgbt header.a=rsa-sha256 header.s=dkim header.b=R6RH7xHi
+Received: from mail.queercoded.lgbt (unknown [100.65.40.31])
+	by mail.queercoded.lgbt (Postfix) with ESMTP id 5BAA11F537;
+	Fri, 18 Dec 2026 10:13:14 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPA id 7B41C1CC36;
+	Fri, 18 Dec 2026 04:13:13 -0600 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=queercoded.lgbt;
+	s=dkim; t=1797588793;
+	h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=3cWZXgefOVu6SBt2uDkY9jan6WM3AF6mM2OOxsSOZgM=;
+	b=R6RH7xHiQ2YvoUn4muakzw4z81X5Hz3ygfuswfkO02w7nOrB9qd7pCFneOv6uYvhQupDNx
+	wTWv2kGl7onVeOrrXJ5L4+WPu2y1HG3XD6JsUFKAB4WhE2kNX5puZ2KY5PVCpuhH7Tr7TD
+	f0wQ83V6gVHcwekYUgIe1qdAM2WbJPgmop7azQFnoTxQPbdk0i09rMlAbflQSCTDzFiQHD
+	1mYeg5ILb7Y2T8hYc4q7qHxg73dN1PcAtpt5VHUb8AScFYNAkMuQvmxIaY18pW53MB5qJd
+	vN/lWT0b7Smy3xL4g8IIwT7XkiEXNpcrQ2dPS58zXaELnXWysWP5A04s+EAUsg==
+From: "Kassie" <kassie@queercoded.lgbt>
+In-Reply-To: <sashiko-outbox-277186@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+References: <20261218092512.13167-1-kassie@queercoded.lgbt> <sashiko-outbox-277186@kernel.org>
+Date: Fri, 18 Dec 2026 04:13:13 -0600
+Cc: linux-usb@vger.kernel.org
+To: sashiko-reviews@lists.linux.dev
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -105,135 +64,143 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Message-ID: <0295726a-8d83-d101-52cd-09c4fd46739e@queercoded.lgbt>
+Subject: =?utf-8?q?Re=3A?= [RFC PATCH] =?utf-8?q?usb-storage=3A?= Fix MODE SENSE 
+ response truncation on TEAC UF000x
+User-Agent: SOGoMail 5.12.13
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: None
 
-On Fri, 18 Dec 2026 12:29:17 +0800, Charles Yeh wrote:
-> First, I would like to clarify that I am an R&D engineer at Prolific
-> Technology.
+Additional hardware testing has been performed to investigate this
+potential regression.
 
-Thank you, that's good to know.
+Both the original and modified drivers correctly detect writable and
+write-protected media. The write-protection bit in byte 3 of the MODE
+SENSE header correctly changes between 0x00 and 0x80, including when
+requesting 192 bytes for page 0x3f.
 
-> Reproducing this issue requires a specific MCU, a specific USB hub
-> (VID: 05E3, PID: 0610), and a specific firmware update application
-> running at 1500000 baud. The issue is only observed after 2-3 days
-> of continuous stress testing.
-> 
-> The stress test procedure is as follows:
-> 
-> 1. Open the serial port and set the baud rate to 1500000.
-> 2. Update the MCU with a test firmware image of approximately 2 MB.
-> 3. Wait for the firmware update to complete.
-> 4. Close the serial port.
-> 5. Wait for 60 seconds.
-> 6. Repeat steps 1 through 5.
+The kernel's reported read-only state also correctly reflects the
+physical write-protection state following device enumeration.
 
-That's very specific, but considering the nature of the issue (below)
-I suspect other workloads could be affected, we just don't konw.
+Both drivers report identical cache configurations ("write through")
+and identical detected media capacities.
 
-0503:0610 appears to be a popular USB 3.0 hub IC from Genesys Logic:
+Further investigation using libusb, with the kernel driver detached,
+reproduced the malformed 72-byte responses for pages 0x45 and 0x3f
+byte-for-byte. The device also returned successful CBI completion
+status for these requests.
 
-http://linux-hardware.org/?id=usb:05e3-0610
+This demonstrates that the malformed responses originate independently
+of the USB storage driver's allocation-length modification.
 
-> During step 2, a USB protocol analyzer is placed between the USB hub
-> and the HXN device.
-> 
-> The following USB bulk-out (host -> device) DATA packet payload sizes
-> are normally observed:
-> 
->     64, 64, 64, 64, 64, 64, ...
-> 
-> When the issue occurs, the USB protocol analyzer shows an abnormal
-> bulk-out (host -> device) DATA packet with a payload of 65 bytes
-> among the normal 64-byte DATA packets, for example:
-> 
->     64, 64, 64, 64, 65, 64, 64, 64, 64, 64, ...
+The malformed response issue was already identified during development
+and noted in the original RFC. I intend to investigate it separately
+rather than expand the scope of this patch to address a distinct
+device-side issue, consistent with the kernel's patch submission
+guidelines.
 
-If this anomaly isn't preceded by some USB 2.0 spec violation by the
-PL2303HXN device, it looks like there is a bug in the hub's transaction
-translator (which directly originates those packets) or the host.
+No write-protection or cache-detection regression has been observed
+on the tested hardware.
 
-You make no mention of host controllers involved, but I suspect that
-common desktop controllers have been used, possibly several different
-types, which would point to the hub.
+On Friday, December 18, 2026 03:34 CST, sashiko-bot@kernel.org wrote:
 
-This can be confirmed by placing another analyzer upstream of the hub
-and observing no bad packets (see USB 2.0 spec 11.17 - there is 1:1
-relation between high-speed and full-speed packets). And honestly, if
-that's the case, affected customers should blame Genesys not Prolific
-and notify their Genesys support if possible.
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] usb-storage: 192-byte MODE=5FSENSE=5F10 page 0x3F exposed =
+to
+>   firmware bug
+> - [Low] usb-storage: hardcoded VID/PID check in usb=5Fstor=5Fufi=5Fco=
+mmand()
+> --
+>=20
+> commit 1da5a5add3f826e0bf42fe1aa1c9be2675ba0d0f
+> Author: Kassie Frisk <kassie@queercoded.lgbt>
+>=20
+> usb-storage: Fix MODE SENSE response truncation on TEAC UF000x
+>=20
+> This patch updates usb=5Fstor=5Fufi=5Fcommand() to stop clamping MODE=
+=5FSENSE=5F10
+> allocation lengths to 8 bytes for the TEAC UF000x floppy drive
+> (0644:0000, revision 0200), clamping only lengths above 255 bytes to
+> 0xff instead.
+>=20
+> > diff --git a/drivers/usb/storage/protocol.c b/drivers/usb/storage/p=
+rotocol.c
+> > index 0cff54ad90faf..b9182d50fd87c 100644
+> > --- a/drivers/usb/storage/protocol.c
+> > +++ b/drivers/usb/storage/protocol.c
+>=20
+> [ ... ]
+>=20
+> > @@ -85,10 +87,24 @@ void usb=5Fstor=5Fufi=5Fcommand(struct scsi=5Fc=
+mnd *srb, struct us=5Fdata *us)
+> >  		srb->cmnd[4] =3D 36;
+> >  		break;
+> > =20
+> > -		/* again, for MODE=5FSENSE=5F10, we get the minimum (8) */
+> > +		/* Handle MODE SENSE allocation length compatibility. */
+> >  	case MODE=5FSENSE=5F10:
+> > -		srb->cmnd[7] =3D 0;
+> > -		srb->cmnd[8] =3D 8;
+> > +		if (le16=5Fto=5Fcpu(us->pusb=5Fdev->descriptor.idVendor) =3D=3D =
+0x0644 &&
+> > +		    le16=5Fto=5Fcpu(us->pusb=5Fdev->descriptor.idProduct) =3D=3D=
+ 0x0000 &&
+> > +		    le16=5Fto=5Fcpu(us->pusb=5Fdev->descriptor.bcdDevice) =3D=3D=
+ 0x0200) {
+>=20
+> [Severity: Low]
+> Should this device match live in unusual=5Fdevs.h rather than being
+> hardcoded in usb=5Fstor=5Fufi=5Fcommand()?
+>=20
+> drivers/usb/storage/protocol.c is a generic protocol translation laye=
+r,
+> and per-device quirks in usb-storage are matched at probe time throug=
+h
+> unusual=5Fdevs.h (for example via an initFunction that installs a cus=
+tom
+> us->proto=5Fhandler) rather than checking USB descriptors on every co=
+mmand.
+>=20
+> Matching only bcdDevice 0x0200 also leaves other revisions of this TE=
+AC
+> 0644:0000 drive, such as the 0x0100 entry already in unusual=5Fdevs.h=
+,
+> still truncating MODE=5FSENSE=5F10 responses to 8 bytes.
+>=20
+> > +			/*
+> > +			 * TEAC UF000x ignores the upper byte of
+> > +			 * the MODE SENSE allocation length.
+> > +			 */
+> > +			if (srb->cmnd[7]) {
+> > +				srb->cmnd[7] =3D 0;
+> > +				srb->cmnd[8] =3D 0xff;
+> > +			}
+>=20
+> [Severity: Medium]
+> Can letting 192-byte MODE=5FSENSE=5F10 requests for page 0x3f through=
+ break
+> write-protect detection during sd=5Frevalidate=5Fdisk()?
+>=20
+> slave=5Fconfigure() sets use=5F192=5Fbytes=5Ffor=5F3f for UFI disks a=
+nd leaves
+> skip=5Fms=5Fpage=5F3f unset without US=5FFL=5FNO=5FWP=5FDETECT.  sd=5F=
+revalidate=5Fdisk()
+> then calls sd=5Fread=5Fwrite=5Fprotect=5Fflag() and sd=5Fread=5Fcache=
+=5Ftype() with
+> 192-byte page 0x3f requests (cmnd[7] =3D=3D 0, cmnd[8] =3D=3D 192).
+>=20
+> Previously those were clamped to the 8-byte header, so the page 0x3f
+> body was never requested.  Now the full request hits the drive's
+> unaddressed page 0x3f firmware anomaly, which can make
+> sd=5Fread=5Fwrite=5Fprotect=5Fflag() treat a write-protected floppy a=
+s writable.
+>=20
+> Keeping page 0x3f clamped to 8 bytes would avoid that regression unle=
+ss
+> write-protect detection is verified with write-protected media.
+>=20
+> --=20
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/2026121809251=
+2.13167-1-kassie@queercoded.lgbt?part=3D1
 
-> The following test results are currently known:
-> 
-> A: Specific firmware update application (1500000 baud)
->    + specific USB hub
->    + specific MCU
->    Result: The issue was observed.
-> 
-> B: Specific firmware update application at baud rates other than
->    1500000 (e.g. 1000000, 1400000, 1600000, 2000000, 6000000,
->    or 12000000 baud)
->    + specific USB hub
->    + specific MCU
->    Result: The issue was not observed.
-> 
-> C: Specific firmware update application (1500000 baud)
->    + a different USB hub
->    + specific MCU
->    Result: The issue was not observed.
-> 
-> D: Similar general-purpose application (1500000 baud)
->    + specific USB hub
->    Result: The issue was not observed.
-> 
-> E: Specific firmware update application (1500000 baud)
->    + specific USB hub
->    + a different MCU
->    Result: The issue was not observed.
-> 
-> As shown by the above test results, using the specific USB hub
-> (VID: 05E3, PID: 0610) at 1500000 baud alone is not sufficient
-> to reproduce the issue. The issue was not observed even after
-> one month of continuous stress testing without the full set of
-> reproduction conditions.
-
-Hmm, what about other Prolific devices under the same conditions?
-
-> The issue was first reported by the customer approximately two years
-> ago in their Windows application.
-> 
-> After modifying the Windows driver to reduce the maximum bulk-out
-> payload size from 64 bytes to 60 bytes, the customer performed
-> continuous stress testing for one month without observing the
-> issue again.
-> 
-> Furthermore, the customer's customers have not reported any related
-> issues during the past two years.
-> 
-> The customer and their customers have now encountered the same issue
-> on Linux. The customer therefore requested that the same workaround
-> used in the Windows driver be applied to the Linux driver, reducing
-> the maximum bulk-out payload size from 64 bytes to 60 bytes.
-> 
-> Before submitting this patch, we provided the same patch to the
-> customer for validation. The customer performed continuous stress
-> testing on Linux for one month without observing the issue again.
-> 
-> Regarding the potential reduction in throughput, both the customer
-> and Prolific evaluated the transfer performance before and after
-> the modification, on Windows two years ago and on Linux recently.
-> 
-> The evaluations were performed using USB protocol analyzers and
-> statistical comparisons of the time required to complete each
-> firmware update cycle (steps 1 through 4 of the stress test
-> procedure).
-> 
-> The results showed that the reduction in transfer performance
-> was negligible.
-
-Well, putting this in the kernel is for Johan and Greg to decide.
-I have readded them now, becaues it seems the review bot has dropped
-them from this subthread.
-
-Regards,
-Michal
