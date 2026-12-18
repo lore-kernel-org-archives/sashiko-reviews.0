@@ -1,90 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.44.28
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797565399;
-	b=Lfv2OVBH7ugfY7JxWb03HpjvAT+d/xUwng4JOxIPptOU17vq3s8FUVtCSjdU7VPbrW2h
-	 M0n8dAny3WGzA/ZlPzDAO5gQl2jvPYXws9RBhSpnHl09caHhzPbMsk5HCDFzGqD5pR/Sj
-	 f4r1EqI+M2HH51M074R3kQxCYnKgwCloLmvzeLu9MA1uu4m96Ql+jyhp7HJ1nppUL+lDB
-	 0g093RTb/xPzG9CZATlr2t7LK5+EInM+Kho36IT09zbPbPZCtSxPJlq4IW6sPKX+FVMsO
-	 efS8LiuiYvVLzZWQspBWwjaeEqkWUYltaIQu+EHyAU6ma/WgsEjAk8wPRKkPKLZN2NQ==
+	t=1797565818;
+	b=y2+j23gZp6S2Xe3sVNE0T3sevCBZYzU2tD/tXdFeUzttHb+u7mgzzmMSDIy8rC8FtJiy
+	 88ukKII5h31iyg3lLzLgIahOKUNNPq9rVb1d2wvXsoX3IqnwHDnHIYBrBJuzNzgsU5Yfj
+	 z0fItds//u2fCA7GwtORnmW1x1ZOgH76lfuC6voDqxrxSlg6Bs1uh1Y4e+PEsH6X6OVy4
+	 rvSPHuPgGzk4zrR+A+IgvcVICuUe2Dh6hYdO5KwpID9/cavAZrYT+KT2p0fArBYhZ6OXK
+	 mnC50eS//Dxc24lgxiVXzBlDZ3TkOzaDSus8GQw9cloJ9cOLNWLgYbERQrMkQPkFGMw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797565399;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=s5YjbrvTNfaB+OkNmYwK5VtUULhP1To5jBeGxdk4LIo=;
-	b=kGShZay6QiKA8N79vvpfQqQt569ZYD3G3Uh9vM46AM+vvHRa3DAhneq0Krfe5O6WSB9u
-	 ott879Che4Sh4coU4uEQZTVjmurflze5B+99EkKzAmGqzYSm46jPWdg3lc4PWJZk5nOf9
-	 WO+5wvBhggOoMdCMeI/bM687cpO1lsDvyfLxr7AVt5wgZmPAWbckm0GFi74lldZIOyzES
-	 i5yyjn6cmDNNd0YCFx1yWrIZyNNqBycInB54OZjALRWgIfUPjqzJ6ImlaZ85Dy88WbcQg
-	 Fd1bCpI8LiSSipnv+1yP0rvALhmViXEWw63FXp14NeoKtnpi2+ATj9xz2lnJfROdXkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797565818;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=d6BfWN4CDCwPJolZ/NgbpXLQbJD5RKtbUNkPW0x/7yM=;
+	b=OPeuv4PxrdBWJe0F98Uu4RuVvDGDcZr4ofNfSfZ5W+7ihm7cN4SZBdqlEFZBnPuAYFnI
+	 HNyhM7xJb1xvJpTezZPKGQfGGaT5bZd9AbjYG5f8NZrnDRMnvzAy/WdWrfWrbShBfav3U
+	 MTuS7XBhvGkSMH+43KDYumBZDnGGP8DFqzYO3fudc7Mmo+rixNr2+x1hO9rSbbECJCKAo
+	 8UEWD3bWt24BX4FU1pTEWuuIT1Ufu5E4ybIBPY0GTY4aFhFgqxDdJS4cGniRqatc050v9
+	 s2D4exqYV9HdKNpffov4fbzz0SZ7+/GFFCSmJ+QXq051QD2hcDHI+COotCTwUXHg5bw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=moxa.com;
-	spf=pass smtp.mailfrom=moxa.com;
-	dkim=pass header.d=moxa.com header.i=@moxa.com header.a=rsa-sha256 header.s=selector1 header.b=a+ffhgfW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.44.28
-Received: from SEYPR02CU001.outbound.protection.outlook.com (mail-koreacentralazon11013028.outbound.protection.outlook.com [40.107.44.28])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mYwz49jd;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=T+keiuAa;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 799DC606A333
-	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 03:43:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 799DC606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=moxa.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=moxa.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C5B9606A31D
+	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 03:50:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C5B9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=moxa.com header.i=@moxa.com header.a=rsa-sha256 header.s=selector1 header.b=a+ffhgfW
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=lH6fd69shJiwZJgmR6UNgdA1PDTgaVsdIqxDnD3sb1dnemm//8no0O5g7mML7K+LsPKciFjY6J80jaGOjqftj3XEOJbvGnSIPUsEhKkOOwx9/ebuIPbxik7u4JzLX2qHjkhGo3M/2ShL/iJmAbODcWpHDjGVL2B+4lz/POp2tp7ypCZm68RVVuviECjyCn2J1GjhiBHBk3RPXSdbfhSKfrQTiBmlaRD80iSiO3W9SROWc6IA7W1n7HdH/l77YO/DgHxZQAH+XwH94q74gu9fZcprc2lqedSiX7h7gIupn9IDch4fZqfpao9pVummKeynd0CcFJXkETds9sKPclEfYg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=s5YjbrvTNfaB+OkNmYwK5VtUULhP1To5jBeGxdk4LIo=;
- b=XhAFoqr34em9H0mOr0XDVxu1n7gm1CSauThxPkrXWPfU2knNjJrS5Q/2uWMwYqazl6+5OkLJFivnHztSE5DfPTM2EC+s/5qn3tp6uVINHR93snuR/pFqK0g8Kntd5wP56oKqZcGYyciaXg9G2PpeEyusidZk0A2EBEu3ihlIY0JCilvb+C/Pv0Zykl3K9rRLxTlk5+nrrfFQcAENlj5hTqyaNGYfkHBiYT4VebCqoz4xY0boei1qG6omEkkTSFAKNEjSZj0AqrYy1wMnkKwthR4GF9XzEc/awbwigfnk1TXG7DLGqQhXjD47RoS3bjKJzGvoPhlEUtFa+/qRD2jhdw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=moxa.com; dmarc=pass action=none header.from=moxa.com;
- dkim=pass header.d=moxa.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=moxa.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=s5YjbrvTNfaB+OkNmYwK5VtUULhP1To5jBeGxdk4LIo=;
- b=a+ffhgfWs00M68LoeWAq28NNAz0nlZi/PfWO7kuuMnaA6L2otjNdmk57yaSovEDh3cDu6Fe1IgArECr2IqOH6dAIa3/ZOK3wMQADDh/oc3vo5e53QJox7pcEwpwnCbhLMwQ2SOI/DJjtm9PKcEN0nCNdhktEd1p6Y0HFfCL2hvU=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=moxa.com;
-Received: from SEZPR01MB7265.apcprd01.prod.exchangelabs.com
- (2603:1096:101:2a6::8) by JH0PR01MB5947.apcprd01.prod.exchangelabs.com with
- HTTP via P2P; Fri, 18 Dec 2026 03:43:14 +0000
-Received: from SEZPR01MB7265.apcprd01.prod.exchangelabs.com
- ([fe80::9fb0:b4b4:bb57:e95f]) by SEZPR01MB7265.apcprd01.prod.exchangelabs.com
- ([fe80::9fb0:b4b4:bb57:e95f%5]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
- 03:43:14 +0000
-Date: Fri, 18 Dec 2026 19:43:03 +0800
-From: Crescent Hsieh <crescentcy.hsieh@moxa.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-usb@vger.kernel.org
-Subject: Re: [PATCH v2 2/7] USB: serial: mxuport: initialize modem status on
- open
-Message-ID: <ayUcRyRofYaZ2yzx@moxa-ThinkCentre-M90t>
-References: <20261216170013.11132-1-crescentcy.hsieh@moxa.com>
- <20261216170013.11132-3-crescentcy.hsieh@moxa.com>
- <sashiko-outbox-272636@kernel.org>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-272636@kernel.org>
-X-ClientProxiedBy: TPYP295CA0042.TWNP295.PROD.OUTLOOK.COM
- (2603:1096:7d0:7::20) To SEZPR01MB7265.apcprd01.prod.exchangelabs.com
- (2603:1096:101:2a6::8)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mYwz49jd;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=T+keiuAa
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI3bZap3234080
+	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 03:50:17 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	d6BfWN4CDCwPJolZ/NgbpXLQbJD5RKtbUNkPW0x/7yM=; b=mYwz49jd/SGpg0ps
+	ETWaZYOBWr0BaXkg+ApKZ79B3xoxxFVpszmC9wZh9WdcTgTDbv0WiOx3vGPiTcmS
+	mpFQIaehq7odsFQ3DxVkCRURcHA43Hm0y5cnwlsMhefEXjRknbwpU6qENSKjg4p8
+	zycPED5Iagvu3OdV2x2vlThpsbFw5/YWRqU81WpiCyFCVIg9esmdMjnEgOAbwzPw
+	RN5sNYX2MlAt7O8/em+CjxtfcSusubqz1LXcwoVSlFIE6eD3SN2544nLI+FqOHHO
+	f3eJeaVbdCbWFUl+MGgodPGXWk42/ar4ToY6qPDHyBuQnP3PJjNLB1atLZbp2U4+
+	8Ko2dw==
+Received: from mail-yw1-f200.google.com (mail-yw1-f200.google.com [209.85.128.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmj90trs4-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 03:50:15 +0000 (GMT)
+Received: by mail-yw1-f200.google.com with SMTP id 00721157ae682-8b7ea8528eeso15248617b3.1
+        for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 19:50:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797565814; cv=none;
+        d=google.com; s=arc-20260327;
+        b=hf3/nSUhsOkVn2Ljmgdj9u5X41nV8dRBzeDnjITWssE/pRuoLk/AvY7BHVw5h+QfIe
+         osPaAmqlqGx1amQAFC7Z3+XofZzPH8tGi+g5T8g0BjnzzoP7A4A54emIgfZTERyqc+e+
+         Euyu5RgFC1PQpqoJOy2N3ir2zqggdYxb3HofMxgh4JLD7D4hYElLegTLI0EFLAnuuhcz
+         y8KJ54QF3/FROOyn7Yjeq8N+FT7MEIGFqESYGAKUsnyaYUcG1ES9Vq3/SVrIaO3fvMHo
+         iRQGV8C+LFM14SPLaXvU/v+gXX4t7D+f1CpiVHNYNlzw4DCPQJykfz8ePzMjzhYusq43
+         QLHw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=d6BfWN4CDCwPJolZ/NgbpXLQbJD5RKtbUNkPW0x/7yM=;
+        fh=+Kn94FVzl6rE7mDhn4pFvEHlRshbQ57dQ5o19v04Oyg=;
+        b=EErW8AajAtXsQKIktUHhZwYbVvqA3xzsZ7Y53o526SmfdB/XId80ciFf1CCwSy9Fud
+         8u32doiJ8wxLCiEjkPYEAGo/2Lc1oWAsOVfioGe00q5jKoUyvAP9KrpxU169OG+cCtVf
+         +AAoCyYtdA9oeLT1wihhDnQObrKGN8b4a4m55+4BJ5sRcltGiLvZJdIYkkTUfPOW9xRB
+         oh/3ZrC8MXGMR2mREtqPJS+hbD6ouyztoIBJXhJdh7X10YIMwxioNxYH7htjLKGmiDC/
+         cKy1TLhiOY3GIApI5yosZ7cadeBOMtpol+aCi7yIXVUGnXziZ0vdy+h7u/k7FKS984yZ
+         +Stw==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797565814; x=1798170614; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=d6BfWN4CDCwPJolZ/NgbpXLQbJD5RKtbUNkPW0x/7yM=;
+        b=T+keiuAaFh6/1HCx0YafSZ0kL7vQoiCDt1RdNUIYAsZbgMS1rCefVM/8BXo3qvD4v/
+         H5tk3g4Lc/bzUjgFXIWX9MkDWRw3Y0JOVj/pnXu9BqJrX6GfIDDd7lWoubruLF0bDigv
+         pq1lVcEF4u8r30mYqgv59iK4dN8HnHOwOoFjH2LW9JjUtZ7w47ltmXq0v9itF/+Q4Qi2
+         h8/59oJCyDh/qaooHCdWfajYpEgmqqO6xzmxEGOvgrHUCG511GuK7PjM10m62xF9mY7W
+         OqAw6O2gFXxynYkJA8JqJMYN6fUFgNSSvBxVJayODirCi8xadwpCofwxcfC1+pKGGa8X
+         CcmA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797565814; x=1798170614;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=d6BfWN4CDCwPJolZ/NgbpXLQbJD5RKtbUNkPW0x/7yM=;
+        b=gthYE3gKc5eAcZVDQDhk9KkXJfszziLcfMqRvIn8u6GLAdwi2BwCRZjulwEIcxW9Fz
+         DHUvXShaWkZwqGieqX1NUvbR/uTOx5jXYNXLnG10a//NNsdSarjCAHY+Dhok1Ugiq282
+         qhd/17JY/qNK7GkGuiqynGfHs9lGzou0Gw56z9ER9+O3KMSNDuRg0OaqDwN1IwjPReuv
+         GayGQEFiBsI0RDkPOWYmZT0VyrQnI0vRGGdPaMKTzFprBzl3YljRLKdxAU8yLwkPv9dE
+         IRw8E659OfdJmzNV16B7dP7KRfkKC90w+v0er2NnAZTPELfSFwranipS0/3FuH/1WZiO
+         lfJQ==
+X-Gm-Message-State: AB4q+uGhYOBAVI57zu3lvHWtgRnbTQgdeUnRCuaY5Wbxhf778x1HVagK
+	kwK0ExzIXmYXwm7kHqDSHeQ7OFj4jVah3XMmKhLPpO69Wh65veLMg3hbqpKkawPGMnk3DKL2gW7
+	RYBrIAIz4NTkxRKyrBGX+K89h0Dk37nXlo7ohPjcn3f97jV5PjDVgVYYqIUdufzGF5Sv+YZZJGe
+	L89ttl/VYeFnB+CJkcKbnCkjEIy08oXzTgg6eZo87LMh4kD4tsFJnCrXTfp3U=
+X-Gm-Gg: AZFdTZd4Vgrc/BpIuVKIvL5x8RAYaO2hJ0s6O3G4yFt+bU9Hc+db7TltCGXLBcuKNG5
+	/fryGOOEeRsE8I66EaijHpmZWn64pKUJ/+4kHGFg/M5ybEz3DxfZGQO+ePH18H7PDXViTmF9JJO
+	AjKukLKyuZwAyckek6f7pXrYag/Dx9zfYDx49S8r/zuCa+eclOT/cFIwoei+ushzJJqfn+
+X-Received: by 2002:a05:690c:302:b0:8b4:e905:e785 with SMTP id 00721157ae682-8b7d89df2a5mr19037197b3.43.1797565813443;
+        Thu, 17 Dec 2026 19:50:13 -0800 (PST)
+X-Received: by 2002:a05:690c:302:b0:8b4:e905:e785 with SMTP id
+ 00721157ae682-8b7d89df2a5mr19037017b3.43.1797565812736; Thu, 17 Dec 2026
+ 19:50:12 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -94,124 +126,193 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: SEZPR01MB7265:EE_|JH0PR01MB5947:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 624358e2-8aff-4f79-a5ee-81803cff7859
-request-id: d5983774-4132-4c26-37b3-08df5cb90b9d
-X-MS-Office365-Filtering-Correlation-Id: d5983774-4132-4c26-37b3-08df5cb90b9d
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|52116014|376014|366016|23010399003|56012099006|4143699003|5023799004|22082099003|18002099003|261026121527099003|261028144727099003|261021123027099003|261026140227099003|261021121427099003|261022105027099003|261102123227099003|261009223027099003|38350700014|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	udZBtnTE12yGFRc6nnklnpiiaI0Qjoab6tY1Ddayc2KtFxKw+raesUOtwQzQQ1F/gMF257e63PBVzrw0SnL+xNPu494rWkN+ZPYwh1GUFHBzLStv6FUJW1gzN53fxjHCecfxxFXuF4/IC9kh7PqG5bntzcHiEH2zaSwYplNi+g6uo87QyAdNlBBZHpVQXTF3UQiZTIUnPgWaTp4d667CWJLKrcoVNAQ64ugVWzO9vPkwzbQYttHXNGFzTOvofoC3MHFtUG4imgvWJ9LfcQyyvbaWI0HBTwU+/K52lwqSgDcObteznpLiNk1Z1XcsQN66fAcvQIVfyEDoGLqwhDSNhlv3QT10S77k9udtpGPx/xmf5/mzSJ+Swgm5LWB6C8oefoQxSjZUHjfDaqEiRcHukOPBt0Hk7OhBTYlh1SDFROEp/K3XjNvzG2giBe2NKzDiJEu3kGBNlfft+iQlNUFuUFyGinoW3g9Siv4gUpK+hqCObogRQpZkzo5P5G1/Q5KfLwoG9385/oKNrofznUQNY6/fWbGNVj2LrYvxWuV7WZbkyDAKH60UJlMScTHZjHvrL46/CjvdZf+v5+nDRwkicPTO550HjojVAARH8UO7czVwM7uGdBp1GLo35U2UrtihzP40KzwkSeeCPyiFTHKgw0CrQKOB7dSId3bC6gJ9e304yyo6syObDk2b+UCMFVQm+bk9KwwdDld13TxueI/iEQ==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(52116014)(376014)(366016)(23010399003)(56012099006)(4143699003)(5023799004)(22082099003)(18002099003)(261026121527099003)(261028144727099003)(261021123027099003)(261026140227099003)(261021121427099003)(261022105027099003)(261102123227099003)(261009223027099003)(38350700014)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?dh6BuJC1z92bD9TdV68RxpMe+roUs5hsqWHppGr/C9NY7v8yHm2sHbbPbaz5?=
- =?us-ascii?Q?MSPkunR4HqqHfoEb1RAHIElmOhth2e9J9HcIyRh5MvBpKMbhNtCkWym3T7Op?=
- =?us-ascii?Q?KGgIB9tELq3f2QQMGubP5fwm+coBN6cuMHiQlbbO/mrxIpL6TOyNtM9rZtsD?=
- =?us-ascii?Q?VIVJspWRl9bTYbMH/dKkb+IJeTT8Okios2q3V7AOZmrrJbNwjSZ7ScuhPpKt?=
- =?us-ascii?Q?IRZ6w1ZvnQIdJ+9I8e4O4fJc9admfZAAjAzcGiv0pnvdQxM4Q1jIv+T6gZGA?=
- =?us-ascii?Q?ZkGmLVNpY8Yp6xR02tc+NlszoucVft5KHOJ2Hltg/EXBKz0KJwLmMdBaBaIv?=
- =?us-ascii?Q?AWZaL5K4Lhscuk9JLnswhubnxzgaW+r9lb1NexFxSMzTmfTcsJW5OQITlBes?=
- =?us-ascii?Q?b/1NdotpY2PpVoDcLvmcwJqSmN8ed/LLM/EXzIlr9WaXKWvXb9FV/mT55EiR?=
- =?us-ascii?Q?zbK31zOP/jwP26wCe0DNixJIX33suxISDEMZHEWpPce9AuMpr4aX8I1RoZKT?=
- =?us-ascii?Q?irNvjW+pvq7bQPPMA8s9nyuA2yrfMCA4XP2i3V4n4JMBvV7AS+XnZwmtEpK5?=
- =?us-ascii?Q?+YwxQmWDPcTRlBc0nAvy12GvSq0UdgUk2gLll2eNqk2lu1YdiHIC6VI3V5kH?=
- =?us-ascii?Q?YFCBPMLAXYhCdyF9zIc//2K4JKJpw38ssjnJGb38ll6iEkD8/fdgcowBPJ5C?=
- =?us-ascii?Q?o8XWZQYEufePiQB2JnvJaG4qWnH625J2jE6l314SA0Ju4gQponRdHi402isu?=
- =?us-ascii?Q?saZyFjCf4rYTBfjKcgxhxwcL/Qi/vNgLxIWFZ72XzZVDxstBN/9VjjVf6nCq?=
- =?us-ascii?Q?35h9aFLOp6TnhCkb5BH6/fMlrj4xFhlRTLX4zKr91abODI8pO7PUoQ1oB4W6?=
- =?us-ascii?Q?D/RuRC/iGa0IqYpZX1dz2Y33LgnmzIerSFcuCMKrsHdyL9QeYgrYCckbgGUU?=
- =?us-ascii?Q?FZGCVKf7Agzh8jfrF17vYAl5Go9FPdfchdbrh3DhLJVFyXlLGCw9O2ADPMQH?=
- =?us-ascii?Q?W5ZhpSo+KEP5gd5GKT3PAHb7q9PpTnWj8tdNBITndeUzXtHKLkXJ72c1mbud?=
- =?us-ascii?Q?1sb8/jJoyUk49wSpT+6bj2/tBIpsg2aA9ghBpwOpu0p9rRqxVzC2HkngwjQE?=
- =?us-ascii?Q?mVcPiRtlDucJGF9ivJ+q5UttVhShTZ7zMJjOUbgOiDqrskGdj41VFqfqw6zS?=
- =?us-ascii?Q?7IIOQ2q7taPPm+9CiCjY5U9w7FTu8LosuC0PjOY515sCnYn+iA5KJRWjrFB3?=
- =?us-ascii?Q?otRYVsQAB8anhVBMwnXkt/iwUfTrizlVvdULmrLb0T9RBhfA+i7WK/Ln8hCS?=
- =?us-ascii?Q?u84Nm7gzuLhpWsCr/Y0fsOJEE2zZsNEPd3A2YnyI+NnQsu57pmu10nyI8txV?=
- =?us-ascii?Q?HifuF/z/0EVA69JUaG7zUnWrkYqt6iMkfH9JEsrBGWFmVahK7tcFgj6WlbAC?=
- =?us-ascii?Q?/1WRGECDMBWw9CShdnYL8mZnzZ/2IfJRg0XAn9F0pdCqx+rou6r8oWrv16iC?=
- =?us-ascii?Q?zu/1yMr/HEH0Z92SxDb0trk4qhVT6kjSmOiSWKhBcSRnXvCpyWN5BBAgBexw?=
- =?us-ascii?Q?c9+T99QjdOB9nH4QYJS/sYiik1rie9KDbcL0e9KNWcKbww27IGEMF5LHF8Yk?=
- =?us-ascii?Q?G2AZzxM6oc+ZVqNvL05kKdQ+s+XtU6/wR9/27xMUt6BXcPYUIQEfXrSszdbG?=
- =?us-ascii?Q?SXKuOE4xERyrNb2mPYzDDI7ZSs1iPE1davZ10DJtNDaozUDH49Sk87oJSpEL?=
- =?us-ascii?Q?S9VvYW2ZLbHs9OLDwd0sv7iVx0Fqgqw=3D?=
-X-OriginatorOrg: moxa.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d5983774-4132-4c26-37b3-08df5cb90b9d
-X-MS-Exchange-CrossTenant-AuthSource: SEZPR01MB7265.apcprd01.prod.exchangelabs.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 03:43:14.5118
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 5571c7d4-286b-47f6-9dd5-0aa688773c8e
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: CG1T5VM/NSPmk7Yl8oZyGRkwv/+ZOJdi2Zq92Zc+XUaiYKppT43vbq83r8+/A8kzolmP6rISVuEXLvjRiFvz0/wyOD4U1+TlMOj/6iFp9eA=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: JH0PR01MB5947
+References: <20261217-nvmem-byte-mask-for-split-macaddr-v8-0-fe594aaa9653@oss.qualcomm.com>
+ <20261217-nvmem-byte-mask-for-split-macaddr-v8-1-fe594aaa9653@oss.qualcomm.com>
+ <sashiko-outbox-274789@kernel.org>
+In-Reply-To: <sashiko-outbox-274789@kernel.org>
+From: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+Date: Fri, 18 Dec 2026 11:50:01 +0800
+X-Gm-Features: Aa3M54p-scxefFLQfO2o3HKwEtZmr0bWLZL5pUf1zEGjAurw_r3wDZAda2fKQe4
+Message-ID: <CAPTcHHQa5pxak7Rje-B1vi34cP4p6g6VCL5+cNZ89Pr4oMU7LQ@mail.gmail.com>
+Subject: Re: [PATCH v8 1/3] dt-bindings: nvmem: layouts: add Qualcomm EUI-48
+ address layout
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-ORIG-GUID: MMuB8elmT4tlflrsa-bgxsjoXy-h_bov
+X-Proofpoint-GUID: MMuB8elmT4tlflrsa-bgxsjoXy-h_bov
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAxNCBTYWx0ZWRfX+3K0UlKFMPDe
+ A8M1UXgjvYahfEBaUVZf1g0XNFSMaCQwfDU/N/Yy7PkLKo0X4Kj/mD9Ux556Sjv+tbvV6vWCk42
+ SmUeO7lFU4B8XZGuvi9rQnbROqFAJ3xb+aEiGBY5fPTRGshkFA5lcFze6DtBOydEIl5XZwSsN78
+ 3rPt48S2PlyDduCMoLL2RAGttOX6CBcsQhAPiXLem7nU0XZ1YlAU891cuPmiIdspu4sQbV+CTsc
+ 94hfWGh074MMOf27yt5rRXdFGjA2XdlOS2b11YqXcdPVoWvz/R+Y1qhPcOWramNg+77yRUztL8X
+ J/b5zAoY08bfJQm83e+52XhPgS+oQ456GAmXgeF1hFEbUh5TV7UPf/hNvCmDn1sT2G/YXnNjWzj
+ J9cYtmRDflB/WJplNf8HqZIYK8ni9xNLrta2ErBbIjrzdNYnqtAtNWXKY9PfxZpEqkfmzqoPb6r
+ 4NxYV3ofF0Y1c3ESgSQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAxNCBTYWx0ZWRfX4IcpyVrZ8K1F
+ klikDHcd5ZtuwiAHg/v+dqmoemUvcIJ1od7VBeorUbe9i1IU5W3s3qrhI+l+1evo2frXc1ytDYX
+ FMthjjbpcjZv3BnL1PzvOjgzQij59rM=
+X-Authority-Analysis: v=2.4 cv=HpzjiETS c=1 sm=1 tr=0 ts=6b24ad77 cx=c_pps
+ a=NMvoxGxYzVyQPkMeJjVPKg==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=_K5XuSEh1TEqbUxoQ0s3:22 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8
+ a=ZD60fR8D5OLEL43wue0A:9 a=QEXdDO2ut3YA:10 a=kLokIza1BN8a-hAJ3hfR:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 impostorscore=0 adultscore=0 phishscore=0
+ lowpriorityscore=0 suspectscore=0 spamscore=0 malwarescore=0 clxscore=1015
+ bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612180014
 
-On Wed, Dec 16, 2026 at 09:19:48AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] usb: serial: mxuport: UART_MSR_RI latched on open is never
->   cleared
+On Thu, Dec 17, 2026 at 4:37=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [Medium] dt-bindings: nvmem: exclusive layout relies on deprecated
+>   broken direct cells
+> - [Medium] dt-bindings: nvmem: bare qcom,qfprom compatible in Example 2
+>   fails validation
+> - [Low] dt-bindings: nvmem: cell nodes use additionalProperties true and
+>   omit label
 > --
-> 
-> commit bafa4fd68a8668d46749e2a5eed46af22d09f6d9
-> Author: Crescent Hsieh <crescentcy.hsieh@moxa.com>
-> 
-> USB: serial: mxuport: initialize modem status on open
-> 
-> This commit reads the initial modem status register via RQ_VENDOR_GET_MSR
-> in mxuport_open() instead of clearing the cached state to zero, masking
-> out the delta bits before storing it in mxport->msr_state.
-> 
-> > diff --git a/drivers/usb/serial/mxuport.c b/drivers/usb/serial/mxuport.c
-> > index 7812f3c015d39..8191d49bde24e 100644
-> > --- a/drivers/usb/serial/mxuport.c
-> > +++ b/drivers/usb/serial/mxuport.c
-> 
+>
+> commit cfff88a41d76d76276c4bbc3b2e1b804cda195af
+> Author: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+>
+> dt-bindings: nvmem: layouts: add Qualcomm EUI-48 address layout
+>
+> This commit adds a DT binding schema for the Qualcomm EUI-48 address
+> NVMEM layout, registers it in nvmem-layout.yaml, and adds
+> qcom,nord-qfprom to qcom,qfprom.yaml.
+>
+> > diff --git a/Documentation/devicetree/bindings/nvmem/layouts/qcom,eui-4=
+8-addr.yaml b/Documentation/devicetree/bindings/nvmem/layouts/qcom,eui-48-a=
+ddr.yaml
+> > new file mode 100644
+> > index 0000000000000..68b868a9e3895
+> > --- /dev/null
+> > +++ b/Documentation/devicetree/bindings/nvmem/layouts/qcom,eui-48-addr.=
+yaml
+> > @@ -0,0 +1,137 @@
+>
 > [ ... ]
-> 
-> > @@ -1476,13 +1477,19 @@ static int mxuport_open(struct tty_struct *tty, struct usb_serial_port *port)
-> >  	mxport->hold_reason &= ~MX_WAIT_FOR_SEND_NEXT;
-> >  	spin_unlock_irqrestore(&port->lock, flags);
-> >  
-> > -	/*
-> > -	 * TODO: use RQ_VENDOR_GET_MSR, once we know what it
-> > -	 * returns.
-> > -	 */
-> > -	mxport->msr_state = 0;
-> > +	err = mxuport_recv_ctrl(serial, RQ_VENDOR_GET_MSR, 0,
-> > +				port->port_number, &msr_state,
-> > +				sizeof(msr_state));
-> > +	if (err)
-> > +		msr_state = 0;
-> > +	else
-> > +		msr_state &= ~UART_MSR_ANY_DELTA;
-> >  
-> > -	return err;
-> > +	spin_lock_irqsave(&mxport->spinlock, flags);
-> > +	mxport->msr_state = msr_state;
-> > +	spin_unlock_irqrestore(&mxport->spinlock, flags);
-> 
+>
+> > +description:
+> > +  Layout for reading 6-byte EUI-48 addresses (Ethernet, Wi-Fi, Bluetoo=
+th)
+> > +  from Qualcomm QFPROM. Every cell node under this layout must carry
+> > +  qcom,byte-mask which selects which physical bytes within the eFuse s=
+pan
+> > +  contribute to the 6-byte output address; selected bytes are compacte=
+d in
+> > +  ascending bit-index order and remaining output positions are zero-fi=
+lled.
+> > +  Even cells whose bytes are contiguous must set qcom,byte-mask explic=
+itly
+> > +  (e.g. <0x3f> to select all six bytes in order). Plain fixed cells th=
+at do
+> > +  not require byte-selection (chip IDs, calibration data, etc.) should=
+ be
+> > +  placed as direct children of the NVMEM device node alongside the
+> > +  nvmem-layout node; the NVMEM core handles them independently.
+>
 > [Severity: Medium]
-> Can this leave UART_MSR_RI stuck set in mxport->msr_state for the entire
-> open session?
-> 
-> Masking only ~UART_MSR_ANY_DELTA preserves UART_MSR_RI when RI is asserted
-> at open time, and mxuport_tiocmget() reports it to userspace as TIOCM_RI.
-> However, mxuport_msr_event() only updates UART_MSR_CTS, UART_MSR_DSR, and
-> UART_MSR_DCD, so nothing ever clears UART_MSR_RI once RI deasserts.
-> 
-> Should mxuport_msr_event() also track UART_MSR_RI, or should mxuport_open()
-> mask msr_state to UART_MSR_CTS | UART_MSR_DSR | UART_MSR_DCD?
+> Does requiring qcom,byte-mask on every cell under this exclusive layout
+> force DT authors onto the deprecated direct-child cell syntax, and does
+> the NVMEM core actually handle both independently?
+>
+> An NVMEM provider supports at most one nvmem-layout child, and
+> nvmem-layout.yaml makes qcom,eui-48-addr mutually exclusive with
+> fixed-layout.  Direct child cells violate nvmem-deprecated-cells.yaml,
+> which forbids that deprecated syntax in new bindings.
+>
+> The NVMEM core does not handle direct legacy cells and nvmem-layout
+> independently.  Once nvmem_register() exposes direct cells and sets
+> sysfs_cells_populated, a modular layout driver probing later returns earl=
+y
+> in nvmem_populate_sysfs_cells() and leaves all EUI-48 cells out of sysfs.
+>
+> In addition, of_nvmem_cell_get() calls nvmem_layout_module_get_optional()
+> unconditionally when nvmem->layout is present, so direct-cell consumers
+> fail with -EPROBE_DEFER if the layout driver is disabled or not yet bound=
+.
+>
+> Carving out an 8-byte efuse@360d4320 sub-range node as in the first
+> example also hits -EBUSY against a full-block qcom,qfprom node because
+> qfprom_probe() claims exclusive MMIO ownership.  Supporting plain fixed
+> cells alongside masked cells inside the layout would avoid both issues.
+>
+> [ ... ]
+>
+> > +    required:
+> > +      - reg
+> > +      - qcom,byte-mask
+> > +
+> > +    not:
+> > +      required:
+> > +        - qcom,byte-mask
+> > +        - bits
+> > +
+> > +    additionalProperties: true
+>
+> [Severity: Low]
+> Should these leaf cell nodes use additionalProperties: false instead of
+> additionalProperties: true, and document the label property?
+>
+> No separate schema matches and closes these cell nodes, so
+> additionalProperties: true allows arbitrary or misspelled properties such
+> as qcom,bytemask without failing validation.  The layout driver also read=
+s
+> an optional label property that is currently missing from properties:.
+>
+> Because qcom,byte-mask is already required, the not: required: block only
+> serves to exclude bits.  Adding label to properties: and switching to
+> additionalProperties: false would document label, reject bits and unknown
+> properties, and drop the redundant not: block.
+>
+> [ ... ]
+>
+> > +        efuse@784000 {
+> > +            compatible =3D "qcom,qfprom";
+> > +            reg =3D <0x0 0x784000 0x0 0x1000>;
+>
+> [Severity: Medium]
+> Does this example fail make dt_binding_check against qcom,qfprom.yaml?
+>
+> qcom,qfprom.yaml requires a two-item compatible list with an SoC-specific
+> compatible before "qcom,qfprom", so a bare "qcom,qfprom" fails full schem=
+a
+> validation.  Prefixing an SoC-specific compatible such as
+> "qcom,sdm845-qfprom" or "qcom,nord-qfprom" fixes it.
+>
+To answer all the comments:
+As stated in v8, I switched to try to support  qcom,eui-48-addr layout
+co-exists with fixed-layout, and try to fix this issue: "Carving out
+an 8-byte efuse@360d4320 sub-range will prevent other qfprom device
+when the QFPROM is mapped as a full-block node".
+So added second example without realizing that the direct cell n=3Dmode
+is already deprecated. Now with further investigation and
+consideration of avoiding increase complex of this qcom,eui-48-addr
+layout driver, plus the existing qfprom usage (all are split region
+mapping, no full-block mapping which is really risk and even without
+qcom,eui-48 layout, the same concern is always there), the most proper
+design is still the small sub-range split mapping, anyone who needs to
+use the qfprom needs to map their own region separately, should not
+map the whole QFPROM block.
+And to make the logic unique and simple, make qcom,byte-mask as
+mandatory is more proper, as when you define the cell, explicitly set
+qcm,byte-mask property will tell users clearly what the cell intend to
+do rather than let the users guessing if a cell is without any
+properties.
+For the cell name issue, to meet the unit-address rule, clearly
+require unique cell name is the most simple way instead of using full
+name like eth0_mac@0,0 or adding any extended property like "lable".
 
-I'll mask the GET_MSR result to CTS, DSR, and DCD, which are the signals
-mxuport_msr_event() tracks. I'll leave RI handling for a separate
-discussion.
+pw-bot: cr
 
----
-Thanks,
-Crescent Hsieh
+Best Regards,
+Hongmei Xu
