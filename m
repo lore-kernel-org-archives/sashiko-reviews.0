@@ -1,93 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797587966;
-	b=2Id0sJV+nccVjQKHSKwCYVAytXA9tpgyRL4JnEyLCk4vBrxS3v5/nnyTsDaQDAseabtP
-	 XMfLIA7lHS9vjp6wCjcoIdbBfoPWZfA/Sogo7HvtXxmSJjfElOaJLd5GSZt9t3U3e+3hO
-	 NmMGi1NwSvwJmg/De2jFH9O8ig+AhuPsL79ijeOCPqu7hA7u+1TpY+uCCs+drzLoecwvd
-	 R5sb9lB3hqGNc39DWzyeaJQtWwfss4tzUrwMpyrxPYtL48DHnBCeDL2yQLBL83ablNd85
-	 /1xbJzNnrQtJer8hKrsvn0agufeW8xsX4bOe9Q7Nioh/tNv9F+DrCZFkTweOSP4AefQ==
+	t=1797588336;
+	b=DAwkPA3HSbzVj6JYyT4b2qONWTOzRvotpfepCU1+IkqC6g0nv+PholQbA2aR0q/ZrjsL
+	 YOokBlIo0FTbPTWQNceMRZmP5PI8g2MxsdMvpJJds2Bu39NwW+Cg+Nj3//G/YFuaQjnjE
+	 Kq7rBBre091KyqK9T2RcJFn3vWwnt8mK37BM0UJ3MWZfQZTVWen4GuJ4eBGeis8R2hFvV
+	 o4tQ4FfUUz6ai5diEd9W8LwXAWjvKTjFCFQG5tAev/DRZfgsPlLxR43VpVeSDW2yh5E3t
+	 YOJ1evXfFu35etSnomZ8iSKZnWXNBOqFOfr6VXIsnLMAYU3sUji3y7FluvBKTsy/YZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797587966;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:References:From:In-Reply-To:
-	 X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
-	 Content-Language:Content-Type:Content-Transfer-Encoding;
-	bh=IzICTJfyztpcJx1NOceVIaq7yzNIsgjT1YJN2K9F+PE=;
-	b=euYQCLhNTO80MZ/vr1WKpIsIDnmEY6Q/B/FcVEp0evXxFZy2p9Kub/38uhHgnI9B4cyv
-	 iM8T/N2VA9Tq0r3Vzra0bKPHG5tsn/Tx19uKV0uxl2sAlpVEsYMWpHAzTvNjdIpobrOiq
-	 CCX6LwRv0BhiIYgxiaEfo/cSD80gUHcALyjdEFINaSTcYiyPaw2EgzVcRNHQj2/AGC7W+
-	 LlQnQOnSF8zblvKfMGf135eSe0Qki0FgSEWsDp/B8diDkv1RYVfZ532eEqVnSfTHHDpJK
-	 iNaV+xtDxJLZH4JQpXQZGeXqqnhX+Bh4CWUuaHhBUHVJ7vfmC+vGCDgeBhTdphm5a8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588336;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=tyuhpX3Ax6fcyS60oU3jLnvqj8uHrrc0Lnh4x+whzCI=;
+	b=R1DpGATepYISaWy5IEIEnj19aYDnwywUSwuYGMnHEShDZKRCt3RKXLfl78ozWmQE5rry
+	 0vMfIQgw7q3W5uWB0WbjUiPHPmbAc1K0GkwDx9n+GRht95ddwXkfE7zqMkaDf05Lo1+Hn
+	 8sJdUKxsz2ghOOPJwR0fnUNoZ/5XATIGTcJ5vFmrixhHuSsH6kSJ4M85EokYQxigoUHVW
+	 KxgEACDP4PfWOzK2SZrX4RWu98v0z9teZjLlmsKjD2NtkJMKTEIOSeeE+3mkcAa0z6kMg
+	 KDxci9I54GuwiD1y+4ihznupxL3Ls43B0/fWnsWJMT/Eoru+2yXoqM0dD+YqxkL+F2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZwY4xStD;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wF+4yfqh;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E157F606A32D
-	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 09:59:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E157F606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BD08606A32E
+	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 10:05:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BD08606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZwY4xStD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797587964;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=IzICTJfyztpcJx1NOceVIaq7yzNIsgjT1YJN2K9F+PE=;
-	b=ZwY4xStDumxISu/OiTwokQ3/fZv2pVfCuxQyd+PSQmYNldcnq4HbXPNODVK32fEU0U2oP7
-	cuwgKMRUySXQQgCyVbOQCiUVUu0Lmrp3hBu6FVByUl3XUcDNza9TIzgW559CpacVtSWl93
-	a6CaL52Xpfds3SbowS8xHREdgwEWc/k=
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
- [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-63-N86lGkqmNUi8veygciATSg-1; Fri, 18 Dec 2026 09:59:23 +0000
-X-MC-Unique: N86lGkqmNUi8veygciATSg-1
-X-Mimecast-MFC-AGG-ID: N86lGkqmNUi8veygciATSg_1797587962
-Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4eb00d2ee40so1346294f8f.1
-        for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 01:59:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wF+4yfqh
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so13804945e9.0
+        for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 02:05:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797588334; x=1798193134; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=tyuhpX3Ax6fcyS60oU3jLnvqj8uHrrc0Lnh4x+whzCI=;
+        b=wF+4yfqhJSIR4eBfcjygdnh7KUW1pwPL4f574exl//VK4yct6Kaaen3UZN1vW2OyIW
+         8TBI3jbflDHc54QzLDn/RqmNennziqtaMHMvCmXlnE5VxlGBcCk/1gnEKsWNPrMvbEzm
+         BAEng2ZNnsTY986Ii1mpEwqu1pl6bHSZ+DZ9rlzV5pYo4iMfJyOFKCSSV7cya0GVtgME
+         l2Mh/YbbcL8tdobg4y6PP/Vyj2TvpNOQ8tLXC349ruGRqhmSWszfHtZD3xvQB3+HflUy
+         piP48fwsRXLiroov49WxfF/+T5KgLtijJrQV6IioBxHBGr5Kc0FHWne73Bdvtiafa4Y3
+         Rzbw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797587962; x=1798192762;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:to:subject:user-agent:mime-version:date:message-id
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=IzICTJfyztpcJx1NOceVIaq7yzNIsgjT1YJN2K9F+PE=;
-        b=A/B2MeYamdbEobONegVeo5d9s2M2haUFXNp+7lrUL+FqXsWPZbTob+bxFMlIkjAJGh
-         EXPyRjKMK6HEWqWcEmvOCpq8hoi9XZpD+lMTLHRnaPA4nU8m3XxUF1+auOj/R5A2+zSM
-         393xqgGcGbR3L5Aar/sn1yvJz3Sb7UlGyR0CXtz7mM6svIRxGrApptq8FXBp5u+Vw+1e
-         MJ1uRoMpoZ5hORQhIdSS1VeLp6tnoMSLM8AtSsaBnLmHCgG/V+WAf6aOTDqI5Pe7ia0X
-         JEL8fBj4CwFVYCIV2jte7TNEHvWyu3nfZLTRNlw1mIxUp15L3XgCJ18SQIUbYEvImIuY
-         t3Pw==
-X-Gm-Message-State: AB4q+uFgGNF8cwOqzthae05GqGRb/nUk0gGzD8l1CKvdPJFKTcSJUpij
-	pwJMlWr+PX1kA4H7mMYzguQknlwysVAcXIEUUFvpmbhXpp1kFJgDhPkqHP8W0Opr8pMlEoFGMRe
-	3udrOnM4s89LpxBkzRW7eQgrJSjFOsMBaB/TcQajh4RUl3HGsHVsRJ2KymjkPEKOIxA4RZLPNRD
-	jjVDfWpjzt8lpKflxblMkyfXZQSCmBMajrl0B+Mqzs5qF68nRBnQ==
-X-Gm-Gg: AZFdTZcHgOrv2vX/FeEx6FaYnIj3OuKpcAOCNOPwupywkU8+i5P1m7s1YTaAfjc6Qoe
-	u0BL5j3RPZt9YOs3eTizGUTw/wigTAvwSDyqJ9g+4VZifTiwlUx/LOeKpBlnYkHxKZL9j6yRFzj
-	nm3/ZaQf467WOxkgbF8A/85NB2XQTaAMKwXjeguLfIev6EYGNOJZ96NQHA7TtVYMdZUgWxznWfz
-	UmqNX++x8+Y7xwS78T/ZuRTHdy0qDP/PrVXkTe5Efy3tZD/rKE/6J9DnbjxDUE+IImKKKrY4BBo
-	ssyUlFSHYuPpNxBNp2q+EEiMX4r9UOLN8PsZ2rgTLnpgJDarol7jSzxGkofyOKlIQ29BjTvP4fk
-	DIi8HIgqHEw3lTWSuuN9FpK3CFL2aYlNQ1HpNxvd299UnAtDlJl4x3iYDWV4ffbxpRNnI3vkBWT
-	6rKiFGZ5ZTS90cS/pR1Q==
-X-Received: by 2002:a05:6000:2b84:b0:4e7:6093:3f33 with SMTP id ffacd0b85a97d-4ec1a978542mr6059391f8f.8.1797587961753;
-        Fri, 18 Dec 2026 01:59:21 -0800 (PST)
-X-Received: by 2002:a05:6000:2b84:b0:4e7:6093:3f33 with SMTP id ffacd0b85a97d-4ec1a978542mr6059360f8f.8.1797587961318;
-        Fri, 18 Dec 2026 01:59:21 -0800 (PST)
-Received: from [192.168.0.101] (185-219-167-205-static.vivo.cz. [185.219.167.205])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327725sm18797939f8f.33.2026.12.18.01.59.20
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 01:59:20 -0800 (PST)
-Message-ID: <61c0ab52-a766-4140-8e9d-c90d17fd90a2@redhat.com>
-Date: Fri, 18 Dec 2026 10:59:19 +0100
+        d=1e100.net; s=20260707; t=1797588334; x=1798193134;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tyuhpX3Ax6fcyS60oU3jLnvqj8uHrrc0Lnh4x+whzCI=;
+        b=HVH/GN3i3hd9wQtMiE6ojKLJzJJwZoeccqY7fJl5+5P30kokDVXFNllLFGS5Y6+SmS
+         pmCMyvsS4C3Co26Fh4fUAcTEgsbvXfP2Mz13Lhlm8SuGZh7X5Al1UKoDy9T8GrIR8KLF
+         TCN6TZzg+YI9B9TTivmY1BI3Dn4cclMMo1cyrCHBRUAV5/Eem9VagXs1C1Ts6YRbtqLW
+         rYY6gLLysRn0Cqi0g3K4f7seSwxWI3Qsn0hGCqPlz9rSDwN+scb5Nosd8LvCf8L1y3vn
+         l6RpLF1aUFcUa3WzrKvHcyep94/qiieFSNLajRvKM3zKJcc70s/NAdjn7Cpc8sLhuXhX
+         0U7g==
+X-Forwarded-Encrypted: i=1; AL+hErFe6tuRnzRjo4Cgkj2Pglx4jA7+aXEDjyYsrdat9Z18L+GqltJ/ZvD97DX7ULVs0dwXh3vVfbdEToQdif12Rgs=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGyxqfeiCLyDTFqLcN1RxoAZf1dAjNDsIQ73qYwUQkcPoWqZVcA
+	JdXMnAlOvEkvv77W6OCYMBh002TWQnL+YujjcxD5K6Bcl2QzvfUyLAJ4
+X-Gm-Gg: AZFdTZf3Fu8NQykqPqRn4B7cQPRiblUuJWML8MUM8cpPmdSqnImyMv9doswRrJK/B7L
+	6F9589gyaXuCfYFSg1laitMT/7y4oijPDmRjb8QEjbJv8SraLKN+F/jKBiPBsZhQdo/K2IgQRYj
+	d73Kt4HTTMF3oIKKoKCaDFpZss5FzQ1CFfwOvsTNJ+V3ACKHBUOz5bhTTCo1ZC1Lzh1btxdBy4D
+	29TXY+2poUdhzOxGsVOolDTseZnL/7TuGwRwKIqcyAdgUwJV3DzqDXJiF7hfm4fF0283Er5xdPi
+	dXYyvXVALHiYfFWttQdXZClaCDi1siZpka1TC9KaLWQL8d/L9jsi60tZLKuGIToiWycJHI2GnZd
+	oQEBWGAVp8uouUGuCTazhaUJ8OmcmEP5OShXS5DWMlsl+mi2QHUf7sN8HQSS0Yw+LmGp0DAPDHO
+	LKAm9SMrleHX+9WpoNQcqsT2826lymfr1ykyrPYlBiCx2SiIYOfyNRFOqUCmCRMr7LPrUPs83Cy
+	RnPTlkyC9fXK/mXm0fvDtGhaKhJibomadnJPctMH6C4L2S4+bjATh2of4Nq46anCHTJoI8AsidR
+	ulpXZKQGsGxSdsMi0l+92fH0NTG0ZkKSicbP8CpyuFrfpXjkQyOXRWvc7JEO2UvNsHWVW40ja7z
+	4+RV5eTM=
+X-Received: by 2002:a05:600c:3b93:b0:4bd:92a2:7456 with SMTP id 5b1f17b1804b1-4bd9e1267c3mr66024655e9.32.1797588334307;
+        Fri, 18 Dec 2026 02:05:34 -0800 (PST)
+Received: from foxbook (bey248.neoplus.adsl.tpnet.pl. [83.28.36.248])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda37132a1sm42032365e9.2.2026.12.18.02.05.33
+        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
+        Fri, 18 Dec 2026 02:05:34 -0800 (PST)
+Date: Fri, 18 Dec 2026 11:05:41 +0100
+From: Michal Pecio <michal.pecio@gmail.com>
+To: Charles Yeh <charlesyeh522@gmail.com>, johan@kernel.org,
+ gregkh@linuxfoundation.org
+Cc: "Yeh.Charles =?UTF-8?B?W+iRieamrumRq10=?="
+ <charles-yeh@prolific.com.tw>, sashiko-reviews@lists.linux.dev,
+ linux-usb@vger.kernel.org
+Subject: Re: [PATCH] USB: serial: pl2303: limit HXN bulk-out transfers at
+ 1.5 Mbps
+Message-ID: <20261218110541.143cc6ec.michal.pecio@gmail.com>
+In-Reply-To: <CAAZvQQ66WtQJb2OMaq+B1VOnvZU8eq7mpeXSPtkN_kJQBSL2Ww@mail.gmail.com>
+References: <20261207115609.384-1-charlesyeh522@gmail.com>
+	<sashiko-outbox-253985@kernel.org>
+	<CAAZvQQ7iUa7bWGfxcFJ2OuBw3O1xRWOtOq2-NfFgfKHVabF72g@mail.gmail.com>
+	<20261217002821.6c89442a.michal.pecio@gmail.com>
+	<CAAZvQQ66WtQJb2OMaq+B1VOnvZU8eq7mpeXSPtkN_kJQBSL2Ww@mail.gmail.com>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -97,91 +105,135 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next v3 2/3] bpf, x86: Skip IBPB flush on CPUs without
- unprivileged cBPF
-To: sashiko-reviews@lists.linux.dev, bpf@vger.kernel.org
-References: <cover.1797585110.git.vmalik@redhat.com>
- <fe59c9dcffc75536b95f4c94a2cd1c4217ce2671.1797585110.git.vmalik@redhat.com>
- <sashiko-outbox-277228@kernel.org>
-From: Viktor Malik <vmalik@redhat.com>
-In-Reply-To: <sashiko-outbox-277228@kernel.org>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: Uyo75EzQhK3_nih2piVyo7w14vUZepORqxaT2JYsaQg_1797587962
-X-Mimecast-Originator: redhat.com
-Content-Language: en-US
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On 12/18/26 10:48, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] bpf: pack churn and broadcast IBPB IPIs on transient
->   unprivileged cBPF loads
-> --
-> 
-> commit 40d6c83cb01298278e9bcfd322db50e8d68b0335
-> Author: Viktor Malik <vmalik@redhat.com>
-> 
-> bpf, x86: Skip IBPB flush on CPUs without unprivileged cBPF
-> 
-> This commit adds a per-CPU bpf_pred_dirty flag set in the JIT epilogue of
-> unprivileged cBPF programs and uses on_each_cpu_cond() to restrict x86
-> IBPB flushes to CPUs that have the flag set.  It also marks all possible
-> CPUs dirty when a new unprivileged cBPF pack is allocated and pins xt_bpf
-> bpf_mt() execution with bpf_prog_run_pin_on_cpu().
-> 
->> diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
->> index 2a35b34d0adcb..c9069337bb466 100644
->> --- a/kernel/bpf/core.c
->> +++ b/kernel/bpf/core.c
-> 
-> [ ... ]
-> 
->> @@ -1369,8 +1373,12 @@ void *bpf_prog_pack_alloc(u32 size, bpf_jit_fill_hole_t bpf_fill_ill_insns, bool
->>  		goto out;
->>  
->>  	pos = 0;
->> -	if (unpriv_cbpf)
->> +	if (unpriv_cbpf) {
->>  		pack->unpriv_cbpf = true;
->> +		/* Any CPU could have run eBPF or a module at these addresses */
->> +		for_each_possible_cpu(cpu)
->> +			WRITE_ONCE(per_cpu(bpf_pred_dirty, cpu), true);
->> +	}
->>  
->>  found_free_area:
->>  	if (unpriv_cbpf) {
-> 
-> [Severity: Medium]
-> Can marking every possible CPU dirty here cause pack churn and broadcast
-> IBPB IPIs on non-nohz_full systems with intermittent unprivileged cBPF
-> loads?
-> 
-> Now that commit "bpf: Put unprivileged cBPF in separate packs for
-> JIT-spraying mitigation" segregates unprivileged cBPF packs, when the last
-> active program exits (such as a short-lived seccomp-filtered process),
-> bpf_prog_pack_free() frees the empty pack under pack_mutex.
-> 
-> That runs __execmem_cache_free() with ROX permission transitions and
-> trapping-insn fills, and the next load allocates a new pack, marks every
-> CPU dirty here, and triggers a broadcast IBPB IPI via bpf_arch_ibpb().
-> Previously a resident privileged BPF program kept a shared pack pinned.
-> 
-> The follow-up commit "bpf: Keep one cBPF pack allocated for systems with
-> nohz_full CPUs" only pins first_cbpf_pack when
-> housekeeping_enabled(HK_TYPE_KERNEL_NOISE) is true, so non-nohz_full
-> systems still hit this churn and broadcast IBPB on every 0->1->0 cycle.
+On Fri, 18 Dec 2026 12:29:17 +0800, Charles Yeh wrote:
+> First, I would like to clarify that I am an R&D engineer at Prolific
+> Technology.
 
-This is a similar problem as with patch #1. I'll squash patch #3 into #1
-and will make it always keep one unpriv cBPF pack allocated.
+Thank you, that's good to know.
 
+> Reproducing this issue requires a specific MCU, a specific USB hub
+> (VID: 05E3, PID: 0610), and a specific firmware update application
+> running at 1500000 baud. The issue is only observed after 2-3 days
+> of continuous stress testing.
 > 
-> Also, the commit message claim that a new pack already runs
-> flush_tlb_all() via set_memory_rox() is inaccurate on x86-64
-> EXECMEM_ROX_CACHE hits, where bpf_jit_mem_is_rox() is true and
-> alloc_new_pack() skips set_memory_rox().
+> The stress test procedure is as follows:
+> 
+> 1. Open the serial port and set the baud rate to 1500000.
+> 2. Update the MCU with a test firmware image of approximately 2 MB.
+> 3. Wait for the firmware update to complete.
+> 4. Close the serial port.
+> 5. Wait for 60 seconds.
+> 6. Repeat steps 1 through 5.
 
-Right, will rephrase.
+That's very specific, but considering the nature of the issue (below)
+I suspect other workloads could be affected, we just don't konw.
 
+0503:0610 appears to be a popular USB 3.0 hub IC from Genesys Logic:
 
+http://linux-hardware.org/?id=usb:05e3-0610
+
+> During step 2, a USB protocol analyzer is placed between the USB hub
+> and the HXN device.
+> 
+> The following USB bulk-out (host -> device) DATA packet payload sizes
+> are normally observed:
+> 
+>     64, 64, 64, 64, 64, 64, ...
+> 
+> When the issue occurs, the USB protocol analyzer shows an abnormal
+> bulk-out (host -> device) DATA packet with a payload of 65 bytes
+> among the normal 64-byte DATA packets, for example:
+> 
+>     64, 64, 64, 64, 65, 64, 64, 64, 64, 64, ...
+
+If this anomaly isn't preceded by some USB 2.0 spec violation by the
+PL2303HXN device, it looks like there is a bug in the hub's transaction
+translator (which directly originates those packets) or the host.
+
+You make no mention of host controllers involved, but I suspect that
+common desktop controllers have been used, possibly several different
+types, which would point to the hub.
+
+This can be confirmed by placing another analyzer upstream of the hub
+and observing no bad packets (see USB 2.0 spec 11.17 - there is 1:1
+relation between high-speed and full-speed packets). And honestly, if
+that's the case, affected customers should blame Genesys not Prolific
+and notify their Genesys support if possible.
+
+> The following test results are currently known:
+> 
+> A: Specific firmware update application (1500000 baud)
+>    + specific USB hub
+>    + specific MCU
+>    Result: The issue was observed.
+> 
+> B: Specific firmware update application at baud rates other than
+>    1500000 (e.g. 1000000, 1400000, 1600000, 2000000, 6000000,
+>    or 12000000 baud)
+>    + specific USB hub
+>    + specific MCU
+>    Result: The issue was not observed.
+> 
+> C: Specific firmware update application (1500000 baud)
+>    + a different USB hub
+>    + specific MCU
+>    Result: The issue was not observed.
+> 
+> D: Similar general-purpose application (1500000 baud)
+>    + specific USB hub
+>    Result: The issue was not observed.
+> 
+> E: Specific firmware update application (1500000 baud)
+>    + specific USB hub
+>    + a different MCU
+>    Result: The issue was not observed.
+> 
+> As shown by the above test results, using the specific USB hub
+> (VID: 05E3, PID: 0610) at 1500000 baud alone is not sufficient
+> to reproduce the issue. The issue was not observed even after
+> one month of continuous stress testing without the full set of
+> reproduction conditions.
+
+Hmm, what about other Prolific devices under the same conditions?
+
+> The issue was first reported by the customer approximately two years
+> ago in their Windows application.
+> 
+> After modifying the Windows driver to reduce the maximum bulk-out
+> payload size from 64 bytes to 60 bytes, the customer performed
+> continuous stress testing for one month without observing the
+> issue again.
+> 
+> Furthermore, the customer's customers have not reported any related
+> issues during the past two years.
+> 
+> The customer and their customers have now encountered the same issue
+> on Linux. The customer therefore requested that the same workaround
+> used in the Windows driver be applied to the Linux driver, reducing
+> the maximum bulk-out payload size from 64 bytes to 60 bytes.
+> 
+> Before submitting this patch, we provided the same patch to the
+> customer for validation. The customer performed continuous stress
+> testing on Linux for one month without observing the issue again.
+> 
+> Regarding the potential reduction in throughput, both the customer
+> and Prolific evaluated the transfer performance before and after
+> the modification, on Windows two years ago and on Linux recently.
+> 
+> The evaluations were performed using USB protocol analyzers and
+> statistical comparisons of the time required to complete each
+> firmware update cycle (steps 1 through 4 of the stress test
+> procedure).
+> 
+> The results showed that the reduction in transfer performance
+> was negligible.
+
+Well, putting this in the kernel is for Johan and Greg to decide.
+I have readded them now, becaues it seems the review bot has dropped
+them from this subthread.
+
+Regards,
+Michal
