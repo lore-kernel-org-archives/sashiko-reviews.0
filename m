@@ -1,75 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797615990;
-	b=tgye3NvA4LBx/7LnllJfenZIusUneleX2jff5llpL8LY9Hs4XHxBYlXQP+JZAWuH2UEQ
-	 UUlk8xVak9YWtimzSrHFubm5EjdSEr0KA3RsNrLPVZoBmN0U/8fs68cVSdNfqP2QXDpfn
-	 YKJlYPf1ogOd5EF3PFDlK2iZQIhcae/RGPQ+MOL8wu88SbTCwLoiRbiXqunU5pJGH6Djh
-	 snYdIFntJeah+vlxVVUzQxWK78bAAo11zUp+01Q3HXVlYxdkPhCbcQVPO7o+5ukn0cyVL
-	 r7v2qI/7uGptg30ytmVPOEPMoOuklN0j+WBvNzp5448tvrOg+wvFjaU8fwc7NHNg5hA==
+	t=1797617425;
+	b=Kg3devpQFJCth5CJlNTXKYRWjbmPwveFuIweLNdLn5UF5STE5vT2ECiLy8JRj+ji27Pj
+	 gTboa6WMa2pYcA8BiuW4z6ntJrXMaibknp+H4+jHadu4wnDzGGVfQ2WGXWyKBCVg/DBMo
+	 1g4qbKRa84DV/u34zuCFM91GxJle15pyxVHtxdkRn1PyNy5t9kmqBHUn+YmM8VDQGBZtG
+	 9FdOjLKdclnSNICMzP1ZXqfpzSzkhxD61Y92dQcb+v8r3lcuUIJuwyc9Zd7pvyyMlqUGO
+	 7x2xrmr3eb/bzALEMYJ5vqAmSwYnZwsrdUNxuNng7AtmG1xVPLaWBr24Mbb0gmgSXBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797615990;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:X-Scanned-By:
-	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
-	 Content-Transfer-Encoding:content-type;
-	bh=eJuNVwxEOLwG9WQ34qU6Upj05uxyc28I7e/9czn1XTI=;
-	b=NHgez+W6u5xfMfAKXr3lPQWs+cHhqyPJg/r04NQ6VOc/UyZlBCSR5UgKyA7PAJlpkf0e
-	 YzmTcmIexQhNRRubnSYpsQiqgldtvm5f8x1CeRmvut5fqU4sCk55n1htT601MElKnPDrC
-	 6IiFxVlI6B+0N2D2bbFGDI2dP/3NwBU//JECGI92/GC6Hrh3cbYwiE2l7orgHoaciEK/0
-	 x/E4S+Qn/3QRA4zul+t9zm1WcnWFquWTuuud5SEiHgNszsVH+5RltStVYdOdzduTyuufo
-	 LcotfJsNoAsN+ZYwEpZ91PGH0+9pyMWwIc9WOnsRShh3D20PTFvO8JpFgp6fr66PAhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797617425;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Ze/VLQOw3CZHIsYunXN8XahvZsxHP0KwaSeGf2En1d4=;
+	b=3o144G0MPiEbSJTifgoxMp/7iHM2aHFESg2N1DVWldmm/25Ex/qgNrEp0EMkAPp3ikqt
+	 4hX6M5KkM5L9yf9J+hd29nclYwDO/upzm228tRgcFplFX9d23PjqYWUyaB/KVowYRiiBj
+	 cXd4bSlToDIp5fFNHobVjt2AU8VEwkcKDiqT41iaNTTMzpG/ykWzsI0FztqQS2Gu6HnI9
+	 nadXluX7DMVtC251BULxR7RkTCyrD/LchZ8DpzO2QP+SdVfQunZs6PPoLgDa7tgovtEqp
+	 k9kWTWAzRG8MjkqmJMHNUQYez8pxJ4L0eBEXKbCWZV/R3up2MhXp5AfoZGq2LvUZF3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TrGeKxPc;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=pass header.from=efficios.com;
+	spf=pass smtp.mailfrom=efficios.com;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=Ref4tJLr;
+	arc=none smtp.remote-ip=158.69.130.18
+Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D435606A32E
-	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 17:46:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D435606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74B7E606A32F;
+	Fri, 18 Dec 2026 18:10:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74B7E606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TrGeKxPc
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797615988;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=eJuNVwxEOLwG9WQ34qU6Upj05uxyc28I7e/9czn1XTI=;
-	b=TrGeKxPc7l90TIy39k0ydFHvC47Fa5inaDnmZLCGN30z0yZQ0FQ7iWoGECNohObmMOe/U8
-	+GefGAZQELldXuv6n6NjLnSNSBDAQn33sEHaOciN07JfLztXEIwL+y1j7SOZvAxjyHctzP
-	kUWCErPvVKMVuwcaa6+inkH3KT+OITU=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-339-6EcdRUs1Mdmv21G_fnzFlQ-1; Fri,
- 18 Dec 2026 17:46:24 +0000
-X-MC-Unique: 6EcdRUs1Mdmv21G_fnzFlQ-1
-X-Mimecast-MFC-AGG-ID: 6EcdRUs1Mdmv21G_fnzFlQ_1797615983
-Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id A5F4F1800476;
-	Fri, 18 Dec 2026 17:46:23 +0000 (UTC)
-Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 0E2AB1800BFE;
-	Fri, 18 Dec 2026 17:46:21 +0000 (UTC)
-From: Paolo Bonzini <pbonzini@redhat.com>
-To: Sean Christopherson <seanjc@google.com>
-Cc: sashiko-reviews@lists.linux.dev,
-	kvm@vger.kernel.org
-Subject: Re: [PATCH 5/5] KVM: x86: move asynchronous page fault handling to vcpu_enter_guest()
-Date: Fri, 18 Dec 2026 18:46:20 +0100
-Message-ID: <20261218174620.317341-1-pbonzini@redhat.com>
-In-Reply-To: <avOp-gc3nU35Z7H-@seanjc-mac.roam.internal>
-References: <20261105164531.313849-1-pbonzini@redhat.com> <20261105164531.313849-6-pbonzini@redhat.com> <sashiko-outbox-199646@kernel.org> <avOp-gc3nU35Z7H-@seanjc-mac.roam.internal>
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=Ref4tJLr
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+	s=smtpout1; t=1797617423;
+	bh=Ze/VLQOw3CZHIsYunXN8XahvZsxHP0KwaSeGf2En1d4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=Ref4tJLrVBzBTFRDIdcsLcG6OQo0wo4VVtfBYG0JcLKqGa8U33yUgIV3pE5bAJZx4
+	 57LrKROFcCoi6BU09MU0/IdaLMiTFK9O1aIO8R0Qi6+o6pr+ZIsCbjED6E5j+CgDM3
+	 A9yqD6lMDJngA6B7cwkt9WmJVXnwp94sXCKeYMGFhevK+xGzo6M5cvxruxbwOrQG0L
+	 hSxJ3MiwVGoTkg9eg+zmOurdENWoYUvHH8k02wtpinn91ZTgg7yATGm/04t78fgYFh
+	 MnV9QH710JG9pa0yJYGEIrCObq6pMT3KDo0/P8npggAZNr1yRB8s/fCmF/pjqBDjjf
+	 4xaD6BRU2OOtw==
+Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrbKq1HHTzj8N;
+	Fri, 18 Dec 2026 13:10:23 -0500 (EST)
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	juri.lelli@redhat.com,
+	peterz@infradead.org,
+	mingo@redhat.com,
+	vincent.guittot@linaro.org,
+	tglx@kernel.org,
+	anna-maria@linutronix.de,
+	frederic@kernel.org,
+	will@kernel.org,
+	boqun@kernel.org,
+	dietmar.eggemann@arm.com,
+	rostedt@goodmis.org,
+	bsegall@google.com,
+	mgorman@suse.de,
+	vschneid@redhat.com,
+	kprateek.nayak@amd.com,
+	luca.abeni@santannapisa.it,
+	tommaso.cucinotta@gmail.com,
+	mathieu.poirier@linaro.org,
+	longman@redhat.com,
+	ridong.chen@linux.dev,
+	tj@kernel.org,
+	hannes@cmpxchg.org,
+	mkoutny@suse.com,
+	shuah@kernel.org,
+	bigeasy@linutronix.de,
+	clrkwllms@kernel.org,
+	parri.andrea@gmail.com,
+	m.szyprowski@samsung.com,
+	kayracizmeci@gmail.com,
+	weihengqiuu@gmail.com,
+	linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev,
+	oleg@redhat.com,
+	brauner@kernel.org
+Subject: Re: [PATCH v1 01/17] rtmutex: Do not stop the chain walk early at a deadline task
+Date: Fri, 18 Dec 2026 13:10:19 -0500
+Message-ID: <20261218181021.1015753-1-mathieu.desnoyers@efficios.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261218170341.1008468-1-mathieu.desnoyers@efficios.com>
+References: <cover.1797608828.git.mathieu.desnoyers@efficios.com> <ccd5cb24d31825db91d02f5da1c15d1cb52734ca.1797608828.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-278129@kernel.org> <20261218170341.1008468-1-mathieu.desnoyers@efficios.com>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -79,38 +100,23 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
-X-Mimecast-MFC-PROC-ID: n5ujjyNtHpyktXkvkmGq6S_-tgleAcg8Fpg8U2_545I_1797615983
-X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
-content-type: text/plain; charset="US-ASCII"; x-default=true
 
-On Tue, 10 Nov 2026 15:34:18 -0800, Sean Christopherson wrote:
-> On Thu, Nov 05, 2026, sashiko-bot@kernel.org wrote:
->> Previously, kvm_handle_host_apf_irqoff() checked the boolean return value of
->> kvm_async_pf_queue_task() directly instead of testing host_apf_node.token != 0.
->
-> And on a related topic, can't exit_fastpath be set to HANDLED at this point?
-> I.e. why is it not this?  I feel like I'm missing something.
->
-> 	if (exit_fastpath == EXIT_FASTPATH_APF) {
-> 		kvm_handle_pv_async_pf(&host_apf_node);
-> 		exit_fastpath = EXIT_FASTPATH_EXIT_HANDLED;
-> 	}
+The fix I proposed in my previous reply also needs a patch from the
+rtmutex series: "locking/rtmutex: Initialize the ww_mutex context of a
+waiter" [1].
 
-That's possible but I had to avoid reflecting the vmexit.  I think
-that can be considered a preexisting latent bug, so I can do
+rt_mutex_init_waiter() does not set ww_ctx. So the waiter of a PI futex
+keeps a stale ww_ctx: the poison of CONFIG_DEBUG_RT_MUTEXES, or stack
+garbage without it. On PREEMPT_RT, my fix then takes that waiter for a
+ww_mutex waiter. A change of donor is then not passed down past the
+task which waits on the PI futex. I have a test of a chain of PI
+futexes, not posted yet. With my fix alone, it failed on PREEMPT_RT with
+CONFIG_DEBUG_RT_MUTEXES. With that patch and my fix, it passes in 3 of
+3 boots. The ww_mutex test of my previous reply still passes in 3 of 3.
 
--               if (nested_vmx_reflect_vmexit(vcpu))
-+               if (exit_fastpath == EXIT_FASTPATH_NONE && nested_vmx_reflect_vmexit(vcpu))
+[1] https://lore.kernel.org/all/20261217184253.949709-3-mathieu.desnoyers@efficios.com/
 
-and
+Thanks,
 
--       if (is_guest_mode(vcpu)) {
-+       if (is_guest_mode(vcpu) && exit_fastpath == EXIT_FASTPATH_NONE) {
-                int vmexit;
- 
-                trace_kvm_nested_vmexit(vcpu, KVM_ISA_SVM);
- 
-Paolo
-
+Mathieu
