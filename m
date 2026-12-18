@@ -1,94 +1,146 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.59
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.42
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797584876;
-	b=GYKZgWy5eG7cgZVcpetR/LE0tgeOOGKoxpSlisqJLJdifCj18cGs19Owbu0+Qs+FTVkP
-	 rAl51VOF2p2+gb8q3FQCuLYF13veHKBJyOOEhePhGu/hwZ6IL4khyhY2fnzAkjqae3Wfb
-	 hXUuKEo1UEkbs9S0IOKG8G+9BgsTyk/HThNAAiCKyGhFDLz/U71dEkW4WomiCHbq2QQX9
-	 GHK/0HDe+x0fqGAsGnUa1uCbskFE1UNt336tHNfzFy2eiWdD86iCsv/FCM2FyRUcZbTS/
-	 DIOuityfivEmBEa9l5hWjCpd4JJ+1M1QRPxJz6yXvwVnWoGoGK4aQ13V2sR7hWveCJQ==
+	t=1797585922;
+	b=2oQPiaWgfK5X4VzIh+wLbsKkUQlD27hxzIGJJgHP96g/AKiSpfVXRMzL5ufH1Dkus8LZ
+	 lq1borDd3/IcsL/2Tqbhy3jbHZvEIWqv/XFwD06BIZOrpBkuJPAEGlR0D2NmcEj+2wsYZ
+	 09kyl8RToB/22ViH8jb77giC0wtsge5240crQl+/Nbb7WZ9i/wvVvYlHKVgK1qA/O+eMi
+	 wQ3Qpp2j8akArB78d909XH+4LuA4ZM3QV+ziLDdbzHs2fcnzgQ3dhlJ+3qNvgQy9i3LSu
+	 kSH5pCepzpYOEeK1dEYClltJAsIWbickdxplbn3/ZfVlOv+iSacjzai+NZL9c8bSJtQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797584876;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797585922;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
+	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=4LItFikYFiQprprOyjBJrPZ4WgSiVGBECcq5TDCNeu4=;
-	b=WfE/i3dafHHcauAQ1F5Zp5eIAkIntuqcUrrTep+ZQSitt+PXc5ZbV3MwHNQ3ZKWEDj7S
-	 DmuuvgYPRb+nRxGBNWhP48x6OptF3zHgFmcun+mIehhzPQHnG+8846LwF/JpZg5UyXwn/
-	 LzqA200v8jJgO2vcQnFmbq1xSUBDNQLbeeFqoN86LUbMJ1L4Xa93W8P5AA/+ol0492KM3
-	 koQrrluux8nvTpl+4QPog8m5VJJWj4P+xMnaEJAq5PhG77ks0DxhM/Typ1tyQMzKgMyFH
-	 dRQTj0Ew1t7m8MOaYKaMILDwvh+ATQQJtwf6lbIWC22WrpTI1RIuAu10mk7Du3wWntg==
+	bh=fslYYJMZnQGxCt+lQt6z014UJ1elzcfXfCB+DhrbMnA=;
+	b=abD051js3bW6camJCmYW3t8nxv/9uYSlqFyXJJpX+RsQftfoWiZniC5meYHIzsR3lC6v
+	 cHf4K+q+XM+SQlqszjXJ0hBiIsg3PLFSfGtbLsyizN8pZbK+jvnxjDa5YfkqiYK6Saj6Z
+	 VFRJrJMyomaWfZPriqTx3N9Ns/P5VVQL64umhOkXy5ojudVTqTEaqSz3VVP2c/VlGl9s8
+	 7ciERfXPR6lHlx1u6pMpV3VlUvg9PXc10MlkFMUjEtaBNoe03d1mgX1r9PXSyYjwKh+LA
+	 Uo24av6JhM89VBmN46pUmY0ktq4YO9EBV7OfwgjqD9XtGR39VvVxOV3bM+4Lefy8GWw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=AkTdMYTH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.59
-Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010059.outbound.protection.outlook.com [52.101.84.59])
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=QbmtYWNP;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.42
+Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013042.outbound.protection.outlook.com [40.107.162.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC92E606A32E
-	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 09:07:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC92E606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51500606A32E;
+	Fri, 18 Dec 2026 09:25:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51500606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=AkTdMYTH
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=QbmtYWNP
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=pNTzBFxQzES4iL2OuDB0dIrBeR5SmUB7x4bLSqzj9G4/SV+uttarXGh1FoNWoJt4EB89Dx8bM6IYtr3L6aKZp8DwX4B5ZOIuPhh5VCnGZDt4/28b2iCSvdm0Eoa5zUh55Vf9xuB3rTJklWvBlV9QDL8qwPxz5HU13NdIcTQaXklOPJe7MxdSXhEH/2kBx5S5ORwfhSaMCUP3Hh0C6TBOtw4KvkhvJ28BPwGosEblLQY7aZyJfBFSRugAfD4R2xo5Tal3JmwV9qxqsEQorxvUWaPibix2JuL0+naKZWoFrtJCfOWa32isJ093ixVnrC/KmzvYAPICzwY4KsHmtxvqVQ==
+ b=WlPqalyi1os8VmW1TgW00NiThANdJAbckv21IIe2a/8Q1aTVQaLWQBttKhKl4jihtgaTbbu1JrvZkTlWljVxDY7746xG5RXHlgB0iPZsy7YpedoUm3oFm0exp/lcXYs1x0KEeAenqhHVczWUJNXxn/l9t1xWdytQiZ2aYicUbl0MU2G0IhCnLllt38NOi+xO9m0PtD4x6EujKZZ7juEWnpvnJja13D5HKdcgD7lSzU1RDjymlc0BTE4K89Yu7sosb86q/5nvwGipeRG8vpxciZbToR2BeA2OZs18UjYqyAP4lEJodQFFST0UrZsDJ5cBa7TFvmbuOK81OsN4+Qfodg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4LItFikYFiQprprOyjBJrPZ4WgSiVGBECcq5TDCNeu4=;
- b=A69JO3L58OSFIOHhNqGvAbrIjV+Nx2hqTfPkgHINi6wUM7jyxzNzSYz4KFOf0BSmXcsZz6zFWrIoKgnJwI4znwsZMCo1Ga2fJnPhPH7fix70e+A6AX7tUm9eOCXaMVxV1wUfcpplGs2z8JY13Xgf86sM2rmu2yUPSTPFBvEPkBGJpTnpKiP6c2sOVNiakKlAP6XJGgooW5qzJNnE3j6IGItfI7rbhyuP0rF3ZRs99xvWd72PbHF+CJlwwlqwuvL0TMMNl4WLx3VulcWGQJ2R2m9Os3nBbmx3AyAI73l7r4QOeAzltgOfp0qacqksS3ouKOO+XUIa1Bm1gMXFfcWhGg==
+ bh=fslYYJMZnQGxCt+lQt6z014UJ1elzcfXfCB+DhrbMnA=;
+ b=Z5M05LWMnL/eg6ZRJ+3gvRXQdWfeWk2EV6cJjzRX5qW2NckvhhE8RFAphFNjHeUXJavVH1Iv4fdCPe3as2eKY0XG9XWULKHmK4X7VP6jXO1vajTyq0GceeIDzxUSO3v/tdMLaVIzGWePl4fm7dmMIAC0SIyQ37TnbEjTqcqyB6yyQUzUEumsLNm1KlGv6vEM5GJwbXxvJOLAO/OpA71CgFxOWXv8veckjz3Kwsum5+4kyjYkdkmNAvnb3Z54pzOw3ShM2xyi0Smlk9iTmVvGI+g3HF8dYk1xmQwgs60v0WncZsrX3lbTmDkUsiNQQUbzDJj5Xg0HsQ/4Chd1RqIxWQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4LItFikYFiQprprOyjBJrPZ4WgSiVGBECcq5TDCNeu4=;
- b=AkTdMYTHy3MjKIO5zS6BO2ZqyjL9HDZeoYgns9BZOKcXHaPMVI8VTyCiE8FYwxyeE9u86GfMYtoWAokVoBAS2lsGzdPj6LfaDaGVfpJSIHgeUjKXD4ZCzW7dxgLu16F3e0IIe+QUc+bYT2PuHbfKDPITiN6KMLNn8O9ZbfBK0f9p7fWdA4y5AeZqN0ceIcwcHlAFW+33KdDdSViSmp/GwI6TSee+5TMyom85PCRVvCBr62j382SkLf3goms0TOqnKsc2aRym+BQ1P0cY9Z3gYeiYSUBo+zdilPCBx+Mh9lsBwsalLMRVj5vAaSKe9jCcLIaXElc9lyaJ7LdPiz7P8A==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from PAXPR04MB9422.eurprd04.prod.outlook.com (2603:10a6:102:2b4::21)
- by AM9PR04MB8748.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
- 2026 09:07:52 +0000
-Received: from PAXPR04MB9422.eurprd04.prod.outlook.com
- ([fe80::54e:28bf:aa85:d25d]) by PAXPR04MB9422.eurprd04.prod.outlook.com
- ([fe80::54e:28bf:aa85:d25d%3]) with mapi id 15.21.0709.015; Fri, 18 Dec 2026
- 09:07:52 +0000
-Date: Fri, 18 Dec 2026 17:04:34 +0800
-From: Xu Yang <xu.yang_2@oss.nxp.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
-	linux-usb@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-Subject: Re: [PATCH v2 4/4] usb: chipidea: host: calibrate the PHY after
- starting the host
-Message-ID: <wg6cg2olqmmvz3r7jhflvoqulmb2wpnlgghjlbx657rxriu5mw@5qqfmgns2trt>
-References: <20261215-msm8974-hsic-chipidea-v2-0-0e15b4f3ce6c@oss.qualcomm.com>
- <20261215-msm8974-hsic-chipidea-v2-4-0e15b4f3ce6c@oss.qualcomm.com>
- <sashiko-outbox-271280@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-271280@kernel.org>
-X-ClientProxiedBy: AM9P193CA0018.EURP193.PROD.OUTLOOK.COM
- (2603:10a6:20b:21e::23) To PAXPR04MB9422.eurprd04.prod.outlook.com
- (2603:10a6:102:2b4::21)
+ bh=fslYYJMZnQGxCt+lQt6z014UJ1elzcfXfCB+DhrbMnA=;
+ b=QbmtYWNPRKjtyukNSHDw8M4nkObgLd8FjpDEWFe/1YqFMxWMhgCYO/XAxeT0Vh10XDXQgljkW70tlBiUNeeuxtchdwgAjQ9gr2Kf1QOymSqDFXQC9+qULXG6vvhe07qJgjKfpbncjqVXPCr63sMH/ZuWNnhBy2TrynePRifuZmaZLPKlmO0H6FUgMbOZPfjzYwxUI7Ab5j34X+n/K/oNFt1vHQcw1O36oxWCmiCUX8lrzn70M4NPTtV7MlptKKQLf6zYTuEmyEGGplfUqd2JAW1KxoAm0hNjTWg8q2ArsVIQq2GeekAil4masW1nNqrQvC1ud7kUuQynxm9GM7QYlQ==
+Received: from AMBPR04MB484752.eurprd04.prod.outlook.com
+ (2603:10a6:20b:7da::11) by AMZPR04MB527544.eurprd04.prod.outlook.com with
+ HTTP via P2P; Fri, 18 Dec 2026 09:25:19 +0000
+Received: from AMBPR04MB484752.eurprd04.prod.outlook.com
+ ([fe80::47e:af5a:c2c:93bb]) by AMBPR04MB484752.eurprd04.prod.outlook.com
+ ([fe80::47e:af5a:c2c:93bb%6]) with mapi id 15.21.0709.005; Fri, 18 Dec 2026
+ 09:25:19 +0000
+From: Sherry Sun <sherry.sun@nxp.com>
+To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>,
+	"Sherry Sun (OSS)" <sherry.sun@oss.nxp.com>
+CC: "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+	"imx@lists.linux.dev" <imx@lists.linux.dev>, "robh@kernel.org"
+	<robh@kernel.org>, "conor+dt@kernel.org" <conor+dt@kernel.org>,
+	"Frank.Li@kernel.org" <Frank.Li@kernel.org>
+Subject: RE: [PATCH 1/3] arm64: dts: imx8dxl-evk: Describe the PCIe M.2 Key E
+ connector
+Thread-Topic: [PATCH 1/3] arm64: dts: imx8dxl-evk: Describe the PCIe M.2 Key E
+ connector
+Thread-Index: AQHdjsVP1IjVZqmDDE+1mUMKEKTGLbdicDwAgAASCHA=
+Date: Fri, 18 Dec 2026 09:25:19 +0000
+Message-ID:
+ <AMBPR04MB484752DD6C1F308074B1A6D57C925C2@AMBPR04MB484752.eurprd04.prod.outlook.com>
+References: <20261218-imx8-m2-v1-0-f7607dc37f5c@nxp.com>
+ <20261218-imx8-m2-v1-1-f7607dc37f5c@nxp.com>
+ <sashiko-outbox-276965@kernel.org>
+In-Reply-To: <sashiko-outbox-276965@kernel.org>
+Accept-Language: zh-CN, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+x-ms-traffictypediagnostic: AMBPR04MB484752:EE_|AMZPR04MB527544:EE_
+x-ms-publictraffictype: Email
+client-request-id: 97c3e6d7-4547-4f06-aba5-c8758280e48b
+request-id: 595b32d7-d9fa-40ec-4533-08df5ce8d5c1
+x-ms-office365-filtering-correlation-id: 595b32d7-d9fa-40ec-4533-08df5ce8d5c1
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|19092799006|1800799024|376014|366016|23010399003|11063799006|56012099006|4143699003|5023799004|6133799003|3023799007|38070700021|18002099003|22082099003|261021121427099003|261022113327099003|261022075727099003|261028144727099003|261022105027099003|261026140227099003|261021123027099003|261102123227099003|261009223027099003|10067099003|261026121527099003;
+x-microsoft-antispam-message-info:
+ J2DXD9lHbx+FIyDgSZUrXXvinG5Ix/iVkxHqs2o3FScSX95GY8kutzJuxmDshve1d88UxjCzJE0EzPegsuzuh12uOkg3LjuWLYmGogJh32jrMxZEgkrorFkOwjTCpXSkGq9kwrOxCMAT3HFbRIxHV2m+6ZG7FdqkqqdzTFS/mSZGZX/ni9HRtWGb2vAUaPJWX0XyFEgXXk73iu4XD/b1fEW1PrMkJMNfxzFDuPOHc6FvEm3cTEUJdafYjUaevU6jRoX8XAANsjo7P76qkxnd4TuRoXsRyruPFl3XIVjJAPu3kJFk3T2wjCVvXnAhdj06KKioL6blttUzq3cOeBLj+I8s74Nu/O4DKDuP11o/nyEuryLN66tWJW3c+w9KzDq5+SWjHeX4a2f0yX+61isrkdus9W/JABfcQd093I8lbmxPxh+RCUhhTTyZ3mvIzIb3xIY5joZTiSjmSLXFXHHtx9nvTzgfhDSxUVj4okhQgoYBeCcpZoVkTxJXAVl7znSyEIJOjZ+eD5qbVsViMbLS+LM/HbltE6MZWd8w5Q7TPUwsBB3YbMA1fKqTUZK6KlwtLVabrRFRror6R1KrCXg//IbExpbN63rEQKnvN9O06ysxV4Gmpm3CU6It53bUwvfPxAMy9nHGI+ipGCqN4z/5aNqs9YrI+h3dro6XqKFawBhNABsp7b07B/8SREhSCPSteXsXg7xgL9k6ZNZLRfbUNABorcs5NQZNKdAztL1/DEI=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(1800799024)(376014)(366016)(23010399003)(11063799006)(56012099006)(4143699003)(5023799004)(6133799003)(3023799007)(38070700021)(18002099003)(22082099003)(261021121427099003)(261022113327099003)(261022075727099003)(261028144727099003)(261022105027099003)(261026140227099003)(261021123027099003)(261102123227099003)(261009223027099003)(10067099003)(261026121527099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?XPikklygJU00lU9S4sE5rdqTnrNTCtJqTnFLWOI81ZzCh9YuWqicCWAKnK6Y?=
+ =?us-ascii?Q?e4BKDLgYKqvNSu0rJ96RBr6mh1szdJtef8UsEWWmwsIXsZkSInI6jFKvNHeT?=
+ =?us-ascii?Q?GPiqrACDmzTr4AWZ+YLAdscp/gIYhwiICl8c9hmZWM3iwed3Y+ShGBLgSl3v?=
+ =?us-ascii?Q?BwqgR91oYBNepazh6WpPzo+PSiwSkQevLwoR34FGB0cq3/GqDIPy7oPE84B6?=
+ =?us-ascii?Q?z6A7iCLjsPWAnzFZY/d7qJykstQkU1NPZUgV9x43LMzPDxQFz+D371CcM+bZ?=
+ =?us-ascii?Q?BiwbTQ+Ak+TpI6oxDnRQsO03dpi10VgC2r70oDJaCCU3xZaGYL947Xcjer22?=
+ =?us-ascii?Q?Q6aKPJXh8LqGmDwNyRIubXIHifuIU/phVEzUbSY233AsqRsMQycHWEo7JuS9?=
+ =?us-ascii?Q?f8BMiv4g79hy4LE40ix7JAuOvqhTJ+CqVJ5Ks2qLq9wbl+Jg52GDiU6I2GDd?=
+ =?us-ascii?Q?j4ZT+44wDyj7E2eyb7ct6WNXS+rgdtCL6f1l58Cvuxp5tQ1sMhC3D0Dl18tC?=
+ =?us-ascii?Q?TTeH1uRjVTBz2woaYbA53JIiVhtJXoyc6iefF+5VqkV/Nas5h69DeY3ljT66?=
+ =?us-ascii?Q?SOJtiHM2msB3MOUNAjJFjYr54zS+tPQub/cAmU3bgyZTmzl3OKJGUpgiqxef?=
+ =?us-ascii?Q?GcGvhREogzX3rpG+TiBOx0RfC9174h0+J2IlcVTcC/axMD9v3UqNRZePBxll?=
+ =?us-ascii?Q?tyLk+eneZzGRQQ0qkjYdC2Z3MUQ3N/pyyc4hTVQ+glW+ex9bgTk94fjWQ8IS?=
+ =?us-ascii?Q?boXp9kOYwoTJGN4P7F4cul4mGrnozQtVcNrhrTaw9qovftMy7wWeiHy1y12N?=
+ =?us-ascii?Q?WnZN1cL5pDJ53A3oKHARrvAwGemRE1JzqTGE77SJIuIAPKNqjv8lXkM0qxLn?=
+ =?us-ascii?Q?T4ij40/oAf7FHBRwxdn4EBs4bwBOGzorHfXARAWpyrK26qj65rjUaGIAk5tK?=
+ =?us-ascii?Q?wlSmMHzIGkhKSLbxJ24efHoHjlBJOYQNbre2801eDo2hh6uXdssBd5E+OZsz?=
+ =?us-ascii?Q?AaQsrqSnA82j1OTSpvz5/Z+d2JQtbSR8npJH0oKXd56Biq6HPP1VUMV8l1Eq?=
+ =?us-ascii?Q?abUisAcOFDPDvCMarjiqwKFSdO4Pp2alZX9X5oxVQMvlWFOxODoviDSVJshf?=
+ =?us-ascii?Q?rsMNZc4EkYSFGN9lmvtnnxqwxw3NNjYh5Iklxh8ELSsRxr9H2P0IOdBtlvc6?=
+ =?us-ascii?Q?kmEJN9h00XOBeJmYZNFSkWp+W1PawDP2rQikOm+8csSduZTeE214Bju71r+g?=
+ =?us-ascii?Q?L5vi/hc4eEtPAsuzX1w+kxAmBpXpWqjPnggCFZK8UiCgBo1RV/10HJiFtzLQ?=
+ =?us-ascii?Q?dvhrCV6O7kHQVpyLRY84P1mAsPOt0AWD+MRBuXKUoYhSYgtK2tQvy1gtrgVw?=
+ =?us-ascii?Q?TEsnNABd8BSXY0xACkN6UiavTVJTETL2TMBlf0i8iiErsnogIXF7mF4iXrMe?=
+ =?us-ascii?Q?oOBVLL54vMe9ZL0HYdXGqVg6YOvWadJ9pahCT3c8Cwmw08scwmPIVlPQ0tlM?=
+ =?us-ascii?Q?6IBqB7btg/hpMZA6cbez6tJZo8Ox/F1VlWbLTFjQxISWy+VYm7egN4R4yoU9?=
+ =?us-ascii?Q?LrNNuxKDUKBVTiJWHs0UZ4nzibpsMBTgOJe3avhvMW82ba3QOPPObel9rKen?=
+ =?us-ascii?Q?KRvWdK9LhsOGqJwMN2FN4gUrS7AWcFm0qLIiodjyp9HPkCxg2fvVPcAYaPKB?=
+ =?us-ascii?Q?m0aHK2rJXDButjJTHnTk3FSfHZckA/xMupEGZfpF7+EVzmNC?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -98,160 +150,173 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: PAXPR04MB9422:EE_|AM9PR04MB8748:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: de19a908-3878-4d0b-a9ce-35b3d7de3384
-request-id: 974b6c8a-91a0-4537-77d5-08df5ce66529
-X-MS-Office365-Filtering-Correlation-Id: 974b6c8a-91a0-4537-77d5-08df5ce66529
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|19092799006|22082099003|18002099003|10067099003|261026140227099003|261026121527099003|261028144727099003|261022105027099003|261021121427099003|261102123227099003|261009223027099003|6133799003|11063799006|5023799004|56012099006|4143699003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	FjJLWyUDrH2N/Igag0gTmx0zBm+cDIGI9L6pPt5nqTbcmoiZXdi4Svmvqs8w8y228jrG7XpQf9FDKZzwSCAEnTapcM8+AUrJBrOXmP2UAf6PP7fVDsqFFhH28Z5WZENeSIRquTqegrXtxYDuOfoMbJaozw/9XgET+gLUQw92kGCBFRWcPBYKzdQyvLgPFYwkzL4yuPjLXVvqj0yGRqtku6ynXoP6isafRBqG+sbz7JIJoEsok9SqcW3aWZnoPXRq9UJc/6/RwMX3597zxoKgIuNxdPRfsz7GgXfrMuDc+IzX8LpIqv9XOZiz+OTt+Hz3eEbC4v+9xc5o3006ZRZ+gBSQ5PB5FA28Gk1+wWY8ux46QQ5vPyMWgs376po71pBBYg1voNkBeNAZSuVRgqIhToA1eQtTSNNltolcm+T5PABQ1JN18x7c4mksJDrakYYMCeyZOI/auEUtefxaOe3UWM9zihQm7TbsnKx8eeBqOylaFVP1IhCEGKBZLv069Jah3aO79f37wbncm7P9uBD8kBrjc2yQPx7I1Jj5ucIHmQmvizpCQCCEsSIS55RDZEYMj22OHqN+OgTpO+fKyRGVyxaWz6KczZTKuXswCpWjIjM=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(19092799006)(22082099003)(18002099003)(10067099003)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(261021121427099003)(261102123227099003)(261009223027099003)(6133799003)(11063799006)(5023799004)(56012099006)(4143699003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?S1dCT0lIUkg2TzVYK1ZhRS94bEphQ3h4NEhSWjBaekpPT1J5dXF3SW0wQklW?=
- =?utf-8?B?Y0RDNlJHTTkvUHJ3L1JrMXdHQzZ5L1FFZmk2bnhhSHR4dUZqVXIyU3dMQ2Zs?=
- =?utf-8?B?bld1ZFhCTjhRLzkrcERVS3lHNUpmOHJIVUxnamU4bVJJL0xrNkxDSkZHQnk2?=
- =?utf-8?B?NlB5c0Z4OTJBZjR0cDV0emNqWHB3RFdHREs0RU9IenhUWmZEa08zVGdEUHJX?=
- =?utf-8?B?TDV4Q29XbmZoaE1mK0YrREZuTlFWVEVZYmpiaDVEUURvMU50YWFGZjY3ZDRI?=
- =?utf-8?B?WlpjWjZTdllHaitBak00ZlM0M1hCUnNZTUhQMWRGeXB2b2RkQTlyZ29nWEhq?=
- =?utf-8?B?ejNNcGVyckFTdXRyUEVkNEVQdnRiUWpqa2IzcFdSeDhVTGdSU2RiMEtIZUVC?=
- =?utf-8?B?dm5yT1JWTHZNZFlGeUN0STlrK3N1V2liMXl0YVJ0VHBTeEpObjBGNjEwb2FJ?=
- =?utf-8?B?YW12OW9JOHIwUnNZS1dYcVUwaExrK3Y2aGV4RTQrYllxOG9xYmpQKzh0QmIr?=
- =?utf-8?B?NWdtV2FjcGEzOHMxL1lGbC9seFRaK0FjbTZmNjVaZk4vVk5NYnlwNFVVTHBn?=
- =?utf-8?B?VWdGRGs3S1RjUFk2bWNHZFlpTnQ2RGdCSzBHZTNLcGFjODBsRnYrR0pOZU4w?=
- =?utf-8?B?Qngyb0ZQVXJEUlBqeWh3VUpySCt3OEZ2bzNUd3REN251Z3lNQ2pBd1ZlYXpL?=
- =?utf-8?B?Q2hLODRFMUQyYTR4U2ptMVpuWXJSWnoxTVJ1enJaTmMrYTVPV1l3NDduTzkv?=
- =?utf-8?B?SjNOaStYZFY3Z2dZQVpSNXloZDVYOUQ5bThlakwwSEVUQ3ZyaXAyT3JFSjVx?=
- =?utf-8?B?ZEF5QkwreTgxMHNJY3hxdy93NGNUYjhHMVNER1hyY3M3bjVmWXBrUFc1ak04?=
- =?utf-8?B?Z3YxOE9rTzhMalpReDFVakV2aVZpQ0MrRGtES2FPUFVGR2NFenhMVVk2TVc2?=
- =?utf-8?B?dFUyYjRlUWpubGFEamJ1OWpNT0c0K0ZqNEJ3OGQvU1lXZ0liUm9DNzVGV240?=
- =?utf-8?B?M0dNMm9Tdm9JcExOZ052VXI4dzVmeFdFSFJHRTdXOWdiU3h1QU9LWmxaOENm?=
- =?utf-8?B?UXp2T21CWUZCMEh5YXZXYWU0a0kwa1N0VUpXazdiTmxLeHgreHdKVFovdDF6?=
- =?utf-8?B?M0RxSU15d1B3dVpQV3FuTm9LeVZkYnJLdWFGZnZyaWlJclVxL3Q0VzJHaklS?=
- =?utf-8?B?MGo2ZVBRKzhDSk10UEFJWnBXTGxUT3Q0NVhGWnBpOFVLc2VFTXhhUEJFdXJF?=
- =?utf-8?B?VDBiaDB2eWUrYTljSzVhNjB4NFlDQ2hVTHdGVWtPOWxhN21vemFGbThkZUsx?=
- =?utf-8?B?M3RmTkRmUG8rUml0SDREbEVNSjErQ0FJanU5TWx6NFRYSURPd2FjRjF5Wllx?=
- =?utf-8?B?MEdXUDNZMDlhUmcxaVQ1aFkrYWJaenpmaVJYWndCQTlZaUNabDg4ZE8xaDFN?=
- =?utf-8?B?NmJnT1ViSUt6S2hRb1p5Vm1haDF1TEx5OGZiakdrQ1pxTWRBVFRZT21CWm5h?=
- =?utf-8?B?UkQ3QmVzUnRUTVdaVDN1RUdPbE9wT1RXRG8rUzFhRnRFR2Q5MkdmdW1hNHhY?=
- =?utf-8?B?bkFYdEd4V3Zta2c4MTMydURRRU53S2VxbjNrRGZ5WGVQR2YweXVrTFd3cm5p?=
- =?utf-8?B?elZLWit1TDcwb2lET3VubjU1RytxMFR0Y0lDOFBwM01RS3NEaWxjbUFsSlU2?=
- =?utf-8?B?S1p2RjJ4MFYvSnl2KzY2MllmdzEzOTRBY2tNOFBxWko0MmpseGRWMkRTNFhl?=
- =?utf-8?B?UlNPMzNTemczaGpTWG1jaXVMUmxrMEpXbGthR0g1NGNxc041OXpieXNsU3lB?=
- =?utf-8?B?bVhMUmYzZlBHQ201RjRVZnhEMTU2ZG9PSmJ2RFRweGUveHhVT0ExditZZWNL?=
- =?utf-8?B?UXdqODFQRitLR1pDbnFvaTljcVJ1d0pYc0luS1hqNTM2ZWEyS01JK2lkQ0ow?=
- =?utf-8?B?RG1xNGJ1VWE2K0xXdGovRzZRS1liTWI5ck1yS1ZzSkxrYnJ6KzBjdXRoTTAz?=
- =?utf-8?B?YlRsR2JBNGc2SnNzMisvWE9KVmFYaUo1dFlBRHJJUXRraVgzN1ZJZ2NPeFBT?=
- =?utf-8?B?TGZqQlJaWlAyMlBiNGtEdVdidUdMSGpBNlhSSE4yZmI0MVRQYko4TGtIbWdx?=
- =?utf-8?B?MW5xNWxhMFg5eDJnTlpxTkIyUzhJSnRNK2dhSml5S0tHUUIxVmM4YWkvaWto?=
- =?utf-8?B?WGx4YjdOZWFkc2tqZEorOWl4QlVUZkwwdCtxYmptZEhDYVllSHN2TFE4WVEr?=
- =?utf-8?B?anhKSUNUMzZxNDl4ckZhNmtaK01oZnhPWWtlU1BYclk1ZTdqQkYrNm50ZGds?=
- =?utf-8?B?SVhuZ0NmdUp5RFhYV2xvUXhwcWRJL0dYdEdKT3ZYQTN1a2RuZlFFcjlwdGQw?=
- =?utf-8?Q?Xp7Q9lgCP9U0Jnjt1WMWrk6G9F0HJQokvu7hu?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 974b6c8a-91a0-4537-77d5-08df5ce66529
-X-MS-Exchange-CrossTenant-AuthSource: PAXPR04MB9422.eurprd04.prod.outlook.com
+X-OriginatorOrg: nxp.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 09:07:52.2768
+X-MS-Exchange-CrossTenant-AuthSource: AMBPR04MB484752.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 595b32d7-d9fa-40ec-4533-08df5ce8d5c1
+X-MS-Exchange-CrossTenant-originalarrivaltime: 18 Dec 2026 09:25:19.7912
  (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ESnRWgZf6ZcqOsf4Fogy/a/KaZWzcIEdS9rT5IaBhowHxyyBiNnV3QXm9Y2bhMBgKg38jvGJpbuotmflAi9ZdAdGg13r2Vfp2NozYa/y1zRNqzQsHKmV3cKZ5sMAHIpa
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM9PR04MB8748
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: bf85pe9vqG2eRPPxx97J8Cy1ZlJaWSUmpptyWUld9eDgT7azNn+axGbe7S07fQXBlQFGbSZyPBzUBKO4lZWkPg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMZPR04MB527544
 
-On Tue, Dec 15, 2026 at 06:53:41PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [Medium] usb: chipidea: host: missing phy_calibrate() on
->   suspend/resume and bus resume
-> - [Medium] usb: chipidea: host: ignored phy_calibrate() return value in
->   host_start()
-> - [Low] usb: chipidea: commit message inaccurately claims dwc3 calls
->   phy_calibrate()
-
-It seems the reported issues are valid as well.
-
-Thanks,
-Xu Yang
-
+> Subject: Re: [PATCH 1/3] arm64: dts: imx8dxl-evk: Describe the PCIe M.2 K=
+ey E
+> connector
+>=20
+> Thank you for your contribution! Sashiko AI review found 2 potential issu=
+es to
+> consider:
+> - [Medium] arm64: dts: imx8dxl-evk: PCIe defer without pwrseq-m2 and DT
+>   ABI break
+> - [Medium] arm64: dts: imx8dxl-evk: W_DISABLE1 GPIO toggled on cached
+>   pca953x in noirq PM
 > --
-> 
-> commit 62b0824060f64accbee5bfedf5efb8bc56d527bc
-> Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> 
-> usb: chipidea: host: calibrate the PHY after starting the host
-> 
-> This commit calls phy_calibrate() on ci->phy in host_start() after
-> usb_add_hcd() succeeds so PHYs that require post-init programming after the
-> host controller is running can perform it.
-> 
-> > ... The generic PHY framework
-> > provides phy_calibrate() for exactly this kind of post-init fixup and
-> > dwc3 already calls it; the chipidea host does not, leaving no place
-> > for such PHY work.
-> 
-> [Severity: Low]
-> Is the reference to dwc3 calling phy_calibrate() still accurate?
-> 
-> Commit a0a465569b45 ("usb: dwc3: remove generic PHY calibrate() calls")
-> removed direct phy_calibrate() calls from dwc3 and moved generic host PHY
-> calibration into USB HCD core via usb_phy_roothub_calibrate().
-> 
-> ChipIdea bypasses that path because host_start() sets
-> hcd->skip_phy_initialization = 1 when ci->phy or ci->usb_phy is present,
-> leaving hcd->phy_roothub NULL.
-> 
-> > diff --git a/drivers/usb/chipidea/host.c b/drivers/usb/chipidea/host.c
-> > index 3862aebccb231..6b75f90709ebc 100644
-> > --- a/drivers/usb/chipidea/host.c
-> > +++ b/drivers/usb/chipidea/host.c
-> 
+>=20
+> commit faf366058763c97d6240a4ce8e180670383a2cfc
+> Author: Sherry Sun <sherry.sun@nxp.com>
+>=20
+> arm64: dts: imx8dxl-evk: Describe the PCIe M.2 Key E connector
+>=20
+> This commit adds a pcie-m2-e-connector node for the i.MX8DXL-EVK M.2 Key
+> E slot, links it to pcieb_port0 and lpuart1 via OF-graph endpoints, and
+> removes reg_pcieb, the legacy PCIe power supply properties, and the stati=
+c
+> bluetooth child node.
+>=20
+> > diff --git a/arch/arm64/boot/dts/freescale/imx8dxl-evk.dts
+> > b/arch/arm64/boot/dts/freescale/imx8dxl-evk.dts
+> > index 71eff3efa6d32..d2dd83cd60001 100644
+> > --- a/arch/arm64/boot/dts/freescale/imx8dxl-evk.dts
+> > +++ b/arch/arm64/boot/dts/freescale/imx8dxl-evk.dts
+> > @@ -42,6 +42,37 @@ memory@80000000 {
+> >  		reg =3D <0x00000000 0x80000000 0 0x40000000>;
+> >  	};
+> >
+> > +	m2-connector {
+> > +		compatible =3D "pcie-m2-e-connector";
+> > +		vpcie3v3-supply =3D <&reg_3v3>;
+> > +		w-disable1-gpios =3D <&pca6416_1 13 GPIO_ACTIVE_LOW>;
+>=20
+> [Severity: Medium]
+> Can moving pca6416_1 pin 13 to w-disable1-gpios cause W_DISABLE1# writes
+> to be silently dropped during system suspend and resume?
+>=20
+> pca6416_1 uses gpio-pca953x with normal PM ops, so pca953x_suspend()
+> sets its regmap to cache-only before imx_pcie_suspend_noirq() runs, and
+> pca953x_resume() runs after imx_pcie_resume_noirq().  Previously
+> vpcie3v3aux-supply kept reg_pcieb enabled across suspend/resume.
+>=20
+> During suspend_noirq, imx_pcie_host_exit() ->
+> pci_pwrctrl_power_off_devices() -> pwrseq_pci_m2_e_pcie_disable() toggles
+> w_disable1_gpio while cache_only is set, so _regmap_write() only marks th=
+e
+> cache dirty without an I2C transfer and leaves W_DISABLE1# unasserted.
+>=20
+> On resume_noirq, deasserting W_DISABLE1# is also cached.  If pca6416_1
+> lost power or reset during suspend, W_DISABLE1# will not be driven in
+> hardware before PERST# deassertion and dw_pcie_wait_for_link(), which can
+> break PCIe link-up.
+
+i.MX8DXL-EVK board installs the M.2 pcie9098 WiFi card by default, pcie9098
+is wakeup capable and can signal PME from D3cold. So skip_pwrctrl_off flag
+will be set ture before suspend, so the slot stays powered and neither susp=
+end
+nor resume writes W_DISABLE1#. Even if slot power-off is not skipped, the G=
+PIO
+writes are coalesced in the cache and the pin stays deasserted as long as t=
+he
+expander retains its state.
+If the IO expander loses power or is reset, the old vpcie3v3aux-supply vote
+would not restore its output before link training either. That is a PM orde=
+ring
+concern instead of  a regression introduced by this patch.
+
+>=20
 > [ ... ]
-> 
-> > @@ -192,6 +193,8 @@ static int host_start(struct ci_hdrc *ci)
-> >  			(ci->platdata->flags & CI_HDRC_IMX_IS_HSIC))
-> >  			ci->platdata->notify_event
-> >  				(ci, CI_HDRC_IMX_HSIC_ACTIVE_EVENT);
+>=20
+> > @@ -623,8 +645,10 @@ &lpuart1 {
+> >  	pinctrl-0 =3D <&pinctrl_lpuart1>;
+> >  	status =3D "okay";
+> >
+> > -	bluetooth {
+> > -		compatible =3D "nxp,88w8987-bt";
+> > +	port {
+> > +		lpuart1_ep: endpoint {
+> > +			remote-endpoint =3D <&m2_e_uart_ep>;
+> > +		};
+> >  	};
+> >  };
+> >
+> > @@ -677,9 +701,6 @@ &pcie0 {
+> >  	pinctrl-names =3D "default";
+> >  	/* This property is deprecated, use reset-gpios from the Root Port
+> node. */
+> >  	reset-gpio =3D <&lsio_gpio4 0 GPIO_ACTIVE_LOW>;
+> > -	/* This property is deprecated, use power supply from the Root Port
+> node. */
+> > -	vpcie-supply =3D <&reg_pcieb>;
+> > -	vpcie3v3aux-supply =3D <&reg_pcieb>;
+> >  	status =3D "okay";
+> >  };
+> >
+> > @@ -693,8 +714,12 @@ &pcie0_ep {
+> >
+> >  &pcieb_port0 {
+> >  	reset-gpios =3D <&lsio_gpio4 0 GPIO_ACTIVE_LOW>;
+> > -	vpcie3v3-supply =3D <&reg_pcieb>;
+> > -	vpcie3v3aux-supply =3D <&reg_pcieb>;
 > > +
-> > +		phy_calibrate(ci->phy);
-> >  	}
-> >  
-> >  	return ret;
-> 
+> > +	port {
+> > +		pcieb_port0_ep: endpoint {
+> > +			remote-endpoint =3D <&m2_e_pcie_ep>;
+> > +		};
+> > +	};
+> >  };
+>=20
 > [Severity: Medium]
-> Does ci->phy also need to be recalibrated on system resume and root-hub
-> bus resume?
-> 
-> Because host_start() sets hcd->skip_phy_initialization = 1,
-> hcd->phy_roothub stays NULL and hcd_bus_resume()'s call to
-> usb_phy_roothub_calibrate() is a no-op.
-> 
-> On system resume with power loss, ci_resume() tears down and re-initializes
-> the PHY via ci_usb_phy_exit() and ci_usb_phy_init(), then calls
-> ci_hdrc_host_resume() -> ehci_resume() without re-running host_start() or
-> phy_calibrate().  ci_ehci_hc_driver also does not override bus_resume.
-> 
-> Any PHY relying on phy_calibrate() will lose its calibrated state across
-> suspend/resume, leaving attached devices undetected until a full host
-> restart.  Calling phy_calibrate(ci->phy) in ci_hdrc_host_resume() and a
-> bus_resume override would match what HCD core does for managed PHYs.
-> 
-> [Severity: Medium]
-> Should host_start() check the return value of phy_calibrate(ci->phy)?
-> 
-> If phy->ops->calibrate() fails (for example, a ULPI viewport timeout in
-> ci_ulpi_write()), host_start() logs nothing, returns 0, and leaves the HCD
-> registered and early VBUS enabled against an uncalibrated PHY.
-> 
-> Checking the error and unwinding usb_add_hcd() via usb_remove_hcd() and the
-> existing cleanup path would match usb_add_hcd()'s handling of
-> usb_phy_roothub_calibrate().
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261215-msm8974-hsic-chipidea-v2-0-0e15b4f3ce6c@oss.qualcomm.com?part=4
+> Does replacing the direct supplies on pcieb_port0 with an OF-graph link b=
+reak
+> PCIe probing when CONFIG_POWER_SEQUENCING_PCIE_M2 is disabled?
+>=20
+> With an OF-graph port present, slot_pwrctrl_probe() calls
+> devm_pwrseq_get(dev, "pcie") instead of requesting supplies directly,
+> returning -EPROBE_DEFER indefinitely and blocking
+> pci_pwrctrl_power_on_devices() in imx_pcie_host_init().
+>=20
+> CONFIG_PCI_IMX6_HOST selects PCI_PWRCTRL_GENERIC without selecting
+> POWER_SEQUENCING_PCIE_M2, and POWER_SEQUENCING_PCIE_M2 has no
+> Kconfig default, so existing configs updated with olddefconfig leave it
+> disabled.
+>=20
+> Deleting reg_pcieb, the legacy supplies on pcie0 (retained in commit
+> c4dad11102b3 ("arm64: dts: imx8dxl/qm/qxp: Add power supply properties
+> to Root Port node")), and the static bluetooth child node on lpuart1 also
+> breaks DT backwards compatibility for PCIe and Bluetooth on older kernels=
+.
+>=20
+> Even with pwrseq-pcie-m2 enabled, Bluetooth serdev creation is now limite=
+d
+> to PCI IDs in pwrseq_m2_pci_ids[], contradicting the commit message claim
+> that this change has no side effects.
+
+The pci slot driver requires a matching power sequencer and defers probe if
+none is available. But POWER_SEQUENCING_PCIE_M2=3Dm is currently enabled in
+the arm64 defconfig.
+
+And older kernels won't follow the connector graph and will no longer contr=
+ol the
+slot through the host's vpcie-supply. However, that is the new-DTB/old-kern=
+el
+combination. The DT ABI guarantee is that newer kernels continue to work wi=
+th
+older DTBs; seems it does not require older kernels to support newer DTBs.
+
+We cannot guarantee all DTB changes work for the olddefconfig. New config a=
+long
+with new kernel should be used for this new DTB.
+
+Best Regards
+Sherry
