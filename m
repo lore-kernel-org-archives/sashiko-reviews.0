@@ -1,55 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797620238;
-	b=g8aQ6YGHjpBMPA0ZRILOJ7JTopAOplOEGsb6PbiXoGs5uIre7l1s1XYm2wzM6+HVTTRm
-	 brASCNCV9fRK7VNM4XREM2Pb+EowXjkntosdyrmHbBs7f9uB8xD2ny02/ZPAFrJ57QBvP
-	 F7H5yxDPym1NU7Hs7uDl2sq69xuI8tkTs+8Lb/Y/4pEcnE+mG5N8Mte1UDnrL0u31GpIo
-	 5Q0NK5+aw1iA1WWW758bvmikrWEVC7jsOBWAPEsa8j9tG6+Yc450+o3N6rZn9JwW1+24M
-	 PuvvRMStu+b7DZnKnEVQ//aLQEVPJOuXN7rIKRrbMJQqJDFiIX295Bgo1vxi9Hakclg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797620238;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=oHioseTxGichMvvlnUphDumrJg5pbpT9mYROp39KkH0=;
-	b=nqQh+9Kw8sTQroaHcfF6gXx0+OzDn3wIyTMxZdSnqs0wZ2Dd3wv7OFhA6Q3acLPh5JD9
-	 xxGTLyg4KnexQ/+WedAJVTjZ1Cvf8j8/T+OCfiFcWHXw2mRBoOJ6xL6X9eBJaYCV+T7qr
-	 rgk+n98lJ3akLxnz0TbEkbUoU+y7TO7ikdv+Y8pNUUJ95g35hnGbzx9NzNYY2W+5iSk0g
-	 uXqr/LXSf4acXO4xgBEvO2zqTzkr5Cqq13bPopngG+dDdIRvvN2aHuF9vlQK4hHW8UPb5
-	 aAElyEtQ5m84P1UIXJEk32aNn4M7GMOT8PD40Ep5kwu58n2aWPC/u7Y4O3XYeQk+k+w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ri/pQ2TY";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=52.101.228.61
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1797620537;
+	b=m6YDsS1bsCrJeOC+lvqScEsiOps7VpwobzCis1M0k8CCKUzGP7fCc0aoWPAcN1bCYFKd
+	 Yscx+oWdP3GS22r/zmaY7Ch2dXn4Xk48L/BPi1Pzo04WwvMdpaMwOOaQ/p5IhtCmygLyu
+	 2WIMIK9LeqRMErENfCVu/TYC3Vky8eyENQBnVhkAjreOnAgVsuWjAGUqXS2L1BaV/Up9x
+	 a5txgzse7NSyhauUUzd/6jZA3aoJhvIbJ5YlQb6oNSm4dREIXhWf3HuVhJ3m0N62z7nd4
+	 0KwcGTNZ8p2gOK5/pKTDKD+aXx2jZfwPMw+bv3/BMe4uyWm8dR89goT9OBbEp75yemg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797620537;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=iod/hRF1sUENRZqON0uonSc5dZaUNutdCGapbZZ5v8Q=;
+	b=uXPethFAz+EFVx8wcuUgjeX2jMyyCaSNjgy9kn6NAatCe9Rks9+KtThHHF7DO9M8ClI/
+	 N5onvEGRA4QOcvMWBxoFuGiAuGlxB3idXxtCw08Ioe45FfobhVNNCvOOV6GJUROn0elGs
+	 2u3CIBamCN7IBTMVK0HSv+NPPpihbLpnKecC2qfbklfsyM838ZCxM3ttf6c1Uidb0YeBK
+	 3Ase10qIHQIYAeqVBI+YEzK6tBBlq6/IHllbmQ/Z4g4kzSo/WzMfAfFEfKGSnNs6QLo7d
+	 YQPFF8zYi2TRWjcCk+sW7fHFlMbH9ro9CHXzJ/5qpZgIjwxeZT9AA3OJFgtrUz0abPw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bp.renesas.com;
+	spf=pass smtp.mailfrom=bp.renesas.com;
+	dkim=fail reason="signature verification failed" header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=quLIJ2YC;
+	arc=fail smtp.remote-ip=52.101.228.61
+Received: from OS0P286CU011.outbound.protection.outlook.com (mail-japanwestazon11010061.outbound.protection.outlook.com [52.101.228.61])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BECA606A338;
-	Fri, 18 Dec 2026 18:57:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC9E5606A332
+	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 19:02:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC9E5606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ri/pQ2TY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B469D1F000DB;
-	Fri, 18 Dec 2026 18:57:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797620237;
-	bh=oHioseTxGichMvvlnUphDumrJg5pbpT9mYROp39KkH0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Ri/pQ2TYGeB9A56bvt1a7Xb8K5tYW4Y3rv1FihakQwmrX6TWJDKyumnczWGUiSqKl
-	 Y7/jHxgg3pjDvNJvhnPOVvNEn84kDNLRMdMOTaRRZtSkxJN3xFq9V1KyscIWvnnC33
-	 8J9/CGqr2/B6SU7UUt6VGpLThMErW5mobfeTkVUpJs7MJG3J0Xq/0r+RX8Nzyd4+P/
-	 0wWJvqh4QhzluGj+a32PMx0YNBFejam6xrT8QuCbwnmKFwL7/9PHx2K1iVM9VI6cci
-	 9bVptYLzH7XLZ5rdjl52PmezTuNZMOmEII/8gxvKZarwMDr1UM33lnkha1haUjWgAe
-	 Lu7ivD0l1tvTg==
-Date: Fri, 18 Dec 2026 10:57:16 -0800
-From: Oliver Upton <oupton@kernel.org>
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=quLIJ2YC
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=a9lZSeBIsRIcZ+4JPci7M7kPhb1cdE+k1TeRnFa3Im8uNFM6NZT0WUUs3R2JTq07X+Wu/tFotZ+CK5kUO+4sWAMNEfEd3eYl5vRPx7HvPlG0ncRXPIM3R4EDraXh2rzHe+Jafe/AGOJFnweA3KATIG5TzB3CrCC3SFSvYrIWttAdj8Eq3FTOz4oN9JPM4eLEpmo0ph0hYAZvEUJ38d2x5RIb8gaez9PE5g8jWEBwNR3KEOR+Grf1TgQgUlxDopwKvXTqSCwWkpQ9YlMnHpK91PJ/fLw01QQ5aMRPSAsOm9Z6EMprfPC6KlnLgjokNToGkk+YuTFU3kGQkX14LnMfhA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=sqplFcvtDph0ENhcOPtq+ZurnngNYGEBWvHy13QuEEA=;
+ b=nKmROjpaISa29EFdLYl2RbKSr6+eO2f/LJl9dJ9ZC/1Ck/5Wk0Ie33ptfwm8dyAkfJYD3YYq10jd6LKtDSVQMNM9yqVBWHEiRHpPVt8xRmn+mUHOIl1kyFSXQU9ESUFaH0P18/fZXrx2Jd4237rhYZHT0cGxIrVyVvSqzjE+P4/XRDtB1ZyySY8dmsnZfoLz7wWe+E5Q0c/77k8CBYQaM/UW36jdtDbB9LFK0PiFTyGkGsC1U6dYldAp1cAVw6HhknzpKL0rKCKDJO8MtI0cto6ZdN2sx5VAU6jpmVC52j72cGWZUqKCOSc519QjB7fvmfA8qzX3c0bnli0jHS/+rA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
+ header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=sqplFcvtDph0ENhcOPtq+ZurnngNYGEBWvHy13QuEEA=;
+ b=quLIJ2YCkYsMgCG9KXLJICJOaLz/3xf3QGvkRzsu0UaYO5zFVVSrxnRmopfJAbbL01SIXD9MxqSuwnmEqWn/+ASWSTFOCclF5gD3ctwcRsUw0nMs5WCkTEoJXhEKX/VViO5vfi+cx+7jlN/SQdoa5phS8MMV7losrJNfo1Cni7E=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=bp.renesas.com;
+Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
+ (2603:1096:604:521::15) by TY1PR01MB10673.jpnprd01.prod.outlook.com
+ (2603:1096:400:325::9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.11; Fri, 18 Dec
+ 2026 19:02:12 +0000
+Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
+ ([fe80::4f0e:fd0e:ff2b:b180]) by OSOPR01MB295138.jpnprd01.prod.outlook.com
+ ([fe80::4f0e:fd0e:ff2b:b180%7]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
+ 19:02:12 +0000
+Date: Fri, 18 Dec 2026 20:02:01 +0100
+From: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
 To: sashiko-reviews@lists.linux.dev
-Cc: Marc Zyngier <maz@kernel.org>, kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org
-Subject: Re: [PATCH 3/8] KVM: arm64: vgic-v4: Drop custom tracking of
- residency
-Message-ID: <ayWCDPihWy2Tme8U@kernel.org>
-References: <20261218145455.3631025-1-maz@kernel.org>
- <20261218145455.3631025-4-maz@kernel.org>
- <sashiko-outbox-277995@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+	robh@kernel.org, conor+dt@kernel.org,
+	wsa+renesas@sang-engineering.com
+Subject: Re: [PATCH v11 12/13] drm: renesas: rz-du: Add RZ/G3E (R9A09G047) DU
+ support
+Message-ID: <ayWDKUIMb4mTE_GS@tom-desktop>
+References: <cover.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
+ <6a92828d491a41055f5f8a1ca049a2c8ff8041f9.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
+ <sashiko-outbox-277510@kernel.org>
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-277510@kernel.org>
+X-ClientProxiedBy: ZR2P278CA0008.CHEP278.PROD.OUTLOOK.COM
+ (2603:10a6:910:50::11) To OSOPR01MB295138.jpnprd01.prod.outlook.com
+ (2603:1096:604:521::15)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -59,110 +101,225 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-277995@kernel.org>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: OSOPR01MB295138:EE_|TY1PR01MB10673:EE_
+X-MS-Office365-Filtering-Correlation-Id: dc94774b-f6c9-4ddd-cd08-08df5d396c18
+X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|52116014|23010399003|1800799024|366016|261102123227099003|261028144727099003|261009223027099003|261026121527099003|261026140227099003|10067099003|3023799007|261021123027099003|261021121427099003|261022105027099003|261022075727099003|260925022911599003|260925021311599003|260925021911599003|5023799004|4143699003|11063799006|56012099006|6133799003|18002099003|22082099003|38350700014;
+X-Microsoft-Antispam-Message-Info:
+	pQW3S8tyFdHytPEZZ9bgfEtmCRJzPnzGn+jWRi8xgKO+sxvdjvFLTSXbTlw3CwK8hOvLNCQVCWueZmspec/ol9caMwD9kFEBLRP6kzKsy/57v3eKxTy6O6b5LT3RwsDKA6mn3WZ0tSe6B5k450YySZ7/wFc9EyOHU9RjSU7x7v9FojXna/Zd/uKFnWzaB94j96+klhFZoLJ3g2ZB+9yh/ZIby+FM1iz/NK28oGYMgovHS9jdLfkxfA2seRBApJ+sE8yT5Ua8FkFk1o5kto4ftdAYMq7FGP5+Fggw0h2LzvFHyAWJQ+20N0onHjGGrWrY+cAwbLGpJDXATvJg6dsnh8qRAvDfMgjUgT293VJAUTV48eiYSAEWfPJ8V7oJgARjjGy4bNirZCQghi8ZJNvEclD9WVyNdq1jFQ70Umz/Nx3Q9zNf6q4Wf4ux+4ORibpSwkHKbsc67LjU71Xo7pZRL2l+iMYhcd8XtAiT+pGN1Lj6f4yXW+yTxWtG7599gPFEkrwPTqXWK+yJzg6Ld9c+o3Y9/RnyZa4n//M1UTSU4Pl/aOfgwoOJi3/Z3pCeWqHS47rNvgay6TsXAz3jTjboPdSWconytQ33eQA5eqGpDMR7DNjHaYZWecw66y6M8hiA4FoFTmxqsyuhkoNdfZjV9uQLhLWKS4ZWSXmi7fKf8ks=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OSOPR01MB295138.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(52116014)(23010399003)(1800799024)(366016)(261102123227099003)(261028144727099003)(261009223027099003)(261026121527099003)(261026140227099003)(10067099003)(3023799007)(261021123027099003)(261021121427099003)(261022105027099003)(261022075727099003)(260925022911599003)(260925021311599003)(260925021911599003)(5023799004)(4143699003)(11063799006)(56012099006)(6133799003)(18002099003)(22082099003)(38350700014);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?iso-8859-1?Q?iPzwyM3FJwYVIwVo1ndWJdDJJyRz4vpVhHFk2UlGxQABSdbN5Wjvup3hx3?=
+ =?iso-8859-1?Q?IdgejOabJSAPGoyLO4BJLYpT/R2akgp+OS8FDLsSwSyBOPh3opiSXpmcvy?=
+ =?iso-8859-1?Q?DOtSe2bJeZ/CuTwtaaw1gegdYkMszGM7/HgIX9v/bdmcnEs7MJEqlhw5si?=
+ =?iso-8859-1?Q?qmH0CkTu6/wywkD5uqCg3+LrJJ5WXgSMCp4l2H4yD+nRKlfk8hMTmpEnri?=
+ =?iso-8859-1?Q?5D23VYH7A7Z/yZyvwhaPDFxYWJNfepGD29zYcKSJAcbVeoAhT0iRb/vd5j?=
+ =?iso-8859-1?Q?joJtxgz06WjkuSip2bQUCTf+30RGP6pmd0cXiMHGXpJe6ycQNMjfpwxiLo?=
+ =?iso-8859-1?Q?Fif4g8MMCn29XZjt/UZs4bugrJ2VU2WIh4+Z2BvtUtcoCjh1uHoIpd48sf?=
+ =?iso-8859-1?Q?U6LfmNSQazr/l6a/VVWMhT6IDISGBn2OF5XoFC/jI/CSOE+3z868fJYx4m?=
+ =?iso-8859-1?Q?eX1hNeR+kiaAISJOWCR0oIftugtA3lXw8F02R1NwzbeDkv7sbMCqW5T9qj?=
+ =?iso-8859-1?Q?Bgrr7rscWqGcvoe2fe/RiLBdm6zuKhAIETYPpVhrHrLEIZZelfPvgF2OXN?=
+ =?iso-8859-1?Q?7eZlKHgQp5drywRyr0JmLKseo4VnBkNNLvU3W+fO9yqXbxyoOA/FNWxZb3?=
+ =?iso-8859-1?Q?oMg+woS6FCoKrNPfwJpA4Z2jypGW/DtWKpBrKhMLcrxYgGoyB08ojH0thc?=
+ =?iso-8859-1?Q?F84yupjJ7B05Jhy+nqsdtrplUy9YZjpHtv6K0j9NkvJ8tpw1EAuD9QOPIJ?=
+ =?iso-8859-1?Q?a6LZv2N3FSnNj6wcGyKTn/ficWJWU2CB+wWeEYrR+oNgffMxwCDdMUiRtx?=
+ =?iso-8859-1?Q?HfCv4rPE5Kj3yIaPj8VLePdMBYzEh0Lqtpy0Aupm43GWUN2uP02vfrijlY?=
+ =?iso-8859-1?Q?WigIxEMkTecz97dyeQVY1tv8dCNgwiXOjJYfKh2iXedWJbJKhM2vrHU1qv?=
+ =?iso-8859-1?Q?T7XpyUdjD7Cf6vWNmd6ny0t0dSmeyrJIrHgJtbaZzYvvkQqvkWlkXnFfYj?=
+ =?iso-8859-1?Q?q2/0PrjUJ5ht15WdJMIebWpyGaWbP35f3AUcs+Lt98ngRCbRo+wKCzJy/A?=
+ =?iso-8859-1?Q?BoAxYOC2xZ4ilTsf6JjJsqCcjcx2DtIo7jSzOZVByxPrq3UM+wflRtM1sy?=
+ =?iso-8859-1?Q?k7SZ2Ne/P0jvBGtUffFROUxYSsJ2tt+zSw4ymojY55k6EcUzY8J2DWLSh7?=
+ =?iso-8859-1?Q?gUAtE+Lb0SVoLz9uFabB59+hhwJKF9WDlCKWrZ8CwHhEX90ImYmZqfNWmQ?=
+ =?iso-8859-1?Q?Zwjkwr1hZE4ab5eDwPw8WOrng6T273PHXlfbRFrD9Z8qVt3BRiR4Hg9o7v?=
+ =?iso-8859-1?Q?O4elojg7oBo8YKTGOBr0PFQqJKlzU54x6jrkNbhYchQ/ULNbIYo0ZwW6Ab?=
+ =?iso-8859-1?Q?SLmlYZR5bDrx7Urfi+gXhtNm9FbwimXp+U9HdZNX98/KUvAj2yLpjnASpT?=
+ =?iso-8859-1?Q?807vk89jzW/wWDHspl+Jex27I8Ujyvyn35GKh4MlkpMLGZmFlba+G2zaV/?=
+ =?iso-8859-1?Q?JO8huaDxNQf0WzaRsMHMIxnX5zRsN8pRTGqt7xr3oaT/JLRoSe9hNefS82?=
+ =?iso-8859-1?Q?8fMkEd2lNhfZFSzVoMsgcpZpXvJi5wbVslknj07MEGL1Ems6Glk3xXatrg?=
+ =?iso-8859-1?Q?5NHLrAq7gyxwLk2YpTN1wQ8Kd9e4nkxYJZuD5du3Rq1oNrytaysiFqytNK?=
+ =?iso-8859-1?Q?2dGGDbLEmDLO8ccSFN5hjFveK6acBf6ZJMJa9hNg7S+EFa3gPfQzjMOGvk?=
+ =?iso-8859-1?Q?/fpf4Fi/cW0I7N8x8NSQAaO3HyfX7bv9r+bNx07GtvA8WvQSXI+b7P7FVy?=
+ =?iso-8859-1?Q?Dl69Fl73PfQqB2NC0GzR+a1EbHY4nii34FpHv+w4ophBZuwZdZ4j?=
+X-OriginatorOrg: bp.renesas.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: dc94774b-f6c9-4ddd-cd08-08df5d396c18
+X-MS-Exchange-CrossTenant-AuthSource: OSOPR01MB295138.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 19:02:12.0916
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: KxUmWt8KGXk9+6lQLk/DRmjlB7g176Eoj40Vo5IxLslcpFo9NYmettpIEib+k+79DQimNv/noA9/FBrRBG7gge0yfOWhAQfDWHvaAxcHwRS/YrstsG9cD2ILcbs2t8sB
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY1PR01MB10673
 
-On Fri, Dec 18, 2026 at 03:13:07PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
+On Fri, Dec 18, 2026 at 11:49:56AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
 > issues to consider:
-> - [High] KVM: arm64: KVM_REQ_RELOAD_GICv4 runs unpaired
->   vgic_v4_put()/load() in L2
-> - [High] KVM: arm64: unpaired vgic_v4_put() on concurrent
->   vgic_init()/vgic_its_create()
+> - [High] drm/renesas/rz-du: wrong VSP device link consumer breaks RZ/G3E
+>   PM ordering
+> - [Medium] drm/renesas/rz-du: overly permissive possible_clones on
+>   RZ/G3E encoders
+> - [Medium] drm/renesas/rz-du: UAF race between component unbind and
+>   master shutdown
 > --
 > 
-> commit a84f331ae510676fd32aec59c9b57aaa626f8950
-> Author: Marc Zyngier <maz@kernel.org>
+> commit 521f80b1542ea378055b641fef0e4c656b5f1a44
+> Author: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
 > 
-> KVM: arm64: vgic-v4: Drop custom tracking of residency
+> drm: renesas: rz-du: Add RZ/G3E (R9A09G047) DU support
 > 
-> This commit removes the resident flag from struct its_vpe and drops the
-> residency checks in vgic_v4_put() and vgic_v4_load().
+> This commit adds RZ/G3E (R9A09G047) DU support using the component
+> framework to expose both DU instances under a single DRM device, and
+> extends the LVDS duty cycle configuration to cover LVDS1.
 > 
-> > diff --git a/arch/arm64/kvm/vgic/vgic-v4.c b/arch/arm64/kvm/vgic/vgic-v4.c
-> > index c978aa614a65f..2ab516a10315d 100644
-> > --- a/arch/arm64/kvm/vgic/vgic-v4.c
-> > +++ b/arch/arm64/kvm/vgic/vgic-v4.c
-> > @@ -359,7 +359,7 @@ int vgic_v4_put(struct kvm_vcpu *vcpu)
-> >  {
-> >  	struct its_vpe *vpe = &vcpu->arch.vgic_cpu.vgic_v3.its_vpe;
+> > diff --git a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.c b/drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.c
+> > index 68f30aaf2f35a..6b3fb2833d031 100644
+> > --- a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.c
+> > +++ b/drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.c
+> > @@ -79,6 +79,31 @@ static const struct rzg2l_du_device_info rzg2l_du_r9a08g046_info = {
+> >  	.mode_clock_max = 87000,
+> >  };
 > >  
-> > -	if (!vgic_supports_direct_irqs(vcpu->kvm) || !vpe->resident)
-> > +	if (!vgic_supports_direct_irqs(vcpu->kvm))
-> >  		return 0;
-> >  
-> >  	return its_make_vpe_non_resident(vpe, vgic_v4_want_doorbell(vcpu));
+> > +static const struct rzg2l_du_device_info rzg2l_du_r9a09g047_info = {
+> > +	.channels_mask = BIT(0),
+> > +	.routes = {
+> > +		[RZG2L_DU_OUTPUT_DSI0] = {
+> > +			.possible_outputs = BIT(0),
+> > +			.port = 0,
+> > +		},
+> > +		[RZG2L_DU_OUTPUT_DPAD0] = {
+> > +			.possible_outputs = BIT(0),
+> > +			.port = 1,
+> > +		},
+> > +		[RZG2L_DU_OUTPUT_LVDS0] = {
+> > +			.possible_outputs = BIT(0),
+> > +			.port = 2,
+> > +		},
+> > +		[RZG2L_DU_OUTPUT_LVDS1] = {
+> > +			.possible_outputs = BIT(0),
+> > +			.port = 3,
+> > +		},
+> > +	},
+> > +	.features = RZG2L_DU_FEATURE_COMPONENT,
+> > +	.mode_clock_min = 5400,
+> > +	.mode_clock_max = 87000,
+> > +};
 > 
 > [Severity: High]
-> Can removing the !vpe->resident guard cause vgic_v4_put() to deschedule a
-> vPE that was never made resident?
+> Does enabling RZG2L_DU_FEATURE_COMPONENT leave master DU0 unordered
+> relative to VSP1 during suspend, resume, and shutdown?
+
+Same comment on patch 11/13, I'll fix this in v12 by creating the vsp
+device links from rcdu->ddev->dev instead of rcdu->dev.
+
+-vsp->link = device_link_add(rcdu->dev, vsp->vsp, DL_FLAG_STATELESS);
++vsp->link = device_link_add(rcdu->ddev->dev, vsp->vsp, DL_FLAG_STATELESS);
+
 > 
-> When a VM initializes its vGIC without an ITS, vgic_supports_direct_irqs()
-> is false.  Another thread can then create an ITS device while a vCPU is
-> already loaded, because vgic_its_create() only holds kvm->lock and
-> kvm->arch.config_lock without locking vCPUs:
+> rzg2l_du_drm_init() only sets drvdata on master DU0, so DU1's
+> rzg2l_du_pm_suspend(), rzg2l_du_pm_resume(), and rzg2l_du_shutdown()
+> callbacks pass NULL and return as no-ops while DU0 tears down and
+> resumes both CRTC0/VSP0 and CRTC1/VSP1.  However, rzg2l_du_vsp_init()
+> links the per-instance device rather than the master DRM device:
+> 
+> drivers/gpu/drm/renesas/rz-du/rzg2l_du_vsp.c:rzg2l_du_vsp_init() {
+> 	...
+> 	vsp->link = device_link_add(rcdu->dev, vsp->vsp, DL_FLAG_STATELESS);
+> 	...
+> }
+> 
+> Since the component framework does not create PM device links, DU0 is
+> unordered relative to VSP1.  Because vsp1_pm_suspend() and
+> vsp1_pm_resume() force-suspend and force-resume VSP1, DU0 can tear down
+> CRTC1 against an already-suspended VSP1 or call vsp1_du_enable() before
+> VSP1 resumes, breaking CRTC1 output on resume.  Linking rcdu->ddev->dev
+> instead of rcdu->dev would order master DU0 against VSP1.
+> 
+> [Severity: Medium]
+> Can unbinding component DU1 race with rzg2l_du_shutdown() on master DU0
+> and cause a use-after-free of ddev?
+
+Same comment on patch 11/13 please check my comments there.
+
+> 
+> device_shutdown() holds device_lock(parent) and device_lock(DU0), while
+> a sysfs unbind of DU1 only takes device_lock(DU1) and component_mutex:
 > 
 > CPU0                              CPU1
-> KVM_RUN
->   vcpu_load() -> vgic_v4_load()
->     !vgic_supports_direct_irqs()
->     return 0
->                                   KVM_CREATE_DEVICE(VGIC_ITS)
->                                     vgic_its_create()
->                                       vgic_v4_init()
->                                       its_model = KVM_DEV_TYPE_ARM_VGIC_V3
->   kvm_vcpu_wfi()
->     vgic_v4_put()
->       its_make_vpe_non_resident()  <-- unpaired deschedule
-
-Grr...
-
-The right fix here seems to be preventing the creation of an ITS after
-KVM_RUN. We already enforce this on VGIC creation for obvious reasons.
-
-> > @@ -370,7 +370,7 @@ int vgic_v4_load(struct kvm_vcpu *vcpu)
-> >  	struct its_vpe *vpe = &vcpu->arch.vgic_cpu.vgic_v3.its_vpe;
-> >  	int err;
-> >  
-> > -	if (!vgic_supports_direct_irqs(vcpu->kvm) || vpe->resident)
-> > +	if (!vgic_supports_direct_irqs(vcpu->kvm))
-> >  		return 0;
-> >  
-> >  	/*
+> device_shutdown(DU0)              unbind_store(DU1)
+>   device_lock(DU0)                  device_lock(DU1)
+>   rzg2l_du_shutdown(DU0)            rzg2l_du_remove(DU1)
+>     ddev = platform_get_drvdata()     component_del(DU1)
+>                                         take_down_aggregate_device()
+>                                           rzg2l_du_drm_fini(DU0, true)
+>                                             component_unbind_all()
+>                                             dev_set_drvdata(DU0, NULL)
+>                                           devres_release_group(DU0)
+>                                             drm_dev_put(ddev)
+>     drm_atomic_helper_shutdown(ddev)  <-- use-after-free
 > 
-> [Severity: High]
-> Does dropping vpe->resident break nested virtualization when
-> KVM_REQ_RELOAD_GICv4 fires while a vCPU is running L2?
+> Because rzg2l_du_shutdown() reads drvdata without taking a reference on
+> ddev or synchronizing with component unbind, DU1's devres resources and
+> ddev can be freed while drm_atomic_helper_shutdown() is still using
+> them.
 > 
-> When L1 enters L2 via kvm_emulate_nested_eret(), vgic_v4_put() makes the L1
-> vPE non-resident.  While vgic_state_is_nested(vcpu) is true, vgic_v3_load()
-> and vgic_v3_put() take the nested paths and skip vgic_v4_load()/put().
-> 
-> If another vCPU toggles GICD_CTLR in vgic_mmio_write_v3_misc(), it
-> broadcasts KVM_REQ_RELOAD_GICv4 to all vCPUs.  On the L2 vCPU,
-> check_vcpu_requests() calls vgic_v4_put() and vgic_v4_load() directly
-> without checking vgic_state_is_nested(vcpu).
-> 
-> Without !vpe->resident, vgic_v4_put() now deschedules the already
-> non-resident L1 vPE: on GICv4.1, its_vpe_4_1_deschedule() read-modify-writes
-> the physical CPU's GICR_VPENDBASER against whatever stale VPEID was last
-> resident there and forces vpe->pending_last = true.
-> 
-> vgic_v4_load() then schedules the L1 vPE while still in L2, leaving
-> GICR_VPENDBASER.Valid set past vcpu_put() since vgic_v3_put() skips
-> vgic_v4_put() while nested.  On L2-to-L1 exit via kvm_inject_nested(),
-> vgic_v3_load() calls its_make_vpe_resident() again without a deschedule.
-> 
-> Should check_vcpu_requests() skip the GICv4 reload when
-> vgic_state_is_nested(vcpu) is true?
+> Separately, rzg2l_du_drm_init() calls drm_dev_register() before
+> dev_set_drvdata(dev, ddev) (and without holding device_lock(DU0) when
+> triggered from DU1's component_add()).
 
-I'm pretty sure this is a pre-existing issue and one worth addressing.
-IOW, the residency tracking does not prevent an L2 vCPU from running
-with the L1 vPE made resident.
+This is safe: rzg2l_du_drm_init() always runs from a DU probe, and
+system suspend/shutdown wait for in-flight probes.
 
-Really we should just refuse to do vgic_v4_load() when the VGIC is in
-nested state.
+drivers/gpu/drm/sun4i/sun4i_drv.c is doin the same setting drvdata after
+dmr_dev_register().
 
-Thanks,
-Oliver
+[1] https://elixir.bootlin.com/linux/v7.4-rc4/source/drivers/gpu/drm/sun4i/sun4i_drv.c#L118
+
+
+> 
+> [ ... ]
+> 
+> > diff --git a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_encoder.c b/drivers/gpu/drm/renesas/rz-du/rzg2l_du_encoder.c
+> > index e147db784785a..320b1634e15c7 100644
+> > --- a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_encoder.c
+> > +++ b/drivers/gpu/drm/renesas/rz-du/rzg2l_du_encoder.c
+> > @@ -81,7 +81,8 @@ static void rzg2l_du_encoder_atomic_mode_set(struct drm_encoder *encoder,
+> >  	 * - LVDS path has DUTY H/L=4/3, 4/7 duty cycle.
+> >  	 * - DSI/RGB path has symmetric 50% duty cycle.
+> >  	 */
+> > -	if (renc->output == RZG2L_DU_OUTPUT_LVDS0)
+> > +	if (renc->output == RZG2L_DU_OUTPUT_LVDS0 ||
+> > +	    renc->output == RZG2L_DU_OUTPUT_LVDS1)
+> >  		clk_set_duty_cycle(clk_parent, 4, 7);
+> >  	else
+> >  		clk_set_duty_cycle(clk_parent, 1, 2);
+> 
+> [Severity: Medium]
+> Does rzg2l_du_modeset_init_finish() set possible_clones too broadly for
+> RZ/G3E?
+> 
+> It sets encoder->possible_clones = (1 << num_encoders) - 1 for every
+> encoder.  On RZ/G3E, LVDS0 (DU0) and DPAD0 (DU1) have disjoint
+> possible_crtcs yet are advertised to userspace as mutually cloneable.
+> 
+> In addition, each DU shares a single dclk parent mux, so cloning LVDS0
+> or LVDS1 with DSI0 or DPAD0 on the same CRTC passes
+> drm_atomic_check_valid_clones(), and the second encoder's
+> clk_set_duty_cycle() overwrites the clock mux parent needed by the
+> first.
+
+
+RZ/G3E LVDS ip is not supported yet.
+This patch only extends the already existing logic to LVDS1.
+
+Thanks, Tommaso
+
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/cover.1797591758.git.tommaso.merciai.xr@bp.renesas.com?part=12
