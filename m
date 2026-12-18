@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.235
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797557138;
-	b=uBVz6D1P0apMYafEuXxYfljbZ/L64SSmzr3bTL5UJCSt6IR3v5gYJl81AiMKj1vi2PL7
-	 xSGfLFHyXJusuKa7bpbsaNhZbhu3R84Iyya5GIzgC/AQsnavS1noapUdyNCLGvRvs8zXR
-	 QQbmjKmM25Tp/VjhxUhtWbm46FhDmmyVwEO5AKeBmbYBxEveAa0dJ2Ksdzkyd9KTMRk+A
-	 d6tZqKnDBWi36Kd9kFVAHERi7Cq/VZS0azLS4vj2pq5iOpW0mGx1cfczs2MB4CFEGlvSU
-	 qQ2N43Fj7fjeU9KzMzOc497q0I4bvhUZ7396GCyfU6WufNMV6px2jtqXkQ4mCvWEt7g==
+	t=1797557682;
+	b=322NliniES0jepVWgWEdyg89c9bHma3iDsxI9fNYW2deZl1uFGS9chi9bhfUhewA5jLt
+	 EhURefJWw5/jt4yy9DoVNsqUoF+oqFz+5lKlYDqNHFpCH3/hY9vt7yqjpL6jfHX9HIGTG
+	 hrIsWl2ZUGFY99/YDBc42rpIWk+A1CNYbAuaAHAkeoiwqcOCV0dUHehWwsD5qsr/D0lyv
+	 w4UeY9EK3wZfVi5Yi4vE7dFT6frXR1h7icdlccd59cxzybNzt20Qq5IsbJytPPw1Nzhwq
+	 h1CT6cJotznKCU7glt1YzZk+ughNJzagIQsEf3ooMWhStAmTMqlFXdMl+++7p1WwOGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797557138;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797557682;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=VWXwU1LiGmsgFSZKd6Li4pZhYSZoBh2IguWYOGmHCvo=;
-	b=CNBWbkzOCKIdz5YxEmGiEQx3fx61Uml498zevZ8eBNLhygDcMiaCpIvXCdjL+PWKYGDi
-	 y4VPT1zX+zNlbodiNC+9HM4st/Ed5goUEdK56g8j4ePfmon29CNkV677CXhIrLIXY5/VV
-	 526fod4C5Wj3mXlm3U4Jp/4BC55Je+JY3XOt10AcTHWO3ZPmnH3WttFgw7Ba9V6bO0Yvf
-	 u0fanMsFoBQ79ZEN6r9qzMwNOSIp/TnU+SjKWu9wIVDlEFMgU3AqE3yCn1E0i1WX+fsGP
-	 rY8mTM77WbRYXvxAeOcPGWXRRmM4W0lh0DgwkS4chHd35hpC5eZRz5nvxVVesNqtneA==
+	bh=96PH38aXvmR7HRq+IW3SmyKvbnmbsl/JUuI467d3SR8=;
+	b=D5V03Z4TLOtOcfdgMzn/UHShp3phP6UwV5+b3IyAmucrGOvsjzp6R7bCoqnrQYVZdBVM
+	 0TEnEWCj+nnM0Ho9/ely2ecXA0VTMFIbgu64qDC2eOUBTQnNcUru1XNyWw/wSDJEpTuSz
+	 /IPKc/3vCu+QJ+7/hHlsY9v34Pb/uR+YX5l8KZC1HaAC3r0n7PUY8ATibqTfDepy5+qSp
+	 Fxh4OpThJp3nLFAIkrzG6mBbTzxwV41y95WnY4TkCqYywCOkYqSDx/F+WngbN5t64iDt0
+	 i5YrVMTpkSkRBVWknGF36PTOprfmDr+wQkubS1p2a9dEfKRzPj8V7XycpttdsbPJvNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aPbfGdAe;
-	arc=none smtp.remote-ip=95.215.58.235
-Received: from mta1.migadu.com (out-235.mta1.migadu.com [95.215.58.235])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pzTLNrBV;
+	arc=none smtp.remote-ip=95.215.58.101
+Received: from mta1.migadu.com (out-101.mta1.migadu.com [95.215.58.101])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E60E0606A32C
-	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 01:25:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E60E0606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 743B6606A31D
+	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 01:34:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 743B6606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aPbfGdAe
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pzTLNrBV
 X-Envelope-To: sashiko-reviews@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=JRNYf0YnutpIajYJAfSJEumIAD3XPfKbwyLApoEMKhA=;
+DKIM-Signature: a=rsa-sha256; bh=pNRRfCd5G4qD3XCuvKtem8mBP7KDdLFHh/5DPfW8xSA=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797557134; v=1; x=1798161934;
- b=aPbfGdAexWUxluXRB9wZuRvZtRHKFExCcIn8ubSQ3550lwx5S4rhZNUtUvUe54zzAhL7GlgB
- Mv/HcAflDJ+vMHouZLfXT/Zzdz+3aVX02AbQh40zpBhgI+UVDR8nENusC4s5tuOxNlGCh2/WtL3
- 3Zeyl7XQjjowqtcPak7xCEnw=
+ t=1797557679; v=1; x=1798162479;
+ b=pzTLNrBVwyHLuXkGLDM8L6g1O/FYENREeOA9s9VOb4gkkeIIBLs6FXghFqfqixJgx86n5nuC
+ pWFZZquvXPy3JoB5QnmKgVbx3uh1ZAbiWOFrhDrYcDuaiMAkww0BQKruVM7dEwNwzBVsnWq4fZQ
+ JGtemH8Tc9n9cNa9NbsIVB+o=
 X-Envelope-To: sashiko-reviews@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id c373c4e706bf578d;
-	Fri, 18 Dec 2026 01:25:21 +0000
-X-Mizu-Trace-ID: c373c4e706bf578d
+Received: by smtp.migadu.com with ESMTPS id 0e754d56bd88c6fc;
+	Fri, 18 Dec 2026 01:34:39 +0000
+X-Mizu-Trace-ID: 0e754d56bd88c6fc
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <f597484e-fd49-47c2-bf4d-5e3adaacebd5@linux.dev>
-Date: Fri, 18 Dec 2026 09:25:12 +0800
+Message-ID: <b499f0a4-d515-438c-a965-7e54335576ae@linux.dev>
+Date: Fri, 18 Dec 2026 09:34:33 +0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -59,124 +59,119 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 10/14] cpuset: use partition_disable() to invalidate
- local partition
+Subject: Re: [PATCH v10 11/14] cpuset: track subpartitions_cpus clearing in
+ hotplug
 To: sashiko-reviews@lists.linux.dev
-Cc: tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com,
- Waiman Long <longman@redhat.com>, Guopeng Zhang <guopeng.zhang@linux.dev>,
- "open list:CONTROL GROUP - MEMORY RESOURCE CONTROLLER (MEMCG)"
- <cgroups@vger.kernel.org>
+Cc: tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com
 References: <20261212102341.44275-1-ridong.chen@linux.dev>
- <20261212102341.44275-11-ridong.chen@linux.dev>
- <sashiko-outbox-265538@kernel.org>
+ <20261212102341.44275-12-ridong.chen@linux.dev>
+ <sashiko-outbox-265549@kernel.org>
 From: Ridong Chen <ridong.chen@linux.dev>
-In-Reply-To: <sashiko-outbox-265538@kernel.org>
+In-Reply-To: <sashiko-outbox-265549@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 
 
-On 12/12/2026 8:34 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] cpuset: torn read race between partition_state_update() and
->    cpuset_partition_show()
+On 12/12/2026 8:48 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Low] cpuset: inaccurate revival comment in
+>    cpuset_hotplug_update_tasks()
+> - [Low] cpuset: missing Fixes trailer for commit aa7d3a56a20f
 > --
 > 
-> commit a438973f846d0797a3e2b7b31800b6b33e142d64
+> commit 228be24dcdc4323d59e84e6b8552ad807baa8d10
 > Author: Ridong Chen <chenridong@xiaomi.com>
 > 
-> cpuset: use partition_disable() to invalidate local partition
-> 
-> This commit switches local partition invalidation in partition_cpus_change()
-> to use partition_disable(), and uses partition_enable() in
-> update_parent_effective_cpumask() when an invalid partition becomes valid
-> again.
-> 
->> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
->> index 0a33aef5ccbe9..a319977002363 100644
->> --- a/kernel/cgroup/cpuset.c
->> +++ b/kernel/cgroup/cpuset.c
->> @@ -2366,20 +2366,28 @@ static int update_parent_effective_cpumask(struct cpuset *cs, int cmd,
->>   	 * Newly added CPUs will be removed from effective_cpus and
->>   	 * newly deleted ones will be added back to effective_cpus.
->>   	 */
->> -	spin_lock_irq(&callback_lock);
->> -	if (old_prs != new_prs)
->> -		cs->partition_root_state = new_prs;
->> +	if (old_prs < 0 && new_prs > 0) {
->> +		/*
->> +		 * An invalid partition becomes valid again, its effective_xcpus
->> +		 * was cleared or recomputed when it was invalidated.
->> +		 */
->> +		partition_enable(cs, parent, new_prs, tmp->delmask);
-> 
-> [Severity: Low]
-> Can a concurrent reader of cpuset.cpus.partition now observe a torn state
-> during an invalid-to-valid partition transition?
-> 
-> Previously, update_parent_effective_cpumask() updated
-> cs->partition_root_state before notify_partition_change() cleared
-> cs->prs_err.  Now partition_enable() calls partition_state_update(), which
-> clears cs->prs_err to PERR_NONE before writing cs->partition_root_state,
-> while cpuset_partition_show() reads both fields without holding
-> callback_lock or cpuset_mutex:
-> 
-> CPU0                                CPU1
-> update_parent_effective_cpumask()
->    partition_enable()
->      partition_state_update()
->        WRITE_ONCE(cs->prs_err, PERR_NONE)
->                                      cpuset_partition_show()
->                                        switch (cs->partition_root_state)
->                                          /* still PRS_INVALID_* */
->                                        READ_ONCE(cs->prs_err)  <-- PERR_NONE
->        cs->partition_root_state = new_prs
-> 
-> In that window, cpuset_partition_show() sees perr_strings[PERR_NONE] (NULL)
-> and outputs "root invalid" or "isolated invalid" without the parenthetical
-> error reason.  Taking callback_lock in cpuset_partition_show() or updating
-> cs->partition_root_state before clearing cs->prs_err when enabling would
-> avoid the torn read.
+>> cpuset: track subpartitions_cpus clearing in hotplug
+>>
+>> When top_cpuset runs out of CPUs on hotplug, cpuset_handle_hotplug()
+>> clears subpartitions_cpus, and the partitions under top_cpuset are
+>> invalidated as cpuset_hotplug_update_tasks() finds subpartitions_cpus
+>> empty. partition_disable() also skips its warning for a remote
+>> partition in this case.
+>>
+>> subpartitions_cpus may not stay empty during the walk, as a partition
+>> revived in the walk puts its CPUs back. Add a subpartitions_cleared
+>> flag, set when subpartitions_cpus is cleared and reset after all the
+>> descendants are updated, and check it instead of an empty
+>> subpartitions_cpus. While it is set, an invalid partition is not
+>> revived.
+>>
+>> The warning in partition_disable() is also only skipped while the flag
+>> is set, instead of whenever subpartitions_cpus is empty.
+>>
+>> Suggested-by: Waiman Long <longman@redhat.com>
+>> Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
 > 
 
 Thanks for the review.
 
-This is the same class of issue as the one reported on patch 2/14 [1]
-(and on 2/13 in v9 and v8): cpuset_partition_show() reads
-partition_root_state and prs_err without any lock, so a concurrent reader
-can see a transient combination of the two while a partition changes
-state. In patch 2 the window is the hierarchy walk that rewrites prs_err
-of the remote cs, here it is the gap between clearing prs_err and writing
-partition_root_state.
+> [Severity: Low]
+> This fixes the cpumask_empty(subpartitions_cpus) invalidation checks and
+> warning bypass introduced by commit aa7d3a56a20f ("cpuset: fix warning
+> when disabling remote partition").  Should this include:
+> 
+>    Fixes: aa7d3a56a20f ("cpuset: fix warning when disabling remote partition")
+> 
 
-The final state is always correct, and the window already exists in the
-base code: before this series, the disable side wrote
-partition_root_state before prs_err, so a reader could see the invalid
-state without its reason, and update_prstate() fixed up prs_err after
-the walk. partition_state_update() writes prs_err first, so that the
-disable side is consistent, and the enable side gets the reverse window.
-Swapping the two writes would just move the window back to the disable
-side.
+No. In the base, when top_cpuset runs out of CPUs, all the active CPUs
+belong to valid partitions, so an invalid partition with an active CPU
+overlaps a sibling and cannot be revived for the exclusivity check.
+subpartitions_cpus stays empty in the walk, and the checks added by
+aa7d3a56a20f work. The revival becomes possible only with the changes in
+this series, so the flag is needed by the series itself.
 
-There are two ways to close it:
+>> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+>> index a319977002363..6b7adf4e73641 100644
+>> --- a/kernel/cgroup/cpuset.c
+>> +++ b/kernel/cgroup/cpuset.c
+> 
+> [ ... ]
+> 
+>> @@ -4170,18 +4176,21 @@ static void cpuset_hotplug_update_tasks(struct cpuset *cs, struct tmpmasks *tmp)
+>>   	 * 1) empty effective cpus but not valid empty partition.
+>>   	 * 2) parent is invalid or doesn't grant any cpus to child
+>>   	 *    partitions.
+>> -	 * 3) subpartitions_cpus is empty.
+>> +	 * 3) subpartitions_cpus has been cleared.
+>>   	 */
+>>   	if (is_local_partition(cs) &&
+>>   	    (!is_partition_valid(parent) ||
+>>   	     tasks_nocpu_error(parent, cs, &new_cpus) ||
+>> -	     cpumask_empty(subpartitions_cpus)))
+>> +	     subpartitions_cleared))
+>>   		partcmd = partcmd_invalidate;
+>>   	/*
+>>   	 * On the other hand, an invalid partition root may be transitioned
+>>   	 * back to a regular one if its effective xcpus has an active CPU.
+>> +	 * No partition is revived after subpartitions_cpus is cleared, or
+>> +	 * the partitions visited later would not be invalidated.
+>>   	 */
+>>   	else if (is_partition_valid(parent) && is_partition_invalid(cs) &&
+>> +		 !subpartitions_cleared &&
+>>   		 cpumask_intersects(cs->effective_xcpus, cpu_active_mask))
+>>   		partcmd = partcmd_update;
+> 
+> [Severity: Low]
+> Is this comment accurate now that the invalidation checks use
+> subpartitions_cleared?
+> 
+> subpartitions_cleared stays true for the entire descendant walk in
+> cpuset_handle_hotplug(), so later partitions would still be invalidated
+> even if a revived partition put CPUs back into subpartitions_cpus.
+> 
+> Skipping revival here prevents CPUs from being reclaimed into
+> subpartitions_cpus and removed from top_cpuset.effective_cpus during
+> teardown instead.
+> 
 
-1. Serialize cpuset_partition_show() with the writers by taking a lock
-  in it (callback_lock for this case, cpuset_mutex for the walk in
-  patch 2). This puts a lock on a read path that has always been
-  lockless, and it is not worth it for a transient error string.
-
-2. Fix the root cause so the walk no longer touches the partition being
-  changed, and have the state and its error published together. The
-  follow-up series stops using update_sibling_cpumasks() to update
-  sibling partitions and simplifies update_prstate(), which removes
-  these windows.
-
-So I'd prefer to leave it as is in this series, since the issue is
-already there in the base, and clean it up in the follow-up series.
-
-[1] 
-https://sashiko.dev/#/patchset/20261212102341.44275-1-ridong.chen@linux.dev?part=2
+You are right, the invalidation no longer depends on an empty
+subpartitions_cpus, and a partition is not revived as it would take
+CPUs from top_cpuset, which has just run out of CPUs. This comment is
+replaced in patch 13, and the new one gives the same reason, so I will
+fix it there in the next version.
 
 -- 
 Best regards
