@@ -1,93 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797620863;
-	b=q6DfMEBIfk9qo0kfkMTAHXs5LhvaUF7tcOrUSOsOIooXitWOBDUCGEMqzuZGDIewSpwZ
-	 L27FkMROCJ6Vm5SrhgXKs87f8LeO1v9lj0+7yUhkzrv+C9AI3R2AbK/xJZ6XNlv/Jsgok
-	 Ou6WaxHjUAmzPdUzch1zAkqiyRyBG9vBVKsWz16LGDWOTKbokNreK4g4fS2CoWmzLR8lV
-	 1sLKIw3M/YDu2ixqXZk1kxZe89GslBIcQLkWv+98V1VphpkT/H8ru98d6iAUAbwyYuAPu
-	 LxS7yhMZv65X4fMCYmR1I0RgKY8PsgfxfXhl89EKDdiMRJx2AxkQtnThxLlWtNz2vXg==
+	t=1797621792;
+	b=RTNfK7U9S8WSKSdO8rmp54vWN3pWy5zH+tUpBD7WZ+JRL5mw99X2J3pg776tBNf9GIHh
+	 4v4JeW3hZ6WPqGHKjxvZ2P5HUnv1kb7SZzBrToiJ5l6bw6odm+FRT3n8F7oNtFumiPQbD
+	 qZ7ujpjJkxFUBe4taZUqROfsIuvHC3F6ltypv+6h/loX8/GJc6ThRJ6CBWq5t2jrAmveB
+	 a/KHc7PD4apnUelLxThZZXOiz3S2kA3tH8LIGCfwsIgrTMKgBJ+lsDWxZo6I3cdPqvkXQ
+	 3CpPD3XOIMDN2+NXthVlfH92JrLDgWMySZiSHA+XYfT8sLE9WblHa63suKD2Cs4HI9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797620863;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Gj/Afd3TMh95Anp4mA6sToo16z056Qcr7Owz/5jz67c=;
-	b=TffVugTEafBSEs5xcdvU4sc2oT5F8WK2G5oyOWlAMQFJd39/AtB5cedSldVStwqWg5GA
-	 kL/rdU5C/Ne9cQADinHpn4Z+ZQGEmeA47sccZ4kDeYe+D9/yZLXUjoKmA6ZBP1l4dhPXT
-	 S1T498r2C4zG0N164quutRakwiq/05oQTTSoHu2Yp4KW/pHC/nrSfT2kvtyNcAD97PGiF
-	 T39aaqTJePGPwBFkxmmMAUCVv60BvVSCgD6/cPUWGGDalansP8Iu5S7FYfZ2JB3Z/rpRi
-	 mXRDGP9Iea9ZrwNtQfDTcMfdzKj1z8Y1fJ7HZPjm+X1rNn5kPNWjCzv+KTYRvNjb6Aw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621792;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:X-Scanned-By:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
+	 Content-Transfer-Encoding:content-type;
+	bh=Bt9cMs+av6X1zUnhRGBFDKX/5Sg2FqB8ai9OWb+yN6s=;
+	b=XcNbAfQhQUJ3hxdgCwLmn4j2K2ZXBZEScJM4ARXSyOaKpgJGZcACfQJTVH48dp/a9kZD
+	 Gq1AHEvBgzL836Fzl1OglP+wU1vAm/7i8uNcPtvwrZgmbsF5agH6DvMGwJms4SJ68xrh8
+	 JqjhdfL0T6W+9/VQcdazr7K/ieXSwaOpP4EdtoBse1y26gnFNmNxH9Rq250OHnqr1hfeh
+	 3PdhTUQBx55UN01MDPvKQWLryK0HwpVTiNXHDqj3Pp+wBhOvoY3lZrYP2S5x2n6fUpMq4
+	 7DQhDkJik9ZkzUzUdpeYVYN/O1kUYZ/dLSorXnp5xvQJiCBr0RXlaivVB59cNbbJH3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=purestorage.com;
-	spf=pass smtp.mailfrom=purestorage.com;
-	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=H7A60ifJ;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DnIXVDs+;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F421606A6A3
-	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 19:07:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F421606A6A3
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D06AA606EFE3
+	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 19:23:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D06AA606EFE3
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=H7A60ifJ
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38a4e434818so910692eec.0
-        for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 11:07:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=purestorage.com; s=google2022; t=1797620861; x=1798225661; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Gj/Afd3TMh95Anp4mA6sToo16z056Qcr7Owz/5jz67c=;
-        b=H7A60ifJRhsfNdxvatOSU2PGx1iniDWU5FnRaHxNNOJgQGgcue2bUNqQj88x7k5zGA
-         UGK9zjr5/amqbE9LsLOZSyE1A3f+Efxe8l93qP0zQU+u/TuC21P247hDtmjeGuVC3E7e
-         ph/rK6zUTEH9zqwRxerKYstbIMUJWnPegCrUB9izQJyq/0SStxAQDlrxXuiTP+Zb2jPH
-         E54Yh7jklSv3Isi9lRSIVYDtRmkfBmzmOrVHxDzrcSswzZuLxwffcmXsydlQWhzDlVyz
-         0ZhhTv+tCqyNctf32/z5h6Fv0k5EImr/MNZmnzrGMnYro8fLScijU9ct5f0iFVU7d9vf
-         NyLg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797620861; x=1798225661;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Gj/Afd3TMh95Anp4mA6sToo16z056Qcr7Owz/5jz67c=;
-        b=YX9SeqTN6C4q//a9MXywNFIup1R+fi++38J5IwJ8yJ3dfi8dDrYjrZ+duBG61/7lWl
-         sbyuQSaD1WTjlLJVSFMzmPbXmkyimJOWlPmg2jHSfY7yFwoKb2IYbg5lfUL2AMDo3xuh
-         PB3cqw9mrwUk1yAXPnjOx0jHeIGEObnZB1twjO/fP9Srm+r9erYmdZFLvctqWJkjSmWd
-         97nX/Oqd/nz2iMEhI80XX2IctHip0gtRp+cBjIlJp69czgySKFFVPt2iXIMc+XnuSIXc
-         RjwL410+BNuJUU6SVOwtwRzpyxZsKXqJCTPZ/b7Ww0Xk/p2jyKwMvkfQHCHp6fHhFgBm
-         sdAg==
-X-Gm-Message-State: AB4q+uF+aQwrke9tUVEnEQ4DOTtVw2tT6mw7BoMRRHFBcosCe5gGT2dP
-	MJBdJEdpUq2Yi2d3n+Lnc+JSS6JTh+sSM1+JJJKmNShgA2T5vLguDje1sKR9+/yNn8RJM3gEHW7
-	6xBvfxdj2Yg/blw4X/hUKTO2xvxIJUx+WXFtHku9O/nGaywOF+7y8s4Nh8nYvz62yeAgKS41Kz1
-	Ey3g2sN/dv+ZYcWnMtM3AS+UyIMpBe5RNuYrT0C4mGn0hXRS1tviQt3Ktlhh6GwjE=
-X-Gm-Gg: AZFdTZf291qZgTJZJKGdyM8g6ZB+AM30bkYoarLu+4Dxbnr7uUaVNhziCDLSnGW6AoG
-	eKlZi88niuLk5bO1DhiKaCx8kSIGGqtLeSRaFg4trHkDrJqUrVPeIgO32zoku0vCfrIkUWxVmjb
-	i3ySgIuLFoPiBTrRy5/vFO3efdqGSaGK41HpqCiUhPldFQCYwI0JZ7eM5LDZxwnpLBKjtmlGJvJ
-	csjMuXqoVdNaXQOE+8JoKJsYKMTAAkfIvfbAynNyzeujbDqllkYFf2hELGGcFLSh1obfWseBgVF
-	bcEa4N4XuhpL1pjGH3GX/miR41fiyKJ813i2iyxeoC2VppbyX8ECZI4QDPCJw+fW9WiVDn0kMFG
-	UKlZ8j1GqcBZi0+gXqX1k6RypFPQbjtCiJfq3iENZpv6cYeoXNOPUBwJAr0Znw8k9idpEdMuol/
-	o4QBLAHYzmYdiKOEA2YXSfHkW+QSBlk+3D4jgYbvHGv6rsEaZonh5CCZ5f0NsMEuRD7Qxbr7lrJ
-	MMDlhDgBJWoxu1wONgzbD3jAzeVAEq6gPhckSWgSUXVHGx1wD0/F32uRsDmXh7nO2KCeNn8Yr45
-	SOpG5jAtb5sLlOlIuG19gHXddVAdULhcunDr4HFngSEz2obL/7Hfb2yhz6iW4OA7/5MurKI=
-X-Received: by 2002:a05:7300:cd8f:b0:386:1901:d994 with SMTP id 5a478bee46e88-38a9207e8bdmr1280756eec.5.1797620860176;
-        Fri, 18 Dec 2026 11:07:40 -0800 (PST)
-Received: from medusa.lab.kspace.sh ([208.88.152.253])
-        by smtp.googlemail.com with ESMTPSA id 5a478bee46e88-38a41a682d0sm34616656eec.27.2026.12.18.11.07.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 11:07:39 -0800 (PST)
-Date: Fri, 18 Dec 2026 11:07:38 -0800
-From: Mohamed Khalfella <mkhalfella@purestorage.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DnIXVDs+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797621790;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Bt9cMs+av6X1zUnhRGBFDKX/5Sg2FqB8ai9OWb+yN6s=;
+	b=DnIXVDs+c1KfCVfqj02bDFwkhp8ElxKZV0D7oSYMPU1X5LUWHdo2nuCJkwz3hZuh/4rV7E
+	w1np07LEGrjafNhNk9vj1I+7OLziEvkl2tuZSfocvwopEmygMjV2whTZyqkwiyq/UdWChX
+	TKC38h1kcY4DhzSlZCVougjx0iSMeew=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-564-1NPbJ8MYMEeisaWxxCllLA-1; Fri,
+ 18 Dec 2026 19:23:06 +0000
+X-MC-Unique: 1NPbJ8MYMEeisaWxxCllLA-1
+X-Mimecast-MFC-AGG-ID: 1NPbJ8MYMEeisaWxxCllLA_1797621785
+Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 902F11965629;
+	Fri, 18 Dec 2026 19:23:05 +0000 (UTC)
+Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 5D8251956086;
+	Fri, 18 Dec 2026 19:23:04 +0000 (UTC)
+From: Paolo Bonzini <pbonzini@redhat.com>
 To: sashiko-reviews@lists.linux.dev
-Cc: linux-rdma@vger.kernel.org
-Subject: Re: [PATCH] net/mlx5e: Hash aRFS-steered packets like RSS
-Message-ID: <20261218190738.GA3591-mkhalfella@purestorage.com>
-References: <20261215195256.4123856-1-mkhalfella@purestorage.com>
- <sashiko-outbox-273778@kernel.org>
+Cc: kvm@vger.kernel.org
+Subject: Re: [PATCH v3 5/6] KVM: x86: register asynchronous page fault waits with interrupts disabled
+Date: Fri, 18 Dec 2026 20:23:02 +0100
+Message-ID: <20261218192302.379167-1-pbonzini@redhat.com>
+In-Reply-To: <sashiko-outbox-278453@kernel.org>
+References: <20261218183818.345789-1-pbonzini@redhat.com> <20261218183818.345789-6-pbonzini@redhat.com> <sashiko-outbox-278453@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -97,256 +78,60 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-273778@kernel.org>
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
+X-Mimecast-MFC-PROC-ID: HHkl4GX8ULy3F7HcV8sENU7oKCXvmLn1mJMYpLbXeD8_1797621785
+X-Mimecast-Originator: redhat.com
+Content-Transfer-Encoding: 8bit
+content-type: text/plain; charset="US-ASCII"; x-default=true
 
-On Wed 2026-12-16 19:53:28 +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 5 potential
+On Fri, 18 Dec 2026 18:52:37 +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
 > issues to consider:
-> - [High] net/mlx5e: unconditional aRFS TIR allocation in
->   mlx5e_init_nic_rx()
-> - [High] net/mlx5e: mlx5e_get_pf_num_tirs() over-accounts aRFS TIRs for
->   reps
-> - [Medium] net/mlx5e: ignored errors from
->   mlx5e_rx_res_arfs_tirs_update_hash()
-> - [Medium] net/mlx5e: unconditional aRFS TIRs amplify firmware commands
->   and locks
-> - [Low] net/mlx5e: redundant aRFS TIR updates on unchanged RSS hash
->   settings
+> - [High] KVM: SVM: deferred apf_reason.flags reset panics on
+>   trace_kvm_exit() faults
+> - [Low] KVM: x86: unconditional stack zero-init of host_apf_node in
+>   vcpu_enter_guest()
 > --
-> 
-> commit 22213f525b49754c21871a6da139929cbb4ed322
-> Author: Mohamed Khalfella <mkhalfella@purestorage.com>
-> 
-> net/mlx5e: Hash aRFS-steered packets like RSS
-> 
-> This commit adds per-channel, per-traffic-type aRFS TIRs that share each
-> channel's direct RQT while using the default RSS context's hash parameters,
-> and points aRFS flow rules at them so steered packets keep the same hardware
-> flow hash as on the RSS path.
-> 
-> > diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c b/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c
-> > index 8520394705448..efba2d1bf53ec 100644
-> > --- a/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c
-> > +++ b/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c
-> 
+>
+> commit 1c8dabef697a6e74b4aeb9d47e8b698fbec3116c
+> Author: Paolo Bonzini <pbonzini@redhat.com>
+>
+> KVM: x86: register asynchronous page fault waits with interrupts disabled
+>
+> This commit moves host asynchronous page fault detection and waiter queuing
+> into the IRQ-disabled exit path (handle_exit_irqoff) via a new
+> EXIT_FASTPATH_APF fastpath, and removes vcpu->arch.apf.host_apf_flags.
+>
+> Link: https://patch.msgid.link/auqAsEk9o6buPNiR@google.com
+>
 > [ ... ]
-> 
-> > @@ -261,8 +328,15 @@ int mlx5e_rx_res_rss_set_rxfh(struct mlx5e_rx_res *res, u32 rss_idx,
-> >  	if (!rss)
-> >  		return -ENOENT;
-> >  
-> > -	return mlx5e_rss_set_rxfh(rss, indir, key, hfunc, symmetric,
-> > -				  res->rss_rqns, vhca_ids, res->rss_nch);
-> > +	err = mlx5e_rss_set_rxfh(rss, indir, key, hfunc, symmetric,
-> > +				 res->rss_rqns, vhca_ids, res->rss_nch);
-> > +	if (err || rss_idx != 0 || !(key || hfunc || symmetric))
-> > +		return err;
-> > +
-> > +	/* aRFS TIRs hash like rss[0]; keep them in sync. */
-> > +	for (tt = 0; tt < MLX5E_RX_RES_NUM_ARFS_TT; tt++)
-> > +		mlx5e_rx_res_arfs_tirs_update_hash(res, tt);
-> > +	return 0;
-> >  }
-> 
-> [Severity: Medium]
-> Should mlx5e_rx_res_rss_set_rxfh() and mlx5e_rx_res_rss_set_hash_fields()
-> propagate errors from mlx5e_rx_res_arfs_tirs_update_hash() instead of
-> returning 0?
-> 
-> mlx5e_rx_res_arfs_tirs_update_hash() returns -ENOMEM without logging a
-> warning when mlx5e_tir_builder_alloc(true) fails, and returns final_err on
-> mlx5e_tir_modify() failures.  Discarding that error reports success to
-> ethtool while leaving aRFS TIRs out of sync with rss[0], silently
-> reintroducing the RSS-vs-aRFS hash mismatch and rule expiration churn.  By
-> contrast, mlx5e_rss_set_hash_fields() reverts rss[0] and returns the error
-> when updating a companion TIR fails, and mlx5e_rx_res_packet_merge_set_param()
-> propagates final_err.
-
-Agreed, I will make the change in v2 such that it propagates the error from
-mlx5e_rx_res_arfs_tirs_update_hash() in both mlx5e_rx_res_rss_set_rxfh()
-and mlx5e_rx_res_rss_set_hash_fields(), and adds a warning when the TIR
-builder cannot be allocated. That is said, I will not update the code to
-revert rss[0] changes when aRFS update fails. A revert issues the same
-MODIFY_TIR commands to the same firmware. The failure that makes update
-fail could make the revert fail too.
-
-
-> 
+>
+>> diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
+>> index cfb529a76d1f0..f4d3e5f2a4884 100644
+>> --- a/arch/x86/kvm/svm/svm.c
+>> +++ b/arch/x86/kvm/svm/svm.c
+>
 > [ ... ]
-> 
-> > @@ -292,7 +367,13 @@ int mlx5e_rx_res_rss_set_hash_fields(struct mlx5e_rx_res *res, u32 rss_idx,
-> >  	if (!rss)
-> >  		return -ENOENT;
-> >  
-> > -	return mlx5e_rss_set_hash_fields(rss, tt, rx_hash_fields);
-> > +	err = mlx5e_rss_set_hash_fields(rss, tt, rx_hash_fields);
-> > +	if (err || rss_idx != 0)
-> > +		return err;
-> > +
-> > +	/* aRFS TIRs hash like rss[0]; keep them in sync. */
-> > +	mlx5e_rx_res_arfs_tirs_update_hash(res, tt);
-> > +	return 0;
-> >  }
-> 
-> [Severity: Low]
-> Can mlx5e_rx_res_rss_set_hash_fields() and mlx5e_rx_res_rss_set_rxfh() skip
-> mlx5e_rx_res_arfs_tirs_update_hash() when rss[0]'s effective hash settings
-> did not change?
-> 
-> mlx5e_rss_set_hash_fields() returns 0 immediately without issuing firmware
-> commands when rx_hash_fields is unchanged, and mlx5e_rss_set_rxfh() skips
-> TIR updates when hfunc is unchanged or when key is passed under
-> ETH_RSS_HASH_XOR.  Because these callers do not distinguish a no-op from a
-> real change, idempotent ethtool calls now run max_nch or 4 * max_nch
-> synchronous MODIFY_TIR firmware commands under priv->state_lock.
-
-These are admin-triggered paths, and the ethtool netlink core already
-drops no-op requests before they reach the driver. The aRFS TIRs are
-simply refreshed whenever the key, hash, symmetric settings, or hash
-fields are set. I would rather not add separate change tracking for
-them.
-
-
-> 
-> [ ... ]
-> 
-> > +static int mlx5e_rx_res_arfs_tirs_init(struct mlx5e_rx_res *res)
-> > +{
-> 
-> [ ... ]
-> 
-> > +	for (ix = 0; ix < res->max_nch; ix++) {
-> > +		u32 rqtn = mlx5e_rqt_get_rqtn(&res->channels[ix].direct_rqt);
-> > +		struct mlx5e_tir *tirs = res->channels[ix].arfs_tir;
-> > +
-> > +		for (tt = 0; tt < MLX5E_RX_RES_NUM_ARFS_TT; tt++) {
-> > +			mlx5e_tir_builder_build_rqt(builder, tdn, rqtn,
-> > +						    inner_ft_support);
-> > +			mlx5e_tir_builder_build_packet_merge(builder, merge);
-> > +			mlx5e_tir_builder_build_self_lb_block(builder,
-> > +							      self_lb_blk,
-> > +							      self_lb_blk);
-> > +			mlx5e_rx_res_arfs_build_rss(res, builder, tt);
-> > +
-> > +			err = mlx5e_tir_init(&tirs[tt], builder, res->mdev,
-> > +					     true);
-> 
-> [Severity: Medium]
-> Should these 4 * max_nch aRFS TIRs be created only when NETIF_F_NTUPLE is
-> enabled rather than unconditionally at probe time?
-> 
-> NETIF_F_NTUPLE is off by default in netdev->features, yet every PF, VF, and
-> SF now issues 4 * max_nch extra synchronous CREATE_TIR and DESTROY_TIR
-> firmware commands on probe, teardown, and suspend/resume (for example,
-> 16,384 extra commands across 64 SFs with 64 channels).
-> 
-> At runtime, maintaining these TIRs adds 4 * max_nch synchronous MODIFY_TIR
-> commands under down_write(&res->pkt_merge_param_sem) in
-> mlx5e_rx_res_packet_merge_set_param() (stalling concurrent kTLS RX TIR
-> creation in mlx5e_rx_res_tls_tir_create()), turns RSS updates under
-> priv->state_lock from O(1) into O(max_nch), and registering them on
-> td.tirs_list multiplies mlx5e_modify_tirs_lb() commands under td.list_lock
-> by 5x per channel.
-
-I will change it to create the aRFS TIRs only when the device can do
-aRFS (mlx5e_fs_has_arfs()), and to not treat a failure to create them
-as fatal: aRFS rules will then use the direct TIRs as before.
-
-They will still be created on aRFS-capable devices while ntuple is off.
-I'd like to keep them tied to the capability. Creating and destroying
-them from set_feature_arfs() means ordering that against the aRFS work
-items and the RSS and packet merge updates, which is more code and
-more states to get wrong.
-
-
-> 
-> [ ... ]
-> 
-> > diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-> > index cd009097b6d4e..f9b72486a1cb6 100644
-> > --- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-> > +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-> > @@ -6313,6 +6313,8 @@ static int mlx5e_init_nic_rx(struct mlx5e_priv *priv)
-> >  		features |= MLX5E_RX_RES_FEATURE_INNER_FT;
-> >  	if (mlx5_get_sd(priv->mdev))
-> >  		features |= MLX5E_RX_RES_FEATURE_MULTI_VHCA;
-> > +	if (IS_ENABLED(CONFIG_MLX5_EN_ARFS))
-> > +		features |= MLX5E_RX_RES_FEATURE_ARFS;
-> >  
-> >  	priv->rx_res = mlx5e_rx_res_create(priv->mdev, features, priv->max_nch, priv->drop_rq.rqn,
-> >  					   &priv->channels.params.packet_merge,
-> 
+>
+>> @@ -4752,11 +4751,6 @@ static __no_kcsan fastpath_t svm_vcpu_run(struct kvm_vcpu *vcpu, u64 run_flags)
+>>  	 */
+>>  	sync_cr8_to_lapic(vcpu);
+>>  
+>> -	/* if exit due to PF check for async PF */
+>> -	if (svm->vmcb->control.exit_code == SVM_EXIT_EXCP_BASE + PF_VECTOR)
+>> -		vcpu->arch.apf.host_apf_flags =
+>> -			kvm_read_and_reset_apf_flags();
+>> -
+>>  	kvm_clear_available_registers(vcpu, SVM_REGS_LAZY_LOAD_SET);
+>>  
+>>  	trace_kvm_exit(vcpu, KVM_ISA_SVM);
+>
 > [Severity: High]
-> Can unconditionally setting MLX5E_RX_RES_FEATURE_ARFS here break NIC probe
-> and resume on devices with limited hardware TIRs or without aRFS flow-table
-> support?
-> 
-> mlx5e_build_nic_netdev() only advertises NETIF_F_NTUPLE when the four NIC
-> receive flow-table capabilities are present, and mlx5e_create_flow_steering()
-> gates aRFS on mlx5e_fs_has_arfs(priv->netdev) and degrades by clearing
-> NETIF_F_NTUPLE on error.  Enabling MLX5E_RX_RES_FEATURE_ARFS on
-> IS_ENABLED(CONFIG_MLX5_EN_ARFS) alone allocates 4 * max_nch unusable TIRs
-> when those capabilities are absent.
-> 
-> Because mlx5e_get_max_num_channels() does not cap channels by log_max_tir,
-> NIC TIR demand rises from 21 + max_nch to 21 + 5 * max_nch (341 at 64
-> channels, exceeding log_max_tir = 8, and 661 at 128 channels, exceeding
-> log_max_tir = 9).  Since mlx5e_rx_res_create() treats
-> mlx5e_rx_res_arfs_tirs_init() failure as fatal instead of falling back to
-> direct TIRs, TIR exhaustion aborts device initialization.
+> Can deferring kvm_read_and_reset_apf_flags() past trace_kvm_exit() panic an
+> L1 SVM host?
 
+For better or worse, this has always been true for VMX, which does the
+reset in handle_exception_irqoff(), called from vt_handle_exit_irqoff().
 
-Agreed. I will change it to set MLX5E_RX_RES_FEATURE_ARFS only when
-mlx5e_fs_has_arfs() is true, so devices without the flow table
-capabilities do not get the aRFS TIRs, and to not treat a failure to
-create them as fatal: mlx5e_rx_res_create() will warn and continue, and
-aRFS rules will then use the direct TIRs as before.
+Paolo
 
-> 
-> [ ... ]
-> 
-> > @@ -6560,11 +6562,17 @@ mlx5e_calc_max_nch(struct mlx5_core_dev *mdev, struct net_device *netdev,
-> >  
-> >  int mlx5e_get_pf_num_tirs(struct mlx5_core_dev *mdev)
-> >  {
-> > -	/* Indirect TIRS: 2 sets of TTCs (inner + outer steering)
-> > -	 * and 1 set of direct TIRS
-> > +	int nch = mlx5e_profile_max_num_channels(mdev, &mlx5e_nic_profile);
-> > +	int tirs_per_ch = 1;
-> > +
-> > +	/* Indirect TIRS: 2 sets of TTCs (inner + outer steering).
-> > +	 * Per channel: 1 direct TIR and, with aRFS, 1 aRFS TIR per aRFS
-> > +	 * traffic type.
-> >  	 */
-> > -	return 2 * MLX5E_NUM_INDIR_TIRS
-> > -		+ mlx5e_profile_max_num_channels(mdev, &mlx5e_nic_profile);
-> > +	if (IS_ENABLED(CONFIG_MLX5_EN_ARFS))
-> > +		tirs_per_ch += MLX5E_RX_RES_NUM_ARFS_TT;
-> > +
-> > +	return 2 * MLX5E_NUM_INDIR_TIRS + tirs_per_ch * nch;
-> >  }
-> 
-> [Severity: High]
-> Does adding aRFS TIRs to mlx5e_get_pf_num_tirs() over-account PF TIRs in
-> switchdev mode and break VF/SF representor creation?
-> 
-> The sole caller of mlx5e_get_pf_num_tirs() is mlx5e_rep_max_nch_limit(),
-> which subtracts it from 1 << log_max_tir to size representor channels.  In
-> switchdev mode, the PF switches to mlx5e_uplink_rep_profile and calls
-> mlx5e_rx_res_create() with features = 0 via mlx5e_init_rep_rx(), so it
-> allocates no aRFS TIRs.
-> 
-> Deducting up to 4 * nch nonexistent TIRs can drive mlx5e_rep_max_nch_limit()
-> to zero or negative (for example, log_max_tir = 10 with nch = 256 gives
-> 1024 - 1300 = -276).  mlx5e_profile_max_num_channels() propagates that value
-> unclamped to mlx5e_get_max_num_rxqs() and mlx5e_get_max_num_txqs(), wrapping
-> negative counts to near UINT_MAX so alloc_etherdev_mqs() fails with -EINVAL
-> and blocks representor creation; even when positive, it shrinks representor
-> max channels.
-
-Okay, mlx4e_get_pf_num_tirs() is only used to size representor
-channels in switchdev mode, where the PF runs the uplink representor
-profile and creates no aRFS TIRs. I will drop this hunk in v2 and leave
-mlx5e_get_pf_num_tirs() unchanged.
