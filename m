@@ -1,99 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797664278;
-	b=fIpQc2fHQeCXhAhj4VVE4hthqcsjYHmOmnOQnOdkfxDMkxPRIj8G0bzzE1YRvQPHRkh3
-	 YWl72aIIJb+VUe7Ql0u4Qedig2TeeDwoyxAdkBmpSztbg5CVAvSg+gfDRsUy0HBA/GffI
-	 C8WDnotTaGobunEQ2k824HHA2BxNwTF/N3WHiIvDqs215gMTaO4gGIb1K1lg+erGM3bV8
-	 4LJLnsNegi/KIax7InqFiP5qQijI0AWwTayG+knir+I+2rwY3EtmNY/ln06VTehdrUNNo
-	 VGVbSo3YQfbeBvI5pckYLlAbMJ9i25yKVGjBJ3u2Da2qn0XakagkK2lN14x1QmX+0Zw==
+	t=1797666583;
+	b=5HatzVWEBhEOzjYHi4aUYZpdFeiuw0nO9e/PCXA3MuVw0dtDAUC80To5D4f1wxJIN6NP
+	 LM5TBbPt0W1v0mM21yVQ4swQyDUxGZNVHVliA8zhEQlXHx4ESEl9LrvZo9tEJREdgWLx/
+	 9EtnB+GO/Y/YsschBVx9N++0xBXjXapreiKyMH597rPP6Pfy4i9UNuhv325D0aK51xsyq
+	 G5OJViMuBpXNy540khTBDd7FP1ohvCt0x64Qf5UjcSLtxVvfTXnNMymwG1Z2qH55cblQw
+	 iOaO/mfI1EENJcX2wlDxqnFs6zbT3v4Ld9l7eUPLjIdXmkzvGqR4tFuEUHoLyAM4yMw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797664278;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797666583;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
 	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=mp0op9cV6OBgqHdVDTyDkgkbTh/5GP6wLayO5qCcqtI=;
-	b=KPGfQXrOhm0qrUkwsFAD5jC9bNHQFJnY+SlTof/PoHD0UKIQMxqKqp3G7oRld2lFZ6xx
-	 Vtz2alGKmx6Z+Nktf4ilddi6kCANmshpm5jdHg68bPhxArCXxG79EGgA/LcDoIMpsCTtv
-	 C3YYltzFlXu3fXbbSbF8fELJOKGgSzl34/0chxQQBPN9YOOiZXgLFBKi1MttWSbSojRXL
-	 5jgpderwTKAKIvpviPNP/VknoNdbA//nEeyYvOlx3/MyAyWInetbdoSlW/QLoziDTvsBA
-	 3v4Aq3SRkjgWZOVi9W2PGkNgXshC6Kup26U2ptYq9Ktk+FleI/A2wynIrxsT/rnxVLQ==
+	 Content-Type:Content-Transfer-Encoding;
+	bh=/CvHCdjh6cXlSDVNRknESs6MUgqsdpyQHBeUqJ8Vwjw=;
+	b=Q/4wV31pq17CqWGapkMaXDbem4GXqlOoLy5S/HBtdQVeDc9PKcihu3JOUt3RUnDGnVo8
+	 jYPVcAKsEfRodu3no/bFKsmhn7iDkR40BE89BidrfQjwFkJ6MORvRFYPtwPeZt7oWvrGC
+	 MYrpAn0QTCvMqckWKD5zoBF9eUJ4hXfs50Gy7/eQruCPgf90caZ3wiKqsT2IUnTwlnjxT
+	 8gYn2whCEDzofypp827kDJdsERvxWmVuiYo/LpyQ94Q6pq3HQzmHwUmjg836ShzrNEipT
+	 COYgLmzE0UXkujf7qx0cD+FCzaxT6ZKqGxC1QYuCg1YDq6lD9yjsL6CROq8Jqk1aHag==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="MXo/NcJn";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
-Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
+	dmarc=pass header.from=amarulasolutions.com;
+	spf=pass smtp.mailfrom=amarulasolutions.com;
+	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=fAPpOXjG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
+Received: from mail-yx1-f51.google.com (mail-yx1-f51.google.com [74.125.224.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF2BC606A32F
-	for <sashiko-reviews@lists.linux.dev>; Sat, 19 Dec 2026 07:11:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF2BC606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A5DB606A331
+	for <sashiko-reviews@lists.linux.dev>; Sat, 19 Dec 2026 07:49:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A5DB606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MXo/NcJn
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6baa6f27904so3387511a12.0
-        for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 23:11:17 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797664276; cv=none;
+	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=fAPpOXjG
+Received: by mail-yx1-f51.google.com with SMTP id 956f58d0204a3-68081eb31cfso2107789d50.0
+        for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 23:49:42 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797666582; cv=none;
         d=google.com; s=arc-20260327;
-        b=eJBnzt5Lr9ljwXXWRa3LQqeH5wZTVpnmWV/iPtPwjUPKeearcL8lYo5sC2n1V8j4vT
-         A7TM2e3xEfrKZsoGIyIvaOZKUqzEiAyD97dUwpaY7HtvOcsSuEfhyWw6VZw2wy4uWFPY
-         HwbqG4AU6T2/3I1T0bc5cYQlDI+ZopjZRBq9LA6dwxQe4P16JLqnzBxhRzWQqHF2Vb/z
-         ypJWceIrF8IA83TF9utO7SE61xtrzcI+BI1cIuH/pryShmxH1LwjVhUlgNglM9RvkM+n
-         PlTS4cIdPmwN49uBDGne/QIv4mxUJ82QnexBtQm6710Hfof9Agrlkg8mcHW3vS333YAj
-         21tg==
+        b=nC596lQfbAChUl1Xs+CjwAi03txRAkY6ky5cmNU4IyhtWNV2Vs9EZ7HP707MF7mkmA
+         /6otcmnhg+Rm7jGm5uJdE+wPOCwvt/YccbI6Hwx7hM91flUqf6c6J/i4w+32fuAyeAsc
+         m1mZUY8GgoYpczQ5mkGJHn0NPHH6/JPSg7aQuMgjV+YGlK1pkBOVluioaDKsvgIFInBJ
+         gDJP5vH0daqdNsMeypaCyVF/GS2DkjUWmzikyKc1uC+ZpF4CxY1FTtA5GfkMEjQVdJof
+         QVTzbX3uGMBXYYXegTOwdi8XbWfDZXsEw6eJ5GWCXsuRYPg075PSKlSxrIzDipYOci5e
+         syOg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=mp0op9cV6OBgqHdVDTyDkgkbTh/5GP6wLayO5qCcqtI=;
-        fh=UL6U0euCtuBgjR+VaRz2qu5J8ArQQQLmgFoLPIbHTOA=;
-        b=jU7lAsQ5ZFg8070bSp+311dElG27SdXfVfsN5eTQ194XXURaXaKvaUyMCvXyY7Ili0
-         14fPxymjHe3fX09g8eeAA8mcKK3vlQSrGR81z8e+tH3B+xbbxKRZjv5CJjNIRB3vsNs0
-         TnpdwStmy9t9ratYuY5DVWzooysqxRkONMdgNRUu/0QJYtaTA93zPl98xgquQcfopuGR
-         0GOUWQ5SbbPrXSU6GE6Em/pHnU1hzGikfrXTYuQ+3NJ1MVo68L+rfttHROseH3B2+553
-         baKMXBTULEy8/ng/snErn8JRaPqFyhfUz2LtLKFRzz0vr6CETHi4EjxYv+fvHhWBexea
-         8XIA==;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=/CvHCdjh6cXlSDVNRknESs6MUgqsdpyQHBeUqJ8Vwjw=;
+        fh=yDR/MTaLyMzCcUP8J/4JR8E/bANFxGZl9Hig5CHaStM=;
+        b=OIDasc1iISAPy02DwOF/tLIdDxfQzGdmWfza65SiQ263IZNTK1JU7CiAUk7orQNWDR
+         ZFlq179knsi30SeCg4W00+J3ZXWSe/U1z6cvgjPNpxwKGT8dr7LuAi1RGzuGuOuFVkXu
+         4C8XWM1zIdkTTdHONRD5jbcHNsnkwBF36FiR8meyMNpWSZt5QreYUB3nH1iso4Jt37kD
+         e8u2k94ZUC2J6TWXfPOIuK0IUEKcVDga51fEltT4R11b8/DLvN9cBX1XesPKFKPxKqYY
+         kpdavws+Q4KfFDNAOGj1FspoUzBsnOzL3nB3xy5TyH4x21s32zEwOzes95wW/sla0tII
+         fLXQ==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797664276; x=1798269076; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mp0op9cV6OBgqHdVDTyDkgkbTh/5GP6wLayO5qCcqtI=;
-        b=MXo/NcJnHJyyhVLiBeZAtYF+6nBWKFzw5eg4xBekPxEFSiVz51oBNWPAdy1p3PXChx
-         sf5ZTHwes0e3+s966Ur5fkZDLA4BQCTxOPLzmIAvPpQlGErk+EFU4JMhw48X3NTzICGY
-         WqR71ZQ0DUFvmlIIbFBJX1UhvBvm1aKkCyI5UkpEuvl/9VVyRe2xlv42DMViUmWDf9jz
-         Cxe51DyhGnWuazcgZ/MliT6QYCLVgSPJVmOthGVG0EaZqOImkI13yOX6YcM85nrH2uMw
-         c1I7pKBl5dePbSjv9lDG6yxn3Zc2XqVrHzXgX/YIwnTJPFtyxQ9i2aFaw2Ri7AFYZTFf
-         7IQw==
+        d=amarulasolutions.com; s=google; t=1797666582; x=1798271382; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=/CvHCdjh6cXlSDVNRknESs6MUgqsdpyQHBeUqJ8Vwjw=;
+        b=fAPpOXjGQQSvmG3TrgA+LJJgIxAbKMzuxQy+FaLgyZgiqplAPooQQ1vkzwUq7nuLyr
+         sAVMRcA0SAi6USPMxvHuENQ0HBK7M56hn/KsYJAbfXAq9q0lIedg0x292OQ7PPoDTLCC
+         xyCho6pWuqJunQ4cacvD37LsE0nR0L9mOTrnQ=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797664276; x=1798269076;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=mp0op9cV6OBgqHdVDTyDkgkbTh/5GP6wLayO5qCcqtI=;
-        b=xguyYhH/X0fIUG4EanLs88244SEQ3oCAMS5gq+3ZufnpzgHY6gU1mg93UicuVtUiSf
-         aGqeeyNVj3lEjMlsb4cI9YWlPz1wXvlNUKkBWtfALvExwygcn93tZpPNmdmZ6urikbCq
-         /Owy47LN2LxE4bNMa3AJtSJOCp7ParRTIGnKf3/cSSP8EEsjkf93p+oXpaVHsRyDTqeY
-         WG8MQgivSNgPo+bR697vA3hEDrZppCoOjeng5nOHTxnPMeVhi4h5lqDQvkL+asAqBKz9
-         Gj/Pvusw/caFv8Tq6SpRaFEKdiRgNezGgdVVGYcoe6IizBRwvSbdnenj1eo5Erq0FlgK
-         ijXA==
-X-Gm-Message-State: AB4q+uEXBuErZdH21nIw9/Yp0AYrZDe7mbZLEVz+ouAypiYDqzS3Glqi
-	sMhPrMUbsW2UFigLJsFGtSWit3fJKZDjDr8vmsRUIiICv7AHbXmUfBE8oW+rJ3UXbrFhaWrPGqN
-	Aau7E533ZuhHnqeQGDjtAIpySCLmeF+NI8QHluxgwImFm
-X-Gm-Gg: AZFdTZeKrofOwwqb0Aw2oO5af/MMK7jxVBS27MW867Hv0n+5zbSAF2gtmur8FD+oNgP
-	ZTUUe8ggXtyWWaDxBUTwti7QvF9FNgA8EuS6XXl1stlhtkUSohU+WoqaW5YmZnOnsyb80QTiXEL
-	ttZUgQI+ENaXgsKBmhLheaeA+ebMeroA/MJC0bxSEgE+NxUJq58Q7tYIyGikvcP2tGGBtPR5jBs
-	pdzW3j9186QvuagN+MtFi2iSW3KiBetdhOxFTrD+V7q8o5AsL04zoxMtH8CRWjk+W2u/qB0mN2W
-	ecSN3vz8cgkLXEnEcdnBTkQwxldypy9hHTZ3pGtRcEVhjeQk3Sv46dLhnqvESlNWV8Td2n8l1D2
-	nnOmealbR3J2aNlakfzz7z5t9M3k253Ix14yWJ1uWQCVNdJhnFbprzkVCinOsjaBKQy2AsJCR/K
-	4fuADyQ1IWx9QRXf7zIVHeRaaZVBXyta2smW2d
-X-Received: by 2002:a05:6402:2101:b0:6b7:221c:beb with SMTP id
- 4fb4d7f45d1cf-6ce5e5e9868mr310870a12.0.1797664275874; Fri, 18 Dec 2026
- 23:11:15 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797666582; x=1798271382;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/CvHCdjh6cXlSDVNRknESs6MUgqsdpyQHBeUqJ8Vwjw=;
+        b=lCorieYL3XZWkUuRrcPHAHTlArhF9EMyw7N4wM/sR//8qChKch+goaoqseSMM+UlfW
+         kdxxRl6Zpl/jo58ipXzXLqUkEQdCX4nofji8OItf28H2sHz5CizOPJtALfUv9t+nxdH0
+         YsqhnHPghRSL05eO0HzEy8j/rZL6UgYfKxRwcyUxv+87LzS3viAwpBjONCKw6T0rj54H
+         m6WR0gP6w3SZJUhJlIwOf/kZPS3Xunob/spPe1w9WM0nkN/sDs+JQLRfVCEE9di1GeRB
+         tmkM79KeC5vXg74EsGpxrXD9ylY3+2uaCw0S3zVGTlN8tlT82oNwkfSkmhuFV1zgpMPr
+         EDxw==
+X-Gm-Message-State: AB4q+uHgYDfKaNISZOu+3TL/UjLdX3I+99TEpKqhuEBJM6olqFDsqf4a
+	pXkcQ9/MhT2C2wFLo+AwG88Rhk7Jz4LwufIcDspov/Ctcl7y2qNrVEcRfIG3dfSXU7E9VSxO+HX
+	YtdqJ8plxWD3VyDqKYDiFaV4FE97gIzz/fF/+JE+3LSUbnV5YO5EBSkUVqw==
+X-Gm-Gg: AZFdTZdtJDMP6lKck3oTbezyfR44+E9SIdanZ8eKzJt5fkOpGjQm2qAHLLAHL/Slq0W
+	3My7FuK5HFggsc2vmrq7llxCLctM2Ok7v/Gw6TiH+dOXrtDJ9qPGAydT1pIX9rLtRh5HCxpq5vZ
+	06hr6Nh1KSVTpHUQyqXc0IGyKTEEjtcnsXUNtxr2Aye2tGgxRXz/S72+swVWVnnu6y60/69nkXp
+	AptXgdahT45Vyx3BtFO6n2rqykGUL3/Xd4DGKU8TC/0HqvBnvI53t1++71wEaG0e2vCsSybOZsa
+	kxQ/pTNacI5eSsjyK80z0dQKUk5qN1+upvQt8xYIr2aj0HPfwemmWTu4RWViseCnXv29svcK/27
+	eS6BuUHfMRRZzpDUaGPpmsLq2uZEPjF4xzdQ50JC172plUpCpoczFoWuPzVeIwjq5ASaAxYWZls
+	2W751HTx8k//svDA==
+X-Received: by 2002:a05:690e:4145:b0:67d:f3b7:4af1 with SMTP id
+ 956f58d0204a3-681d9fa4a66mr226836d50.87.1797666581836; Fri, 18 Dec 2026
+ 23:49:41 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -103,33 +101,127 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218225909.8647-1-realbloodik@gmail.com> <sashiko-outbox-278752@kernel.org>
-In-Reply-To: <sashiko-outbox-278752@kernel.org>
-From: =?UTF-8?B?0JPQtdC+0YDQs9GW0Lkg0K/QutC+0LLQtdC90LrQvg==?= <realbloodik@gmail.com>
-Date: Sat, 19 Dec 2026 09:11:04 +0200
-X-Gm-Features: Aa3M54oTW_nRa77dECQjCa6xQLLCGROFmqCbe7LnwsRv5WPQv_Kqx-XxuF5fViw
-Message-ID: <CAJP3crWEd20zk4uaEZy+yBbeMdvOG89x+Wxzwbudz2Ze5yfH6A@mail.gmail.com>
-Subject: Re: [PATCH] ASoC: amd: yc: Add DMI quirk for HP 255R G10
+References: <20261218195611.3026387-1-dario.binacchi@amarulasolutions.com> <sashiko-outbox-278613@kernel.org>
+In-Reply-To: <sashiko-outbox-278613@kernel.org>
+From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+Date: Sat, 19 Dec 2026 08:49:31 +0100
+X-Gm-Features: Aa3M54qh3lVG8i0EJ-GelqCWu_MMsFsAHrh70CZpYfcBd2jd-aEHUXJWn_Fg_yw
+Message-ID: <CABGWkvq65uLMnEn0vE_EWvPFAU19ZWrCCSQo3wp=2JPcoEG0sA@mail.gmail.com>
+Subject: Re: [PATCH] arm64: dts: imx8mp: Set arm,primecell-periphid in the ETM nodes
 To: sashiko-reviews@lists.linux.dev
-Cc: linux-sound@vger.kernel.org, broonie@kernel.org, Vijendar.Mukunda@amd.com, 
-	stable@vger.kernel.org
+Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, 
+	conor+dt@kernel.org, Frank.Li@kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sat, Dec 19, 2026 at 01:06, sashiko-bot@kernel.org wrote:
-> Is this new entry in yc_acp_quirk_table[] redundant with the earlier
-> Hewlett-Packard HP 255R G10 entry?
+On Fri, Dec 18, 2026 at 9:06=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] arm64: dts: imx8mp: etm4_probe() can still stall on etm1-etm3
+>   with CPU0 idle
+> - [Low] arm64: dts: imx8mp: missing Fixes trailer for commit
+>   ba345b77fae7
+> --
+>
+> commit d23336c52b83ccf80b46f1f0aede67f5a41812fd
+> Author: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+>
+> > arm64: dts: imx8mp: Set arm,primecell-periphid in the ETM nodes
+> >
+> > With CPU0 powered down, a read of the peripheral ID registers of the
+> > ETMs blocks until CPU0 is powered up again.
+> >
+> > Since commit 65705b18162b ("cpuidle: psci: Move initialization a bit
+> > earlier in the boot sequence") CPU0 may already be in cpu-pd-wait when
+> > the AMBA bus reads them. The boot then stalls or hangs until the
+> > watchdog resets the board.
+> >
+> > Provide the peripheral ID in the device tree, as it was before commit
+> > ba345b77fae7 ("arm64: dts: imx8mp: remove arm,primecell-periphid at etm
+> > nodes"), so that the registers are no longer read at boot.
+> >
+> > With this change the ETM driver, when enabled, still binds to the
+> > nodes and its probe does not stall.
+> >
+> > Closes: https://lore.kernel.org/all/20261030171910.2822677-1-dario.bina=
+cchi@amarulasolutions.com/
+> > Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+>
+> [Severity: Low]
+> This fixes a boot-stall regression introduced when arm,primecell-periphid
+> was removed from the ETM nodes.  Should this include:
+>
+>   Fixes: ba345b77fae7 ("arm64: dts: imx8mp: remove arm,primecell-periphid=
+ at etm nodes")
 
-Yes, it is redundant. My machine reports DMI_BOARD_VENDOR
-"Hewlett-Packard" and DMI_PRODUCT_NAME "HP 255R 15.6 inch G10
-Notebook PC", so it already matches the existing entry from
-commit 00aef6b609bf ("ASoC: amd: yc: Add DMI entry for HP 255R G10
-laptop"). I tested on 7.0, which does not have that entry yet.
+Yes, I will add it in v2.
 
-Please drop this patch.
+>
+> > diff --git a/arch/arm64/boot/dts/freescale/imx8mp.dtsi b/arch/arm64/boo=
+t/dts/freescale/imx8mp.dtsi
+> > index bec64cbb36347..96d49defdd9b4 100644
+> > --- a/arch/arm64/boot/dts/freescale/imx8mp.dtsi
+> > +++ b/arch/arm64/boot/dts/freescale/imx8mp.dtsi
+>
+> [ ... ]
+>
+> > @@ -431,6 +432,7 @@ etm0_out_port: endpoint {
+> >               etm1: etm@28540000 {
+> >                       compatible =3D "arm,coresight-etm4x", "arm,primec=
+ell";
+> >                       reg =3D <0x28540000 0x1000>;
+> > +                     arm,primecell-periphid =3D <0xbb95d>;
+> >                       cpu =3D <&A53_1>;
+> >                       clocks =3D <&clk IMX8MP_CLK_MAIN_AXI>;
+> >                       clock-names =3D "apb_pclk";
+>
+> [Severity: Medium]
+> Can etm4_probe() still stall on etm1 through etm3 when
+> CONFIG_CORESIGHT_SOURCE_ETM4X is enabled?
+>
+> Setting arm,primecell-periphid skips amba_read_periphid() at AMBA bus
+> registration, but the nodes keep their reg resources.  When
+> coresight-etm4x binds, etm4_probe_amba() maps drvdata->base and
+> etm4_probe() runs etm4_init_arch_data() on the target CPU.
+>
+> For etm1 through etm3, etm4_init_arch_data() runs on CPU1 through CPU3
+> with local interrupts disabled and calls etm4_init_iomem_access(),
+> which reads TRCDEVARCH, CORESIGHT_CIDRn(), and TRCDEVTYPE over MMIO
+> without waking CPU0.
+>
+> If CPU0 is in cpu-pd-wait during probe (or during secondary CPU hotplug
+> in etm4_probe_cpu()), those MMIO reads can still block until CPU0 wakes
+> up or the watchdog resets the board, contrary to the commit message
+> claim that ETM driver probe does not stall.
 
-As that commit was merged without Cc: stable, it would be nice to
-have it backported: on 7.0 the internal DMIC of this laptop does
-not work without it.
+Yes, it can. In 200 boots with the ETM driver built in it never did,
+because the probe of etm1 runs right after the one of etm0, which has
+just woken CPU0 up. With a test delay of 100 ms between the two it
+stalled.
 
-Thanks,
-Heorhii
+I will drop that sentence from the commit message in v2. The patch
+only removes the read done by the AMBA bus at boot. The dependence of
+the debug registers on the power of CPU0 needs an answer from NXP.
+
+Thanks and regards,
+Dario
+
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218195611.30=
+26387-1-dario.binacchi@amarulasolutions.com?part=3D1
+
+
+
+--=20
+Dario Binacchi
+Senior Embedded Software Engineer
+M. +39 328 0625246
+dario.binacchi@amarulasolutions.com
+=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=
+=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95
+Amarula Solutions SRL
+ Via Felice Cavallotti 25D, 41012 Carpi, MO, IT
+info@amarulasolutions.com
+www.amarulasolutions.com
