@@ -1,123 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.141
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797657945;
-	b=wbo0aNamMwqrloNEZ5VkspUCayDRxOqmvAM3dOeSVWx4KJ9/WFWg+3vgxqtmfpl0WsgL
-	 RQGkAM0/s819efsIeAgjxMYRL0sJbaN03LrddDK0AspgheiQs+jbNkXkSP5Y1a7FmB2U8
-	 PNBHxZMKg/4A6k/cjoavEalma7n+j0jxKypkVpezI+g9d8JGAHkU++ZXB7oaS6g5hAcV+
-	 ek/1Szr9ahBMmFdqdUsz3H51py+ZDC4Zsxq5g+ZdLwaGob8531UmcSW0xGngz/GvZ/dfP
-	 NbDkwMOcXufLlImg+/jG9gxZ+mj9cU8PmQJYRgoYzo/CWC4pMHmY3c0Cr8Fp7mfZazA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797657945;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=jDavD6Ld26pC2UoZHZIm0lSYONMnsGz8PxyfGj4oStE=;
-	b=1cNawJkJ3gtP5N2NhiRaga4qFtnCczpvRyulCXF33kgP6fB1lAaD2h7TD8RPpHqh/U80
-	 Zw0SxkNTf9HxLBCjufddeU/ASi3wGyfIRSERQF/r20ePxx3BURVDNHKlLcmv+yAEyOD6H
-	 biaYgwru/I8n/YnH9RWjJDEilnUfeG2ssk3JvEOIfxPxVzcuOX16c6qNaQoYnEUYSnlO1
-	 Pzp1jV9PqlrkzAXgAgkUdl14OqV2ebCJjPcyf8fVvVOX+oz/+JDgh/OoP6JbyeSdko5IA
-	 Ob1U+CcKpG57u6fSpNAgIz7hKWQJ59gIBtxXuw/vTF6xxbBfD8I6wXoHLbJ7qdgaHzQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lvkasz.us;
-	spf=pass smtp.mailfrom=lvkasz.us;
-	dkim=pass header.d=lvkasz.us header.i=@lvkasz.us header.a=rsa-sha256 header.s=fm1 header.b=ulr6tlcc;
-	dkim=temperror header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Qyp2i7FW;
-	arc=none smtp.remote-ip=202.12.124.141
-Received: from flow-b6-smtp.messagingengine.com (flow-b6-smtp.messagingengine.com [202.12.124.141])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797658717;
+	b=IDF2aRhB7/CxffboJQdkiBSMCkJ/9oFrG5NIQilY21FeJglJjBvsIOHWrbfl3WCjp/RF
+	 Zz2MCD/96XJSZaFod8KbEXlC1DVQ5NzkXfD3evUxLy0yGrTLsc37MU4CJOwhRY9SHEG5Y
+	 5ILoBiVxrLNIf2noA4E8ce86bYdsEoD5HKpAYOwtzvYw8zueGT25DKGXVsL/2tAUyL7gc
+	 kA3PaI0cD6JA53Paz5PgUtkWpJUyRcpvTYqffnhfezscX98B2KQ6iYtRG3y7WaeF+Xb7v
+	 Nz3XxVHkh/saTaR7v+lcSjdIk1rac5KwtPfdeaLuWw2KO2DCuDXgRcGj8NW+JqrXYGQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797658717;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=zsd7Cvy/PEuRI102LR68tMdvbUqOTvfF+IVYDTG/1Pk=;
+	b=UPya8RrCyhEA4Y71Uqf3qZNiFvaG+R5/b0ujkha1CXstUzFzVh+23K/qDnyrtc7aUP1h
+	 ujvhPsKVkYWKT2RStB5wJTqGLmd3DBbkBc/Q5zvMHCyoBNIQyGUCdhsysLSZy+Tace9iz
+	 08fgIF4WcXeuHQQrT1A4YuVz2dIjOIopzRYcooYYIYPMQ60OawCivH9ydKj5wbYbcum/i
+	 hU66wVu7E0S2Iz//KvilzrOBWCt8Atf4oGPakWg4FPmiAk8uI+VVmRFeU1cUaw4Q1fscD
+	 DUod5UtJuul1tzvWEIKgF7EHn+lVunX75nIFYgMXILZ6rIpcOGI/FKx2oK9MiEIsvIw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=p+d8NCg5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC2D0606A32F
-	for <sashiko-reviews@lists.linux.dev>; Sat, 19 Dec 2026 05:25:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC2D0606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=lvkasz.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lvkasz.us
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF126606A32F
+	for <sashiko-reviews@lists.linux.dev>; Sat, 19 Dec 2026 05:38:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF126606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lvkasz.us header.i=@lvkasz.us header.a=rsa-sha256 header.s=fm1 header.b=ulr6tlcc;
-	dkim=temperror header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Qyp2i7FW
-Received: from phl-compute-08.internal (phl-compute-08.internal [10.202.2.48])
-	by mailflow.stl.internal (Postfix) with ESMTP id EC1281300641
-	for <sashiko-reviews@lists.linux.dev>; Sat, 19 Dec 2026 00:25:38 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-08.internal (MEProxy); Sat, 19 Dec 2026 00:25:38 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lvkasz.us; h=cc
-	:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm1; t=1797657938; x=
-	1797661538; bh=jDavD6Ld26pC2UoZHZIm0lSYONMnsGz8PxyfGj4oStE=; b=u
-	lr6tlccQn8T1oWFfCFe2eatIuQVRNRGZtarYJEncFMmsMFWqI2goUca/RfLPPj/M
-	nJKC1H0tnPvTGSXM5wMIzkx1k0/eVB+UUk9Fl8mZITVwX1o/E2yjXyaKAi7+0hKT
-	ZDAPJVxLUsz8eD1NX4wKtWxk4Gd6z/oIu6sYwvVB63z2TDxFYEOrdwoCSrO8R9Wl
-	7NB9thpn4RiEmvNA2BoeU/9feLNzbn2KWBEXNUMGm7X2CFW/Ms5hPrmiIqXXMPnH
-	gmjOCOn/HD5m6Ogj4ywroZEs59zCcHYskKF8N1B/Nyp67RUMLfMo+6Wjymb8UQhS
-	0+YNjBLUFxx2bh4xDFKWg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1797657938; x=1797661538; bh=j
-	DavD6Ld26pC2UoZHZIm0lSYONMnsGz8PxyfGj4oStE=; b=Qyp2i7FWUq+2WHtAh
-	lNhP+8sNzxl1aWBxEZeWHLhi1F5BxPPnIFVHiIOy1guTcnRKry/3qy+hT+SOvdTD
-	H677sQvh+tnXM3YUISItR56834doQVykPLfI7PoCE/xXq/lqyCS9eUdlgHgpmOok
-	ferj5Mp1wYhK5yK3BIVfy7krj7XRidurv3bpO4g9eSTRP82OF/T1opUzTu3H/Z+X
-	LUUc2d1ANgCJ7un3tg0501zNRUjVyNPIWPthCyMkPfjuUty/EJVdl4Xm8gBnk1/Z
-	l4RmEoIhjGBItmJVy1Ga6oQMsSdd36R7z7eIXSIt1BDqRCeybDgCLj1fsy8OFEPm
-	7Eh8Q==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=lvkasz.us a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797657938; d=lvkasz.us;
-	mf=PGtlcm5lbEBsdmthc3oudXM+;
-	rt=PHNhc2hpa28tcmV2aWV3c0BsaXN0cy5saW51eC5kZXY+;
-	s=fm1:rsa-sha256:hctKYCICT4J0DptI+awtIYOtJk1J680sPbq0flmIkoF+Te8
-	Qru1JSKLgaEpWH4US+rfq4jYzjnV+3IHLVmtXvTg9Nefei72535mb3KH8HueOsqh
-	Ehu96JlS1WwDMR6Tn9rXl+5mtflsbzExTE30eQDcBq3of1MbQNCABFN/UXs0xhNW
-	4OE9MSnk8NXK3wELSUe/mbOCaYkjHzfRanN8ubR5xGVWky6D/pMTI1Na530p6G3M
-	+ZSznZR9uZrTWH2WKGNWVAocQHyx/4mmWVpfD+7pcd6iM1HG70oujGUoBIu85IMt
-	OwheYY4Lngl2+4tovHTs1wv9r9caw5cqwzPXEYA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:P9bAiFdXQJ2ZmEL2aAfOuNdOik8uKxaQZ7TCpcmHMNQ=:jDavD6Ld26pC2UoZHZIm0lSYONMnsGz8PxyfGj4oStE=;
-X-ME-Sender: <xms:UhUmaxq0Svya_juzWZasHvPvnxtT9Q3lG7xi0ovekbrrALEyW86tcw>
-    <xme:UhUma1I1N6PfLMukoMGWst1VChdfrkChqpssK1U6iUN_gxRJbKNXXF4ZtBi5mjuDV
-    v941ZPQC-5vvLZ6HvWFogHSVDgt_VZSNASk6gF-hBSzLTyoBKtVMQ>
-X-ME-Received: <xmr:UhUma-QcF5HF0LEgyrlGJCst4gqecAn37uP57yw6M7mUUuSpCDec_CewveNWbQvuDsegcDtGdUOb8W_duRpIvnP7SVHSdRgV>
-X-ME-Proxy-Cause: dmFkZTGKXgxfEGuSByy4REcPMxyB7fR0uYqCq6/ywzV0BapYXAfAw38c5O1CjmzYs1eUQA
-    oij6Xa3GIGqmZhvV+O3asZjRylgKx5RDBbWsJwpc6xbUamw84+TV4eNju51buyiJOPEXsE
-    Oh5NubI3I4dbDlFNc59imyO85QSg1Qi21Y+s9QQrAuCJoVkYrie/H9zB9WER9Nl+R8Z07h
-    Bc+bHpE3hxhgo/Z/MrG9QyXlD4cpRF7Z5TjXDHzPiqNaqJmaM2a2yVi7HhxJukzB2F6WZu
-    +9hIGRFcXYR7sFWkZjfX/kRHIUAHPYg7VFH6Qxd6TE5zb32IV8+gbi2BV2ixl0RyGk1HTb
-    Or4VOD1lCyyRNuG2InrJB0KhAyBh6ZIbDa6YMtrPaBRZHB1noKoSfZrZqwexHxH2QTFj+B
-    aoknBl9fyrASArBwJV10qYolmWyf87y80KZlWd1Nkys5rmntv7syn3k5xpfuslYDGg60i4
-    We5CqDcscl6blBfD9vqpYI5tGnElmkaebnQAyB8Mtear2cyOJk6LdcUFkzbejIQyfVli9N
-    vAd9sZwjxXeYhTV56a4bHHi7ZA/HScMPv6rhekP61GLO1vDSCk448KSZuBAFq2sDT8+YbS
-    4NppGoe5NXLcC/eGiyMmfYR82EGAKg3kDGLc/Dq1ebCv7Mr9uONYe6kN1Mcw
-X-ME-Proxy: <xmx:UhUma8t--OgkUjhkbbe3qwuRa8m_sGH_2yUKNWj0MhaHqQ08hlCoCQ>
-    <xmx:UhUma3amFbfgFWdlCiGhG6WBnQcWGzQ5EpNkr1Fk2jkYeqi8450qdg>
-    <xmx:UhUma6El_yfVDpH1KRn1zOHCFfyLvm_hI5Wb2M36Nqnv0EOk_wgC5Q>
-    <xmx:UhUmazwGodrBitmvig8ukOh5wpccqtBMiAAMztlz_1PgHYjVdbBFGw>
-    <xmx:UhUma-Uw6eueLU3skdAhWvNabR4i2SA62_3RANhw_if1u4uvGOvMyeCa>
-Feedback-ID: id3904a92:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
- 19 Dec 2026 00:25:37 -0500 (EST)
-From: =?UTF-8?q?=C5=81ukasz=20Lebiedzi=C5=84ski?= <kernel@lvkasz.us>
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org,
-	robh@kernel.org,
-	conor+dt@kernel.org,
-	=?UTF-8?q?=C5=81ukasz=20Lebiedzi=C5=84ski?= <kernel@lvkasz.us>
-Subject: Re: [PATCH v2 2/2] arm64: dts: exynos: add initial support for Samsung Galaxy A6
-Date: Sat, 19 Dec 2026 06:25:17 +0100
-Message-ID: <20261219052517.166108-1-kernel@lvkasz.us>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <sashiko-outbox-279005@kernel.org>
-References: <sashiko-outbox-279005@kernel.org>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=p+d8NCg5
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd8494aa62so22728605e9.2
+        for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 21:38:36 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797658715; cv=none;
+        d=google.com; s=arc-20260327;
+        b=OPm/As7cgDUhuLD+PPA5ezrHb7yZ8IwM0mVNIWJhJIjaIjGw/vnd2XjHrtXtw4zNBb
+         yGqJKWhehwqgqSUZdmO1Qc2brPShTt8UWw5X9GqlRJiayumyj+hmvc1b13LLf6Xz+M9Y
+         PJCbpmnAPASdeFllRkfevcnqrAuG6HK9RQeiEElrnoGZOx4ll+3MTCxiPrLs1GPdDBB2
+         MGj9RdZ7KmgSJX4CrOTb5zLhXz+jHF8g3RH8545qEewCHFXWupGg9mepycLdb26XFBtp
+         6zsRJbbeV0ZbvrfSOf2dp81UtuvC3+Pre/zNpfjOms+BzeZPQ5OHT7Ktgi75yklrNePF
+         xAZw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=zsd7Cvy/PEuRI102LR68tMdvbUqOTvfF+IVYDTG/1Pk=;
+        fh=+Vq7gs5mu4D8hQE7FUC7z2VKWVx5sjRkETZKFxQzYsw=;
+        b=A1wWrHy8y8ZPUz2h/zWOA2tnAS63fe5FjMJ1RVThVxSjPYTEEjGDKvmwPH6676Tg4i
+         Lf6aZJquIGlpkM38c6o8iTeMG51JRl7QMEttmUXzgQ5sywcHQZNAt5iJkHlvLPEsR5Zx
+         OnH9lHvKKCtIhX2EbBNsWz5ZN0A8C9GH1b/oINBVQKo4X0aafyVgMxRQCqdPNQWB2xt0
+         HNeY9zIdDSt20DgYwzgR+cpAHG7o227DTkOQ+kie2M8aQhp5bjPY4mDDEX/+i0Vt6hbv
+         Ey/pjsbMzsbmbuKM3AN5stoJht3POZFpZ1jo7moM9hKUsUML/Fi5hnKoDO5opkYkid6t
+         fhZg==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797658715; x=1798263515; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zsd7Cvy/PEuRI102LR68tMdvbUqOTvfF+IVYDTG/1Pk=;
+        b=p+d8NCg5RWyLTFMtDvuUQzKwIOkKVg+H59NI/NWkVZZVSC6Rx8XlVZ62ifmuv9SCf0
+         pF+vUNBfn7V7OpPMTcJje7EAi2YPi+G8s/a/3Ef5rRDAieWLPMe01yaIahFkcTR7oYYN
+         bZdOfmG3SER7/Vmk7SKhf+fPpzACBhsCB3gXxszgkkZLdOIxB1Iu6T1q9DGdjhUs8fqd
+         u5BWHT/KP5nPXHZfBDb1f5tgClEkMAIFniAVUjpvtjIdQLuq3zNeqaSjRSzkuxt0Nwxo
+         qPs5mGEWoYBYVZy96KoJ8sZt0gZ/JviC+yadpC3TVKNjmr2yJBIPjjEIVJzY9NtbJYTH
+         xo6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797658715; x=1798263515;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zsd7Cvy/PEuRI102LR68tMdvbUqOTvfF+IVYDTG/1Pk=;
+        b=FqaPjoI9TPsPrAqeV8vKJQ3m5Lv2s9pvNgTDzrfCIhRxtxJX9zsw6PG5DW+DGVpaTw
+         HqqhD7ncYsnlypwxtdOKM01gR7cqpvsP4DFsi2a+dPo14tEK4rQ2Iw2gMlyoZCREJXxT
+         ibsW/ZRm6/foxI7lSLkvUBOQtHkq9lqY7TTaqtjOAS/iS4+NWFnLYxwke4NBpO2PJ0SH
+         KaujaIKjlkUADlUeGC+ljjFW4uj0/Fp3trh78vmCYyEYBYkyCiPashdfjrd2SvZDfzfd
+         UEC09nx2IJ3sOr0FHY7q+ar6Qdh/zafS/aSoNAkoJEGKVO7c0ByQi/+76skWn4+9M/30
+         WwxQ==
+X-Gm-Message-State: AB4q+uFSHatGX1EnCT+Q142XwvVRksHFfymTwEFYZ/TZNQ6pS6L/iBeb
+	0e5D2MjaaqOUNATkEEajMaa7q2KKG14q3lucOZ6Y3A80v+OCsQznFJFaSItYDA09mDrEoly9zbf
+	RfttM0JHXQd4uewUbTKzZkpAFRLEXbnCAr71KXQgoCD6NL5kdkwj/NSHKZw==
+X-Gm-Gg: AZFdTZdBGx5ARSbOD5ncblLR6sUTMGeCYhO3ulY2hKGsWxZjCDxu54NYH7HPBCGe3iu
+	0z1U7nga7txgRqXUv7AurfDJdBrxA9IBAIiK6afXi//Tibdki6qIxccAwv4gCb1nJqtASz0AYBh
+	73c6RzOHj2xXQPk2GQK96FR1sIcKcTCWtTB40N6Oe5kKHIGchxm5XmRxOPBsq9n8YhhrqknJSE6
+	ZUvi635OsEOQRIaiBongw45Xw0OkUPv9W/rcHpDThEUfS/pwPxQMvTjGvagf7Xf3FOyQ3/+Vgs/
+	P1hrPX9UbKRhgXfKOqamehd8L/18Sbbi+p9NJ4KUCsNgOVxxEmejb5KKJoryogw3Pl3We57Opf9
+	jxwDYbd8ppw9YijTtZ+fldg4aydzWMVJdFPP1gyIPPvqj8hlxgHyaXxhohD8MtKm9iW9MHKB5Qn
+	z0odmHGqz/K3tOMFMxtCyYCq431Xl1Nap9ujM6Lfp39RmM3V8GHcVlnJD1UzUu6Z91Gdf+hEK5+
+	U8CFSTP/1M6Zv+EijBYBFjdg+N8awRLZRRPJ5SxoyUwkmfbFOg8WUFKFvPhABQFw61aDuFW6fuB
+X-Received: by 2002:a05:600c:c16d:b0:4a2:a9:ed87 with SMTP id
+ 5b1f17b1804b1-4bdb2557c63mr7843385e9.19.1797658714673; Fri, 18 Dec 2026
+ 21:38:34 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -127,10 +105,56 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <ayTduu5ftLA6KXVt@gpd4> <20261219015402.2067499-1-jstultz@google.com>
+ <sashiko-outbox-278906@kernel.org>
+In-Reply-To: <sashiko-outbox-278906@kernel.org>
+From: John Stultz <jstultz@google.com>
+Date: Fri, 18 Dec 2026 21:38:23 -0800
+X-Gm-Features: Aa3M54rKHQQmvM9kRkP2ddmUpF2IPQf2qnjiX2-Ixs2T5kpSKFdYDOpE8oaq7O4
+Message-ID: <CANDhNCqbaU2g8AVob7vsyvgvwRFUBf1qnRGdv5aec3jzdMRjrA@mail.gmail.com>
+Subject: Re: [RFC][PATCH] sched/proxy: Replace proxy_reset_donor() with proxy_reset_idle_donor()
+To: sashiko-reviews@lists.linux.dev
+Cc: sched-ext@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-ldo25 powers the audio codec and ldo33 is the sensor supply. Neither
-is described in this DT yet, so nothing consumes them. I saw that the
-other Exynos7870 boards mark them boot-on and always-on, but the
-vendor DT for the A6 doesn't, and the phone runs fine without it after
-late cleanup runs. I can add them for consistency if that's preferred.
+On Fri, Dec 18, 2026 at 6:14=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+> [Severity: High]
+> Can a concurrent proxy_reset_idle_donor() crash yield_to() in the same
+> file?
+>
+> yield_to() loads curr =3D rq->donor before acquiring double_rq_lock(rq, p=
+_rq)
+> and never reloads it after locking (or after goto again):
+>
+> CPU0 (yield_to)                   CPU1 (proxy_needs_return)
+> lock(&p->pi_lock)
+> curr =3D rq->donor  /* donor D */
+>                                   lock(&rq->__lock)
+>                                   proxy_reset_idle_donor(rq)
+>                                     rq_set_donor(rq, rq->idle)
+>                                   unlock(&rq->__lock)
+> double_rq_lock(rq, p_rq)
+> curr->sched_class->yield_to_task(rq, p)  <-- stale D with rq->donor =3D=
+=3D idle
+>
+> The class check passes against stale D, so yield_to() dispatches into D's
+> class with rq->donor =3D=3D rq->idle.  For fair tasks, yield_to_task_fair=
+() ->
+> yield_task_fair() -> update_deadline() -> __calc_delta() divides by
+> rq->idle->se.h_load.weight (0 on 64-bit), crashing the kernel; for
+> sched_ext with CONFIG_EXT_SUB_SCHED, yield_to_task_scx() hits a NULL
+> pointer dereference on scx_task_sched(rq->idle).  This is reachable from
+> KVM guests via kvm_vcpu_yield_to().
+>
+> Loading curr =3D rq->donor inside the double_rq_lock() critical section
+> after the task_rq(p) !=3D p_rq retry check would close the race.
+
+I actually already have a separate fix for this in my tree, and its
+preexisting anyway.
+
+The other medium ones I'll have to look at more in Jan to understand
+and compare against the rest of the fixes I've got.
+
+thanks
+-john
