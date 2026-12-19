@@ -1,101 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797658717;
-	b=IDF2aRhB7/CxffboJQdkiBSMCkJ/9oFrG5NIQilY21FeJglJjBvsIOHWrbfl3WCjp/RF
-	 Zz2MCD/96XJSZaFod8KbEXlC1DVQ5NzkXfD3evUxLy0yGrTLsc37MU4CJOwhRY9SHEG5Y
-	 5ILoBiVxrLNIf2noA4E8ce86bYdsEoD5HKpAYOwtzvYw8zueGT25DKGXVsL/2tAUyL7gc
-	 kA3PaI0cD6JA53Paz5PgUtkWpJUyRcpvTYqffnhfezscX98B2KQ6iYtRG3y7WaeF+Xb7v
-	 Nz3XxVHkh/saTaR7v+lcSjdIk1rac5KwtPfdeaLuWw2KO2DCuDXgRcGj8NW+JqrXYGQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797658717;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=zsd7Cvy/PEuRI102LR68tMdvbUqOTvfF+IVYDTG/1Pk=;
-	b=UPya8RrCyhEA4Y71Uqf3qZNiFvaG+R5/b0ujkha1CXstUzFzVh+23K/qDnyrtc7aUP1h
-	 ujvhPsKVkYWKT2RStB5wJTqGLmd3DBbkBc/Q5zvMHCyoBNIQyGUCdhsysLSZy+Tace9iz
-	 08fgIF4WcXeuHQQrT1A4YuVz2dIjOIopzRYcooYYIYPMQ60OawCivH9ydKj5wbYbcum/i
-	 hU66wVu7E0S2Iz//KvilzrOBWCt8Atf4oGPakWg4FPmiAk8uI+VVmRFeU1cUaw4Q1fscD
-	 DUod5UtJuul1tzvWEIKgF7EHn+lVunX75nIFYgMXILZ6rIpcOGI/FKx2oK9MiEIsvIw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=p+d8NCg5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797659173;
+	b=kPzl7wOtNzXlGK/EuM402FVz5lhUIOU3QQryrAmKK5QUrJlr3LK0tGz0rGPvDJ3iMS1B
+	 dkwGNQaw7cloMIh4k4hv7F5A2vQ7g/2WVGt9oKpc7DB4xVoaTXXVXZpWge1jXFQthrfya
+	 MohrDH25FylQ5cZ2RFmPWDAYSF99qK3yVaPOPAcZ+3aRYL+uCeZ5sqc1dVp4rFOsKBZLL
+	 T7fz5efQk/hxuSsPn6qlp05Wa+MokVVvD0JQAKImsmsLoyMugngIZsE82pIfmfu0q3uVt
+	 XOkmBw8GnZqh0vmcOpy7esPDi8aivC8Ig4rGKHTjfYcGupncOfJ+XXErDjGmWQXwT+g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797659173;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:Received:Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gmail-Original-Message-ID:
+	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
+	bh=V0OGeVID0y7HA66OOPUfhUOe6g7RGXZhxflBt2jLy1k=;
+	b=gqSCZ/bCzHSOtT9DDJ2vHSly7korbieS3+7vIdY15g1LShm1Wk/XidF/4FMp0MSCNzXu
+	 ByS5vZgfo8Xa6WOM2NlvuzxuOdA+ZUo+NRPJl0iLykDJ0qMmleNYcDTpRXWsMCHRTIbtS
+	 GwO5zuv43lPZBCjKpvF9auib6+LdcEwqRLLzhDLmYxwy+BSEQjq3uroE/tFNwHKLCdlLy
+	 3atDjQZwCTkaSyEhIpRZoTITcr/Vhyd+ZiJtBMU01PvJucd/dbVSavZnav2jHizKoVK3I
+	 a20vwf8xG7Ul+Mo/XO+wE4OlSfVvIPt/vhLqMHYwUHZ/Sn6WglphHVLDqF7dhhQoDNQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=7xz.dev;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=74.125.224.49
+Received: from mail-yx1-f49.google.com (mail-yx1-f49.google.com [74.125.224.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF126606A32F
-	for <sashiko-reviews@lists.linux.dev>; Sat, 19 Dec 2026 05:38:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF126606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=p+d8NCg5
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd8494aa62so22728605e9.2
-        for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 21:38:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797658715; cv=none;
-        d=google.com; s=arc-20260327;
-        b=OPm/As7cgDUhuLD+PPA5ezrHb7yZ8IwM0mVNIWJhJIjaIjGw/vnd2XjHrtXtw4zNBb
-         yGqJKWhehwqgqSUZdmO1Qc2brPShTt8UWw5X9GqlRJiayumyj+hmvc1b13LLf6Xz+M9Y
-         PJCbpmnAPASdeFllRkfevcnqrAuG6HK9RQeiEElrnoGZOx4ll+3MTCxiPrLs1GPdDBB2
-         MGj9RdZ7KmgSJX4CrOTb5zLhXz+jHF8g3RH8545qEewCHFXWupGg9mepycLdb26XFBtp
-         6zsRJbbeV0ZbvrfSOf2dp81UtuvC3+Pre/zNpfjOms+BzeZPQ5OHT7Ktgi75yklrNePF
-         xAZw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=zsd7Cvy/PEuRI102LR68tMdvbUqOTvfF+IVYDTG/1Pk=;
-        fh=+Vq7gs5mu4D8hQE7FUC7z2VKWVx5sjRkETZKFxQzYsw=;
-        b=A1wWrHy8y8ZPUz2h/zWOA2tnAS63fe5FjMJ1RVThVxSjPYTEEjGDKvmwPH6676Tg4i
-         Lf6aZJquIGlpkM38c6o8iTeMG51JRl7QMEttmUXzgQ5sywcHQZNAt5iJkHlvLPEsR5Zx
-         OnH9lHvKKCtIhX2EbBNsWz5ZN0A8C9GH1b/oINBVQKo4X0aafyVgMxRQCqdPNQWB2xt0
-         HNeY9zIdDSt20DgYwzgR+cpAHG7o227DTkOQ+kie2M8aQhp5bjPY4mDDEX/+i0Vt6hbv
-         Ey/pjsbMzsbmbuKM3AN5stoJht3POZFpZ1jo7moM9hKUsUML/Fi5hnKoDO5opkYkid6t
-         fhZg==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797658715; x=1798263515; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zsd7Cvy/PEuRI102LR68tMdvbUqOTvfF+IVYDTG/1Pk=;
-        b=p+d8NCg5RWyLTFMtDvuUQzKwIOkKVg+H59NI/NWkVZZVSC6Rx8XlVZ62ifmuv9SCf0
-         pF+vUNBfn7V7OpPMTcJje7EAi2YPi+G8s/a/3Ef5rRDAieWLPMe01yaIahFkcTR7oYYN
-         bZdOfmG3SER7/Vmk7SKhf+fPpzACBhsCB3gXxszgkkZLdOIxB1Iu6T1q9DGdjhUs8fqd
-         u5BWHT/KP5nPXHZfBDb1f5tgClEkMAIFniAVUjpvtjIdQLuq3zNeqaSjRSzkuxt0Nwxo
-         qPs5mGEWoYBYVZy96KoJ8sZt0gZ/JviC+yadpC3TVKNjmr2yJBIPjjEIVJzY9NtbJYTH
-         xo6w==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B47A6606A32D
+	for <sashiko-reviews@lists.linux.dev>; Sat, 19 Dec 2026 05:46:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B47A6606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=7xz.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-yx1-f49.google.com with SMTP id 956f58d0204a3-680b0717916so2744345d50.1
+        for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 21:46:12 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797658715; x=1798263515;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zsd7Cvy/PEuRI102LR68tMdvbUqOTvfF+IVYDTG/1Pk=;
-        b=FqaPjoI9TPsPrAqeV8vKJQ3m5Lv2s9pvNgTDzrfCIhRxtxJX9zsw6PG5DW+DGVpaTw
-         HqqhD7ncYsnlypwxtdOKM01gR7cqpvsP4DFsi2a+dPo14tEK4rQ2Iw2gMlyoZCREJXxT
-         ibsW/ZRm6/foxI7lSLkvUBOQtHkq9lqY7TTaqtjOAS/iS4+NWFnLYxwke4NBpO2PJ0SH
-         KaujaIKjlkUADlUeGC+ljjFW4uj0/Fp3trh78vmCYyEYBYkyCiPashdfjrd2SvZDfzfd
-         UEC09nx2IJ3sOr0FHY7q+ar6Qdh/zafS/aSoNAkoJEGKVO7c0ByQi/+76skWn4+9M/30
-         WwxQ==
-X-Gm-Message-State: AB4q+uFSHatGX1EnCT+Q142XwvVRksHFfymTwEFYZ/TZNQ6pS6L/iBeb
-	0e5D2MjaaqOUNATkEEajMaa7q2KKG14q3lucOZ6Y3A80v+OCsQznFJFaSItYDA09mDrEoly9zbf
-	RfttM0JHXQd4uewUbTKzZkpAFRLEXbnCAr71KXQgoCD6NL5kdkwj/NSHKZw==
-X-Gm-Gg: AZFdTZdBGx5ARSbOD5ncblLR6sUTMGeCYhO3ulY2hKGsWxZjCDxu54NYH7HPBCGe3iu
-	0z1U7nga7txgRqXUv7AurfDJdBrxA9IBAIiK6afXi//Tibdki6qIxccAwv4gCb1nJqtASz0AYBh
-	73c6RzOHj2xXQPk2GQK96FR1sIcKcTCWtTB40N6Oe5kKHIGchxm5XmRxOPBsq9n8YhhrqknJSE6
-	ZUvi635OsEOQRIaiBongw45Xw0OkUPv9W/rcHpDThEUfS/pwPxQMvTjGvagf7Xf3FOyQ3/+Vgs/
-	P1hrPX9UbKRhgXfKOqamehd8L/18Sbbi+p9NJ4KUCsNgOVxxEmejb5KKJoryogw3Pl3We57Opf9
-	jxwDYbd8ppw9YijTtZ+fldg4aydzWMVJdFPP1gyIPPvqj8hlxgHyaXxhohD8MtKm9iW9MHKB5Qn
-	z0odmHGqz/K3tOMFMxtCyYCq431Xl1Nap9ujM6Lfp39RmM3V8GHcVlnJD1UzUu6Z91Gdf+hEK5+
-	U8CFSTP/1M6Zv+EijBYBFjdg+N8awRLZRRPJ5SxoyUwkmfbFOg8WUFKFvPhABQFw61aDuFW6fuB
-X-Received: by 2002:a05:600c:c16d:b0:4a2:a9:ed87 with SMTP id
- 5b1f17b1804b1-4bdb2557c63mr7843385e9.19.1797658714673; Fri, 18 Dec 2026
- 21:38:34 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797659172; x=1798263972;
+        h=content-type:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=V0OGeVID0y7HA66OOPUfhUOe6g7RGXZhxflBt2jLy1k=;
+        b=TtrQwihXAHQUrXeQeh2r5dh7HLKePfKCeKuDPoUQH7stYaypi7m/UWgDPDmwUF4emh
+         Hp0CauU5Yiz5+8i0SuTfnebfbW9hSuA0FxHvdyvWVtniA2JQcR5FngdY9+u0fPZkQvFA
+         LeEiMGxkcxjz+epowbqQ/2s1f/wg/YSxo27Epf1VhTpsBGPCe4gbn0b3EcVOGjucsc3K
+         dCaFNRshHgnN6E3wmIT/TbemIZ1zsTPDAq0KOreEwcG20Fur1xC0MzGfAOpHOewIApd/
+         hZIlMMkwen0G5qHxX3oCEZ47NblK1sT+tbV7/EnRQj4P0MJFQvqjk+ujKrYKy2dcf+qQ
+         7wBg==
+X-Gm-Message-State: AB4q+uG1Tm7sMmrgSQz39+Uw3im31DRUehzjQuMgcqL/gkCEJ94cK7r6
+	Gc5h+WgmYisHqZk7mAeRqpgOoykCJEiOc9kmRBn6c5yYKzTfOtgHvn/wOf7OH5EF
+X-Gm-Gg: AZFdTZfnpdqhv0QSXbwWDyLtAxlOtg+mvoi637FrDoDipjqwQV2vtDZxLfE08UGXYiw
+	AMcnqwJrATWrclpb7FXHrAXYT8Z8OPO70SyWT39xxm025RH0Q0KlpRKTja7Z/55wF2EYKngm9ux
+	7nMyMazpf+EAXFYBJkXI+JPGzXNb4uAw0L53DsxO+MN59UM2Tv7+BFVPTOfu3zFgaUfPX4rNC9p
+	ZGvYU1wIZtw1hjqqdQHdvtyZgSQs7fW5I5wf988rd1jGT6gx+xkj5Q9nb4Uy3+8uWeh6CpYoz2Y
+	4ykax9aDCuC6ZydGWVTuBKJa+vcPv7SQeV+HHQDKGKdoMxaUK9xte4jzk0CBT3liPO3uytQ3vgQ
+	IpU3Ua/oTIbtaezzJSia3bDSE/+OQZjhWEzg8Xn9r0TlJTne7HOK6KqxAEzLQTmzFl2xYduM+Ll
+	vv7dv6Cm1ZNT62s4rJdKXlZ2EZWiuKKvuCiRnw74mK1LjoHjoe+3k5pMVPUiS6baS13t/GtxHLu
+	KW+H7Fw4FC/ol4OR/8GeETAofy3cNahQLwIthc3FSZt2jkKF17se0ndWm7NBVF4B6Ezvtf+IAs0
+	T5ihMLJOjFGXJI2JvwVOtYL6BQwATFAC9+AH2fKaqMg0ebwm+qAmWcE0HTZcn4LrGaNnTZQfnHz
+	zid5dFjl22zDPrS65roNkPO3heEaqYk9s
+X-Received: by 2002:a05:690e:1908:b0:67d:ea17:7b42 with SMTP id 956f58d0204a3-681da761009mr153378d50.25.1797659171690;
+        Fri, 18 Dec 2026 21:46:11 -0800 (PST)
+Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com. [74.125.224.45])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681d94d680dsm281448d50.15.2026.12.18.21.46.11
+        for <sashiko-reviews@lists.linux.dev>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 21:46:11 -0800 (PST)
+Received: by mail-yx1-f45.google.com with SMTP id 956f58d0204a3-680b0717916so2744338d50.1
+        for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 21:46:11 -0800 (PST)
+X-Received: by 2002:a05:690e:43d7:b0:67b:d69b:24a6 with SMTP id
+ 956f58d0204a3-681da66611fmr89279d50.15.1797659171077; Fri, 18 Dec 2026
+ 21:46:11 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -105,56 +78,26 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <ayTduu5ftLA6KXVt@gpd4> <20261219015402.2067499-1-jstultz@google.com>
- <sashiko-outbox-278906@kernel.org>
-In-Reply-To: <sashiko-outbox-278906@kernel.org>
-From: John Stultz <jstultz@google.com>
-Date: Fri, 18 Dec 2026 21:38:23 -0800
-X-Gm-Features: Aa3M54rKHQQmvM9kRkP2ddmUpF2IPQf2qnjiX2-Ixs2T5kpSKFdYDOpE8oaq7O4
-Message-ID: <CANDhNCqbaU2g8AVob7vsyvgvwRFUBf1qnRGdv5aec3jzdMRjrA@mail.gmail.com>
-Subject: Re: [RFC][PATCH] sched/proxy: Replace proxy_reset_donor() with proxy_reset_idle_donor()
+References: <20261219-nvmet-io-connect-fix-v2-1-bb5736bd1105@7xz.dev> <sashiko-outbox-279044@kernel.org>
+In-Reply-To: <sashiko-outbox-279044@kernel.org>
+From: Sihyeon Park <me@7xz.dev>
+Date: Sat, 19 Dec 2026 14:45:58 +0900
+X-Gmail-Original-Message-ID: <CAD6jxUcS3r68HBAkfz-vrKh_QKascJw+2eYt1rLNXK8SHCHpVQ@mail.gmail.com>
+X-Gm-Features: Aa3M54ofiXar26Z9vjrIOeH_Lz4ucxau2mUSaExw6q0adNbW81F1uOFgwmIVH88
+Message-ID: <CAD6jxUcS3r68HBAkfz-vrKh_QKascJw+2eYt1rLNXK8SHCHpVQ@mail.gmail.com>
+Subject: Re: [PATCH v2] nvmet: tie I/O queues to the admin queue's authentication
 To: sashiko-reviews@lists.linux.dev
-Cc: sched-ext@lists.linux.dev
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 18, 2026 at 6:14=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
-> [Severity: High]
-> Can a concurrent proxy_reset_idle_donor() crash yield_to() in the same
-> file?
->
-> yield_to() loads curr =3D rq->donor before acquiring double_rq_lock(rq, p=
-_rq)
-> and never reloads it after locking (or after goto again):
->
-> CPU0 (yield_to)                   CPU1 (proxy_needs_return)
-> lock(&p->pi_lock)
-> curr =3D rq->donor  /* donor D */
->                                   lock(&rq->__lock)
->                                   proxy_reset_idle_donor(rq)
->                                     rq_set_donor(rq, rq->idle)
->                                   unlock(&rq->__lock)
-> double_rq_lock(rq, p_rq)
-> curr->sched_class->yield_to_task(rq, p)  <-- stale D with rq->donor =3D=
-=3D idle
->
-> The class check passes against stale D, so yield_to() dispatches into D's
-> class with rq->donor =3D=3D rq->idle.  For fair tasks, yield_to_task_fair=
-() ->
-> yield_task_fair() -> update_deadline() -> __calc_delta() divides by
-> rq->idle->se.h_load.weight (0 on 64-bit), crashing the kernel; for
-> sched_ext with CONFIG_EXT_SUB_SCHED, yield_to_task_scx() hits a NULL
-> pointer dereference on scx_task_sched(rq->idle).  This is reachable from
-> KVM guests via kvm_vcpu_yield_to().
->
-> Loading curr =3D rq->donor inside the double_rq_lock() critical section
-> after the task_rq(p) !=3D p_rq retry check would close the race.
+Thanks. Both look right.
 
-I actually already have a separate fix for this in my tree, and its
-preexisting anyway.
+The Medium one comes with this patch, since I/O queues now look at
+ctrl->host_key. The next version will run nvmet_setup_auth() before
+the controller is added to subsys->ctrls.
 
-The other medium ones I'll have to look at more in Jan to understand
-and compare against the rest of the fixes I've got.
-
-thanks
--john
+The Critical one is not new: AUTH_Send and AUTH_Receive are already
+accepted on I/O queues, and the DH-HMAC-CHAP state they use lives on
+the controller with only a per-queue lock. This patch makes I/O queue
+authentication the normal path again, so that needs fixing first. I
+will look at keeping the negotiated hash per queue and serializing the
+key setup per controller, unless the maintainers prefer another way.
