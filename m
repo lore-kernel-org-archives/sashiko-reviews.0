@@ -1,62 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.67.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.183.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797696779;
-	b=31YuJr6H40KRMYwGivenk7XHFEwjSrf0nbS98XsJDsdaCsVOrsExKXB7Ug0912Jk4a4B
-	 HZDJswPkiyFfWydUUWUNsrEYSlve1A1+kv8VFyp9R+U0HCffAZlqRxpeJf0qWCiXwNffF
-	 qlkgzoaBMjVsthlMsXDrEn1v4+BYgElb5dhXzPqcHYg2tHeU3jf+lRtScMEx3WwX0Lgn8
-	 4C0VSgrs2gCcoVOtrLk9kflmKTIf6jbQiszDd/holm4DQZqAR4akZHSgIeC/baj3QdEbJ
-	 ECP4v8XCxxNNvB7EKNK7tlf4HjOSjYIMZfZoL0hZCu3GlwZCLCeVSpsJx+/rtU+DhQQ==
+	t=1797705330;
+	b=NxeFdfgDffswjyEyAcKK1hWn+Kn70s/PZEwfMhmD2Mr02CFxklXXXJxGHsMYH24cj2Le
+	 43pN2U9ywxreH/qMhZobq7R9i116Bqj7o+1n6Kd9ii5hqGdozMbcrGbs8KXJKEIsIvRfT
+	 e2mwt9cc3gdW19Cgs4bKKT3CoTURON9Crz9CuD4w/VAbPkmiNNfPfrYdHxRIco103L1k/
+	 VTR0hCLr5p01/Z6OvjNB/B3zCsqNLT/HFNaKtyI9vIil/CxXdUVOe38H83KnhfxkbDvjI
+	 qvsVGeXykgZM3+Pr1IPImsMs7Ceq6QzYcfRoKCNo5ZPzb/T8Lo2SI779bVpNo73y7Jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797696779;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Authority-Info-Out:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-JNJ:X-Apple-Category-Label;
-	bh=abfaY09ZS177ta2oD4SQof7VeLTKyPqKCuhJWKoKljc=;
-	b=K+zoM6JWyrYmVnp7vGHoK2U3LtMk6XvTxD17/TQEHtC0rx+Kf8IrI8E9hlYUMftVIX1o
-	 IBkG0ttUq9sLaPpCMea2KNmV8VtF8jE7042lutOncd9MmvaWrNhorb+wT4RlGcCE9O0cf
-	 maLD3CaA/ZEtdXsQb490A608Gmz4aHtmpiu1nfxTBCPR8wHh4J58X1ueQKjC6bZ1CmsrK
-	 E+FLttCG4IqeG2HAYl10AXGmBhzqcVlYn6sHDoWL7lY3fEeyQQtxe59CmDLGusn5Rf2ut
-	 trm5Wabxlh2SSJX/3s4dG8EDrNUOF/PZsa8PhZVAWmGoC01MNfIGQsos7hf0CZIQsNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797705330;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:Organization:X-Mailer:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-GND-Sasl:X-GND-Score:
+	 X-GND-Cause:X-GND-State;
+	bh=XKNpH5avt7pb8E9LZpl1l9SVW69Fe54cKdiWyL9dS8E=;
+	b=W/ghcKUEd9tuaCzDJpTSwTp7OJTw4nfaAeduwWlY5BpRt2FGo5OJc4YMRXZZ1zUDrfri
+	 KmOQWqSrHvsCw5QS1va8Cf+aWFq4zYX7UXBuzgOHgLJZEX4ASkVdCyjZ7SxG0LOIDGL8s
+	 FvsOUiu3/zKCuULVG1BFyqJHr4m/N9g7qUcUwO3gGlH89Itgn7lqVZ8t24k9lT174hhj3
+	 lVMtcztneBCko75Qj/plHhkBhFAfFJ775aCDat6m5KCOCFb7EunQiP1DQof/xv5/CIKy3
+	 f1nju4SCU/cSlNj+2iewME/6ZTTVpDRENHNB964qbW52CWMAL4eShFop3f/cntb6r9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=icloud.com;
-	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=0GXn1IqI;
-	arc=none smtp.remote-ip=57.103.67.13
-Received: from outbound.pv.icloud.com (pv-2006k-snip4-11.eps.apple.com [57.103.67.13])
+	dmarc=fail header.from=yai.se;
+	spf=none smtp.mailfrom=yai.se;
+	arc=none smtp.remote-ip=217.70.183.195
+Received: from relay3-d.mail.gandi.net (relay3-d.mail.gandi.net [217.70.183.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3558B606A332
-	for <sashiko-reviews@lists.linux.dev>; Sat, 19 Dec 2026 16:12:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3558B606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=0GXn1IqI
-Received: from outbound.pv.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-west-1a-60-percent-11 (Postfix) with ESMTPS id A3AA4180134B;
-	Sat, 19 Dec 2026 16:12:54 +0000 (UTC)
-X-ICL-RepId: 01a28f13-e184-796c-b6f6-818de26c79c6
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1797696778; x=1829232778; bh=abfaY09ZS177ta2oD4SQof7VeLTKyPqKCuhJWKoKljc=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=0GXn1IqI8Cin4eNIPakc4dmR3S5qByj/2pjXP62Cnt7NcWYAK/1kOjbMVGxRn9UbN6g3NICjZooQXFF92NDa5tDRfk/V4qe1OamaAjwxcABkgk9hGLwsNbvuNEYLJRKoaLYhAHIcbqsuOZll5aEwkQtVZ52GngwQPx/OLIJKUX/DmPby/R0FWP/HOC10AJt6/a3kDHjvYDKBKt24oTTOgrCT9iHV8a0fsl2k+ypoR6RsFK5EQ4FJTQ9l5WVJWYNG7zOf+wMc8ahtMjs7S2YX02qd6RYbV++v5tpITmFcoA9G9JtJK17k3MKZ95PdOZJH2pB1vNOyTjFKDuyA0SlBfg==
-Received: from komputa (unknown [17.156.192.29])
-	by p00-icloudmta-asmtp-us-west-1a-60-percent-11 (Postfix) with ESMTPSA id E25B61802AFA;
-	Sat, 19 Dec 2026 16:12:52 +0000 (UTC)
-From: Cristian Mazzotta <cmmazzo@icloud.com>
-To: i@rong.moe
-Cc: bentiss@kernel.org,
-	dmitry.torokhov@gmail.com,
-	jikos@kernel.org,
-	linux-input@vger.kernel.org,
-	sashiko-reviews@lists.linux.dev,
-	cmmazzo@icloud.com
-Subject: Re: [PATCH v8 07/15] HID: haptic: Convert to a loadable plugin module
-Date: Sat, 19 Dec 2026 10:12:51 -0600
-Message-ID: <20261219161251.48604-1-cmmazzo@icloud.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <67d8f436a393757c594ffebd82f9cfbc33ebbb60.camel@rong.moe>
-References: <67d8f436a393757c594ffebd82f9cfbc33ebbb60.camel@rong.moe>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59FDD606A32F
+	for <sashiko-reviews@lists.linux.dev>; Sat, 19 Dec 2026 18:35:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59FDD606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=yai.se
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=yai.se
+Received: by mail.gandi.net (Postfix) with ESMTPSA id 3927322004;
+	Sat, 19 Dec 2026 18:35:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yai.se; s=gm1;
+	t=1797705318;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=XKNpH5avt7pb8E9LZpl1l9SVW69Fe54cKdiWyL9dS8E=;
+	b=Fcn4rVKRLrpyyZtOecDJnFTaguvR8P13ScVBHWR7NUiifF0RL4rTYiS04VKqpkrLMoGaZQ
+	Y5aAQHgQxaVS1Vmo8xgamXduREASCJzW75edkesFshU/phJywFMQN+pIN4dPyo0+aVV2A7
+	/aeqGjJ+otCb3ovu1i5jlModCAcoiFGJNcBoVnKAkjjQfKDsHwqDiJSV67RdLah0bLq1ei
+	r9GuOe2kGT3O9DefCh/QSE7yYg66cRGmAJV8PJ98H3fkxbd7t4VZV/TwOUoSse0RKU7uOe
+	iGhhgr0JWtkZIzgKzK+TlYOLEgapCOxmb0O/yIRUiEpPQNX0/FrmZrJK28oJMg==
+Date: Sat, 19 Dec 2026 19:35:17 +0100
+From: Patrick Boettcher <p@yai.se>
+To: sashiko-bot@kernel.org
+Cc: sashiko-reviews@lists.linux.dev, linux-xfs@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] xfs: attach dquots before joining repair
+ temporary files
+Message-ID: <20261219193517.7cb59f2a@lappi5>
+In-Reply-To: <sashiko-outbox-279766@kernel.org>
+References: <20261215231734.1290225-1-p@yai.se>
+	<cover.1797702462.git.p@yai.se>
+	<30e0b6302a09338bf72f260f69e465a0bdb37955.1797702462.git.p@yai.se>
+	<sashiko-outbox-279766@kernel.org>
+Organization: YAISE SASU
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -66,83 +68,32 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE5MDA2NCBTYWx0ZWRfXwocYE2+OGjmb
- jyazWk3fBsYOc9jsamHOpzrGgQkFssNIs1TAx/exgaVb+T7IHznYND8YuyczpuogLCBsJ3jnyP9
- VZwslV9/W3e725tMbSzjkOg1vvyIGXkBHc6KylrY6Ek4rpbvK4Kx46Y6xesMJgHrEbsEvZwmk3V
- UpNRodjiDO4E/0vkpnHJVpS85m+5NmCX0U7h3q1bHRh6Xv+ei8R2CKEhCt1S5DudrdMW39sXncm
- Ugtmo4EE8LM11cvqi3gH83TFN/lZrjPPy9lNpCkCNX6U0LsnMgrTCTF64x/9DsFGGDp3vjQMRsx
- 1iPyjpQzzgZXU+8sKlrNKrb17vP/YboMQ1TqFsWvzKdEbSNagiR1zgbLZgHdNc=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE5MDA2NCBTYWx0ZWRfX1KFsnKhVbMu8
- QP0QqDz/wRjtNKdE7/SEF01JHIWbRk7hhhOC1xEbXZY+n04SHke/jgIp6ua9SlHH5rSKUF+BAkV
- 81b1LLOk2zmMGd2U8jDmPg3JOr7yfnw=
-X-Authority-Info-Out: v=2.4 cv=JKKuIMKb c=1 sm=1 tr=0 ts=6b26ad07
- cx=c_apl:c_pps:t_out a=aW9mcIavGNWWFvFFKOxBSA==:117
- a=aW9mcIavGNWWFvFFKOxBSA==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
- a=zMoZyIPnO1cA:10 a=VkNPw1HP01LnGYTKEx00:22 a=FseGFa0Ubrda8wqeEFuV:22
- a=P7etdGM06G5P9IIgWVMO:22 a=VwQbUJbxAAAA:8 a=oCJs8q-oAAAA:8 a=pGLkceISAAAA:8
- a=ng-wyXdEHnd3IcSNt0YA:9 a=qUF70SbvcHBaGhGVny9j:22
-X-Proofpoint-GUID: 3h-XfNC0wsNNoYvhtYgc3A4bW5oDgW5Q
-X-Proofpoint-ORIG-GUID: 3h-XfNC0wsNNoYvhtYgc3A4bW5oDgW5Q
-X-JNJ: AAAAAAAB/KIujjnMgxmeuckVJ2oZV4RxDGvjKsZu6i3+RPKne/pQ13Qx/9qH4Tz1OSw/gA
- sZ9sdNCow3ZIz1rTvdZGxJrUn45ucIbU6WOOO61cEQ1EeyIF5sonTghCcur9IIHUD9tCtK
- p5ljZCdBeUe3u6DUBYExpHbl/Ycm8LKQMSnvkLCGmXtEUZVeqRFqRkkwjvea3T2P8UOfJO
- fiMnak7dKf54nu+fUaPJTxGYdiCAE1EEFaMyk25xK8A9AwK/QQsu8W3PAd+bHfqioPlrpY
- SSCgCeZg0VdWzOQT/oHarjdphY73hC/VMdJewyU3pNL1sEqTQw9Wz80zgjUbCfF5WDTVEb
- HXlZbMH0u7tnJp4dCfOxt4g5vCXoxw9VgyeT1UWVTqJD0SadqXGSnZViNlM6smHsmZlS8W
- /UYDEjXYNxoFOX7ZNNkfhXAgzf8x0WewBn/Vmw4vyGr9arOk9+IPkWfJ0liROmw4hTtr2S
- 0f1GZ+SWYVVnNk9uWxUvFfXCRymL0aPH2pJSJBAhKpJsYmeRIJv3Pm+y+T6Q/BH2gfBT4O
- WZwWhitr76GS4SuNBk8UuyN7c3Lv5N8Mih+oedgzenxaZJ5P5R/evxK0K8X33lh/d6EUoV
- 0URk/EkeFnkIZkZ2ojTPj3o3OFaWVin683zZ96i0T9IzaE/Su3koVamHWtzT1NSUa6Ntzh
- 8ANfcAd8cPzshW/TsAZD30XlE4jt86dEdZkAwBG2WkA1BA/dSs9lH/WC91wVwTpwlFO+On
- Vrhzvu1oZ3qAGsmTXCX+3YjZGkmgU7QXhdFyx/gytxqJ+RO90YDxgDPckvf08hLhxmngIC
- Kfibp0TFi1NO/tbj2dGUQw/6pEpGRtnVd+HIE+Skvil2vVaxOtCNaqIqVz7XM4OkHl0+1t
- TjDC518ovh0urzyAe/c8bzi8BJOZU3c7EA5dCRqyi07ry50o3IP8t8F2/sdxSfkF1sgqnJ
- 5h//5Ks17gK2V4R0uUntVyktzgXA0g1SaPdZh2MApG7WStQuPW61K/5ooo1iAg/UqtUqpT
- OY1thLgnbxmlqS9ujg6b5YLstswcGZ+SzlitFi1G45iyVa/8LVLE0FFniCHWCXX8jvhr5j
- 2xruB7vEXMZaxFYgXliAEHl1XwkH+3OGRwCNxe8j4Xu01G9QGhaRu4wxUlhVhFDGBM3ZgS
- vpUSJwEYfHD2z/J6zSNsm/HXXHqYxksiJGHU6znewH3vbrVM4+vtU2GxKyqbNcNbuFh850
- xl8GTQA6yBGSoNVjDZoOrfKRu7yL+Wu9Xv88LI3MX7SK5n3Y8dAJ
-X-Apple-Category-Label: MTAwOTY2NDY3NDc6JGNhdGVnb3J5JF9QZXJzb25hbCw=
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-GND-Sasl: p@yai.se
+X-GND-Score: 0
+X-GND-Cause: dmFkZTFwOaGK96NqhIzcy6YO216KXbqm1mIz5JLrMkHyBluSE+ojDOwT4B2RzlW+xFgmpMdby9IpsDskG0NdtNyCW/Y+XDMSgnU0DpP74a0FTkQvjJY0t227yriqatft1ZXGVctAqC/iDOz988dlNgs5EVWvXvtOZvHi6kiJ/M1Rw/4veEckj1PJ6XR5d5rzChl+ilJAT3A44648lysZlTFz97VstBX2uvdZ1X8qOfJUAtPmpc0cREXR1/G6KMZpwEKtTGqHrGJAbC+8dkL3f0zy1KuAZvULqE8F1yLW9NDCRO46uFF7X82SBLap4VEgxkdDj1y9B3iOOljyIWFs2MFO9azxkQ53rv25WWPb1Uk7WHebrAA8IcjpHjdH3dFvcDmDMlHcSzuzSKk0KPGmfio5gHaq4KxYq96aW6XjxnpX4pZAjP5s4id7wTRP94sBD9n3pUvnfj2Z4UYi9g46hVjQxzdjaQJV6m+SNpvHDzPCGmWAn9wWwJBo39uueN7XNDxOQfIyqTBd28jI4scfSFLfVLxs+Weumtxw9trGLhT8iPTYMDbWyCLCD6VahNVio4z5vFDv3cCM4VSGKBWDjk29w1FhS+jngA6+it9ZEa9NMXCVTvXkfw8B5Nt5s9ByNZN3n2ElXcl9IpkDhPL8KbY+CN/ZlYM7rLpDIdZEqWzlFIXAww
+X-GND-State: clean
 
-Hi all,
+On ..., sashiko-bot@kernel.org wrote:
+> [Severity: High]
+> Can xfs_qm_vop_create_dqattach() overwrite already-attached dquots on
+> sc->tempip and leak their references?
 
-On Fri, 11 Dec 2026 03:24:23 +0800, Rong Zhang wrote:
-> Personally I am OK with reintroducing
-> https://lore.kernel.org/all/20211221191743.1893185-6-acz@semihalf.com/
->
-> However, it seems more like a hack against hid_device_io_{start,stop}()
-> as per
-> https://lore.kernel.org/all/CAO-hwJLtqNTqiWVeER0ZvtpVw7g86OobZ-T90Uww9HBc-77TXg@mail.gmail.com/
->
-> Folks, any thoughts?
+Yes.  The review is right, patch 2 is wrong.
 
-One more data point for the raw path, from the hid-lamparray side.
+xfs_qm_dqdetach() returns early for a metadir inode, and
+xrep_tempfile_adjust_directory_tree() calls it after it has set the
+metadata flag.  The temporary file therefore keeps its dquots attached.
+I had read that call as detaching them and did not check it.
 
-On my Acer PT14-52T keyboard (05AF:767A), GET_REPORT through
-hid_hw_request() fails outright. usbhid's hid_submit_ctrl() rounds the
-IN wLength up to the endpoint's max packet size (23 -> 64), and the
-firmware stalls anything that isn't the exact report length. Reproduced
-from hidraw with usbmon (23 vs 64 bytes):
+Carlos, please drop patch 2.  Patch 1 does not depend on it and was
+tested on its own. 
 
-    request: GET_REPORT feature, report ID 0x81
+I will not send another version of patch 2: I could not test that code
+:( .
 
-    hidraw HIDIOCGFEATURE:
-        23-byte buffer: ok    8151003c330400b88201000000000001000000e8800000
-        64-byte buffer: FAIL  [Errno 32] Broken pipe
+If you prefer a v3 with patch 1 only, tell me and I'll send it.
 
-    usbmon (Ci:3:004:0):
-        ffff8e7af3ba3900 650940887 S Ci:3:004:0 s a1 01 0381 0000 0017 23 <
-        ffff8e7af3ba3900 650941534 C Ci:3:004:0 0 23 = 8151003c 330400b8 82010000 00000001 000000e8 800000
-        ffff8e7af3ba3900 651141805 S Ci:3:004:0 s a1 01 0381 0000 0040 64 <
-        ffff8e7af3ba3900 651142191 C Ci:3:004:0 -32 0
-
-Reading it with hid_hw_raw_request() at hid_report_len() works, and
-LampArray probes fine after that. I believe this is also why LampCount
-read as 0 on Aaron's v5.
-
-So besides the probe contract, a helper that does an exact-length raw
-GET_REPORT would also fix devices like this one.
-
-Thanks,
-Cristian Mazzotta
+--
+Patrick
