@@ -1,49 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797688448;
-	b=TVYsYozY951G27uGYcxcMWe2XLpL5c7V1973QA5/00pmwRR9g1UDu0Kx8hrUaMGSEkOf
-	 Xr69PmSojDRg3j/1jdpRAT90hhk1ywvx4h/FTI1MmhQWxzC8yjZWZyam45HjtfAZvdG9g
-	 848NfO+0px2UUWqm35PzGm+DkIuBBqWP7JGxhCxFxriTKjjHf+5Q+OZPT1tmb5K3AB8CN
-	 eZCR+VDTdmQGgcQh6UAxruGxvOmSWZ/+gWA+dpFF3QQPOVRID7iXurrfVEcOLg23S6k17
-	 Fw5RQwCUZSX292yq9Epy2G7/DnQLjaS1KyGgJnaRY3l5lVXisIUA75udJ1irembdk8w==
+	t=1797694815;
+	b=GKJCeDisFNow2tsyVLl6phkGKnA9cc59b3Y/XDsaBbIObK71QJiInBTMAqRh7Aw5wUla
+	 50w/l1WxgDSLMRLc7q+Ji3bJwYRBZ6kS6pD/pnr/h8h0RUT6Mb2BcPIbjwK2u40/m0bK3
+	 f9AzQUMrQJFlzeGTnrlqZotTJaTPU0tsLTI7pR8O9KIhiTjDKitko/n3zI+2sPtAJmbEv
+	 AhqUqbnWZ589P8GY7Efl5R1ppRMzDZeOhYdYOwpThG4Yu6VaqYFidLyMu+BsW3hWOKpwo
+	 f3KJbxs6O65rqVG2SKdngHDjnOIrGv6R8FrjJjDAPJtdiimqmJYoe6DP13ZWQQxkIaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797688448;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=JbdJjlw9KqZTQm0QhUO/OExMt6D14f2kvdqr8arX3og=;
-	b=15OHvsrKIRwLVSwKAFBOB49e5IqN+aM/P4LbY6097mUCnqa6KlSDGPQP4l5yxFz6SK7o
-	 awov2cfkUAJF9l0BYQur5QXIo9a0O4ht63QMwUvdM8u/c3fD6iIcU+0qdXT+SSnrzPSF4
-	 78muGIrSMsW+3jufhcIltf9luvxBWbfd7SrpJdWphoXqv+lDThZuDF0cdyX9kAtZzn7sb
-	 KyeeO2PH1wxGWl1yx8YcSq3qILM0V4sNJ8IHSGIUPua28k4kBluyDJXrxV7iJqN42LH1X
-	 o+l8HYg1hi638Ub9BnvqLjKexlAnUDtTJXAIsk41HuAskx7xJDkNIOV9nKnj0WgvVqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797694815;
+	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=WHoEw+hjDaFiJDMwBiRyG1E/5BZsIYLymXflkwmeCQo=;
+	b=HAhbF7/ZEFakosyB6ncp3chagMxr5wNuSNdlvLGM5T30/J4VLLi2+RvVM8tH6p84UgJ5
+	 BjA/RYz1Y4iPlbrtnc3pnTqNvUIVeZuR4C0UqxiTKuS/QD8E/DkzOE37z8L4Mir+wa/XF
+	 I4F1xai3Aw7LXzS35Oiyj4FReonoPT9TRG/IbrpR+9I0KOCPv2lw8UDttSkj6stzbVZoE
+	 0Npfj2TwSieJQtrq4GQKAqqiH1vummBLDOCpPkL0cnfT4J4Wh/RkxFxX+md7wlYfyYR5q
+	 Zkkw93Vlri4mnbZEHczBHKAWUueA5zufk+bA4l2h5SYuqyG8F4gHvbUWG0hOdAePZ7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=yPadxo43;
-	arc=none smtp.remote-ip=115.124.30.101
-Received: from out30-101.freemail.mail.aliyun.com (out30-101.freemail.mail.aliyun.com [115.124.30.101])
+	dmarc=pass header.from=softbase.tech;
+	spf=pass smtp.mailfrom=softbase.tech;
+	dkim=pass header.d=softbase.tech header.i=@softbase.tech header.a=rsa-sha256 header.s=protonmail header.b=vO2a30ZD;
+	arc=none smtp.remote-ip=185.70.43.172
+Received: from mail-43172.protonmail.ch (mail-43172.protonmail.ch [185.70.43.172])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A220606A32F;
-	Sat, 19 Dec 2026 13:54:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A220606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 481E1606A332
+	for <sashiko-reviews@lists.linux.dev>; Sat, 19 Dec 2026 15:40:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 481E1606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=softbase.tech
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=softbase.tech
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=yPadxo43
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797688442; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=JbdJjlw9KqZTQm0QhUO/OExMt6D14f2kvdqr8arX3og=;
-	b=yPadxo43iPpF5d/UNvNlULxj9QI27qSUTcMFK8c+J+5RkLnIV9flSo0crUfTbCI92y+OZI9hmtu6ZgAUDXc0xfoI/uLQc6aNPTEdkEBbP/xBVKBYa0ukoKM8U4u5xlDik7jSXMTUm1hiSMBBOrDoVVaf1TkwPGy/udaeRc9vZ34=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R771e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XHgqZeZ_1797688441;
-Received: from 30.180.33.101(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XHgqZeZ_1797688441 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Sat, 19 Dec 2026 21:54:02 +0800
-Message-ID: <9823abaf-273b-4901-bfd5-1b94d5e56c81@linux.alibaba.com>
-Date: Sat, 19 Dec 2026 21:54:00 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=softbase.tech header.i=@softbase.tech header.a=rsa-sha256 header.s=protonmail header.b=vO2a30ZD
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=softbase.tech;
+	s=protonmail; t=1797694811; x=1797954011;
+	bh=WHoEw+hjDaFiJDMwBiRyG1E/5BZsIYLymXflkwmeCQo=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
+	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=vO2a30ZD9lGoCIb5N3cmVK423ocPzGuyDqmvHE5XfMZN+6zCrVe1tZ/O12NwYPqFi
+	 p15kTK2VLMh+ESh8t8OpIBV9/55+qRR7HfmE8mmIhqrbs3T7jLM+IyWvVGBeHktUzc
+	 jdpVHdeUzjfnZdyacEG6Mw6bbzpOHJxk6pu+9OqjCI9hqkoTC+tIo5wrG5Bm2Mh6kE
+	 /NYgCB4YMSShGTtICARCU4U606gQgksM1e/VrKADabplmN150tpErkU0qd+BTzIeKC
+	 JvRt5PTR/a6vJ3XVX9aYCPDfKrDlOR8DnQV7qZ21IMugzt2x1k1Vce/xSCwqTqEY7F
+	 jz9pV0YbWIUog==
+X-Pm-Submission-Id: 4js7xx1b45z2ScdF
+From: "Beat M. Liechti" <beat@softbase.tech>
+To: sashiko-reviews@lists.linux.dev
+Cc: Rob Clark <robin.clark@oss.qualcomm.com>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Federico Amedeo Izzo <federico@izzo.pro>,
+	Zhongyuan Zhang <zhongyuan026@gmail.com>,
+	Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Subject: Re: [PATCH v4 1/3] drm/msm/dpu: clear stale mixer state when reassigning CRTC resources
+Date: Sat, 19 Dec 2026 16:40:03 +0100
+Message-ID: <20261219154003.33024-1-beat@softbase.tech>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <sashiko-outbox-279606@kernel.org>
+References: <20261219-dpu-no-resource-swap-v3-v4-0-bc2ca86ca387@softbase.tech> <20261219-dpu-no-resource-swap-v3-v4-1-bc2ca86ca387@softbase.tech> <sashiko-outbox-279606@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -53,75 +79,12 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] jbd2: fix NULL superblock deref and lost error on
- journal load failure
-To: sashiko-reviews@lists.linux.dev, tytso@mit.edu, Jan Kara <jack@suse.cz>
-Cc: linux-ext4@vger.kernel.org, ocfs2-devel@lists.linux.dev,
- Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>
-References: <20261219072958.1277992-1-joseph.qi@linux.alibaba.com>
- <sashiko-outbox-279197@kernel.org>
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
-In-Reply-To: <sashiko-outbox-279197@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+The Sashiko report is valid: with patch 1, a modeset that also clears CTM
+and GAMMA_LUT can leave PCC/GC enabled in the DSPP behind the reused
+mixer. I will fix this in v5. Zhongyuan, Vladislav: please hold off
+testing until then.
 
-
-On 12/19/26 3:45 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] jbd2: jbd2_journal_destroy() overwrites writeback error ret with
->   -EIO
-> --
-> 
-> commit 15638d3b672fe4f68eb3f2efc5f3dcfca8bfa034
-> Author: Joseph Qi <joseph.qi@linux.alibaba.com>
-> 
-> jbd2: fix NULL superblock deref and lost error on journal load failure
-> 
-> This commit adds a NULL check for journal->j_sb_buffer in
-> jbd2_journal_update_sb_errno() and propagates the fs-dev writeback error
-> from jbd2_check_fs_dev_write_error() into jbd2_journal_destroy()'s return
-> value.
-> 
-> Link: https://lore.kernel.org/ocfs2-devel/0FA09DCE-DC1E-4E56-A460-4E540C82A3AE@m.fudan.edu.cn/
-> 
->> diff --git a/fs/jbd2/journal.c b/fs/jbd2/journal.c
->> index eb8e944f1f9e6..a8e4623aa00a2 100644
->> --- a/fs/jbd2/journal.c
->> +++ b/fs/jbd2/journal.c
-> 
-> [ ... ]
-> 
->> @@ -2179,8 +2183,10 @@ int jbd2_journal_destroy(journal_t *journal)
->>  	 */
->>  	if (!is_journal_aborted(journal)) {
->>  		int ret = jbd2_check_fs_dev_write_error(journal);
->> -		if (ret)
->> +		if (ret) {
->>  			jbd2_journal_abort(journal, ret);
->> +			err = ret;
->> +		}
->>  	}
->>  
->>  	if (journal->j_sb_buffer) {
-> 
-> [Severity: Low]
-> Does the if (journal->j_sb_buffer) block below overwrite err = ret with -EIO
-> whenever j_sb_buffer is non-NULL?
-> 
-> Because jbd2_journal_abort() sets JBD2_ABORT, is_journal_aborted(journal) is
-> true on the next check, so the else branch unconditionally sets err = -EIO.
-> 
-> On a normal unmount after a non-EIO writeback error such as -ENOSPC,
-> jbd2_journal_destroy() loses that errno before returning it to callers like
-> ext4_put_super(), which passes -err to ext4_abort().  Guarding the fallback
-> with if (!err) err = -EIO preserves ret consistently.
-> 
-
-Not sure if this is necessary since I preserve the behavior before.
-Please let me know if I should address it in v3.
-
-Thanks,
-Joseph
+Kind regards,
+Beat
