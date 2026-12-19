@@ -1,99 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797677045;
-	b=Xbw1b5Mm39AC8wcSLwyLtNVSqhBnBFT2WY9FQxDvFVSKNTpId04ZGUHi+qKn7cOhmIml
-	 8/CHAtdGBdDvQyFfMkkUsAEEnL8fcMbUZ8Q/Z+RRBpvgFaAd6ifCBv+qes0sfqfH99BHG
-	 vz0lbdqlCzuCdbf1MQh5RPTyZPCfMMjPB6Rwl8nLLfNS/BOCxwUsmVpn6InSBcqLXwyth
-	 XoGEPWbPiY4dg0THgJq3e8ssyxkxAzZthdEfbb/h5nCloW8S3dwZLiKijZjrLb+AVSYsQ
-	 4lq6qqt2u5Qh5JVrby4pCDqc8YGJW8mvmaerInjV6WWEOaXmlCc3J4COH3FYbSWJnFw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797677045;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=vvVN8Sbe+N1UlMFETq6ivlGzDaC0ySXPWGs9RU/RUIU=;
-	b=mL6q09H+PyCNLDIFXcQX2Iei+qAOkMmwKymHpWSo4H1OM+w8csLhly+pioC2nX3xZBhb
-	 wdnqZCje4goVIbLsYopz6OcUwKxXJp7NPPHc39caCFKKdT0jyIF7Vd+B/g2ozb1LHGT79
-	 JHiT2so4MXAtv1/gRrCaDpug8wj3WyFiW4IaUkvy6TnOXsQqhbWhe+k1FEJy05JcOXvsD
-	 eZPcdqGIBx7Pw5dN395Ar2UMZ1PGKMm0uDIVejUSRSEY4OREUDX0nzt+ty18IdFkIJySt
-	 Q2jY4Ajc2L32OYU2lnedvPDR0a33MtoBCBrdaU8E/FMQHCxGOMUQEzJ8V1ehyciV5JA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eDDNkCcA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.44
-Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797678724;
+	b=c5xlQUsiPU4auLRsrpxf0Chsic7AVp/LU1ELtDkwOEaUloAIgkr28EgbfvMBmvIiJIwV
+	 Fr+2YaGKkI7jTyZQ83s/Os4DC0t75uQsm+P90Ln2A2FvyBG+U1BZX1XuJqSr8ulUkhlUq
+	 dBf0masGeJr3I1e2jjcmMwq8Zo4zXlFXfQMi7d3sd10tnN1PymLjYCgRBn3tPJkoRWC7H
+	 DZ6lISF0FaX76v3WOw3Y9IcnijtV+uUcFEDIjIADloP4k03loDNX6VuiFpIxUpCk2S592
+	 9/6mhQx2xbjvTOX5HG1np2/bXrf64Tsq/+sKeTdM9mAJQXAoiJVdi/MrWzGDsxatfrA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797678724;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=5x9VsTLIVr1aAEFCnfZ2R3Tuz88YGrweqFe862IslPA=;
+	b=Jdeb4tkk4BFEuHvhNM8NJpPalY+58VjKH7JHunrZh4cXa/6Gk9zcO6sBmtlzGnIuAUED
+	 k20jpWpgArCn03zR9gNUNSnWMgkKEvTLm3LmpyWlN5mHgqLN9a9T88TLXa+0hXMqCULD/
+	 SiZKJE3qz76yiwmOFV5hhOrKyIx4CI6uYJOyEuqGcjhdY3q+Y+yXbC+LNO5ygvAaaV6b+
+	 lRglRF4fACGeNfaknAdwKG3WGD3wJaN0MW+koos74emMmeRzDlxUl78Z57BbMwiLWGBtN
+	 56ZLSJ63omx80WuIUUjBS9Lr44dSh8/nIeT4IMbOC9jTqoajGPkZ/0haSlPQ7xv99kw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=esM2htUT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7740B606A332
-	for <sashiko-reviews@lists.linux.dev>; Sat, 19 Dec 2026 10:44:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7740B606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11083606A32F;
+	Sat, 19 Dec 2026 11:12:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eDDNkCcA
-Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6b8977f2785so3214985a12.3
-        for <sashiko-reviews@lists.linux.dev>; Sat, 19 Dec 2026 02:44:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797677044; cv=none;
-        d=google.com; s=arc-20260327;
-        b=dQFySC58xwKqCXcIo0dGhJp+7gvYRxWsUjmfSCbpmxoEuc/1pwNM1h4lUf8TUggJsm
-         +mhwVkpDAUhmURjzibcDjdGDeYhToFbZE2kB9A0H+UnVsB3zUs8RreFDJfyEb+R55nsL
-         eDi9DqtE6XTQkdsS/ckoXv+blcNsv0YaKI+jpItyYhO9aJjLh9k2++Va+Jte8628bFjv
-         xWV0AJF+B1VMMAZtCtJVVzcUQzX5xM2bwGRf01XWxyGmOmMPnw18YZnEgTy5MvikuTfk
-         FAMJ0sA3kiZodBqUOKQAMtQGZdP/cL/mbNrX55cfxqntiRemOG38F13Ifo9cNYP4cFUf
-         9qiA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=vvVN8Sbe+N1UlMFETq6ivlGzDaC0ySXPWGs9RU/RUIU=;
-        fh=PC73ScoTiSaT7os+LQvtGkl2tgKoj6RiJxiwJ3UXa30=;
-        b=Nc/cF6TlIBbAfiq27g1/VZFsN7obvd+LGg1/lgAZfKQLcEPEgbWp3Bfea7ZNeDhLEQ
-         IqU8RDuZmLV2BAF+hmabRn1HfLhDfRxVSGsFLdu4xsDvowYbzkyG3t97TIfCRIulWcBu
-         rj8T3plr9NouzUG8KVhOBahpzgleGhn5hHFpkYoThzKbhn4liYGTAqlYWcK+Tma6PICE
-         GJyT44S3fhXXYrz0ansiljVeTYIlbDhQ5yMgyW1cgzgU3Tj2M0Hab8rVJRuX+dHXdjP/
-         C4YYvnlDHYBNMVDjKX/TzWx3CEbNOHF93M9q2KwHA0VbbOD/nNY/VsN+0pRCWmqZYnpz
-         DVvA==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797677044; x=1798281844; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vvVN8Sbe+N1UlMFETq6ivlGzDaC0ySXPWGs9RU/RUIU=;
-        b=eDDNkCcABMq93TNuPkr8ixUyrSAjpcuJgHrrbYYUaoOltEJle9Eniui1f7JZ7UrUzY
-         kyPLyGgLgX17MRy13hlx/QAC/EnNBoT11QZN6swKnf8EZlAmVowmivE48um2bd1Qbq2+
-         x5VFBTuQtJgz6Td2mse1hmFlUnVerHTsoJLnwZfaKqNZaV8AoRY2I65Srz+QXtBcQrEM
-         7/sGEwxE8/muy+mzsQCP23090f7FFq1fcoixtFf1Ae6v2i49fpYYky0a8J+ZkMQaIISp
-         PmwgEMtdgVIFsmAxyugnHXY//I7ytr849r9tTdy0QUs8JOTSqHgLMdjCKpflUxDboQ5p
-         UiCQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797677044; x=1798281844;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=vvVN8Sbe+N1UlMFETq6ivlGzDaC0ySXPWGs9RU/RUIU=;
-        b=RlSMDtGKKgcklFjmJJLVKhGIHe8P3Z7vWpykLNzlzuQhJfWg8fChHjs32QoLRLJuza
-         bHWKyLeYj7OCOBEM4rLfG65eairg1WtD6E2ILj+ouMah+5xR/ne4amXOWK+CDGzZhXKH
-         9HmqAtI8d1d+48gHOIl+AjBjYxnb55rGm7YEdlLeiDJkjGjw0ggs67qF3mXMXk/4eNZl
-         dmyv27dY3pupNKCdHvoNw9ENzXv0QRdvU5/3Q8yNkGtNXAzPuEHrNbon7NLkDceTxgVe
-         zEEIqFIrebIaU9ts7r6EVkngIjpM5wpMQYDxzeBKTJBrrSqSo9roi+PBpoImK10Ug9uC
-         Z1Sw==
-X-Gm-Message-State: AB4q+uHJ0oT7uvGmdfpB5EdBIH3utqdwXDQxGbYY7Yjnv8fxZNFdJrZC
-	GiNph4hbJHSUsc8e1PYzSIHZpy2dWHmRnB4UmTfeH/g5bsBCF89mv2JueIkqFH1ynkLDso8/VnX
-	pmqlsx8R5M1B4LHSoO/87NgpWzo0+ehZiylZIQW0tB3Ny
-X-Gm-Gg: AZFdTZecKoCFcQ6QnI36ZwE4f18Zon3s5HTYdQ8csxMjrLHguGVam77lFB9aMzoX9RH
-	A6LvWdA2Xj9y/na0FZs53p6w6Qld7n5wTQ8L1tje0m3E4cEDsMqJd2zLByfUclz+2Tc3wtubp76
-	J+RpuVzPNBB43jQs7y/qUbhGbfXpuQVfCn76Dxm3wPWuKtjZwJcyQRZSPVYTPtC/C6bim1+apqW
-	X6r+hsIrndl14Gd15OadzTT0unIwLjsmzmKTsBGCvvmMlAmk4qryCgm6ch/KaTQ37VePexepzqT
-	rwxZkHQ659p309SfM+QPP38jKXklfi/gCKj8hQPBTB9TibQrmpOIZ9tmBlbtsOOs+w25cHg9/75
-	B9GrP0KFlLAEyeH74aHKc/JeQP1BBtI+JZLa7DYZMVIwihU7d5Xz3UDI09brnHucF6T7JZawbBm
-	YclODVJRAWkQ8S3X+1jA==
-X-Received: by 2002:a05:6402:1eca:b0:6b8:7dd3:b587 with SMTP id
- 4fb4d7f45d1cf-6ce637db2ccmr514661a12.19.1797677043712; Sat, 19 Dec 2026
- 02:44:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=esM2htUT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D39FE1F000D9;
+	Sat, 19 Dec 2026 11:12:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797678723;
+	bh=5x9VsTLIVr1aAEFCnfZ2R3Tuz88YGrweqFe862IslPA=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=esM2htUTEOBOutrr2tHnCdNJIB2wYImAyx70Y90aTl1bzV2mBRt+4zF+DbuLvXYhD
+	 f2RGokgkLs7vNlMio8ooWWVFOZfxhkf+Xp0OitxtaHLurUwuDTBFpbPIX9/IIQwZvq
+	 /B+TkgP+SzJR+YwB3DyT6BLv+mIJ4mGK6PE/AB2XwNPIgsx/+s/tZBozqLY4Wg+K9p
+	 o+0PpIqVhKxExJBf/Dn4DhWTNhgyzGk104EltgfBcTVkDteEQFffPeX3xxms0g5EYq
+	 dMs9FPrMyUsJORYD/BUknNVLGFfpHDIhQJahV6J7w4/9Gc4nsB6PSNA68Ag7iTqNvi
+	 FO+PMvFyVl6/g==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xesM5-0000000DUB1-2gbo;
+	Sat, 19 Dec 2026 11:12:01 +0000
+Date: Sat, 19 Dec 2026 11:15:59 +0000
+Message-ID: <871p7do70w.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: sashiko-reviews@lists.linux.dev,
+    Sascha Bischoff <Sascha.Bischoff@arm.com>
+Cc: kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	"Oliver Upton" <oupton@kernel.org>
+Subject: Re: [PATCH 6/8] KVM: arm64: Use KVM_REQ_UNBLOCK as WFI exit method
+In-Reply-To: <sashiko-outbox-277992@kernel.org>
+References: <20261218145455.3631025-1-maz@kernel.org>
+	<20261218145455.3631025-7-maz@kernel.org>
+	<sashiko-outbox-277992@kernel.org>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -102,54 +71,123 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-References: <20261219095622.112833-1-jerrysteve1101@gmail.com>
- <20261219095622.112833-3-jerrysteve1101@gmail.com> <sashiko-outbox-279316@kernel.org>
-In-Reply-To: <sashiko-outbox-279316@kernel.org>
-From: Jun Yan <jerrysteve1101@gmail.com>
-Date: Sat, 19 Dec 2026 18:43:52 +0800
-X-Gm-Features: Aa3M54pDly31m1WnK6h2PbWyUx3LG57BIjJK1pgbBrHi7F9tztfEZCPGq3QwZbI
-Message-ID: <CADOC9A9yyEuzhn8o3ekhVUa-zL8rMZqpnSyPjn9U0QWYkTLS3w@mail.gmail.com>
-Subject: Re: [PATCH 2/2] dt-bindings: leds: issi,is31fl32xx: add support for is31fl3236a
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, 
-	conor+dt@kernel.org, lee@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: sashiko-reviews@lists.linux.dev, Sascha.Bischoff@arm.com, kvmarm@lists.linux.dev, kvm@vger.kernel.org, oupton@kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-Hi Sashiko,
+[+ Sascha]
 
-> >  allOf:
-> > +  - if:
-> > +      not:
-> > +        properties:
-> > +          compatible:
-> > +            contains:
-> > +              enum:
-> > +                - issi,is31fl3236a
-> > +    then:
-> > +      properties:
-> > +        issi,22khz-pwm: false
->
+On Fri, 18 Dec 2026 15:10:56 +0000,
+sashiko-bot@kernel.org wrote:
+> 
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] KVM: arm64: __vgic_reload() leaves GICv5 doorbells armed on
+>   disable
+> --
+> 
+> commit a8b3c3cbf025baf25f23d1ef9c2f5f75839d309a
+> Author: Sascha Bischoff <sascha.bischoff@arm.com>
+> 
+> KVM: arm64: Use KVM_REQ_UNBLOCK as WFI exit method
+> 
+> This commit consumes KVM_REQ_UNBLOCK in check_vcpu_requests() so running
+> vCPUs do not leave it pending, and adds __vgic_reload() to reload vGIC
+> state across vCPUs, unblocking halted vCPUs when the vGIC is enabled.
+> 
+> > diff --git a/arch/arm64/kvm/vgic/vgic.c b/arch/arm64/kvm/vgic/vgic.c
+> > index 82008e1e2909b..9da77357ce604 100644
+> > --- a/arch/arm64/kvm/vgic/vgic.c
+> > +++ b/arch/arm64/kvm/vgic/vgic.c
+> > @@ -1271,6 +1271,29 @@ void __vgic_put(struct kvm_vcpu *vcpu, bool entering_wfi)
+> >  	}
+> >  }
+> >  
+> > +void __vgic_reload(struct kvm *kvm)
+> > +{
+> > +	const struct vgic_dist *vgic = &kvm->arch.vgic;
+> > +	unsigned int request = KVM_REQ_RELOAD_GIC;
+> > +
+> > +	/*
+> > +	 * On enable, queue reload without a kick, then broadcast UNBLOCK
+> > +	 * once so WFI'd vCPUs leave the halt loop before reloading.  On
+> > +	 * disable, reload alone is sufficient.
+> > +	 */
+> > +	if (vgic->enabled) {
+> > +		struct kvm_vcpu *vcpu;
+> > +		unsigned long i;
+> > +
+> > +		kvm_for_each_vcpu(i, vcpu, kvm)
+> > +			kvm_make_request(KVM_REQ_RELOAD_GIC, vcpu);
+> > +
+> > +		request = KVM_REQ_UNBLOCK;
+> > +	}
+> > +
+> > +	kvm_make_all_cpus_request(kvm, request);
+> > +}
+> 
 > [Severity: Medium]
-> Should issi,is31fl3206 also be allowed to use issi,22khz-pwm?
->
-> In drivers/leds/leds-is31fl32xx.c, is31fl3206_cdef sets
-> .output_frequency_setting_reg = 0x27, so is31fl32xx_parse_dt() supports
-> issi,22khz-pwm on both issi,is31fl3206 and issi,is31fl3236a.  Excluding
-> issi,is31fl3206 here will cause valid DT nodes to fail dtbs_check.
->
+> Does skipping KVM_REQ_UNBLOCK on disable leave GICv5 doorbells armed for
+> blocked vCPUs?
+> 
+> When a GICv5 vCPU enters WFI via kvm_vcpu_wfi() while vgic->enabled is
+> true, vgic_v5_put() arms the hardware doorbell (ICH_CONTEXTR_EL2_DB).
+> 
+> If another vCPU later disables the virtual IRS, __vgic_reload() sends
+> only KVM_REQ_RELOAD_GIC.  Because kvm_vcpu_check_block() does not check
+> that request, a blocked vCPU stays in kvm_vcpu_halt() and never re-runs
+> vgic_v5_put() to disarm the doorbell.
+> 
+> An arriving SPI or LPI then fires the doorbell and sets db_fired while
+> the IRS is disabled.  kvm_vgic_vcpu_pending_irq() checks db_fired before
+> vgic->enabled and __vgic_load() does not clear it, causing spurious WFI
+> wakeups and false KVM_SYSTEM_EVENT_WAKEUP exits from kvm_vcpu_suspend().
 
-The IS31FL3206 does not support 22 kHz. As documented in the datasheet
-[1], Its output frequency register (0x27) selects 0x00 = 24 kHz (default)
-or 0x01 = 3.6 kHz, so issi,22khz-pwm is not applicable to this chip and is
-intentionally allowed only for the IS31FL3236A.
+If I squint hard enough, I can sort of see that being a remote
+possibility. Not that it matters in the slightest, but maybe we should
+simplify the logic here, and keep the consistency when it comes to
+making the state observable on all vcpus?
 
-The driver's is31fl3206_cdef currently sets
-.output_frequency_setting_reg = 0x27, which makes it write 0x01
-(3.6 kHz) when issi,22khz-pwm is present. That is a separate driver
-bug.
+	M.
 
-[1] https://www.lumissil.com/assets/pdf/core/IS31FL3206_DS.pdf
+diff --git a/arch/arm64/kvm/vgic/vgic.c b/arch/arm64/kvm/vgic/vgic.c
+index a234bb2fc3f23..eb455e0a97992 100644
+--- a/arch/arm64/kvm/vgic/vgic.c
++++ b/arch/arm64/kvm/vgic/vgic.c
+@@ -1276,25 +1276,13 @@ void __vgic_put(struct kvm_vcpu *vcpu, bool entering_wfi)
+ 
+ void __vgic_reload(struct kvm *kvm)
+ {
+-	const struct vgic_dist *vgic = &kvm->arch.vgic;
+-	unsigned int request = KVM_REQ_RELOAD_GIC;
+-
+-	/*
+-	 * On enable, queue reload without a kick, then broadcast UNBLOCK
+-	 * once so WFI'd vCPUs leave the halt loop before reloading.  On
+-	 * disable, reload alone is sufficient.
+-	 */
+-	if (vgic->enabled) {
+-		struct kvm_vcpu *vcpu;
+-		unsigned long i;
+-
+-		kvm_for_each_vcpu(i, vcpu, kvm)
+-			kvm_make_request(KVM_REQ_RELOAD_GIC, vcpu);
++	struct kvm_vcpu *vcpu;
++	unsigned long i;
+ 
+-		request = KVM_REQ_UNBLOCK;
+-	}
++	kvm_for_each_vcpu(i, vcpu, kvm)
++		kvm_make_request(KVM_REQ_RELOAD_GIC, vcpu);
+ 
+-	kvm_make_all_cpus_request(kvm, request);
++	kvm_make_all_cpus_request(kvm, KVM_REQ_UNBLOCK);
+ }
+ 
+ int kvm_vgic_vcpu_pending_irq(struct kvm_vcpu *vcpu)
 
-> The commit message also states that issi,22khz-pwm is supported only by
-> the IS31FL3236A and should be updated to match.
+-- 
+Jazz isn't dead. It just smells funny.
