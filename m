@@ -1,74 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797659533;
-	b=DOT1WJpIctkc6W9cVwsx+RthgBExscI+Pg+GNXxmx3hrrJLFYH1329NbwRjCTSkSndmn
-	 s82VXtSERKfqaSKDWiHmr4VRrPEsARzlPo4xeug9sn2Uw5PkNmUpsZOglxACjMc7H/cpK
-	 DnD+V1VZ4rKWaQacSdG99jVCyKow+U7vdKaGPIa5zsPmTcZzFg7HELSiUeDgKNYQy+aHX
-	 2brFussQr5wiluXa99yxnvEnDWroFMraIX3UMUGm0MUi55SSNn9R2H3zK3eRFVfvzvyrY
-	 d/fx4FDGGlyChv82Q66HxU08myfM9VUxhyGMBGe96RhwoUzEddK44wc5OaaHdfL4Dfw==
+	t=1797664263;
+	b=Tco5IkMKeGwVZIIa5KlI+9TFkM1Hk7CtYcEVz65nIAUVV7jkXmVcSzD+JasxHO/OjrRH
+	 bsIyVK4cFF69JmKUcTDc4EuiVieFvV+po/qtmFtP94LYVdCVyJiEy4XcKhjPKLhugy48o
+	 RIVbkt9Aq8Kd9JJC5Xh4lF1Idv3ctxHdu9ZrBgYhXVm9P3hyfg1mWUmBMpmYW+XNfvn+r
+	 ozGr+D/Zu1QB7S208tXyi8EGHNGLlYMG9r/GfnHnE9ddC1LIXE9zP0TDTjsQVtABUEtEn
+	 F12/wLCFgHxGsb9OiiSQRAQ0OdOhNo5fCIr7oAB3XhA1+i+Rod7rJWZzCDxTraalAFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797659533;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:Received:Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gmail-Original-Message-ID:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=UM7fXRN8CreZdQpuoJUKM+BP+BtqYFAmjUx5rFCnGGI=;
-	b=b0DBj4dbNccL7U2e9M90WYrZTiWEoTKshLrCmDS2I95Syq3w77MHqesHm5sonkkweR4Z
-	 64ZK8N4WV9jR5LAHE0BavAYAJiDYiawMgZsjiN5Ib+WqaI3aCBfmkvrpXa3taHW6sHS2Q
-	 0EtF4QcAmUGX7CvffToBsjm1Mcz3HPC/shRf6wBDYImeQAkwx29TkcudW1l+PurALp5QV
-	 sqSrHPaudNmKMDjrpYEaJwDV0qdJLgiLITWeM09M9OkXEN8RrTxgTrv8yBVtrgfsMibFm
-	 BFqk8V5ifjowMo5bQMjT1kIQYXidkFIoo9oYL1HDbSaG1SZ61j7nE0Iui21Rk1x/AXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797664263;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=m4zKRGGvYsk5Jb3q8qnsBnwTLKtPReMtdC5uDZoapQk=;
+	b=xGv7QZab5XhidoNU8Yi7Kp0ZVIeur8+EJ8KRC7o87mQqamxnCaPaPuOMkXsN6QR2bkPt
+	 2Wm9K3THX2duPNMYXlT1a7nX89HI4+tKti2Jasj/1kGWm5a4HDNlF0Q1Mb0mjtAzUuYVL
+	 khAoNji67YSyzrkZC0OI8zlhlaWO01oJ5SiPdwju0PAeSCuA1GMV80vYYx8+LiAAYCDVc
+	 KgbnEb39rfxGCQgzlJ4n5iQHp2WiXnpLho0g7mCPaRQWgLUQbROZNcPEx5s4Tb0IxYK/A
+	 1kuxBy+KKVse0H0BgFHYx7psEsOOCsPNvms6YYvNDzh6iEOdbsZIjcvlPRlJ8c0RlyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=7xz.dev;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=74.125.224.50
-Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPaGI4SF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDB44606A32D
-	for <sashiko-reviews@lists.linux.dev>; Sat, 19 Dec 2026 05:52:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDB44606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=7xz.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-680c0245f7eso1890786d50.0
-        for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 21:52:12 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797659532; x=1798264332;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=UM7fXRN8CreZdQpuoJUKM+BP+BtqYFAmjUx5rFCnGGI=;
-        b=UVMUM/MTKOhpFiNXVddrwXD7+tKs2rOOdkDEESlG+g5RtX67KIq3lQ8rvlEq2k3ZHL
-         mskwMZkD0+uaWwc/fpwFBUhzYqIKn60GU/asuO2eLwe4cUwLGo4tm7LnAbovKi3y6h26
-         +EO1UBH5F4+ZTehMTLArKvi2nXaCJ02Ffbn/7K2N71ZCDAnBiatLla3/S/1q9HdyEqEY
-         xrL/jCtcdUkzx43uG1ixUKQIUM+Vh31wjO7oC2BQ0tW02WMGgsYCdbdsg9/sNSNR7NCT
-         Yy7ZMQS9G/ZJNwiED+ULFJJnpu9Ec6q8pcXvBwtBWkWvtU34MsvkHKlltVLOGKP6kIwI
-         vJ4w==
-X-Gm-Message-State: AB4q+uFrVt0HcAtmzqh73wC3+H0lJj29dYHxV5/CXVcepMIFDZLiQqlT
-	FPkgDKFiztx1Oi+iJ6rGEAkBBBclCYtdxgKkVPf9+MO2vv5bw22QSUpSFxP9zwaBFQdAOPRY
-X-Gm-Gg: AZFdTZdrDI8oXaVBZ60f9OKgfuM5+IifDLbJCMY9QQDGUkslg8jxZqZ0ygSPUGwmKtP
-	t2+QR1Di3vP1KzNnxTCgaUuXfAMN94LzXgaUL/g8OBDtrWR0rISlsp2r/ClwgUqEqHJyZXqm7tA
-	5QCe9D7bse581Ot+sdXuYI6sB1iJ7NDqD8mVIm6XK3gb9Rtiy26VKAmURC67mIlVP33rCE+VcLM
-	5RLvxW93aFFEOdupzqcCbF56x03CK2w0dqw4kwzxxlE7FiWaN45DxKtbv+nhDTC5yFe9DJNOJ6h
-	dXatlQ44KFbotfZrtu2L/8L7Upyqh6UFSxKN3d4dXUoXVirZRx35pi8GfUz7LwCyUDR+Pj54qu4
-	px/6jFQqETSaSOXsbztFXi8EnubJ5TtR1m/2hf6mEj4uSq/dX1Q3V68Dj5xGg4QgLMUcQRA+xSU
-	Zvlj4wmA9ogjbldIGPCorjqSKgdwzqqebe8TNaHzTBzOrUy3ORUCCDbqpkDiMkf4S4+hsEtFXLi
-	5n6HpumBmosE8vBRJubv6MErlFaoiIhJGpgyA8MLlmFGMlt/Kv/8FiQA+ubf2hxyVbk5O56E7g2
-	G0lx8TFu4nrdXLNwbJGjUqMcgoeaYnkEK4gFoCQklBiigWZNML9lmpAhJzke92r02Ddaxwulr9I
-	q3H1Cjz6DsJE9/cTslBvfdM+QZTK/Sh0=
-X-Received: by 2002:a05:690e:4181:b0:67b:e544:7adf with SMTP id 956f58d0204a3-681da7b1f07mr142474d50.104.1797659531971;
-        Fri, 18 Dec 2026 21:52:11 -0800 (PST)
-Received: from mail-yx1-f43.google.com (mail-yx1-f43.google.com. [74.125.224.43])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681d94d680dsm285647d50.15.2026.12.18.21.52.11
-        for <sashiko-reviews@lists.linux.dev>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 21:52:11 -0800 (PST)
-Received: by mail-yx1-f43.google.com with SMTP id 956f58d0204a3-681d53ff8f8so378836d50.3
-        for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 21:52:11 -0800 (PST)
-X-Received: by 2002:a05:690e:80c:10b0:67d:afea:eaf1 with SMTP id
- 956f58d0204a3-681da7625ffmr96844d50.49.1797659531418; Fri, 18 Dec 2026
- 21:52:11 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FFC0606A32F;
+	Sat, 19 Dec 2026 07:11:03 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPaGI4SF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82C531F000D9;
+	Sat, 19 Dec 2026 07:10:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797664262;
+	bh=m4zKRGGvYsk5Jb3q8qnsBnwTLKtPReMtdC5uDZoapQk=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=gPaGI4SFhJX8+VbqOPMLkLQ2ZoU2OHAWNJz0RbuZSdAexiLiplpG8DtkDILKIX6lj
+	 ZGfFY6FUiq+C1csyxkfGCXFcxl3qxjdtO/FAsj3x+ePmt3UwtcaaIkzlr+QfQc02mA
+	 VLE+tNeI8SCwVpF7w1zMYBS0TsEfHFmKrgZada/kD5X6BVpPUh8RUG7rrbXYM3ZK7E
+	 6Alqpz2Wh3In5+5MEvkGkRl6oTvMCUnpwA2PNAIFtaiohQP0HsT3BaPiMegIhxD3t3
+	 RyHxOzi3b0R8yeq9hk2j0J939cJif5jelRZ7QN2wJclZOafGlKRyE4nYAXoAfpI4Kq
+	 EmiwMkKpuNF9w==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Catalin Marinas <catalin.marinas@arm.com>,
+	sashiko-reviews@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Christian K?nig <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, Oliver Upton <oupton@kernel.org>,
+	media-ci@linuxtv.org
+Subject: Re: [PATCH v12 20/37] irqchip/gic-v3-its: Allocate shared tables
+ using CoCo shared memory allocator
+In-Reply-To: <ayVpxvxMt-yKoMfZ@arm.com>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-21-aneesh.kumar@kernel.org>
+ <sashiko-outbox-274546@kernel.org> <ayVpxvxMt-yKoMfZ@arm.com>
+Date: Sat, 19 Dec 2026 12:40:47 +0530
+Message-ID: <yq5apkuxiw3s.fsf@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -78,34 +94,83 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261219-nvmet-io-connect-fix-v2-1-bb5736bd1105@7xz.dev> <sashiko-outbox-279044@kernel.org>
-In-Reply-To: <sashiko-outbox-279044@kernel.org>
-From: Sihyeon Park <me@7xz.dev>
-Date: Sat, 19 Dec 2026 14:51:59 +0900
-X-Gmail-Original-Message-ID: <CAD6jxUc1hjMv4pxo1MjtF7nY-rnJ0ia4k=oCp+AwyrS5RecWDg@mail.gmail.com>
-X-Gm-Features: Aa3M54qxkV65SVH-VqlDWgSYzYhgGtb6HGxPTzKmB_osPMjeLh2OCm1HYdIn74Y
-Message-ID: <CAD6jxUc1hjMv4pxo1MjtF7nY-rnJ0ia4k=oCp+AwyrS5RecWDg@mail.gmail.com>
-Subject: Re: [PATCH v2] nvmet: tie I/O queues to the admin queue's authentication
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-nvme@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain
 
-> - [Critical] nvmet: UAF and heap overflow on shared ctrl auth state
->   across queues
-> - [Medium] nvmet: nvmet_alloc_ctrl() publishes controller before
->   nvmet_setup_auth()
+Catalin Marinas <catalin.marinas@arm.com> writes:
 
-Thanks. Both look right.
+> On Thu, Dec 17, 2026 at 05:47:56AM +0000, sashiko-bot@kernel.org wrote:
+>> > +static void *its_alloc_node(int node, gfp_t gfp, unsigned int order)
+>> >  {
+>> > -	struct page *page;
+>> > -	int ret = 0;
+>> > -
+>> >  	if (node == NUMA_NO_NODE)
+>> >  		node = numa_mem_id();
+>> >  
+>> > -	page = alloc_pages_node(node, gfp | gfp_flags_quirk, order);
+>> > -
+>> > -	if (!page)
+>> > -		return NULL;
+>> > -
+>> > -	ret = set_memory_decrypted((unsigned long)page_address(page),
+>> > -				   1 << order);
+>> > -	/*
+>> > -	 * If set_memory_decrypted() fails then we don't know what state the
+>> > -	 * page is in, so we can't free it. Instead we leak it.
+>> > -	 * set_memory_decrypted() will already have WARNed.
+>> > -	 */
+>> > -	if (ret)
+>> > -		return NULL;
+>> > -
+>> > -	return page;
+>> > -}
+>> > -
+>> > -static struct page *its_alloc_pages(gfp_t gfp, unsigned int order)
+>> > -{
+>> > -	return its_alloc_pages_node(NUMA_NO_NODE, gfp, order);
+>> > +	return alloc_cc_shared_node(node, gfp | gfp_flags_quirk,
+>> > +				    PAGE_SIZE << order);
+>> >  }
+>> 
+>> [Severity: High]
+>> Can its_alloc_node() be called from atomic context here?
+>> 
+>> alloc_cc_shared_node() unconditionally calls might_sleep(), but
+>> allocate_vpe_l1_table() invokes its_alloc(GFP_ATOMIC | __GFP_ZERO, ...)
+>> from the CPUHP_AP_IRQ_GIC_STARTING callback with interrupts disabled:
+>> 
+>>   gic_starting_cpu() -> its_cpu_init() -> its_cpu_init_lpis() ->
+>>     allocate_vpe_l1_table()
+>
+> Sashiko has a valid point here. In patch 2, adding might_sleep(), was
+> the intention to make the API sleepable even without memory encryption?
+> That means allocate_vpe_l1_table() can't use it. If not, you can move
+> the might_sleep() to cc_make_shared/private(). I don't think we can get
+> to set_memory_*() on the VPE L1 allocation path.
+>
 
-The Medium one comes with this patch, since I/O queues now look at
-ctrl->host_key. The next version will run nvmet_setup_auth() before
-the controller is added to subsys->ctrls.
+Yes, the intention was to require sleepable context for
+alloc_cc_shared() even without memory encryption. I would prefer to keep
+that rule so callers don't need to determine whether a particular
+configuration or conversion path might sleep.
 
-The Critical one is not new: AUTH_Send and AUTH_Receive are already
-accepted on I/O queues today. It is covered by Lee Seong Hyeon's
-series "nvmet-auth: fix use-after-free and out-of-bounds read across
-queues":
-https://lore.kernel.org/linux-nvme/20261213013009.244493-1-ihopenre@gmail.com/
-Hannes asked to re-evaluate it on top of the 'struct key' rework.
-Since this patch makes I/O queue authentication the normal path
-again, the next version will wait for that.
+The unconditional might_sleep() can warn in atomic context even when
+that invocation doesn't actually sleep, including on bare metal.
+
+For this specific VPE L1 allocation, there was an earlier discussion
+where Marc suggested moving ITS probing out of the non-sleepable CPU
+hotplug path and probing the ITSs as devices, allowing the tables to use
+normal DMA allocations [1].
+
+Steven's reply[2] also indicates that we can revert this specific
+allocation to alloc_pages(GFP_ATOMIC | __GFP_ZERO, ...). Current Realm
+guests don't expose RVPEID, so they exit before reaching this
+allocation.
+
+I can include that simpler revert in this series and keep the shared
+allocator restricted to sleepable context?
+
+[1] https://lore.kernel.org/all/87ld6x8zb7.wl-maz@kernel.org/
+[2] https://lore.kernel.org/all/f2e47b68-1aee-4d17-8b63-e67075e7a42e@arm.com/
+
+-aneesh
