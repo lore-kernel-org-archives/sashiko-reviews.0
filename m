@@ -1,97 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797743326;
-	b=OcURBxu7emujL8ZRlbf7oQX8ZMo4JjaVC4LrS5RPpwHKA9XfQmTaReHYvxyFtUy2myBN
-	 U6NvBksB4eswL0/YBCl/ibZZcFyXD607deOxJZvEYJPTgkw6ZJ6r+y3PWo8Ge/oo8Gbor
-	 j+6trUjpd0kkTysIMXXNinJ1yyvyuOrLFoaeqFKHcTf8I+GiVdal8PrW7xhoNkN4gDPAj
-	 Zs/c0mndnvwdqwufr5H5i7CKqBTnKiXnY3VYCo6ag6L25AWVRKsJZ/md6Am9Rj5JEsu6U
-	 JIITCgCKdNLgz68Xblan0u+epUK1r3ZL2+Mvr4IdSBVEmbGL0QW6NNA0fgsN+KWDARQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797743326;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797757960;
+	b=2EfEX4MMuCVxNLAZaEYsnXEbmNRdmG7/7qP1E4wZchacuK2GGRPCggX6ruXrat9qdZwE
+	 US/c0TUW1hibsSVFH5l7JyXPviNRy85S7vPmXGyhs5cwUfhybsmHV9KNrAqegnGfnPIWZ
+	 AuqCatAEnE7FHbbARvOMuwww3rs00u1x3kZDy55YHW0TBWTzanoXBbFVxPE3oHVYRIc3Q
+	 ADA0oAGvlQq2u+N7kRNlMqs43QxxCW2RRiH1x92WS2sSmxQ3RKXXBO6hTjjfuEMdWo+DJ
+	 pKijvWhh+eTcbIVPE2W81nxm50VF7mDlGPuJYyhYO1aTsTWtR7Mp2Pk3DDRDaMSQ6hA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797757960;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 In-Reply-To:References:Date:Message-ID:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=u5yTVrjGmtIWdIpKordAjwh8yfEz2APsnEZ0k2q+OvU=;
-	b=5dt7FWF38B8GkrBw7i9u7ibDANcnNtrl3+TYkKrccUUS4kVVyWxCMPsdkc64702aP0xt
-	 3AkhD/ZP5+qlow6nicbtO25KDou3PVAOZAJelkVx1zwVrOiBpGNAsJEkytFfurSNGH45N
-	 5/gZbJiMmbW4juXVO/6+6enjvceQuE86hVMVmYrheC2xexP6YXpNvjiW1QvawgwGjkWl6
-	 QyxXHzyAmp64Msgrn1CPSdrd5Rnj3RU8/ETqwYnmMvhAzIEoYk39L4xiK+guIu9i79k49
-	 dlKj9c8rBuOxy7svgoejPKHydFZVJaTYKZBNw40jpDXyZbCL8hGFtscJpjuSASHUz/Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=vt9W5DA0GNKcB3PUE3VRIie/f/RUpjYe/ujLbhJIADg=;
+	b=ops2d6kE4/W0rKKkqdQjb/fI/kQRkx2FuWOlfApGbfbM+qd/HHDSopA/fJiNwSz+18Mx
+	 BjnuVsVHlOhh3Vd3FJbFccCHDVwJrfVmHJ4YQMFDSqZoDVrgDNPFvjpaX7k34gZPzcEnr
+	 QqAraQMRICIuxSWsZh0CivlpkHAB9B4W3ldNBeWI44i+eH3XDdFoh104x+FFptgGWB1J2
+	 LUJdzHOApuaPHe3tkaZN2g6mu8Q4VXLtLO8b1DfyFru8un1T6O0vCi9/GDl/CkUErn1c5
+	 FXjDqJNB051gvGMQsKOqnzbUIH+9Mr3OQ2mcanZsRXps2EoPHjkpfzyr4DFMfWyfIGA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="b/EF2A78";
-	arc=none smtp.remote-ip=209.85.167.41
-Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com [209.85.167.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u6JlFMOK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34C5E606A31A
-	for <sashiko-reviews@lists.linux.dev>; Sun, 20 Dec 2026 05:08:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34C5E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 648AA606A32F
+	for <sashiko-reviews@lists.linux.dev>; Sun, 20 Dec 2026 09:12:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 648AA606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b/EF2A78
-Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c56afafe3aso1802222e87.0
-        for <sashiko-reviews@lists.linux.dev>; Sat, 19 Dec 2026 21:08:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u6JlFMOK
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso16828945e9.0
+        for <sashiko-reviews@lists.linux.dev>; Sun, 20 Dec 2026 01:12:40 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797757959; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Tjk5GpkfLbhivnY14Tb5ShIMBbqsTUBNsLs+QHR6UwhKIV2mRJ/aPtQEqrPeIWPrwr
+         aqFe0tR7Ni3DzWRuAnZW9Jljn5vUIRZEpC28uSlYES9r0DztSGLIcfNnuFWaVv3haEPG
+         /q0qYr+MFYyVQuDruB/8KsDpBBJV48ggn/SmNF9AR2CUdMEtwzzE3mOdB1vkGzCFAWJN
+         2HpEBdGySZUBj1pKfuyIVtNM5eEPo8B/alFHdPhMjwdZNbXMUzWNJCTXbhll/07f0eb5
+         XlMjFgiT29VJY4L2b97jkPWGH7NxtNEleB4QrcxVYDRuDyesRTOfZWVXrJNtPnXc1Ghx
+         A+tQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=vt9W5DA0GNKcB3PUE3VRIie/f/RUpjYe/ujLbhJIADg=;
+        fh=dfvPRi+t5KvUF1qpgNVmacxvd83mvku6fE8K+/2kbH8=;
+        b=F9CEH9ek95SaVrqN2Zhclw6JwFajg1O20+lzFJD+z/TSOqVB2rAUCZHCg7Y5gjGbtr
+         tIKK+JA2LpAWK80PyQGwzrE63l+cp6yY6k0W312WiJUrVoUcKlLYgSDqfS6O9cEO/abj
+         oQFSRorR/D9enjg36nI631dd8AYoTeKCq1YUvPkAKvm3nHnqpbsyCnX4cViFXDPM3hMY
+         XqJURiP/WCxg1I5oFm3AKbao3k986HpHB/45793OVKcJrWBuJGCFfECGKOd50ryl9HnX
+         1bTvsDzEFqZtmRcRjZjJInNJRaZlO4G7jxjXWlk1j3tSKamrxMBXUYbbXIXFQpjrbn7c
+         NiVg==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797743324; x=1798348124; darn=lists.linux.dev;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=u5yTVrjGmtIWdIpKordAjwh8yfEz2APsnEZ0k2q+OvU=;
-        b=b/EF2A78hRhbGnzG51RcYdu/Smb0sD81oOYbhsj1wJFre0ejTcN7EBLXgXsRfTHOQ/
-         9DAr8revOU6A7fstIZ/aXf96kSG1BAyXA0TowYenbW4u17WHniycXCu14gxQwmjY+8mI
-         SZQlQG90T8Jf3qkbhmmy9s0jULMom1rT30oDTdZookC4Hiexx54+6Qy9PbckI1GMru72
-         w4CvgQV6Isx+cijHu2rPq/LsHbTRrA0aCygcqovRG4FdcworCyK294BHL0r8v5qMYbeF
-         St/3sAxFLX6y+nXqGhhVdDL4ktPbtJIpDgxZBDybEZctYNCrRMoeIf73ZzZTh8M4v7Ws
-         QBLQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797743324; x=1798348124;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :references:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797757959; x=1798362759; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=u5yTVrjGmtIWdIpKordAjwh8yfEz2APsnEZ0k2q+OvU=;
-        b=WqO7P+NTvZJ7E3vXE/DKChzJ2cpDwBRGB0dXMDMrwBMdFR+FbAWSh2vTKAMyi8kMmi
-         kcpGx7xOu0YaMV9ZJq6xJd/nsYgaNKbJ81IMz2Qm91+Xd1+LTS6t5sZ6wsYaH9PqlDm+
-         F7dr892nbCiOtqBrKJJqToj8CmGTOQIsCUOX7rporvctM6goMjyhr/UgrJIpqHFAMhPV
-         cW0XxrlF9Orkco2IOfgkFIrG1pGbe8YJ904D4HPkfKIHbOFoz5hN8fKKlLs6Uv9QIUL8
-         S0WLDBGPanSe2jfME5NxLS/5M61Kd53MNFHLILl9+Tacgqwgvuk9Xa+rKHVuJ+ainrk/
-         0gTQ==
-X-Gm-Message-State: AB4q+uHbMzVLhdV2d4Ydpsx88In+qMfFG2JEwssRnF5V22XNLVKTgCgb
-	Ye0/s71f3UV5NJD1ERSljI9A5Lu1aNrsbyE3re8wdc/Yp9KcwnPHyBQUXA9b7ZPg
-X-Gm-Gg: AZFdTZcs0Gvn0lecCaoBpVQ47rUi5FHFSh3INK7vEVc+izmuSAcyBbBdT0Biq3UqoIs
-	AfP1mEawAJmYFQfjGuzv3+ODnMKEgT3AyZqCRLAJKm3QNyDooEDRUBVFq76zdVuaq6UZ+0atbp4
-	+wzzRB2zFFlr71jXMN+OMCdkyPtiF33zAQvZIUY9ecbnL4SZbR8kAZ1acnT0oPuQ9DHYpfbdajB
-	BEq/zx/BHVhlLP69A1vny1Y7zddhzDu6NM5IWVFxXlrS4vRhFbLvIEQLb9Fn0JzGqobjAk3pTjX
-	euxm/4Xk6WkempelGBT3MK8padcjPTnUDpsON8GcCOW5I51jFAk8bzA+QhTFb1mjuraKEf9GC8M
-	jFUB8/tvUnJqogYcA5Qa2pMa2RTxzUzKWO9TuA2waXYScUwMq6zW5bZmYqT2JFXjN3vKl+VFMP/
-	sxTgdtlkc5KS8NBwYNGG/6sHNEfbW+XjjUJfZ4tDX5pY+UqHYTLtwfJWWTcAn3U1HAillzyQxmH
-	atDjCQkWs+T0yxzAT/0LNE+KhpjWiDNsW5v8qsZlw4XlYRDsAEnVrCixIaJXAyVpnCG3KDdAaxv
-	FtuELCSkF9oeLjFGNZWCMeJopqGA+EJeNem43/Y/jLWOHdpRaBjQe1Dz4xdoCe8MUC22Bb+WYYv
-	G
-X-Received: by 2002:a05:6512:124d:b0:5c3:9601:55fd with SMTP id 2adb3069b0e04-5c580a504bamr602619e87.41.1797743324195;
-        Sat, 19 Dec 2026 21:08:44 -0800 (PST)
-Received: from [127.0.1.1] (ip-024-180.users.dtel.ru. [91.210.24.180])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57ea1a7c5sm688532e87.74.2026.12.19.21.08.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 21:08:43 -0800 (PST)
-From: Fil Dunsky <filipp.dunsky@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: netdev@vger.kernel.org
-Subject:
- Re: [PATCH net-next v16 2/3] net: cortina: Add CS7542 CPU network datapath
-In-Reply-To: <sashiko-outbox-269207@kernel.org>
-References: <20261213-b4-cs7542-ethernet-v16-0-0cf059deb94b@gmail.com>
- <20261213-b4-cs7542-ethernet-v16-2-0cf059deb94b@gmail.com>
- <sashiko-outbox-269207@kernel.org>
-Date: Sun, 20 Dec 2026 08:04:54 +0300
-Message-ID: <179774309438.12.12927310064670094418@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+        bh=vt9W5DA0GNKcB3PUE3VRIie/f/RUpjYe/ujLbhJIADg=;
+        b=u6JlFMOKcx9/7EvMLmoHJqJ6biRj9xNh1SzIVwfIn2EPiZXGaosLcrm6ZTr5WtjKgT
+         Tr4ZSQybEgYrFHLszmuNkg1A6f3ZTmfjP5yuHPGcysDn61XS1SdUBGkcd+0fsqpEAxNf
+         8WfuGbtUfn8ms0uv4jpre24pVgMU7psABOv4ZweE1UlRnRTmm0s+PQpGM+RHH4nX9dyZ
+         M+yggdk5on+sk9P0LaXuaUJwczMWu+tMVcF1CtDlENfdlxEkeVy/JJpYdOJWi2UchyEm
+         f6LNQ4jku5pJheQU7T3zhoiciQjaAOP766PZs5T8TU8kM6M5UCtmOBY4w6+ynj2wRbx4
+         ccJQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797757959; x=1798362759;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=vt9W5DA0GNKcB3PUE3VRIie/f/RUpjYe/ujLbhJIADg=;
+        b=T9ZB2Anw7DubByGuM4en6HE3zfE4b7cf4D71wpwFr56W0nTeUX59jwb+BMRzUPh4vr
+         JKdUKHlNQdCrVtuUjfIsmxUrWAob2SNyQeppdrvAXgqtuuZ5loFesljq/fjutsBXKcdx
+         nt+wfaXdXUycT2aD9tX0aKSXVHkV+iGR+I1yaY1S2gkjUCwH7sxGEGSR195F9t8LDJ9E
+         9iiFt8Z6MSlEf1K5On4fy61WmnyCpGlsjudpQI13N1jjzDKEyO1ddmiKqmU/CXZA4D7O
+         +lhN+POqo1cWqowXb7bc8bGcPsQn3fG92rir1vo0HAaD7xBRqMooQIGkkeWlTvSd3x0x
+         P/nw==
+X-Gm-Message-State: AB4q+uG58P6p6P4nQS98LCd4jCe4y8C1VyVON1YryCPML+rYHg++tTAx
+	E+gVutdBun+4clipjq2XMaud5sEg+drgsHnSQtzrUHxg9hkmnPkKdEAs2Zpe+Ikgk86djnzHB+x
+	JSgwMzVVZ1rF1pzW+ATpaCkhcTSaWqMjQ2sqLluo=
+X-Gm-Gg: AZFdTZeHHH+aKHSR5pheOwqg8YIWZ1iwIGJbvGucyWv6sNsW6pDpF+Ff1xN4TCkz/AL
+	sgHulr8iE6WJ+A35NLS1RqNj5hm4rCKXYnVlbvA/xTnrz6DBfs0uUykYAlypZmRz/iehV1UF3Vw
+	7hrqielX+3WvA/XYbBiWeHRBqpVEkxiHSDgG+4ztWiXsjMnW00Gis3WA15jFntYuqckc3MLsuEq
+	109aHSIYA19FZUNz964yVkVRuwx9Vrx5tNtmvhdEPXjtiZgNrecqYO+pvJq/xbmXF599uOIiQ9k
+	hSoTD27yKNK9ym+5znfSbRZ8YYmnUEr3yHEroAk1zY9lbgxptGpXFb6CHbmEriZVyUXhd0ckctf
+	Sm5XYiMkJJE4+lL+MO9k75bVUIZXUyHdpMkrLtn+OFNICkv90cxgbehd28peX
+X-Received: by 2002:a05:600c:3509:b0:4bd:a2c5:1baa with SMTP id
+ 5b1f17b1804b1-4bdb25860bemr67843595e9.14.1797757958672; Sun, 20 Dec 2026
+ 01:12:38 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -101,41 +102,16 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+References: <179775657898.1401462.14078411280509014962@gmail.com> <sashiko-outbox-280192@kernel.org>
+In-Reply-To: <sashiko-outbox-280192@kernel.org>
+From: Kaixuan Li <kaixuanli0131@gmail.com>
+Date: Sun, 20 Dec 2026 17:12:27 +0800
+X-Gm-Features: Aa3M54q0-JNpOmZDH0fnc1PyA8hXN2lJOWLRf9tl9DJPZ3QolplF1CDjYKa2dNg
+Message-ID: <CAGVefVXHAeg_9hCMs5MfLG4EmbZDW14XJiMAHw=BP-WU6gDKFQ@mail.gmail.com>
+Subject: Re: [PATCH v2] HID: asus: check drvdata->input in asus_raw_event()
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+Content-Type: text/plain; charset="UTF-8"
 
-> Can setting NI_CPUXRAM_PKT_DIS_MASK here block the subsequent
-> DMA_LSO_TXQ drain?
-
-I've changed the order locally. I disable CPUXRAM RX first, leave TX
-enabled while waiting for the queues to drain, then disable TX.
-
-> Does dma_map_page() with DMA_FROM_DEVICE discard the zeroes written by
-> __GFP_ZERO on non-coherent ARMv7?
-
-Yes, I can't rely on those stores reaching RAM with DMA_FROM_DEVICE.
-I've switched the mappings and syncs to DMA_BIDIRECTIONAL and clear
-the used range before handing the buffer back to the device.
-
-> Can cs_ne_rx_poll() avoid calling ktime_get() on every packet in an
-> already-settled batch, as well as twice back-to-back when arming a new
-> rx_batch_due?
-
-Yes. The poll loop remembers when the snapshot has settled. Arming
-the deadline no longer immediately reads the clock again. On an
-ownership retry I reuse the retry deadline for the same snapshot.
-
-> Does calling napi_complete_done() on every 16 us settling break defeat
-> GRO and create an hrtimer storm at 1 Gbps?
-
-I've reduced the number of waits. The current code processes a frame
-if the following descriptor is already CPU-owned, and waits at the
-tail when there is no such successor. This follows the vendor driver.
-I still need to establish the DMA completion guarantee and measure
-the effect on GRO. A positive-budget poll that makes no RX progress
-no longer takes the TX lock to reap completions.
-
-I also moved the pending lists next to rx_lock and now return up to
-eight buffers per pool under one lock acquisition. The Kconfig
-dependency is now ARM || COMPILE_TEST.
-
-Thanks,
-Fil
+Thanks, both points are right. I will fix both in v3
+by returning from inside each branch.
