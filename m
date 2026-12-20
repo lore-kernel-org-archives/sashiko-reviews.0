@@ -1,58 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797733151;
-	b=4L0lOiZDmECdxJMOBaqL/sPivbT19h5UFWoB+Cksae0rT7MIkot5N8Kp0V7qKHldl4g5
-	 1KV4umIxy2ILvZoiq8xgSsC2FYsnAJG+UBSSVfTkOrh3u3PLAC22sy63sz+jHSurOtPhb
-	 p7i+dA+naWK6ajAtX/CYiKXasUXcnjoMwVV/huAjL5XUIzPs/gd7f00vbsMe9kp9ywzfD
-	 sBaNircISvOBWSBnHPfSmOb27pCFfR5RUr5rL7cBKeA9aFTtgU8lkUVylZ7D+IZGRRMMS
-	 66+BhBO09OfLnuOUa9AYeMgP0RcYqn24VmY+EjI0/MlfkL4xhfaYtUqG3mZWVOWC5RA==
+	t=1797741147;
+	b=VvCXIVWqz9p5abP1suTWStJ02Zkh5URhh7crA6tWhDwsp/mXUrgWA+mwPGHdKXsv+XdA
+	 OLPR5pnU9l27DlC0UuKpITWqbyxTGnSUoesHViiwXgLLOgcLKYmZOLvSNl8YppGISMJfX
+	 fdGzhYis8QHOyvRgkKSiROoIbCmkB9FpovrgDeDma+fnmFE3g7sT793n4rlTsOEpDEiGR
+	 Sg40nokENik3G3EhICttQUVpz5kLowE9dSq+Qf20iD1ty8YGn/5tCjfqTZmSLBTgyxXlV
+	 mARS4q3JLXIGwlL6PSjJ/dHpWN4BDalswsn6oa4pLBn7Lf1lsqJzg/52iPDHd7dH8jA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797733151;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=SnARYG6T3NpGUjbD/WiFshQB9OemXn2k+zV7TLJTZrQ=;
-	b=mBwaGjedwSD/jHqQ0REI8yVompHQlIKNBiOj9fcyghW/mftlTMu50nK5+b4LGiwiBU09
-	 VHPOayvvzNQo9EvtvVI8RNSgKgewuAjT9VCB3A/tCAnq7ZzV4SX0ib8UIMvNMXKghYEpO
-	 pxZ6B0pEdPmHSoC+Lr0/nu3tQW6EuZ39PQhn2bU7FwXIx8bvyL5W1YM4kqWGb9VFR58Ge
-	 ZlWRxCpYwpf1W+NM75dD+A/BZcFjDpufRMjoVREnwMxVg84XGACYHyByh+jr36s0HuU2w
-	 jq+X5Z2x1kI8cQKZuUhK5VBqFLY9tYljBRa4QbetA/8ebdtX0yXdDilcbbTWXDer4WQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797741147;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-XMRINFO:X-QQ-XMAILINFO:From:To:Cc:
+	 Subject:Mime-Version:Content-Type:Content-Transfer-Encoding:Date:
+	 X-Priority:Message-ID:X-QQ-MIME:X-Mailer:X-QQ-Mailer:References:
+	 In-Reply-To:X-QQ-mid;
+	bh=SOAXGeHTqvGrV2fbqYZ9IFBRVo6K0de0qZn+3wbA3y4=;
+	b=tCgslCAtDnaLxvG7tB3I3RU/a0nCICfS21bdamaG4pTGDyscIOXLKK4Im97hofioIew/
+	 9bRwGhI+wSoV80EE4ofBhEKYHEVH8UqkaNXiOLYmLqFLH3Z84PKrmzplISgsPMzhsFqiU
+	 5lbD3kEtwhGx8E9JKocXDMAPaypVHY7bUW1a6U9hHybhzZrl6Ka9K6HhidkS3snun6qb9
+	 3C5eI+tx/BU6VuzjjT/bMxSPNNedUQTnyJahNaVF0S3/1HFXrdvkuTPirHBuAD7WSjSN3
+	 l30tlJjfVmJGYqGWGPbe9KI1aWvfe1kFvk1eJL/ecleq7aq7T2iIdUl6RyYSAo6Ejvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QqDJwATc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=jsxDBW8C;
+	arc=none smtp.remote-ip=43.163.128.43
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.43])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15633606A332;
-	Sun, 20 Dec 2026 02:19:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFE29606A325
+	for <sashiko-reviews@lists.linux.dev>; Sun, 20 Dec 2026 04:32:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFE29606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QqDJwATc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C1271F000DB;
-	Sun, 20 Dec 2026 02:19:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797733150;
-	bh=SnARYG6T3NpGUjbD/WiFshQB9OemXn2k+zV7TLJTZrQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QqDJwATccfjBpfHBIP3ekj1VqjdAmuAoyXaB0fZwd9aZm+HNtSRUrqSblVbs7dsl1
-	 PHGiUaQGDUw1tFpl9QHBu7+Q7p/f4JSEuiG8eknJxusy3RsdJfb+aDvc2TnyuRK04B
-	 NgjqBVaRW0ZZPGMOOyrmhg1Mtg1k+kssWWr+Q1+moQPT9e9TO0yoY2kEYd5B33O8Kk
-	 SSpI66N++wnRG8sWSTQgKR146Ji8KVWNdI+2Tzbd6jpNEcLqYart0EnoiMEi9H34U9
-	 LYByeQIJ3JUMPSuRddYZ9jGMIQj6xohUNYdX4G7Y5bvlQ540xlSCrvFoxuGR8g155f
-	 OUdklnhp8A6Sg==
-From: Sasha Levin <sashal@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: Sasha Levin <sashal@kernel.org>,
-	linux-sound@vger.kernel.org,
-	broonie@kernel.org,
-	Vijendar.Mukunda@amd.com,
-	stable@vger.kernel.org,
-	=?UTF-8?q?=D0=93=D0=B5=D0=BE=D1=80=D0=B3=D1=96=D0=B9=20=D0=AF=D0=BA=D0=BE=D0=B2=D0=B5=D0=BD=D0=BA=D0=BE?= <realbloodik@gmail.com>
-Subject: Re: [PATCH] ASoC: amd: yc: Add DMI quirk for HP 255R G10
-Date: Sat, 19 Dec 2026 21:18:37 -0500
-Message-ID: <2026-12-19-1-daily-reply-0024@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <CAJP3crWEd20zk4uaEZy+yBbeMdvOG89x+Wxzwbudz2Ze5yfH6A@mail.gmail.com>
-References: <CAJP3crWEd20zk4uaEZy+yBbeMdvOG89x+Wxzwbudz2Ze5yfH6A@mail.gmail.com>
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=jsxDBW8C
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797741135; bh=SOAXGeHTqvGrV2fbqYZ9IFBRVo6K0de0qZn+3wbA3y4=;
+	h=From:To:Cc:Subject:Date:References:In-Reply-To;
+	b=jsxDBW8Cr2BLAjGn6hOgUZbZwf+GJolF1Iq/lkX3cbAJlHxICOGL/hNClVrgr2G9O
+	 t2oHwnkS0KqaogwhV/bfYwQ2pXbBj31MTUBRvM/dbHYGKTUgEHKIjGXyiaYXxkRKdF
+	 Tv0GQSbJQCIydgezVGnY6vgIOKQRzxJ3BAfrr2G8=
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+X-QQ-XMAILINFO: NkQGnmzToUyFP+Jg0w93X5z2qlml6WrnlJBeyONL5LYzsGy4PA8c9UQzFwNl5s
+	 JO8HkNKLiBShKZtGorqWzZLgRAVbW+oLcbn7Mm2YZXOAUEjVl5GquxuxrqtroIeAs4p/+VhR5rguf
+	 Jlb773MA8MzkaLFKHLTH8IkVybPxZFhs5frr/upR/dJ799LDCKDTLJ9CzFLZcqQWhZ6iCvbDfW1eG
+	 JFg6vsf04Qmhx4M2+1yUgYoUiQ/w2uEBOwcEvM5EmYa3xeO2Dq9XpV4KsMxIU9amH8RUNpUhAVKuD
+	 MXA1hMe7FjCbRxMDKhNlqF7NS6iUIpkfzM9lNUKFyFTn/+oJkXEQDj/pT3+ytCjpfRp/Jimcoy2cP
+	 Kr394S9FhLXFpukT6UJC7pZ7u1StISGkokytd80ucv+3JgJXELiA4hMIv5W5W5hA0RfpcNQRYrA3m
+	 3w+QPhVMxuLkaL97mK6KSVvhiw35LZ8usDZMHPqqHtWU/88bVyE+VwFUSh02NtCBg7WnzIGHl/kWL
+	 aOV4GPjvEtzV2ZmdJGKB7AOnVJA5bO4JiUhZ3YBcHgrrJ8XfL0bbcO+CuHBJR16P2f13HemUO0vtJ
+	 Xgm/mshi9m8M63dAI6zZjW7LrwT7l+XdpaFjy3PZs8G5TtFBefxnQnYReYDsp/7q4mo7JRW7vdrs+
+	 /owYjGktKBubXFe4SZgGbjnzZ/56Wbn/9LZ9+Oxjq66Ym3Ucea5rqO+Iu7b96s+hk9Y3ayBLkq2lM
+	 wTpVI++omrhddZf6cwIMxCzw18dt+FVp8Xo4oJSMSsPX3fe5wFmiZpV6/dw0gPiuPSfdiRCKgS4vY
+	 x+Ld33v0RzJPA7Hf7PqqrIg7aTKMFP0ucjzvO0Eu3Hqd858XWfqK90RuWDjPZeao3I1xF7WNPf5eA
+	 /h7mcqp0c1W2ohqY96rz49aKnyndaEV2nD/0Lm/qpBBBxNvr0HpnUs0tGCN+ID0dTA0y7Df/PXdFZ
+	 nxB+rnlvgivuPB84G9q2bSn2HG19S94ohSgGPOlQt/NLa4z4TdF8fe96JSOwgn0IuWJT6q4PM2qqm
+	 NouiyTEEiCakZDEwb+I1e42Nq3tvpyaLh2/MOnux8zT4AiMUzGLVSeCTNQo1rm5SxDzVLWZk23MIM
+	 dIU=
+From: "=?utf-8?B?Q3VuaGFvIEx1?=" <1579567540@qq.com>
+To: "=?utf-8?B?c2FzaGlrby1yZXZpZXdz?=" <sashiko-reviews@lists.linux.dev>
+Cc: "=?utf-8?B?bGludXgtZ3Bpbw==?=" <linux-gpio@vger.kernel.org>
+Subject: Re: [PATCH v2 2/2] gpio: rockchip: Add RK3572 support
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -61,16 +68,39 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: base64
+Date: Sun, 20 Dec 2026 12:32:14 +0800
+X-Priority: 3
+Message-ID: <tencent_C0BFB2A62C1A7819B084B41184000EC43507@qq.com>
+X-QQ-MIME: TCMime 1.0 by Tencent
+X-Mailer: QQMail 2.x
+X-QQ-Mailer: QQMail 2.x
+References: <20261220-add-board-ok3572-c-gpio-2-v2-0-7a10394f32d8@qq.com>
+ <20261220-add-board-ok3572-c-gpio-2-v2-2-7a10394f32d8@qq.com>
+	<sashiko-outbox-280095@kernel.org>
+In-Reply-To: <sashiko-outbox-280095@kernel.org>
+X-QQ-mid: xmsezb41-0t1797741134tbmf4h17i
 
-On Sat, Dec 19, 2026 at 07:11:04AM +0000, Heorhii Yakovenko wrote:
-> As that commit was merged without Cc: stable, it would be nice to
-> have it backported: on 7.0 the internal DMIC of this laptop does
-> not work without it.
+SGksCgo+IERvZXMgYmluZGluZyB0byByb2NrY2hpcCxyazM1NzItZ3Bpby1iYW5rIGxlYXZl
+IHBhcmVudCBpbnRlcnJ1cHRzIDEgdGhyb3VnaCAzCj4gdW5oYW5kbGVkPwoKWWVzLiBUaGUg
+c2Vjb25kYXJ5IElSUXMgYXJlIHBhcnQgb2YgYW4gb3B0aW9uYWwgaW50ZXJydXB0IGdyb3Vw
+aW5nCm1lY2hhbmlzbS4gV2hlbiBhbGwgR1BJTyBpbnRlcnJ1cHRzIGFyZSByb3V0ZWQgdG8g
+Z3JvdXAgMCwgbGVhdmluZwp0aGUgc2Vjb25kYXJ5IElSUXMgdW51c2VkIGRvZXMgbm90IGFm
+ZmVjdCBub3JtYWwgb3BlcmF0aW9uLgoKVGhpcyBzZXJpZXMgaW1wbGVtZW50cyB0aGUgc3Vi
+c2V0IG9mIHRoZSB2ZW5kb3IgZHJpdmVyJ3MgZnVuY3Rpb25hbGl0eQp1c2VkIGJ5IHRoZSBk
+ZWZhdWx0IE9LMzU3Mi1DIGNvbmZpZ3VyYXRpb24uIEluIHRoYXQgY29uZmlndXJhdGlvbiwK
+dGhlIHZlbmRvciBkcml2ZXIgcmVnaXN0ZXJzIGEgaGFuZGxlciBvbmx5IGZvciB0aGUgcHJp
+bWFyeSBJUlEuCgpJIGRvbid0IGN1cnJlbnRseSBuZWVkIHRoZSBzZWNvbmRhcnkgSVJRcyBv
+biB0aGUgT0szNTcyLUMsIHNvIHN1cHBvcnQKZm9yIGdyb3VwcyAxIHRocm91Z2ggMyBpcyBv
+dXRzaWRlIHRoZSBzY29wZSBvZiB0aGlzIHNlcmllcy4KCj4gU2hvdWxkIHJvY2tjaGlwLHJr
+MzU3Mi1ncGlvLWJhbmsgYWxzbyBiZSBhZGRlZCB0byByb2NrY2hpcF9iYW5rX21hdGNoW10g
+aW4KPiBkcml2ZXJzL3BpbmN0cmwvcGluY3RybC1yb2NrY2hpcC5jPwoKVGhlIFJLMzU3MiBw
+aW5jdHJsIHBhdGNoIFsxXSBhbHJlYWR5IGFkZHMgdGhpcyBlbnRyeS4gSXQncyBpbiB0aGUK
+cGluY3RybCBmb3ItbmV4dCBicmFuY2ggYW5kIGlzIG1pc3NpbmcgZnJvbSB0aGUgR1BJTyB0
+cmVlIHVzZWQgYXMKdGhlIGJhc2UgZm9yIHRoaXMgc2VyaWVzLgoKWzFdIGh0dHBzOi8vbG9y
+ZS5rZXJuZWwub3JnL2FsbC8yMDI2MTAyMi1hZGQtYm9hcmQtb2szNTcyLWMtdjEtOC0wYjBm
+ZDg1YTMxZWVAcXEuY29tLwoKQmVzdCByZWdhcmRzLApDdW5oYW8gTHU=
 
-Queued for 6.18, 6.12, 6.6 and 6.1, thanks.
-
--- 
-Thanks,
-Sasha
