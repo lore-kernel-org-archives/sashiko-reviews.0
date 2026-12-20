@@ -1,100 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.169
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.54
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797784808;
-	b=xuHiVOKBXcKDr1Fny+3t70MYcKwHPLbIXvTNhGgRDw8mpvWzYyihnESWFi8g9mxjFviq
-	 OFxanZejtLtYQmdbVidrC345rxEIlDSlkTc5gU7GggoOZdVP+MpzpOS16VgeFozmGcKED
-	 k1T0523d5pScEmAJoyE6jRiwLqxa9l7sOu4E8Qic/2dcYI758aC5uSilQgmc2eKv5CsOD
-	 5Mir2AlcKbrbE0GIRyMT1n0CwP9UYVdI9MY958OiFsMEelyhR0qOBjRhgnmzhazStKPfB
-	 xKf5Kh+ePkmpSaRfGWwak05XwhrhONcMr1DNQVAB1F6SsabpfM0XfF+XKS/9WpXwCIg==
+	t=1797785313;
+	b=DQz/X52IyPfu5DQuEOnrf52I9xHUhJzi6wh8wIwrGAqtYi72rWj3dULSNC0B92XF8Rof
+	 qYhOkOdNrgvehtwvtiPNcQCrCTPsIjW0UonxoggEp3SDaeH+8FNBMWtoAAOVN4hQbnVy/
+	 FdwCjAhYpRzIDOr0PNdbz0x6529ONwiOKpjML4RrByUEKJBFxAJvJERvpenp7+TVnAnOT
+	 bDly19GnjhQrlqKm958G98ny58WQHzVOYxFcdwKxMivDTJf98+TGsjrNLbrVIHIlptyQx
+	 /NZxulvQonPKGiNcZEcKs8mrbQqebJh7TcSItj0wvO6woqESibPCO2+z3UDOQyQjhdw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797784808;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=FYujcryv50fF9T5YVB6ZR+U8nutbj2LkCVbs1mj4+XI=;
-	b=ezPLQi1Yojb/TUSK+GVBUpUoB9kbaE+qZvNPLUWpJvmaZlJW0kNCG9xwCH3cX+6TTfhg
-	 +l0OKHRSBAKHNXdfF8DmwJTk2mwYtA7hDBY4c37dlczW0XcEw1JOsbFb4+AhyYJFC2XOy
-	 WNpWEtMrlsseJP/OiE/IMSmmqcoD2PTmh/ODcCuzftpj8vqonJUXqVtR3Y43/AgHE24lH
-	 QccOX3LblQG9rVkdQDLKSsk0h2QD9oyHWTVwnDoDUGX8mc6GIasDBxRcu0uuiBrXYBTsm
-	 l1St+7G/SXxa3GuNxgKlHc/gyxpvMw6qxWyyeslAI+ZVk12YofAaSZt5JSq0UHaMyUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797785313;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=FvkHLi6CZ5/B9LDjyv4ckG+t3qchyiNZkHpIUP3soD4=;
+	b=byzHT9gId7bSl8xT+OZGhGbt5T1hqIamUUs9CecKJ+L0iKptZqWGN8IIekzfwWUmZutp
+	 0mrb3d8MxvyXqWLti3PbN8q+Z2OZhwhvKTw4+D2f+JSYZyOxdKylygf4DnM4IIG4iRK27
+	 BxeteLdaJ3Yarm4uwnjUx3lSBz74hxx8uiWBLsi+c0/wAYmYaZRjwjPf6zR+kviLZNNZa
+	 IaFdjDi4M0mhcmnIeUGxxCwa89JxsLwrL1Bac7xEbIu8xy1mYaYh0JUV/haqMdw0Pj71g
+	 6r/Wi3uIcQ9IhknELR9qCQkGPcf148pN+cER0LBHnrC0o53bqxi2oIToEOpQoE38sGw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XT6MkzU0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.169
-Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=aLvbCZWo;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.54
+Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010054.outbound.protection.outlook.com [52.101.61.54])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D0BC606A31A
-	for <sashiko-reviews@lists.linux.dev>; Sun, 20 Dec 2026 16:40:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D0BC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEDA7606A31A
+	for <sashiko-reviews@lists.linux.dev>; Sun, 20 Dec 2026 16:48:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEDA7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XT6MkzU0
-Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-560211b9935so35797501cf.2
-        for <sashiko-reviews@lists.linux.dev>; Sun, 20 Dec 2026 08:40:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797784807; cv=none;
-        d=google.com; s=arc-20260327;
-        b=iKw2FIz5FTJowXEBG9hMQHA25aXIHS7PowtmJSJOhIKVgDFXK4gtq8xaq43R0/wxcI
-         SpOIgyrQMfcKlaIrQ6f2dYUtP1rPSTPH4YwJlAjQxoG6RTDb/JVLUCK3pBypzGeNTtHs
-         vY4H8NEx/R+SPmkqS1eMsaEtEGUpPx+9D5ORPw87BdQVwa1mmOn1dgLpcO6YTzYXc7Iy
-         AIXEPVhE6L0nDHzwkvUT/Zr3imJybd+J/CoqfVjyZu6tPJ4P77nwJ6BvfDPJHwLYrIxD
-         PBvF29GR4f7cf6rXb4k7nc2mgTpC7v8P0+YmaxV6bNUoPtpWaIXTRRntpqQWHWpIXWxB
-         Ozzw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=FYujcryv50fF9T5YVB6ZR+U8nutbj2LkCVbs1mj4+XI=;
-        fh=RsdDqxKeDVaIDRnjLTJBScOcIyvA2niDudK2DWSP74A=;
-        b=ayfrskooxWRtYuqcsRYuLMJaTdQnCpCD9oxzzDRtyi+j1xBIbkaCRVEkOn8DChjmnE
-         PU1p0CUo8Oq/cyMxnhRLwWcWdi4xbuTNZBz7bSCU8o3p/+57aXK/Z9l0rHZGLdYfGjFy
-         GgYQmd7zeoJliQ5JBZ9rOpJ2qdLgPxRz3WfLu0G2t645bBtVOyKOd7tSTQQd4p2kOfwu
-         x9QzFZjDcgk3dIV4rDh+k9iQBnMGdklUSitVxdfHf0JQiDlDIv0EQ+mj3bJp8ZcKzH1t
-         ggH40yIcGDTpeCpjlJs/EvS4dW5IB9uDfHayygiwg8Y9dCt2jw0paoQUurDylJOgNcLO
-         J/+Q==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797784807; x=1798389607; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=FYujcryv50fF9T5YVB6ZR+U8nutbj2LkCVbs1mj4+XI=;
-        b=XT6MkzU0s4L+Ch9mEDeLwWziGcs5zeGCy2L6P9CA55JasAABTspp4M2rpxGHDOFVaw
-         2oCHUCW4rdIisKjI8YPgTLmxYUOpelqr7i6naGHDZg07bp58Shb/OOHOTR4Pnc4D0lCN
-         +WM1lByjoheOpjXl50+E9xohp7CDupClhhp6z/dHkAKXRFI3C8OApfe0lvyEkpUMt/5/
-         /jqIn9cDqKsUy+5ucqD2jJ3RSws44OJOwRp1w+IoNj4jh0v//HKpGIY+XxgZPWqWfoTC
-         f3pJC5HuNXMS0YIRFCMliDyuMYfIWf4I9CHSgCG+7V+kE0krGPu5Bq02el9XTPyv/NlV
-         bJyg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797784807; x=1798389607;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FYujcryv50fF9T5YVB6ZR+U8nutbj2LkCVbs1mj4+XI=;
-        b=tdg2IUSNtggXrteYnl5VDYcUYuloMnJmwJrNI628pUOg/2gawhaWdoNKum+jVqKAI+
-         QsKUXwxnHZ9a4Cz+YVOqZS4tEnm9Wr2Q0uQ8achTk2vDvjT6FJ7ymeeq2TgKh9jb5RRF
-         X/mOn8kCPEFmmFTeM5yPJSCq4nl0/2oExpKedt/U0+vCESfOX76xcoAGen3RHBPRtoZR
-         DHWz/Yxv8lJXcha++d+HNu1FO1oDKjaO29aZ8Ag9GZi0G/pJHdLtGKepdKpzT6IxNtGQ
-         g47OiuiaFYMHSbG3GqXdqySjZL1674SKuEn3JkevzjLxz71I8sP/23rVpXIjA5RDLzdl
-         tFJw==
-X-Gm-Message-State: AB4q+uEmb7c/xfH9lgMPtY+kI+N1qLPLvKT+8QaxDEHt9rcI4XLLUXLu
-	Q7IQHEEXQkXwWHTpl3ASUbpIY8Wui0h68vnJfzEzf+lY4MLl6PUjPDyQhi8X/MxA6/F+GLvovTX
-	MS9CmssEhUW8JsX+tWuuq/xyq4nAo/t4RQ1IJ2GRpEg==
-X-Gm-Gg: AZFdTZct+41Y06rN9KNhDo+xDKiv3alxOeuzB6rlvcHFA8NvMqel5o2C3/W8WEQsZti
-	3RaB3fWRXeVVv2lt0OyR1d6hKqPlGHXt10odQ6gutr+hYvUThQN1on1H+1wZIi66WfmIdJXVnfH
-	N9yTryzmO65kvQlLChmRemC6krCv+7vjZDfXdxhQ/LChn+vc6x9VysCBfXdrcee33gu6gucvv9Y
-	+fy6Xl+v3A5LOcD4fVizKiw2CiwdgTaFasK6bhxbppwXIkSFXHr+sAK8gpS7Yqj9dTSkeP3IL8F
-	YQ5YU4l7NHkoBIxxoH+QezOCO7vxa/Oy5QzZHQk4CAZOsEoTxnK9WU7fC1U2xG29cSZkUyR7smD
-	xjDy8kMvp6cQoGy+RNgQfDNFv6GdJgAXfElPNhAGFs8zLqXr8DUEyndVAONZc6YhEpF1ImmU5UI
-	Xglkkae1nZxQR6MKgvn7jq73RfwhTpPGA1Nkzv
-X-Received: by 2002:a05:622a:1b92:b0:560:1f8e:14f9 with SMTP id
- d75a77b69052e-5606a62aae1mr83722761cf.44.1797784807559; Sun, 20 Dec 2026
- 08:40:07 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=aLvbCZWo
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Y3iI0fcYxNeT7/t3gKbSRGh7m8eSe4yK2kQOuYxwIlzIWFlJHTs9rsfrjb7Rz+8OCS1CqGJh3hS6toOBHJSStRxgif5KV4EjFajb5BBk3cKSkjzlrqMu05GSgxq0U1ZTrNNrLca8lm9ypuXG4oKj5KozP2jrqEoqIbI+Yvg/rRDZT1IudzfXq5woYSPGNc2t0JDcByOAh9AeLfw8vXaA90eULVM29HVJTryLXrVaWkIU/uSad4fS8bZyoSTs5XoABNC6jS2i0nVEh5zDQw7F4pHFND8JL9vw0pu+vFGBmAvNc8UPk6hlzUpZKSUgEfsp34ZUjmpqhCBub73N5yn2/w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=FvkHLi6CZ5/B9LDjyv4ckG+t3qchyiNZkHpIUP3soD4=;
+ b=n4zXDf/O3pwbvR7wXxZywhC90I/Rbcy6V+NFaPi3xjLxR1wUfCcTF8DpIkHepvtpJsAmSyIFQf+cP+KcGIiocirfug1SSTETxwRNcixrTRa7NOl13Bykm3fNptYNm/JBTQ5H8Mro/BfZfV7YCxtz3wYhhbaBNXkjcgWAkoRHpT3eVfoVkF82A6oiFZ070nSNLbdLKsiCOkhcT/a+jXfleYCaNLvgdDMqnp4S2Oxpde7zcyusbre4CwPjAkygGvopxs62W8DKEqqK52dLI9u4sR4tZF6Bam9gh7o+7+LfdP4ufhBHbHcPuxa6f46z+i+jfMCZ4vYghncuZeQQch5eqA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=FvkHLi6CZ5/B9LDjyv4ckG+t3qchyiNZkHpIUP3soD4=;
+ b=aLvbCZWoYpduKCr8+y8/3hfDP3naPASv62jVPdnNuTUONBrDs7C3bbIVZlTCVEoIv93WM4+Euq/FZFKJhXulltb84bP8QVJRcPyYt6xNqhahFup61lPwl/twG2/OzYwxL9JJ02TR496lkLH1JmK+X78gdQUohDL1X0AggF+0tmw=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from CY5PR12MB6252.namprd12.prod.outlook.com (2603:10b6:930:20::17)
+ by DM4PR12MB7623.namprd12.prod.outlook.com (2603:10b6:8:108::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.11; Sun, 20 Dec
+ 2026 16:48:28 +0000
+Received: from CY5PR12MB6252.namprd12.prod.outlook.com
+ ([fe80::ab00:d77:6014:64a2]) by CY5PR12MB6252.namprd12.prod.outlook.com
+ ([fe80::ab00:d77:6014:64a2%5]) with mapi id 15.21.0731.011; Sun, 20 Dec 2026
+ 16:48:28 +0000
+Message-ID: <0a14a6b2-a2f1-4f11-8f11-f868e482b3ad@amd.com>
+Date: Sun, 20 Dec 2026 22:16:51 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v10 12/23] soundwire: amd: fix work drain ordering in
+ remove path
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-sound@vger.kernel.org, Vinod Koul <vkoul@kernel.org>,
+ Bard Liao <yung-chuan.liao@linux.intel.com>,
+ Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+ Mario Limonciello <Mario.Limonciello@amd.com>,
+ "Dommati, Sunil-kumar" <Sunil-kumar.Dommati@amd.com>,
+ "Prasad, Prasad" <venkataprasad.potturu@amd.com>,
+ "N, Poojitha" <Poojitha.N@amd.com>,
+ Syed Saba Kareem <syed.sabakareem@amd.com>,
+ "Harsora, Deep" <Deep.Harsora@Dell.com>
+References: <20261217110108.3531886-1-Vijendar.Mukunda@amd.com>
+ <20261217110108.3531886-13-Vijendar.Mukunda@amd.com>
+ <sashiko-outbox-275121@kernel.org>
+Content-Language: en-US
+From: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>
+In-Reply-To: <sashiko-outbox-275121@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: MA5P287CA0041.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:a01:175::15) To CY5PR12MB6252.namprd12.prod.outlook.com
+ (2603:10b6:930:20::17)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -104,145 +106,269 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218-t2n_bringup-v2-0-ffed55f99d27@bp.renesas.com>
- <20261218-t2n_bringup-v2-4-ffed55f99d27@bp.renesas.com> <sashiko-outbox-278628@kernel.org>
-In-Reply-To: <sashiko-outbox-278628@kernel.org>
-From: Biju Das <biju.das.au@gmail.com>
-Date: Sun, 20 Dec 2026 16:39:56 +0000
-X-Gm-Features: Aa3M54oCUpZOoTrsG_1u1xRQDJ7eB6twL58un_jkvrFbsR3RdY7OT-z5hjWzoWA
-Message-ID: <CADT+UeBHUF0yV05B_6v3meU27vWZD0TDbFoadb06Ag61BirP8g@mail.gmail.com>
-Subject: Re: [PATCH v2 4/9] dt-bindings: clock: renesas,cpg-mssr: Document
- RZ/T2N support
-To: sashiko-reviews@lists.linux.dev, linux-renesas-soc@vger.kernel.org
-Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, 
-	linux-serial@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, 
-	wsa+renesas@sang-engineering.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY5PR12MB6252:EE_|DM4PR12MB7623:EE_
+X-MS-Office365-Filtering-Correlation-Id: 67da02c9-eb84-4f3d-f7f0-08df5eb9129a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|56012099006|5023799004|4143699003|11063799006|6133799003|3023799007|18002099003|22082099003|261021123027099003|261102123227099003|261026121527099003|261026140227099003|261028144727099003|261022075727099003|261022105027099003|261009223027099003|261021121427099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	B+f4wavCB1zZU+Up2TZTpPOzdAgzawWEcom+GkTLhZ0xTzllWPWN2+nxLKUNK1/vFpcihrTx63Of3mSvhtuW6AczPRuzU8HnuH39G9hONgvj4PbLdinrhW/Jv7oRmUx+dMPa0kS4k7luZtuosWDBy5ZkKDeNT6GtKUA2aH/csIKW9Ow+WViQk1G+/1xhBZnoXW3UWsTrbl7nXLXmQOfGsnhWpBooEvLEgSFzKicKqmXxHtC3w8KjcYUWAFZivytrBOvbHGTCjf0LHq4eKKkvzcr400F7NKixrpXao4/StM+BVHxLTVBGZB4FFZzIgvlOWG4658NKha3aG/oF8lZOgHgZHKCyRS/LcQG7m6BFdG4Wc0Nf9lpO89axQtAew8LnkxaAYzziejX00AmJIVtzpuuwjdQ9yI7NOCFL1e6/gUDD+dKNsC4ecouEIKjQ+hZ/noKhYB1YtcSHkwAObU/q0n1VYYb9z/DelNeGizH++uLz5UKWM88zDrdKrvezVFkOxAhS3dvyC5YgjxrC+GX7opeVYbm3ZEhzSdzJCo0Wyp1FI6QvzqnxUtAqxrk5UwwjsF9jne1c4zmQ7H7ZHpRReNGUrxwQXn9aRBwu2d1zd5M=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY5PR12MB6252.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(56012099006)(5023799004)(4143699003)(11063799006)(6133799003)(3023799007)(18002099003)(22082099003)(261021123027099003)(261102123227099003)(261026121527099003)(261026140227099003)(261028144727099003)(261022075727099003)(261022105027099003)(261009223027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?T2JDN2NZb0xWNjNvMU5VZ1QrZkVjeWxodXk3L045VEZpRGp4dm9ocVczUFR4?=
+ =?utf-8?B?dWtJMVNLR0hLWmp3bEQ2WFhBN0l0Z2NHSHJlSW5VdnpRaHBLbENhL3BmQWd3?=
+ =?utf-8?B?WTlBTlpUWTFINDhhME0zcW9RUVd6UTJ5MVZBd0pyMy9WeVVFUmZGSDlFdE1Y?=
+ =?utf-8?B?ZXpWY0w5eDFjZTBKT0R1TmU2YmVINjFRb0hVWjVMeGNaY1lmMHRZVUZ1MTBX?=
+ =?utf-8?B?RTdUNWtoRVVNQUp1dk8ySzVndmtTcTJoeXJJdTQwZEU2cUpZOWJURkQ0QllH?=
+ =?utf-8?B?TGsrdjEzUVdZengzYjZhK2dtTno5Rmo3c00zS1lEOFhBUUhjMmdLajhvWWdK?=
+ =?utf-8?B?VnVFSkVDOFhZWDJBbWZCNDNKN1FMb3R3Znl3OGFjRlQ2QXJLSkZua0NQVWIy?=
+ =?utf-8?B?VjJFU1F6RWV6SVY4Ui9QeVc2NTZlaWFoaTBCL0UralFNcnp0RWUvTXYzT2R4?=
+ =?utf-8?B?Zk93dncxSTBENGF0U2xxUnNMeG1NVFVnMUprSTVvUVkxUGtQenZqbXVDaHBM?=
+ =?utf-8?B?RTVXSUoxN1hlOHhOM2RLb1oxcmZCVVpCSDk4NUhtQUVpc0wwRmU4cmNXK3RE?=
+ =?utf-8?B?dUpLNHNLa2dneFpndTA5VnRzRUpSVVkrbGFNeTNTa3JXWWVBVFAzeDRVQVdG?=
+ =?utf-8?B?VXRnTTNIT2VWWjJmRjJNWWgvajdSVXF6TzJwU2lkSU1YQm5wN20yUWt4Y1l3?=
+ =?utf-8?B?ZE9JeVJieVgrUFI5WmpFNWhMb3ZWN3ZXWjE0VFB5Zi9QSHZMZHRzZXVVUEtv?=
+ =?utf-8?B?dVlaRmNRUExEZnFyWEJLT3UxN1NYa3lPUVBwU2VUQ0Z5cFExY29sWnB3U2E4?=
+ =?utf-8?B?Y2xkNXJ5QjNBVW8yWW1sQjYxOWZIY09NRlJhenhIMGt5WnNsVFptOGk3Y2xN?=
+ =?utf-8?B?SHBGRGRzSVQ0WUl6OHB4RTBCamFheWU4YXV5MWlVaXpoTi94ZU1UY3BpU3dV?=
+ =?utf-8?B?ZXM4T2tXRGJPR0VjZWFxMFdVVHJHaElNc3NhaXJHRUc4NW5CQW55RkZSMjF6?=
+ =?utf-8?B?eXdoN2lUaTk1cXAzeG8vbmFYeEwvSWRrMFdrZDdjdUJTTWJXRGgySHJ1M1do?=
+ =?utf-8?B?NFRza0dxV2MzZnQyRlJOVkNGdlZ1Nk16SFhhSlNxVzJSczQremdvbEZ3QnBv?=
+ =?utf-8?B?YzYwSHZnckVsYmhCUmhVa1BOV0RCVFp6ZGFabnMyMU5Bd3p3ZFZUVDB5MWxx?=
+ =?utf-8?B?Q2F4ZkZFdm9FcWxmZVRJRzBjL3pnZ0R4bXY1RzBEekN1T2hGUVNJZWttcEt0?=
+ =?utf-8?B?SHVQTVBWN0toc2xyTUlNV21KeFRHUFBGV2dOR0dlamN4c1lxUW9SMWFVaVk3?=
+ =?utf-8?B?VGluWnRaZHI2QkhNOTM1WThMRlFqUDA0MUZJcVZ0N3BiSDhIM0F5SjFjT3Y2?=
+ =?utf-8?B?Kzkza1hoMGFXdTlENjdhdmdjOFFTS3U1T0EreHRKNy9haDIzQkxCSVpyOE0x?=
+ =?utf-8?B?Qy8wR1BWeEdWYkRORSs5K1NRZUxBL25id3lHamxQRmhud3QyWWVtUjQ3QVZ0?=
+ =?utf-8?B?SzQ3dW5HaE84ZTJ0dVhibDJLU3I5RlNnRFM4ZEJDVkJ2dFN3dVNWVExLNmtP?=
+ =?utf-8?B?bW85MUZVMGVuVEYySmVxWTR4VDBJWnJoanBiRWUwSVU3Y045Y29hK1AwNzAx?=
+ =?utf-8?B?RTBmbWtJNVhHaHNUaFZDTzhqRG5qRUhMMFVzaldKMHNqa0h3bk83cGZQQ1Np?=
+ =?utf-8?B?TmdqSy9hditlQ2Q5a0l4Mkl4eUxIYVp6SDRtR0RkUm9jSmJIenl5WGdiZnMv?=
+ =?utf-8?B?UXJwdEVJeW4xT0pzTUFwc3RMc2NMTzgzcjhWTUNzZHJ1T2xuSC9XRklONjVr?=
+ =?utf-8?B?bnJDajRUWG5YZGdpcnEyOWx1VGVrUEQ5SGVYaXhzK1FsT2FiUE0zbi8rUDVp?=
+ =?utf-8?B?d1dYeHBoRSsxSEpTTnJSOGR2M3Y2bEFQSm1Ld1dtUVJtejM0ajgrb05ZeXJV?=
+ =?utf-8?B?cUlvK0hoYTMxOWRta3hUdVNWU056TzlVTE5jcVVqVkhWa3A3RzhveUZycURY?=
+ =?utf-8?B?MTl3MnVodWFXaGRlNTJyTmVhcWZJWnYxUjlvZHd6R1Vvb04xb3hQL2RyZTFj?=
+ =?utf-8?B?SW9ZYi96c1RYODBZdHRZYkVUQm1tUDA2VHFPOGc0VVNhS004VUJsUjk1RXlU?=
+ =?utf-8?B?RWhFSjBrL1YxWW5zY3haSnBrRmxabVlQTktBc2NKUjhoM0x0WFFieUJtdG5V?=
+ =?utf-8?B?eU5RTjZJQlRCMllBaEdTczUxY3BRMTYyVC9pOUVGUW1oVUFBWlpLTVNDbE56?=
+ =?utf-8?B?amVFOXFSc2NQY0NRQ1RnM3hOTFNldFcrdEpkZnFNeDYrOWt3RS81RE8yTTEw?=
+ =?utf-8?B?STMrbWp2SmVuZGdSMFZITkJrU1FUNDFUTzRGMnhOLzJzSGQ1SmsxZz09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 67da02c9-eb84-4f3d-f7f0-08df5eb9129a
+X-MS-Exchange-CrossTenant-AuthSource: CY5PR12MB6252.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 20 Dec 2026 16:48:28.5761
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 1YjaiNUZvlAsF8i/S7kjARe0l+C0sZ0L8K2z7yym6LbhkJ/MZ4wQgbelljtAnzhKSUHDnSZ4Cu3MOD3oHey3gA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB7623
 
-On Fri, Dec 18, 2026 at 8:15=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 2 potential
+
+
+On 12/17/26 16:49, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
 > issues to consider:
-> - [Low] dt-bindings: clock: renesas,cpg-mssr fallback allOf drops clock
->   constraints
-> - [Low] dt-bindings: clock: r9a07g076: CR52 macros omit requested
->   underscore
+> - [Medium] soundwire: amd: in-flight parent IRQ UAF race in
+>    amd_sdw_manager_remove()
+> - [Medium] soundwire: amd: posted MMIO mask writes and missing IRQ sync
+>    in remove
+> - [Low] soundwire: amd: Fixes tag omits introducing commit 65f93e4096a0
 > --
 >
-> commit b09588b16065fa63aca8530a773f024d745824ea
-> Author: Biju Das <biju.das.jz@bp.renesas.com>
+> commit b4948288c50d669c70e30d381a10340500c28006
+> Author: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
 >
-> dt-bindings: clock: renesas,cpg-mssr: Document RZ/T2N support
->
-> This commit adds the Renesas RZ/T2N (r9a07g076) CPG/MSSR binding, updates
-> the clock constraints in renesas,cpg-mssr.yaml, and introduces the core
-> clock ID header for r9a07g076.
->
-> > diff --git a/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.y=
-aml b/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yaml
-> > index 655154534c0f1..7693bceadf3d0 100644
-> > --- a/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yaml
-> > +++ b/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yaml
->
-> [ ... ]
->
-> > @@ -65,16 +66,18 @@ properties:
-> >
-> >    clocks:
-> >      minItems: 1
-> > -    maxItems: 2
-> > +    maxItems: 3
-> >
-> >    clock-names:
-> >      minItems: 1
-> > -    maxItems: 2
-> > +    maxItems: 3
-> >      items:
-> >        enum:
-> >          - extal     # All
-> >          - extalr    # Most R-Car Gen3 and RZ/G2
-> >          - usb_extal # Most R-Car Gen2 and RZ/G1
-> > +        - sciextclk # RZ/T2N
-> > +        - tck       # RZ/T2N
->
-> [ ... ]
->
-> > @@ -119,10 +138,21 @@ allOf:
-> >        properties:
-> >          reg:
-> >            minItems: 2
-> > +        clocks:
-> > +          maxItems: 1
-> >          clock-names:
-> >            items:
-> >              - const: extal
-> > -    else:
-> > +  - if:
-> > +      properties:
-> > +        compatible:
-> > +          not:
-> > +            contains:
-> > +              enum:
-> > +                - renesas,r9a07g076-cpg-mssr
-> > +                - renesas,r9a09g077-cpg-mssr
-> > +                - renesas,r9a09g087-cpg-mssr
-> > +    then:
-> >        properties:
-> >          reg:
-> >            maxItems: 1
->
+>> soundwire: amd: fix work drain ordering in remove path
+>>
+>> amd_sdw_manager_remove() cancelled amd_sdw_work but not
+>> amd_sdw_irq_thread. Since amd_sdw_irq_thread() calls
+>> schedule_work(&amd_sdw_work), an in-flight irq_thread item can
+>> re-queue amd_sdw_work after its cancel returns, defeating the
+>> cancellation.
+>>
+>> Fix by calling amd_disable_sdw_interrupts() first to quiesce the
+>> hardware IRQ source, then cancel_work_sync() for amd_sdw_irq_thread,
+>> then cancel_work_sync() for amd_sdw_work. The existing
+>> cancel_work_sync(amd_sdw_work) is also moved to after
+>> amd_disable_sdw_interrupts() so that any work item queued between the
+>> old cancel position and the interrupt disable cannot escape draining.
+>>
+>> synchronize_irq() is deliberately not used before the
+>> cancel_work_sync() calls. Once SoundWire interrupts are masked, no new
+>> IRQ deliveries can occur. An IRQ handler already in flight may still
+>> queue amd_sdw_irq_thread, so cancel_work_sync() is used to drain both
+>> amd_sdw_irq_thread and any amd_sdw_work items it may have scheduled.
+>> This fully quiesces the driver workqueues, making synchronize_irq()
+>> unnecessary.
+>>
+>> Fixes: f93b697ed98e ("soundwire: amd: cancel pending slave status handling workqueue during remove sequence")
+>> Reported-by: Lee Jones <lee@kernel.org>
+>> Closes: https://sashiko.dev/#/bug/linux-9890e8dc-4b7d-44d3-bfb0-171dc421e28c
+>> Tested-by: Deep Harsora <deep.harsora@dell.com>
+>> Signed-off-by: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
 > [Severity: Low]
-> Should this fallback branch also re-constrain clocks and clock-names for
-> the remaining SoCs?
+> Commit f93b697ed98e ("soundwire: amd: cancel pending slave status handling
+> workqueue during remove sequence") was only a partial fix; both
+> amd_sdw_irq_thread and amd_sdw_work were originally introduced without
+> remove-path cancellation in 65f93e4096a0 ("soundwire: amd: add SoundWire
+> manager interrupt handling").
 >
-> Raising the top-level maxItems to 3 and adding sciextclk and tck means
-> all other compatibles now allow three clocks and RZ/T2N-only names during
-> dtbs_check, contradicting the commit message.  Setting clocks and
-> clock-names maxItems to 2 here and limiting clock-names to extal, extalr,
-> and usb_extal would preserve their previous constraints.
+> Citing only f93b697ed98e prevents older stable branches that lack that commit
+> from picking up this fix automatically.  Should this also include:
+>
+>    Fixes: 65f93e4096a0 ("soundwire: amd: add SoundWire manager interrupt handling")
+Acknowledged.
 
-OK will add constraints for non T2H clks.
+65f93e4096a0 is the original commit that introduced both work items
+without remove-path cancellation; adding it as a second Fixes tag
+would help stable maintainers backport to branches that lack
+f93b697ed98e. This will be included if the series requires a respin
+for any other reason; otherwise it will be addressed in a follow-on
+patch.
+>
+>> diff --git a/drivers/soundwire/amd_manager.c b/drivers/soundwire/amd_manager.c
+>> index 60980d616b094..b3ac32cfdaa17 100644
+>> --- a/drivers/soundwire/amd_manager.c
+>> +++ b/drivers/soundwire/amd_manager.c
+>> @@ -1266,8 +1266,9 @@ static void amd_sdw_manager_remove(struct platform_device *pdev)
+>>   	int ret;
+>>   
+>>   	pm_runtime_disable(&pdev->dev);
+>> -	cancel_work_sync(&amd_manager->amd_sdw_work);
+>>   	amd_disable_sdw_interrupts(amd_manager);
+> [Severity: Medium]
+> Can posted MMIO writes in amd_disable_sdw_interrupts() still allow a
+> SoundWire interrupt to fire after this call returns?
+Marked as False Positive.
 
-+++ b/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yaml
-@@ -156,6 +156,15 @@ allOf:
-       properties:
-         reg:
-           maxItems: 1
-+        clocks:
-+          maxItems: 2
-+        clock-names:
-+          maxItems: 2
-+          items:
-+            enum:
-+              - extal
-+              - extalr
-+              - usb_extal
+ACP IP uses level-triggered, line-based interrupts. The SoundWire
+status bits ACP_SDW0_STAT and ACP_SDW1_STAT are set exclusively by
+the SoundWire hardware block; no other ACP IP can trigger them.
+CPU MMIO writes complete at CPU/memory-bus speeds and are observed
+by the hardware before any subsequent work-queue processing begins.
+
+Once the ACP_EXTERNAL_INTR_CNTL write reaches hardware, the
+SoundWire contribution to the ACP IRQ line de-asserts permanently.
+No new SoundWire IRQ can be delivered to the CPU after that point.
+The posted-write window described by this comment cannot be
+reproduced in practice on this hardware.
+
+amd_disable_sdw_interrupts() also issues WRITE_ONCE(interrupt_
+enabled, false) as its very first operation, before any MMIO write.
+Even hypothetically, amd_sdw_irq_thread() checks READ_ONCE(
+interrupt_enabled) at entry and returns immediately if false,
+without touching any other amd_manager field.
+
 
 >
-> > diff --git a/include/dt-bindings/clock/renesas,r9a07g076-cpg-mssr.h b/i=
-nclude/dt-bindings/clock/renesas,r9a07g076-cpg-mssr.h
-> > new file mode 100644
-> > index 0000000000000..047a40641a764
-> > --- /dev/null
-> > +++ b/include/dt-bindings/clock/renesas,r9a07g076-cpg-mssr.h
+> amd_disable_sdw_interrupts() updates ACP_EXTERNAL_INTR_CNTL(instance) via
+> amd_updatel() and writes zeros to ACP_SW_STATE_CHANGE_STATUS_MASK_0TO7,
+> ACP_SW_STATE_CHANGE_STATUS_MASK_8TO11, and ACP_SW_ERROR_INTR_MASK with no
+> trailing readl() to flush the posted PCIe writes to hardware.
 >
-> [ ... ]
+> During a direct sysfs unbind of amd_sdw_manager (permitted because
+> amd_sdw_driver does not set suppress_bind_attrs), the parent PCI IRQ handler
+> remains active and can receive a late interrupt before the mask writes reach
+> the ACP hardware, scheduling amd_sdw_irq_thread after cancel_work_sync()
+> returns and causing a use-after-free once device_unbind_cleanup() frees
+> amd_manager.
 >
-> > +#define R9A07G076_CLK_CR52C0         3
-> > +#define R9A07G076_CLK_CR52C1         4
+> Adding a trailing readl() in amd_disable_sdw_interrupts() would ensure the
+> interrupt mask writes reach hardware before work draining begins.
 >
-> [Severity: Low]
-> As reported by Geert Uytterhoeven on v1 [1], should these macros be named
-> R9A07G076_CLK_CR52_C0 and R9A07G076_CLK_CR52_C1 with an underscore to
-> match Table 7.2 of the hardware manual?  Fixing the names before merge
-> avoids locking in the mismatch as part of the DT binding ABI.
->
-> [1] https://lore.kernel.org/r/cc4eedaf-626d-428b-b1c2-ed0922e3488d@app.fa=
-stmail.com
+>> +	cancel_work_sync(&amd_manager->amd_sdw_irq_thread);
+>> +	cancel_work_sync(&amd_manager->amd_sdw_work);
+> [Severity: Medium]
+> Can an in-flight parent PCI IRQ handler still queue amd_sdw_irq_thread after
+> cancel_work_sync() returns, causing a use-after-free on amd_manager?
+Marked as False Positive.
 
-Actually it is Cortex-R52 CPU0 clock (CR52C0CLK) and Cortex-R52 CPU1 clock
-(CR52C1CLK).
+In the production remove path, snd_acp63_remove() calls
+devm_free_irq() before amd_sdw_exit(). devm_free_irq() invokes
+synchronize_irq() internally, waiting for every in-flight
+acp63_irq_handler() to complete before returning. By the time
+amd_sdw_manager_remove() is reached via amd_sdw_exit(), no handler
+is executing and no new one can be delivered. The race above cannot
+occur on a normal driver unbind or module removal.
 
-Cheers,
-Biju
+Companion ASoC patches landed in the ASoC tree add an explicit NULL
+check for adata->sdw in acp63_irq_handler() before any
+dev_get_drvdata() call on the SoundWire manager, providing an
+additional safeguard for the sdw structure reference.
+
+ACP IP uses level-triggered, line-based interrupts. Once
+amd_disable_sdw_interrupts() clears ACP_EXTERNAL_INTR_CNTL, the
+ACP hardware will not deliver any further SoundWire interrupt to
+the CPU. No new acp63_irq_handler invocation for SoundWire can be
+triggered after this point. The race therefore requires an IRQ that
+was already in flight at the exact instant amd_disable_sdw_
+interrupts() runs.
+
+acp63_irq_handler() is registered as the primary hard-IRQ handler
+via devm_request_threaded_irq(). It runs atomically on its CPU core
+in a non-PREEMPT_RT kernel; the path from dev_get_drvdata() to
+schedule_work() is a handful of instructions. It is not feasible
+for CPU0 to complete cancel_work_sync() plus the full devres cleanup
+within that window.
+
+amd_disable_sdw_interrupts() issues WRITE_ONCE(interrupt_enabled,
+false) before any MMIO write. Any work dispatched by an in-flight
+handler sees interrupt_enabled=false at entry and returns immediately
+without touching any other amd_manager field.
+
+The theoretical PM circular dependency between cancel_work_sync()
+and pm_runtime_get_sync() in amd_sdw_update_slave_status_work() is
+addressed by the companion bus patch:
+
+   [PATCH v4] soundwire: bus: use pm_runtime_get_if_active() in
+   sdw_handle_slave_alerts()
+   https://lore.kernel.org/linux-sound/20261217104236.3493427-1-\
+   Vijendar.Mukunda@amd.com/
+
+Using synchronize_irq() at the child platform-driver level for the
+parent PCI IRQ is the wrong abstraction for this parent-child
+architecture. The production teardown path already provides the
+synchronize_irq() guarantee through devm_free_irq() in the parent
+driver before amd_sdw_manager_remove() is ever called.
+>
+> CPU0                              CPU1
+>                                    acp63_irq_handler()
+>                                      amd_manager = dev_get_drvdata(...)
+> amd_sdw_manager_remove()
+>    amd_disable_sdw_interrupts()
+>    cancel_work_sync(&amd_sdw_irq_thread)
+>    cancel_work_sync(&amd_sdw_work)
+>                                      schedule_work(&amd_sdw_irq_thread)
+>    sdw_bus_master_delete()
+> device_unbind_cleanup()
+>    devres_release_all()
+>    dev_set_drvdata(dev, NULL)
+>                                    kworker: amd_sdw_irq_thread()
+>                                      dereferences amd_manager
+>                                        <-- use-after-free
+>
+> cancel_work_sync() only drains work already queued or running and leaves the
+> work item enabled on return; it does not wait for an in-flight parent IRQ
+> handler (such as acp63_irq_handler() in sound/soc/amd/ps/pci-ps.c or
+> acp_irq_handler() in sound/soc/sof/amd/acp.c) that has already fetched
+> amd_manager via dev_get_drvdata().
+>
+> Because amd_sdw_driver does not set suppress_bind_attrs, direct sysfs unbind
+> can invoke amd_sdw_manager_remove() while the parent PCI IRQ handler is still
+> registered, and device_unbind_cleanup() frees devm-allocated amd_manager in
+> devres_release_all() before clearing drvdata.
+>
+> For the same reason, the commit message's statement that cancel_work_sync()
+> drains an in-flight IRQ handler and makes synchronize_irq() unnecessary is
+> inaccurate.  Using disable_work_sync() or synchronizing with the parent IRQ
+> (or setting suppress_bind_attrs if independent unbind is not supported) would
+> close this race.
+>
+
