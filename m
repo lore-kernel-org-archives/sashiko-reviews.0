@@ -1,118 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=216.71.154.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797730006;
-	b=M5GRjPypm0G+ynvojd43a9jW+rtGo+0ZfSufhetd0c6vRb7GCFbIu3RHKz1yw6ZXPEIk
-	 ZQRSq0++ZKJq5UTGe/rxw/U9vEBeotvYwthMRd1EyZBQxJIU4yrStgeRqNlqWI4vYK/TV
-	 wdZmt/XC18i0KWwlSM00qw6T+TcrAp2lAvIuclNDvJVXDS8ZhoKYX2lzDPZOCo8ll13Vh
-	 6D4s3FAtltt7qkkKun21rjiy4G3Hc6dxC+VkwR+G6faZXRnXj+9okXeYdoIEVbvp908oH
-	 H4RzZZMRedMAi9rpQ+nbpLeghlly1c6j//qv3bafmWdo/JoIGiNwDtPYNnjRC8NbdIA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797730006;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-LD-Processed:WDCIPOUTBOUND:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=9yHr5efPy/JKb97fAaRzeNjU02q7ss6xOqljSSE7PYM=;
-	b=gjdnS8X+FfIU/Zyo8QKPjenECpOC04Igklq+MuwBX9OuHNmJZKd7bDSlo/BhvS2GkwMm
-	 LWzRNuqW9B7vdgM8iLmh5jd8fybyvll2Q/eJTUjm738ltl0IqAd9AGwUJ9LXnxBrpTqe4
-	 5iLxGWsqaHgNabmdmKVxcEb7/K1ptVsovOVQT0U36YKEWaJrjYz1313teiRtlzBzMkY88
-	 5uEGyFBRgybKWipCvLVAYk80cgPA98YUpIrvqMc6dj7ROovNW511U3bgNPx09Bik8ikVf
-	 aYdzbYCmU7Lu0YM/F/gVnPsu57wbBR2OsbmO8zQjsjkrsPC0Pdasos5dv1uA73fdtvg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wdc.com;
-	spf=pass smtp.mailfrom=wdc.com;
-	dkim=pass header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=XmzaQSfZ;
-	dkim=pass header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=pirPwrq2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=216.71.154.45
-Received: from esa6.hgst.iphmx.com (esa6.hgst.iphmx.com [216.71.154.45])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797732814;
+	b=OSLwf+LeFECKYxIuKiCNDXktx89csKdNGj8TkaEjDMMKFCXZ9vSaJHlGi9548CrY5U20
+	 GF5/6P3pIhNsY4jivTLcR9jKlC2VCoEZ6fjbITAga6vpi8rOapE7Rr/THxtjzAA0HIHuU
+	 AWr/rfwu7V7llkNzL+camSgt9XetS4qzD/15PrRZeO3l1WXXuY9vHxt4NOKmkocDCi25g
+	 CVCwfUJISsrgwQIeKrGQTJaTXWcY/fs/a4HpQxGjJbmoSDB+pwusQRQCWpMJqgFE3mUy9
+	 ys7RamhL7ZuMeh+rmumqDstAlPDYAQBuG5loPiVvgNmM3UdTGFvDubVAvGzA+F8mVDA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797732814;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=qRErESOuOqkG298I+CYVOFljXpJGEAqfBQVX94Brsjo=;
+	b=iJXZob/RD1FfLeeqc1uRQxn5cDNi1uq2sC9c5m6/PJTvq0mMlHhw8RWPlnRtNQ5eKbR0
+	 Cg/TVCRHnkHF4fSAH6gSfelWYTnyFY5t11IArSpSofLfFZnVx599fcIjJQB277PX8oBmf
+	 m0tCyfaFmbDg0j9AI2Y7f/r9h6X3v/6UoYjysGvWdRX5JQuiV6TMfkixAhI8ip+OrSGPP
+	 MdptC3Q7KSEXoFClryDTHCZpUKywIDJWhePafkRV1BVQoCdRVDhFgvClaYG3XBSeZvIqD
+	 6FB2QyGOyckc/GLJ4mXYCtjf8lHBlsRbCB3wBvg0X3BsXueWbQkQ0k2A7U0PSH+OXDg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="otjX/+4b";
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33BBB606A32F
-	for <sashiko-reviews@lists.linux.dev>; Sun, 20 Dec 2026 01:26:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33BBB606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wdc.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wdc.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66188606A32F;
+	Sun, 20 Dec 2026 02:13:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66188606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=XmzaQSfZ;
-	dkim=pass (1024-bit key, unprotected) header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=pirPwrq2
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=wdc.com; i=@wdc.com; q=dns/txt; s=dkim.wdc.com;
-  t=1797730006; x=1829266006;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=XLhlIwW5QES4JHog2fOTCVVFntCEc4zCybD0CNf+pJE=;
-  b=XmzaQSfZ9FmB42UM7iKWuxtvhC2e3OjWGgzn+RjoELSAsidDD0J61lXU
-   sPs54jtOD18hMapf9EfY7WG8/mANGfU+1zdGsM+3Oe9576kNF9QXlDR38
-   eoH8TscYPoNkOhAGb8GdPzaqBDd2SNzicbIXin9fjOzmCUT+xUDnbqyON
-   dSX7QF/o86S+yCvKA4JP+peP99r7YqiEsjYt0vfhQ6qd9KyBU99UFRduN
-   dR9oTZb8zTi2237t/AW2zB13a3K4l5L5esOuPHDkxd0PITHyskOhfsFwM
-   xrCyiQ2S/UAJBRknJQI1q6+CsozgWVV5R1UYZDhNSUL0m/8L0YhE6ih3U
-   A==;
-X-CSE-ConnectionGUID: TJeFhBQdS5GTQCObmXGGpg==
-X-CSE-MsgGUID: puEnGeAHTMiMb+leYhRLPw==
-X-IronPort-AV: E=Sophos;i="6.29,115,1794844800"; 
-   d="scan'208";a="162163270"
-Received: from mail-westcentralusazon11013028.outbound.protection.outlook.com (HELO CY3PR05CU001.outbound.protection.outlook.com) ([40.93.201.28])
-  by ob1.hgst.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 20 Dec 2026 09:26:39 +0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ta8+PD3Ag07V1gJYXwyOBjWtP8cwDBhWVZ/BxbzSFJpzPRi5nvEh6FvoOaTw8Ru1fNjefZV03anm57XwJqfHxlLmRH8Cya/hqmBXXn2C9RKu+LKNxbOLRbzqvJYUyqFnzNt9YWaqcZ0IhjYaLdb5hHFCPFjhc7w3TmeLeDgcttcyH1bTvspbqD9Nkn3q7+rhSQmNVPqy98VoQcr2UmU0TcEAnr4WaM5FR+M3MoJf7L+aJzFw7q9Tmw9xxC1534vmu0nE0y+jvRw9InWGQHN3oZSch4+8TGzrowIChT/cHfPSDkAo2mdAGRvBQQgmOd2qhnhGZzeDFN8W+OtBCJssQQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=9yHr5efPy/JKb97fAaRzeNjU02q7ss6xOqljSSE7PYM=;
- b=AzRa3enPblUuZfO2TUSUqhh446K7TZYxnjTb0en0YzMebW7bosxMjUBMaLYITxi0Mcfkp4YP/cc0JfcpGY1vnCvOMqv790d70ZTiTuk8mJaWEHfB8n441CnV7xsMXcHv9kGDbLpaCnDVV8XPbt/VWqvi4+cTqLXKGPRW7/R58Ux+9qPNBneHNn8IddvPhk1UBu9ECqPWSeaDt6iRrU1Eo4QwyWyaz71osJ3R7vxCvpzDLB/XHqP+S+RcN9UiaL/Mm++wIMZL66o0QDSyDAR7Iqdyqh1YccX/kioKdbLKHxgVZTlAd9POPorUZeM1NCCEwRpqUZWZRVsQTRhRPPBdug==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=wdc.com; dmarc=pass action=none header.from=wdc.com; dkim=pass
- header.d=wdc.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=sharedspace.onmicrosoft.com; s=selector2-sharedspace-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=9yHr5efPy/JKb97fAaRzeNjU02q7ss6xOqljSSE7PYM=;
- b=pirPwrq2u2DJOVeHkecmbQx+BaD2KtXsn5O8HMDoJGD4c3XTib8N0ARCkTl9tfYiXpyYxA4FyhOVNhHWV2Fm/+K64nrhqASXu1gPi6Ec6cXyYGOKqZ8rWVQZY08TxnLTCLICsJY8eyS01O3/62BJo9U3AkqG7V6LFiPOzwilDR4=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=wdc.com;
-Received: from SA1PR04MB10065.namprd04.prod.outlook.com
- (2603:10b6:806:4dd::14) by BY1PR04MB8752.namprd04.prod.outlook.com
- (2603:10b6:a03:535::9) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Sun, 20 Dec
- 2026 01:26:37 +0000
-Received: from SA1PR04MB10065.namprd04.prod.outlook.com
- ([fe80::9b98:bf8a:b0b1:ef85]) by SA1PR04MB10065.namprd04.prod.outlook.com
- ([fe80::9b98:bf8a:b0b1:ef85%5]) with mapi id 15.21.0731.011; Sun, 20 Dec 2026
- 01:26:37 +0000
-Date: Sun, 20 Dec 2026 10:26:30 +0900
-From: Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
-To: Christoph Hellwig <hch@infradead.org>
-Cc: sashiko-reviews@lists.linux.dev, linux-nvme@lists.infradead.org
-Subject: Re: [PATCH v4 3/3] nvmet-rdma: handle commands of established queue
- outside the CM handler
-Message-ID: <aycujbfTEY5pt2rm@shinmob>
-References: <20261216022639.1927754-1-shinichiro.kawasaki@wdc.com>
- <20261216022639.1927754-4-shinichiro.kawasaki@wdc.com>
- <sashiko-outbox-271896@kernel.org>
- <ayISQB_nkmoNkgNa@shinmob>
- <ayTm0IFBDYF0m1Up@infradead.org>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayTm0IFBDYF0m1Up@infradead.org>
-X-ClientProxiedBy: TYCP286CA0135.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:400:2b6::19) To SA1PR04MB10065.namprd04.prod.outlook.com
- (2603:10b6:806:4dd::14)
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=otjX/+4b
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BK0LiBL1482086;
+	Sun, 20 Dec 2026 02:13:16 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=qRErES
+	OuOqkG298I+CYVOFljXpJGEAqfBQVX94Brsjo=; b=otjX/+4be4Kir7tUd0Jjlv
+	nkOVPdK0gxMBVqxKfB8mTnDvcEWj3sX4bnH3OTGokoGeGNgvjxlXPDrUEVyp96qo
+	kSEkUcdQtGXA0PiKa3Ip9aJNJvlMUSX/GoJL+q633RP7W8XfyFzD6bAMMzacfiwV
+	U23Tst4An8AQxMdXkhUVsXKXGuRGV5XCoG/vYJ5fiUU2wW0YiTJOz5PLDVWFj0/3
+	9umzF/G2M+EnMHk5qe0FbueUGiXFl+RxNL9JVYLIylaJV53DKDoDio+UR9yYkHnO
+	RIMwIX87ZQJl8viZ2B5ZF1hQ4U3chHhbbn9FSnSyyPSaKKUeUvugg1FrPm2yVufg
+	==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkp4u58h-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Sun, 20 Dec 2026 02:13:15 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BJN4SMh1053364;
+	Sun, 20 Dec 2026 02:13:14 GMT
+Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jnkdett5n-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Sun, 20 Dec 2026 02:13:14 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
+	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BK2DDM346399786
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Sun, 20 Dec 2026 02:13:14 GMT
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D7EB7581CE;
+	Sun, 20 Dec 2026 02:13:13 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 641B9581CB;
+	Sun, 20 Dec 2026 02:13:09 +0000 (GMT)
+Received: from [9.67.74.240] (unknown [9.67.74.240])
+	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Sun, 20 Dec 2026 02:13:09 +0000 (GMT)
+Message-ID: <d624b25a-22d2-4060-b182-4465698deb8e@linux.ibm.com>
+Date: Sun, 20 Dec 2026 07:43:07 +0530
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -122,80 +86,268 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR04MB10065:EE_|BY1PR04MB8752:EE_
-X-MS-Office365-Filtering-Correlation-Id: 101acb7f-cc45-40f8-758b-08df5e384a68
-X-LD-Processed: b61c8803-16f3-4c35-9b17-6f65f441df86,ExtAddr
-WDCIPOUTBOUND: EOP-TRUE
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|19092799006|23010399003|1800799024|376014|22082099003|18002099003|10067099003|261028144727099003|261026121527099003|261022075727099003|261026140227099003|261022105027099003|4143699003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	3Ewgt/UHwlFdccRXCJBOQ/d4A5+jbOAya48FSIu20cqVldgrgWfuCMdz64gbZTxCud0DZhktwWOLWTbkC3ULfqR4O+ZsLOsv0J8k3zBL3wLGQ4VYdD2XyQB1EnMu2DYcL6y4dZqMYjefN6Q+NJuSrLhTUHN+AU7+nsbZdiZcdLhsL4rwmCjF/VNeUnzozNnslgB3raTWLMto7rvpbXGlsYRy3EdZys2MsD8pfx/hptQCpnhedgZYs+Bk3bo26JdbmORpPMkhde6hHBzYBDncfyHzNomV3SeTGIYYjoz09MLmS/Apuzf+w0azNcwH9q76uhDsUPIuRDg8I9ycRZ2IGvyzuMd35RAfnaHcXefWbbktoeejIs/TxKMiT5fHMcGTymkc2l3kzZnrEoK3iHjNHVnJeVMOL5xqMfqzvFJFi3DxXo7A7evLj0au7JmliozqQvqdCH5OLsOusu0Tx3jpz1DG8xtVcL8FKYIJWkGGWdGwGTvnRs4hqI2QDzRTAP1eqcm02XFepkU7lrmUthVu4La40HtFaDH/Q7QRm22w2TMPfX5p8h+9MmTTBdgLFizXUSkvJN4YFcd2F8It9Rjgf4Vbw+CSNjU3uCiR0YRAK25T/09qUQwlenuLhT7/EXZqMbf7WLQnz15M2mSIVT/W0m1V+QlhCg5nK6eDAQKAP5s=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR04MB10065.namprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(19092799006)(23010399003)(1800799024)(376014)(22082099003)(18002099003)(10067099003)(261028144727099003)(261026121527099003)(261022075727099003)(261026140227099003)(261022105027099003)(4143699003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?6lRiLr4Di1TdsGBDbmHqxnAaF9TiIlLSCy55Oq0hSZ4ra91KgMEd1b1AeATf?=
- =?us-ascii?Q?dN1Wlric0w9P9xiXII/QqOI052RjLLVfRxKV15a9rqb5fphAMLiVfV7u1MVO?=
- =?us-ascii?Q?UPtbVIUio0tgMt1XkrA8Tw7HlhATkH3pG0godfFNj3u0mX4o8Ych+JDT+rhG?=
- =?us-ascii?Q?Qva26LdkcElJmSkyrVKaACoPY0hj4HBcOm5GNV7kwivpC19EUkW+fVqcRnC6?=
- =?us-ascii?Q?2wzrslyitrGVZyPh2o/q7VymfWeNwMuJ+cKJD6DN8CRLu2BQQqfA73LnfP40?=
- =?us-ascii?Q?kzkwuT2ErJSmpxS3LgiRYCHBpKR7W1h7Irauy9z1IJ9OmeUQ3n5nEDnWB6+I?=
- =?us-ascii?Q?ENruiWl6qfO+Wa/M46uD9WaQm7s9Qdr8ItD953p2+Nm2/zLuKq+b3ni6FJlY?=
- =?us-ascii?Q?YKOoMEEr5unK2OaKAaBaD07zNhmbi9TivUSvz0vLvjEtgkYFOcmclbVbpXqA?=
- =?us-ascii?Q?QZNqu1TOXbv+QBKPKTDn2PlTi/+fa/Ly6JAGuWRuKIZxNm7WRyPMyeSyBV1j?=
- =?us-ascii?Q?vbcqL2s7ix/nFF3pjW8l1nsAQJS4ixx1IIVkPBqg0ec73G2mhDxwu8JIZY71?=
- =?us-ascii?Q?o/ENgsWVchwaOCadC8AMEKZ0SHy/lg4YXXhpqyDGejC42izZSyYVl4iC5r5N?=
- =?us-ascii?Q?BSuO//6MH1ts9gJLAfYvvutZqAfLoGhhgE3BKcsgZtIXQ3wlLz4fEKvZYqH5?=
- =?us-ascii?Q?2H7TjozmKM0+zB5PhxPqKEpmmVPG1/VBnLAnWFhAVt3SR95kk8ufnPZ6W/pa?=
- =?us-ascii?Q?Nr/oqL62pRCjRUHBKFKuWduMI8CN9TTvRTA3XUWLt7dhb3mwrWmsO1TXFUX7?=
- =?us-ascii?Q?Vw55YpVQnO3X8vqCvokW4T5sm99AitExWtFe7iORTdHc6YnM5DthJ7PvKWqq?=
- =?us-ascii?Q?Seqrp8ymDkDK3s7oBdWxwAecxI7mwI/52NUgWmfDXvfpqTBDSr3Y+zjj18ob?=
- =?us-ascii?Q?JIVh1KdLaK0BrEPmYR9wMqh4aeoeG/cXOAKLsuJ4O5C82JQRFqvB2n+J0K+n?=
- =?us-ascii?Q?7UUwOi5EOi4Ylf4n3kgpq1vgfbMazrZbe4UxI5dXujXs+4/g6vIF+f07JrJF?=
- =?us-ascii?Q?Ykq0O1Tj+xeNulPTDizs/N5/IKzP4wzVdW9J+t6HPxhY6+Ub39/T1d9MVzI5?=
- =?us-ascii?Q?PKQRk9inZTFf4dU1wXa0xic30dqscT36ZVUuYUI7GOfCqoO6Sqr6XTu7sHCe?=
- =?us-ascii?Q?y5wSeyy6exUUHjrO03DbX0qF2k0vnIauKHxFF4rv/4BwlBsXq1Nz6SO4D/lm?=
- =?us-ascii?Q?aoOWyPDlVY0wz/990GM4kXuUo+EiiIwiK2dR+HcZtF4cuXtZCy8l/h4Lsy1e?=
- =?us-ascii?Q?+oB3b/mqTOfZijVZbKhqh6uKR3ru0nHgC6RAQEM/Ae5CNnpluMf2AtcWmWz9?=
- =?us-ascii?Q?Q17k+6IqDuGj8EsW0EfOjDw8hV40Gy7xApKUUbt8wNhiu955tezAFFi1DcYt?=
- =?us-ascii?Q?Gz1bnZPthEkgWQLUo2zTPCPyuA4yNOoFibzq2Fi5Kiw4INqyWYgZYfaywpfs?=
- =?us-ascii?Q?ROIFUVEOlRIdHXbmtu0/CkBjTxCwbADGDYHb0WrkaduF44SQh3fbNPfjqc8N?=
- =?us-ascii?Q?p99Njj6taH9pAWdQCMUhw9ORqpV+i9jkDkZmQ0BsgxSRkU0Ifn1R30pfIJXs?=
- =?us-ascii?Q?j3nqMXuhEQYl2ISxN75NYc0swIKs3L7+mqR6XLcfdv5Sj2WufjFkG3G2iG+N?=
- =?us-ascii?Q?FovX7u4aq8PKTVyhfPBb1bfJHePxl54rDifVsoJK3JB/aqHS9JvSdnbEDpAq?=
- =?us-ascii?Q?1AhOHfapocyIb8KVzbKzi3ou/TzNm9M=3D?=
-X-Exchange-RoutingPolicyChecked:
-	aVu+ZZV3Qv7FWzzm1Eo8M9WcgZVs+Ed6FF8xIXZkNxwD7+N7V2UBoMuPDulBCA81vrqGpI2OW+xbCzhiDvh3I+JYTXcd6XXmzQUAZ/mzl34VlmLduoeHlyBKvfkqF2KVctOvAh3C8H/NTzdqUbmBkuh3PlP91KLbnN0Fs83r8wueP+MFMbLMJMrUGFBU3VN/O7bD+SUd96Abi1jI+I8/RqqTF8NMn0REDdi8/UUZbfVGUQCHGtIAZggq5zjnOu3dXzdnat/YU5nYmvkOInN++wWgAUxvPEuCDi5s21zl2tbedIJtfJbuJFBUGlifmxDGe4eUVnBdKaYfcBBqfWrEhQ==
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
-	Yqux6j2vMnBU01KuV4l6Gf/jj0x1YFJTSmVhFvw4WkIPudbCdcz1L7lRwyTy4wD01dKPfgWn7slGSHEFRq94+6/2iSnxLq6R6JsqM9ltbi3sFroi25dw4htRGtF7kzjbMC9ELQk+zH0VRNT675VxK3g5MbwG2VPv3QuGucJudPaqjHDAWGS+eRsFJ7WKqhbR2UAMQvOsYEZLtEp9sLIJ2aAFC0d7KkdWJm/xcb1+t5TLs0ygJ/KvCOTZSkOganBzczbCDcHFETPF7mBWcVkU5gqSSsmDK4B8woTFBVmJnut1VfYvJJELGVk+GtdP7bLyJsT1Rt7Vg9u8bTapmbk/c8LsFDrYv5Cu6H3ahwnK8UwEzbBKkWpR0v7oQtNcdAkQ8FK05sAI1cs2UTbdCYSTfLi4gOlFhunCFWEIlTc9UlZV7NdTyftENln32Zr+NPAhNEvW3RmkdhKly/noYpuetp1vgxVjS+x3UOZMqvOR3QQTZeKGlMwm5U+bbjKY4AMjI6dIYH+e9CKOQe56+czoEDyYWrltrvWRyzi+ZaC6svOIJPEmGPJLx9OCnu+9aIBuZKmR/NTFki61AULociyaZ6r34qxDbQ6WO7GWL29yzjYQcPCVG5n/Gb8LAOBrHdQH
-X-OriginatorOrg: wdc.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 101acb7f-cc45-40f8-758b-08df5e384a68
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR04MB10065.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 20 Dec 2026 01:26:37.0517
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: b61c8803-16f3-4c35-9b17-6f65f441df86
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 62nCaRHwj7OCoDW5Bwblgme+4e4vL7PZEy16gFK6W8RFKdA7cvCfhtjAepmTJhzq0UC2D/FloPQy+Z5pFFSR60U0J0cgcYVaObERgQXPNBM=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY1PR04MB8752
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 7/9] pseries/plpks: add HCALLs for PKWM wrapping key
+ life cycle management
+To: sashiko-reviews@lists.linux.dev, keyrings@vger.kernel.org
+Cc: maddy@linux.ibm.com, ritesh.list@gmail.com, sshegde@linux.ibm.com,
+        mpe@ellerman.id.au, npiggin@gmail.com, christophe.leroy@csgroup.eu,
+        James.Bottomley@HansenPartnership.com, jarkko@kernel.org,
+        zohar@linux.ibm.com, linux-security-module@vger.kernel.org,
+        nayna@linux.ibm.com, rnsastry@linux.ibm.com
+References: <20261216105019.981823-1-ssrish@linux.ibm.com>
+ <20261216105019.981823-8-ssrish@linux.ibm.com>
+ <sashiko-outbox-272954@kernel.org>
+Content-Language: en-US
+From: Srish Srinivasan <ssrish@linux.ibm.com>
+In-Reply-To: <sashiko-outbox-272954@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIwMDAwNyBTYWx0ZWRfX6sQz9LisUMq3
+ gT0H5k+BlErziOxMUiFK3pZNJs9jZZk4amHOBzzwsBpCudN8KQ6WBEhwPDiC0QeOWwUM1a3IUOn
+ v0cwVt51SkDFt1ea1LQ4HzyBagNBFz4=
+X-Proofpoint-GUID: 2uyrgZe5onIGlvOOz4GWJJiDoXbnZ-2h
+X-Proofpoint-ORIG-GUID: JARs6JecidzJdCPJojHmkdF1dJO97yvB
+X-Authority-Analysis: v=2.4 cv=ccZHPXDM c=1 sm=1 tr=0 ts=6b2739bc cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=r2RAwybZ32dvYu1HsLoA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIwMDAwNyBTYWx0ZWRfXz+O2tWUdXptp
+ 7OjuwhpGlQXp5vRNbh/BpFHoQiLSSW3ie22CP4KHFqZ80KVE2qJE4Ys7AZftQTGhAkN6M/2c4kN
+ 83jhemrP3W8foluGyjIOY53GxVvTQ4nTKP0T8krV921HiDmyVEM0BjTqCiNg+ZX5kVm9+eb4HDR
+ BKsIRlluJYMhfpi8Bcrm2hJyJ43QGtMeSVXCxdz3X4OyjNdkm03hDeobYci59NAM5BBRzA08dKI
+ RgNaWrbQ4PdaZJ5Hgo+VKocb9Oy5ABv6M4QwN2ALSTfHJK+W1bmAfxNbrRiofE5cIa5C9A9N7gb
+ M9FJueENZ/0osmKrQtFe3rrFFOADeQ6FzTXcfUJRwFKRdR8z9CA/rsdtt0H80SHKgdbo2SkjXWg
+ 48FUTWBIcW2jSKy37bMNdmCc8hDLn9YixSdROrkRd4SmRauMiQrA/A8cG5ceE7SNFOV9q6hbAMm
+ kRYi8OLUaFBCeatY1zA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-19_06,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 bulkscore=0 adultscore=0 impostorscore=0 priorityscore=1501
+ phishscore=0 clxscore=1015 malwarescore=0 spamscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612200007
 
-On Dec 17, 2026 / 23:54, Christoph Hellwig wrote:
-> On Wed, Dec 16, 2026 at 01:55:55PM +0900, Shin'ichiro Kawasaki wrote:
-> > I think the change below will make the suggested improvement [*]. I confirmed
-> > that this change does not re-introduce the deadlock or the lockdep WARN that
-> > this patch addresses.
-> > 
-> > Said that, I'm not sure if the change should be folded-in. It adds another
-> > branch, and its performance gain does not look big enough: it is only for queue
-> > connections. Unless experts recommend it, I would like to keep this patch in the
-> > current form.
-> 
-> I'd prefer to take this change.  Queue establishment isn't exactly a a
-> fast path, so we might as well get this 110% correct.
 
-I see, I will fold-in the change and send out v5.
+On 12/16/26 5:26 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 7 potential
+> issues to consider:
+> - [Medium] pseries/plpks: 64KB order-4 alloc in
+>    plpks_is_wrapping_key_revoked()
+> - [Medium] pseries/plpks: missing flush confirmation on revoke and
+>    unrevoke
+> - [Low] pseries/plpks: plpks_get_object_labels() leaks raw format
+>    without byte length
+> - [Low] pseries/plpks: _plpks_get_config() sets revokesupport before
+>    validation
+> - [Low] pseries/plpks: data race on revokesupport in _plpks_get_config()
+> - [Low] pseries/plpks: plpks_get_object_labels() churns and
+>    over-allocates buffers
+> - [Low] pseries/plpks: undisclosed removal of wrapping key check in
+>    plpks_read_var()
+> --
+>
+> commit e71fe3b53ed30c84fdd6e0f63e2862ffd825cea5
+> Author: Srish Srinivasan <ssrish@linux.ibm.com>
+>
+> pseries/plpks: add HCALLs for PKWM wrapping key life cycle management
+>
+> This commit adds support for H_PKS_REVOKE_OBJECT, H_PKS_UNREVOKE_OBJECT,
+> and H_PKS_GET_OBJECTLABELS along with kernel APIs to revoke, unrevoke,
+> delete, query revocation status, and list labels for PKWM wrapping keys.
+>
+>> diff --git a/arch/powerpc/include/asm/plpks.h b/arch/powerpc/include/asm/plpks.h
+>> index 8b2ffb27db5a6..8259ca405639a 100644
+>> --- a/arch/powerpc/include/asm/plpks.h
+>> +++ b/arch/powerpc/include/asm/plpks.h
+> [ ... ]
+>
+>> +int plpks_get_object_labels(u8 **output_buf, u64 *output_count,
+>> +			    char *comp_prefix);
+> [Severity: Low]
+> Should plpks_get_object_labels() return parsed label names or at least
+> an explicit output byte length instead of raw hypervisor records?
+>
+> Each entry copied into *output_buf is in the raw H_PKS_GET_OBJECTLABELS
+> wire format (a 2-byte big-endian length followed by the file-private
+> struct label_attr header and the name), and output_buf_offset is
+> discarded before returning.  Callers have to open-code wire decoding
+> and skip internal label metadata without a total byte-length bound.
+> Returning structured entries such as struct plpks_var_name_list, or
+> documenting the wire format alongside an output byte length, would keep
+> the internal layout encapsulated in plpks.c.
+>
+>> diff --git a/arch/powerpc/platforms/pseries/plpks.c b/arch/powerpc/platforms/pseries/plpks.c
+>> index d5adc563f71f0..26105b7573bcd 100644
+>> --- a/arch/powerpc/platforms/pseries/plpks.c
+>> +++ b/arch/powerpc/platforms/pseries/plpks.c
+> [ ... ]
+>
+>> @@ -315,6 +336,7 @@ static int _plpks_get_config(void)
+>>   	signedupdatealgorithms = be64_to_cpu(config->signedupdatealgorithms);
+>>   	wrappingfeatures = be64_to_cpu(config->wrappingfeatures);
+>>   	wrapsupport = config->flags & PPC_BIT8(PLPKS_WRAP_INTERFACE_BIT);
+>> +	revokesupport = config->flags & PPC_BIT8(PLPKS_REVOKE_INTERFACE_BIT);
+>>   
+>>   	// Validate that the numbers we get back match the requirements of the spec
+>>   	if (maxpwsize < 32) {
+> [Severity: Low]
+> Can revokesupport stay true if PLPKS initialization fails?
+>
+> _plpks_get_config() sets revokesupport before the spec validation checks
+> that follow, and neither the error path nor pseries_plpks_init() on a
+> plpks_gen_password() failure clears it.  Later callers of
+> plpks_revoke_wrapping_key() or plpks_unrevoke_wrapping_key() would then
+> bypass the !plpks_revoke_is_supported() -ENXIO guard and proceed into
+> construct_auth() with an uninitialized ospassword.
+>
+> [ ... ]
+>
+>> @@ -838,9 +860,6 @@ static int plpks_read_var(u8 consumer, struct plpks_var *var)
+>>   	if (var->namelen > PLPKS_MAX_NAME_SIZE)
+>>   		return -EINVAL;
+>>   
+>> -	if (var->policy & PLPKS_WRAPPINGKEY)
+>> -		return -EPERM;
+>> -
+>>   	auth = construct_auth(consumer);
+>>   	if (IS_ERR(auth))
+>>   		return PTR_ERR(auth);
+> [Severity: Low]
+> Was removing the PLPKS_WRAPPINGKEY check from plpks_read_var()
+> intentional?
+
+
+This is not needed, will drop it.
+
+
+>
+> The commit message does not mention this change, which reverses commit
+> 0d0eafedcaf4 ("pseries/plpks: fix error code for wrapping key reads").
+> plpks_is_wrapping_key_revoked() passes a zero-initialized local
+> read_var, so it does not trigger this check, and no other in-tree caller
+> needs it removed.  If the removal is intended, it should be explained in
+> the commit message or split out; otherwise it can be dropped.
+>
+> [ ... ]
+>
+>> +bool plpks_revoke_is_supported(void)
+>> +{
+>> +	return revokesupport;
+>> +}
+>> +EXPORT_SYMBOL_GPL(plpks_revoke_is_supported);
+> [Severity: Low]
+> Is there a data race on revokesupport when
+> /sys/firmware/plpks/config/used_space is read concurrently with a revoke
+> or unrevoke operation?
+>
+> CPU0                              CPU1
+> used_space_show()
+>    plpks_get_usedspace()
+>      _plpks_get_config()
+>        revokesupport = ...         plpks_revoke_wrapping_key()
+>                                      plpks_revoke_is_supported()
+>                                        return revokesupport;  <-- data race
+>
+> Both are plain unlocked accesses to the shared global, which will
+> trigger KCSAN warnings.  Setting revokesupport once at init time or
+> using READ_ONCE()/WRITE_ONCE() would avoid the race.
+>
+> [ ... ]
+>
+>> +	rc = plpar_hcall(H_PKS_REVOKE_OBJECT, retbuf, virt_to_phys(auth),
+>> +			 virt_to_phys(label), label->size, objrevokeflags);
+>> +
+>> +	pseries_status = rc;
+>> +	rc = pseries_status_to_err(rc);
+>> +
+>> +	if (rc) {
+>> +		pr_err("H_PKS_REVOKE_OBJECT failed. pseries_status=%d, rc=%d\n",
+>> +		       pseries_status, rc);
+>> +	}
+>> +
+>> +	if (!rc || (rc == -EPERM && retbuf[0]))
+>> +		var->policy = (u32)retbuf[0];
+> [Severity: Medium]
+> Do plpks_revoke_wrapping_key() and plpks_unrevoke_wrapping_key() need to
+> call plpks_confirm_object_flushed() before returning success?
+>
+> Every other persistent object mutator in plpks.c
+> (plpks_signed_update_var(), plpks_write_var(), plpks_remove_var(), and
+> plpks_gen_wrapping_key()) waits for flush confirmation via
+> plpks_confirm_object_flushed().  If PowerVM flushes policy changes
+> asynchronously like those operations, a crash or power loss before flush
+> completion could lose a revocation and leave a revoked wrapping key
+> active.
+>
+> If H_PKS_REVOKE_OBJECT and H_PKS_UNREVOKE_OBJECT flush synchronously per
+> PAPR, that guarantee should be documented here and in papr_hcalls.rst.
+> If flush confirmation is added, var->policy will need to be captured
+> from retbuf[0] before polling, without running the flush errno through
+> pseries_status_to_err() again.
+>
+> [ ... ]
+>
+>> +int plpks_is_wrapping_key_revoked(const struct plpks_var *var)
+>> +{
+>> +	struct plpks_var read_var = { 0 };
+>> +	int rc;
+>> +
+>> +	if (!var || !var->name || !var->namelen)
+>> +		return -EINVAL;
+>> +
+>> +	read_var.component = PLPKS_WRAPKEY_COMPONENT;
+>> +	read_var.name = var->name;
+>> +	read_var.namelen = var->namelen;
+>> +	read_var.os = var->os;
+>> +
+>> +	rc = plpks_read_var(PLPKS_OS_OWNER, &read_var);
+> [Severity: Medium]
+> Does calling plpks_read_var() here cause an unnecessary 64KB order-4
+> allocation on every revocation check?
+>
+> plpks_read_var() unconditionally allocates maxobjsize bytes with
+> kzalloc() and wipes the buffer a second time via kfree_sensitive(), even
+> though read_var.data is NULL and H_PKS_READ_OBJECT only returns a 4-byte
+> policy on -EPERM.  On PLPKS v3+ systems where maxobjsize is 0xFFFF, that
+> is a 64KB allocation (order-4 on CONFIG_PPC_4K_PAGES, above
+> PAGE_ALLOC_COSTLY_ORDER) and 128KB of zeroing on every check, including
+> under plpks_wrapkey_lock in plpks_del_wrapping_key().
+>
+> Under memory fragmentation this can stall in reclaim/compaction or fail
+> with -ENOMEM, breaking revocation queries and key deletion.  Issuing
+> H_PKS_READ_OBJECT with a small scratch buffer when only the policy is
+> needed would avoid the costly allocation.
+>
+> [ ... ]
+>
+>> +	do {
+>> +		labels_buf =
+>> +			kzalloc(PLPKS_OBJLABEL_BUF_SIZE, GFP_KERNEL);
+>> +
+>> +		if (!labels_buf) {
+>> +			rc = -ENOMEM;
+>> +			goto out_free_output_buf;
+>> +		}
+> [ ... ]
+>
+>> +			output_buf_len += PLPKS_OBJLABEL_BUF_SIZE;
+>> +
+>> +			tmp_buf = krealloc(*output_buf, output_buf_len,
+>> +					   GFP_KERNEL);
+> [Severity: Low]
+> Can plpks_get_object_labels() reuse labels_buf across H_CONTINUE
+> iterations and grow *output_buf only when needed?
+>
+> Right now each iteration allocates and frees a 4KB labels_buf, and
+> unconditionally grows physically contiguous *output_buf by 4KB before
+> filtering by comp_prefix, without checking unused capacity or shrinking
+> *output_buf at the end when *output_count is non-zero.  On keystores
+> with many objects from other components, this can push *output_buf past
+> PAGE_ALLOC_COSTLY_ORDER (32KB on 4K pages) and cause O(B^2) spare-byte
+> zeroing in __do_krealloc() under init_on_alloc=1.
+>
