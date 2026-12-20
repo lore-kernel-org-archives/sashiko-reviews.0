@@ -1,94 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797743322;
-	b=d8U2gJ/Yz1xENFot0GLEtW59fz0bYKQWIzzp0wMtRbaG3qH/OR2wH3rMDLvXkabFdkfY
-	 JDvb78j8zTNzaJv6axYzLxGK6/fmJHqTjUA0iCz9EQkYnmG1s9hzCsxLUtgVZ0z0U8Ss1
-	 /KvHNRlG+IKiGyhpU2U7z2HTas1uDStIQImrvPLHKoaDv3p8NiyCAofxGUtaDfQbeesYM
-	 Z9EkOHbpZUVharXN7S5HKzuQ7zcSLf4hhjjdcTqjxoIOXd63gzClwt7Gu+AClVlUoKlCk
-	 Pr4uszXY+fRVB14Rk490ROFhhCU/RiAAAMhDOHRivhQFoJTMviKm+xeoyu37J6/7WNQ==
+	t=1797743326;
+	b=OcURBxu7emujL8ZRlbf7oQX8ZMo4JjaVC4LrS5RPpwHKA9XfQmTaReHYvxyFtUy2myBN
+	 U6NvBksB4eswL0/YBCl/ibZZcFyXD607deOxJZvEYJPTgkw6ZJ6r+y3PWo8Ge/oo8Gbor
+	 j+6trUjpd0kkTysIMXXNinJ1yyvyuOrLFoaeqFKHcTf8I+GiVdal8PrW7xhoNkN4gDPAj
+	 Zs/c0mndnvwdqwufr5H5i7CKqBTnKiXnY3VYCo6ag6L25AWVRKsJZ/md6Am9Rj5JEsu6U
+	 JIITCgCKdNLgz68Xblan0u+epUK1r3ZL2+Mvr4IdSBVEmbGL0QW6NNA0fgsN+KWDARQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797743322;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797743326;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 In-Reply-To:References:Date:Message-ID:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Qyzbkh37f0FbejR6/S4rXSH7xox1e0/Alm079s5N4DQ=;
-	b=WsJqvq8eiPaqo0StLaGUuIS/ZTrRH+6q5TmP6FH4lSlImNyeXkfDy1nhDTEx2HZb1Ei0
-	 2ZkgsFkZbrTskWmFsYfLkRNj6V7xiNGCNYFSeVQRm/wLq+GMH9gQFnYZFh6bw5O5nEtDv
-	 nYxUOFoPOgA3g9YZN7avD1pVozClJ7Gt/oZXmD+ZRn9ZP57ZYWwStTEgjMJFB7wAX2Bki
-	 PVEcxTZY31Iw5CJPoCOI9IIeNjQkfgbtbSrFfpb9m4u8fHwx+PHqC7132r62KhF/h8pcT
-	 ztK4YSpl79OfUfeAYjewtJ8TX3YvsRUraCXbR2hre1b59y09v9nzuArzDahsLtk0zxA==
+	bh=u5yTVrjGmtIWdIpKordAjwh8yfEz2APsnEZ0k2q+OvU=;
+	b=5dt7FWF38B8GkrBw7i9u7ibDANcnNtrl3+TYkKrccUUS4kVVyWxCMPsdkc64702aP0xt
+	 3AkhD/ZP5+qlow6nicbtO25KDou3PVAOZAJelkVx1zwVrOiBpGNAsJEkytFfurSNGH45N
+	 5/gZbJiMmbW4juXVO/6+6enjvceQuE86hVMVmYrheC2xexP6YXpNvjiW1QvawgwGjkWl6
+	 QyxXHzyAmp64Msgrn1CPSdrd5Rnj3RU8/ETqwYnmMvhAzIEoYk39L4xiK+guIu9i79k49
+	 dlKj9c8rBuOxy7svgoejPKHydFZVJaTYKZBNw40jpDXyZbCL8hGFtscJpjuSASHUz/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ozUYSqa7;
-	arc=none smtp.remote-ip=209.85.167.47
-Received: from mail-lf1-f47.google.com (mail-lf1-f47.google.com [209.85.167.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="b/EF2A78";
+	arc=none smtp.remote-ip=209.85.167.41
+Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com [209.85.167.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F029A606A31A
-	for <sashiko-reviews@lists.linux.dev>; Sun, 20 Dec 2026 05:08:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F029A606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34C5E606A31A
+	for <sashiko-reviews@lists.linux.dev>; Sun, 20 Dec 2026 05:08:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34C5E606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ozUYSqa7
-Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c39d5028deso2169699e87.1
-        for <sashiko-reviews@lists.linux.dev>; Sat, 19 Dec 2026 21:08:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b/EF2A78
+Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c56afafe3aso1802222e87.0
+        for <sashiko-reviews@lists.linux.dev>; Sat, 19 Dec 2026 21:08:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797743320; x=1798348120; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797743324; x=1798348124; darn=lists.linux.dev;
         h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :references:in-reply-to:subject:to:from:from:to:cc:subject:date
+         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Qyzbkh37f0FbejR6/S4rXSH7xox1e0/Alm079s5N4DQ=;
-        b=ozUYSqa7UjLD6cwKaB79YDrtadb+BQ+Jn9OeuL8bj+My2yLYmEaWgE/AKWClei9BXX
-         zjHZg+6aFV6Q3US6AefaUiGnM2UVRQqp5PkbJEqjXMLT5YuCErheMrVE880L17Ai32a+
-         czU4+4avXbl6/hmGE7vh8U75NpZ9nrNnki18h3Oe419K6HORfIEY3bWX+EchWmPEyXUu
-         2Uq7bfTIfejQ2EaEUe8hA3KQSL23bPVEzOwWIbxCdG++r+NOQjXt2mMMjr8SOwOzg3ws
-         yYsgswXgg7aGyFo6qFrTpum2YII4ukx/NHJ4U9IIOC6F1kk6SuGGHtRw18B9GBqAPp3J
-         Pd4g==
+        bh=u5yTVrjGmtIWdIpKordAjwh8yfEz2APsnEZ0k2q+OvU=;
+        b=b/EF2A78hRhbGnzG51RcYdu/Smb0sD81oOYbhsj1wJFre0ejTcN7EBLXgXsRfTHOQ/
+         9DAr8revOU6A7fstIZ/aXf96kSG1BAyXA0TowYenbW4u17WHniycXCu14gxQwmjY+8mI
+         SZQlQG90T8Jf3qkbhmmy9s0jULMom1rT30oDTdZookC4Hiexx54+6Qy9PbckI1GMru72
+         w4CvgQV6Isx+cijHu2rPq/LsHbTRrA0aCygcqovRG4FdcworCyK294BHL0r8v5qMYbeF
+         St/3sAxFLX6y+nXqGhhVdDL4ktPbtJIpDgxZBDybEZctYNCrRMoeIf73ZzZTh8M4v7Ws
+         QBLQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797743320; x=1798348120;
+        d=1e100.net; s=20260707; t=1797743324; x=1798348124;
         h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :references:in-reply-to:subject:to:from:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Qyzbkh37f0FbejR6/S4rXSH7xox1e0/Alm079s5N4DQ=;
-        b=PPIVL5l0CeEp3H7Zp6WawkVV88Ye54O4PYPvi3NxEVzRXXl4b2DtesWFATzNhY/0Ut
-         r6lClHFBTJMHru36QsaEY6zmEMW3b3HTw9OWp1UG9j2FGJ7f0svIVTI4o9m56M4fHoP2
-         Pc/hX3P0WbNXLLf6bZnI56KXFOGipqwqxNXqs1ILDMUHBqAt1M455Ozln7c0vXCA3IBM
-         AiIrpLyVpCcfjGR3nXdSvds6WD97pK4k59qNRBGRvzR+J1xZlkdo8RCV5A01McNOF6NC
-         WfEyv35PPKWj1RRhbBoVrH3R8Hm5pXTngnYpaTkC8Uu78ixrmoglwya/oZyDm+io/0Cl
-         YETg==
-X-Gm-Message-State: AB4q+uEUv0dM9thTADVWTvhtIVT4ymYZh2ZmluO3c7+9IQjC1M10LSwT
-	3v5yaCe/JPWEh0DVxO1PPI5Nr5BpiyA3TCtlXo/53UfY6dLDXC1v8mavRK7fXp8g
-X-Gm-Gg: AZFdTZf3FzWbPOHyZSTjgu5fLlsgR7zDQiDsb44tjiWGbOrvjlUa7o9mncxY8mBUyq7
-	4413UoswqM9b3JhI0aTA+avAbLOYD4UqMnHnHCWH6SsGO/aOFzOIIYBn9t5N0oeR8rJ2LuxhFZq
-	JRFDG5KJ21NNAWzaPr+Wg+1ASv/PWqA5LFGIB87WJvyaPSHLGZc1z0AvDI2IAXweS4jfaQykusN
-	2dnuSE4n51+yRaqzermEL8yLPAW49Tvqb+HqTUL07JPxI8VTUGetvtf2Krufk0OWqc37aucV7uC
-	7GDGGI1R3RpXbKGSHV5rY+wpiwmdA4d0vl28/orekbtH3It/yHG06xJIIaSMVcxe35orVEdH4YP
-	yFBGs0PsfIZp9SF+bXVEdDviO09rqP1evqLMU3B7F7yJEmB06DaGpTefbxJr8QkTN3QgIwkZR+x
-	p1v+UiP5IHsPpXg1BUJsd27djqedpoyclbLlJUbVZEsz7Gr8bn7roImxiApaVZQ73L7vh9astRh
-	GLya+5KtqvSnY0DxOh0MtmD5qfBDzO7px7U+pppDrb9I/uXFW7LL1o5pdA6lm5iPZoUlumEPb93
-	oB7ucUDRP6XMrxBJtWS4hrotQXGLokKBB4aNCSZXrqhcxrY4xYKnQxGjRBoynwMlR5iT8D0YLBe
-	X
-X-Received: by 2002:a05:6512:224f:b0:5b7:f75a:ea68 with SMTP id 2adb3069b0e04-5c580a3f2fdmr644909e87.35.1797743319906;
-        Sat, 19 Dec 2026 21:08:39 -0800 (PST)
+         :references:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=u5yTVrjGmtIWdIpKordAjwh8yfEz2APsnEZ0k2q+OvU=;
+        b=WqO7P+NTvZJ7E3vXE/DKChzJ2cpDwBRGB0dXMDMrwBMdFR+FbAWSh2vTKAMyi8kMmi
+         kcpGx7xOu0YaMV9ZJq6xJd/nsYgaNKbJ81IMz2Qm91+Xd1+LTS6t5sZ6wsYaH9PqlDm+
+         F7dr892nbCiOtqBrKJJqToj8CmGTOQIsCUOX7rporvctM6goMjyhr/UgrJIpqHFAMhPV
+         cW0XxrlF9Orkco2IOfgkFIrG1pGbe8YJ904D4HPkfKIHbOFoz5hN8fKKlLs6Uv9QIUL8
+         S0WLDBGPanSe2jfME5NxLS/5M61Kd53MNFHLILl9+Tacgqwgvuk9Xa+rKHVuJ+ainrk/
+         0gTQ==
+X-Gm-Message-State: AB4q+uHbMzVLhdV2d4Ydpsx88In+qMfFG2JEwssRnF5V22XNLVKTgCgb
+	Ye0/s71f3UV5NJD1ERSljI9A5Lu1aNrsbyE3re8wdc/Yp9KcwnPHyBQUXA9b7ZPg
+X-Gm-Gg: AZFdTZcs0Gvn0lecCaoBpVQ47rUi5FHFSh3INK7vEVc+izmuSAcyBbBdT0Biq3UqoIs
+	AfP1mEawAJmYFQfjGuzv3+ODnMKEgT3AyZqCRLAJKm3QNyDooEDRUBVFq76zdVuaq6UZ+0atbp4
+	+wzzRB2zFFlr71jXMN+OMCdkyPtiF33zAQvZIUY9ecbnL4SZbR8kAZ1acnT0oPuQ9DHYpfbdajB
+	BEq/zx/BHVhlLP69A1vny1Y7zddhzDu6NM5IWVFxXlrS4vRhFbLvIEQLb9Fn0JzGqobjAk3pTjX
+	euxm/4Xk6WkempelGBT3MK8padcjPTnUDpsON8GcCOW5I51jFAk8bzA+QhTFb1mjuraKEf9GC8M
+	jFUB8/tvUnJqogYcA5Qa2pMa2RTxzUzKWO9TuA2waXYScUwMq6zW5bZmYqT2JFXjN3vKl+VFMP/
+	sxTgdtlkc5KS8NBwYNGG/6sHNEfbW+XjjUJfZ4tDX5pY+UqHYTLtwfJWWTcAn3U1HAillzyQxmH
+	atDjCQkWs+T0yxzAT/0LNE+KhpjWiDNsW5v8qsZlw4XlYRDsAEnVrCixIaJXAyVpnCG3KDdAaxv
+	FtuELCSkF9oeLjFGNZWCMeJopqGA+EJeNem43/Y/jLWOHdpRaBjQe1Dz4xdoCe8MUC22Bb+WYYv
+	G
+X-Received: by 2002:a05:6512:124d:b0:5c3:9601:55fd with SMTP id 2adb3069b0e04-5c580a504bamr602619e87.41.1797743324195;
+        Sat, 19 Dec 2026 21:08:44 -0800 (PST)
 Received: from [127.0.1.1] (ip-024-180.users.dtel.ru. [91.210.24.180])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57ea09e6fsm724513e87.54.2026.12.19.21.08.39
-        for <sashiko-reviews@lists.linux.dev>
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57ea1a7c5sm688532e87.74.2026.12.19.21.08.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 21:08:39 -0800 (PST)
+        Sat, 19 Dec 2026 21:08:43 -0800 (PST)
 From: Fil Dunsky <filipp.dunsky@gmail.com>
 To: sashiko-reviews@lists.linux.dev
-Subject: Re: [PATCH net-next v16 1/3] dt-bindings: net: Add Cortina CS7542
- network engine
-In-Reply-To: <sashiko-outbox-269206@kernel.org>
+Cc: netdev@vger.kernel.org
+Subject:
+ Re: [PATCH net-next v16 2/3] net: cortina: Add CS7542 CPU network datapath
+In-Reply-To: <sashiko-outbox-269207@kernel.org>
 References: <20261213-b4-cs7542-ethernet-v16-0-0cf059deb94b@gmail.com>
- <20261213-b4-cs7542-ethernet-v16-1-0cf059deb94b@gmail.com>
- <sashiko-outbox-269206@kernel.org>
+ <20261213-b4-cs7542-ethernet-v16-2-0cf059deb94b@gmail.com>
+ <sashiko-outbox-269207@kernel.org>
 Date: Sun, 20 Dec 2026 08:04:54 +0300
-Message-ID: <179774309437.12.1652257143102056196@gmail.com>
+Message-ID: <179774309438.12.12927310064670094418@gmail.com>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailing-List: sashiko-reviews@lists.linux.dev
@@ -101,12 +102,40 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-> Does this brand-new binding need the 3-interrupt fallback?
+> Can setting NI_CPUXRAM_PKT_DIS_MASK here block the subsequent
+> DMA_LSO_TXQ drain?
 
-No. I was trying to accommodate an out-of-tree DT that needs other
-changes to use this binding anyway. I've dropped the fallback locally.
-Both interrupts and interrupt-names now require all 14 entries. I also
-checked that the schema rejects the shortened lists.
+I've changed the order locally. I disable CPUXRAM RX first, leave TX
+enabled while waiting for the queues to drain, then disable TX.
+
+> Does dma_map_page() with DMA_FROM_DEVICE discard the zeroes written by
+> __GFP_ZERO on non-coherent ARMv7?
+
+Yes, I can't rely on those stores reaching RAM with DMA_FROM_DEVICE.
+I've switched the mappings and syncs to DMA_BIDIRECTIONAL and clear
+the used range before handing the buffer back to the device.
+
+> Can cs_ne_rx_poll() avoid calling ktime_get() on every packet in an
+> already-settled batch, as well as twice back-to-back when arming a new
+> rx_batch_due?
+
+Yes. The poll loop remembers when the snapshot has settled. Arming
+the deadline no longer immediately reads the clock again. On an
+ownership retry I reuse the retry deadline for the same snapshot.
+
+> Does calling napi_complete_done() on every 16 us settling break defeat
+> GRO and create an hrtimer storm at 1 Gbps?
+
+I've reduced the number of waits. The current code processes a frame
+if the following descriptor is already CPU-owned, and waits at the
+tail when there is no such successor. This follows the vendor driver.
+I still need to establish the DMA completion guarantee and measure
+the effect on GRO. A positive-budget poll that makes no RX progress
+no longer takes the TX lock to reap completions.
+
+I also moved the pending lists next to rx_lock and now return up to
+eight buffers per pool under one lock acquisition. The Kconfig
+dependency is now ARM || COMPILE_TEST.
 
 Thanks,
 Fil
