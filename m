@@ -1,102 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.58
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.169
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797783726;
-	b=LqMheuyxxRySSvfkUuHPExyKK27e+lC+P8Xiqa6oTtr84X1kKPJiElZOaonEDa5XLCwu
-	 J3q/aqUsz9y7P9LVRcZd/gH0eTM9bC1kdpmZwppVl0/EOk7G6SjyvSLp6BE67EheSOf/P
-	 KQIVTBHU2Yoj3DU31XJO5q+CpKKsErwyJut5/H0mO9eAWr30XJ904VTWWypKm/8prCbdQ
-	 ygM147TxR4ao0bl1RPg+y5pm3MYAiEvdj6+JGe9B8NBUzj0FBAbmblcXLV+3cJ5unwFa5
-	 dLa/N357JlCbM8mKP1lPS5tBMW+KCNgS5unYPz2b9Gq03gOPyYk2QiQfCkpyfRDPOZQ==
+	t=1797784808;
+	b=xuHiVOKBXcKDr1Fny+3t70MYcKwHPLbIXvTNhGgRDw8mpvWzYyihnESWFi8g9mxjFviq
+	 OFxanZejtLtYQmdbVidrC345rxEIlDSlkTc5gU7GggoOZdVP+MpzpOS16VgeFozmGcKED
+	 k1T0523d5pScEmAJoyE6jRiwLqxa9l7sOu4E8Qic/2dcYI758aC5uSilQgmc2eKv5CsOD
+	 5Mir2AlcKbrbE0GIRyMT1n0CwP9UYVdI9MY958OiFsMEelyhR0qOBjRhgnmzhazStKPfB
+	 xKf5Kh+ePkmpSaRfGWwak05XwhrhONcMr1DNQVAB1F6SsabpfM0XfF+XKS/9WpXwCIg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797783726;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=1/hFEWNTNrePqNQG12jTI8gtUp2UUrcfQj608UWMjGg=;
-	b=jEqJ4JPkVZmOVFcpAh+pAB9MyJaa4OZeIVLqNNaTo2iayzVWrXpgNRsQ2MZuN7L67Ry1
-	 Ctkg9flrxAQOVLxEJa4GuYj3LP/bPY432E4BgCj+qZGuIDkCD2qdttla0T6qx8tFUm81d
-	 vb6w7ZRuwOMW+Y4mx5UK+SlJsGtOnzW+d8VBWaxY6BBv5U/TcpZMZIb8QD4FNs0mog9iC
-	 iQHd5+e18XY8N8zIhCGyQIAcPJsSkNAhpCaQh8OwbFs6C73uFqKqGiWsGGgkgr1n0PrKQ
-	 OhrwJH90CiayjSHhaeOBQ+TbnfMa3wxEYSkIpN/dTfDAPK2NkJNXQ8ujB66dq/wU6kQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797784808;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=FYujcryv50fF9T5YVB6ZR+U8nutbj2LkCVbs1mj4+XI=;
+	b=ezPLQi1Yojb/TUSK+GVBUpUoB9kbaE+qZvNPLUWpJvmaZlJW0kNCG9xwCH3cX+6TTfhg
+	 +l0OKHRSBAKHNXdfF8DmwJTk2mwYtA7hDBY4c37dlczW0XcEw1JOsbFb4+AhyYJFC2XOy
+	 WNpWEtMrlsseJP/OiE/IMSmmqcoD2PTmh/ODcCuzftpj8vqonJUXqVtR3Y43/AgHE24lH
+	 QccOX3LblQG9rVkdQDLKSsk0h2QD9oyHWTVwnDoDUGX8mc6GIasDBxRcu0uuiBrXYBTsm
+	 l1St+7G/SXxa3GuNxgKlHc/gyxpvMw6qxWyyeslAI+ZVk12YofAaSZt5JSq0UHaMyUQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=DjmZ+ltY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.58
-Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013058.outbound.protection.outlook.com [40.93.201.58])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XT6MkzU0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.169
+Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96151606A338
-	for <sashiko-reviews@lists.linux.dev>; Sun, 20 Dec 2026 16:22:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96151606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D0BC606A31A
+	for <sashiko-reviews@lists.linux.dev>; Sun, 20 Dec 2026 16:40:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D0BC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=DjmZ+ltY
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=MC+GOOMpR/pym7UlOuzxTAvQfF1jyDnUZTPl+h+avlFLMz6GYcR+sL4e8P2WjXfYIbmRIt87XXsARKmPacWXvxS0ku23I8zxx75NGpIdqVoFHCtOTcYeWxd136RQ6reNnddNXAbRoD13ksZ8B4TM2jvhE++wqRjp3/eAeVWA6GsVDnPB2g5xozo8GkjpbGNxgUTUMLfeHwTTUgbEfx8M8Ls0u4D8ihw7l8+Xpu7ySBjsjO5pt1AS/+Fq0NiuVisQOJr3kSMRuJHYLxBH+TE8NVczyKuzl+4wjh1TiJEtzMj1bUl7FyDwPNj7AGQHk5L1iKPzyJF9hUq0QZT7M8XxTg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=1/hFEWNTNrePqNQG12jTI8gtUp2UUrcfQj608UWMjGg=;
- b=IiFLzH4mV23Cvp7gFjNGEQUCwFG8Kbx4K4TNS1n6xiYpLJeKqdeLR+iiRFGQAUGf6J/hYK96OuYzAK/JwRup9rkwOufUw4FpoIo9uoKP3oNZTVfiq9ZGQI2nUUNcnUX+ofX2TvTZXfMNLItjlCKCZ7Sx3zLBWw6T61Jn9O6R238TP6XE7lEiFRqroLiUU7utsFt8SiXHdpJmouVcCWUCF3HuHsJreohmf8+aGuKOORYMkEzOSmDHRkH1/czc4ZWJBgWuHjDC7le2QDjDd2jClejvhC0A8da+OG66nCiZEv6s7UiKJdkfYFuX4ZpPeKEJnPrVbhhCOMMXGoRdF2c2cg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=1/hFEWNTNrePqNQG12jTI8gtUp2UUrcfQj608UWMjGg=;
- b=DjmZ+ltYZA1hNzx4E+j6IVSJFWE/bkP+7tGD76scRxcGrhTGbxbMkhYdZ1zU0G897Xix1sFtDyNzbZPz7N4hmSkeuL+dh1AvECjqPvpvtSqSewAcsC++LXAKcd3Q2dyuU045Yfq0W/NtlzgerNVZHvRiuh/CMr0sN6JtRk54K2c=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from CY5PR12MB6252.namprd12.prod.outlook.com (2603:10b6:930:20::17)
- by PH8PR12MB999319.namprd12.prod.outlook.com (2603:10b6:510:40f::24) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.11; Sun, 20 Dec
- 2026 16:21:59 +0000
-Received: from CY5PR12MB6252.namprd12.prod.outlook.com
- ([fe80::ab00:d77:6014:64a2]) by CY5PR12MB6252.namprd12.prod.outlook.com
- ([fe80::ab00:d77:6014:64a2%5]) with mapi id 15.21.0731.011; Sun, 20 Dec 2026
- 16:21:59 +0000
-Message-ID: <62ad25ea-f910-47da-bcf4-a8f7737d3fef@amd.com>
-Date: Sun, 20 Dec 2026 21:50:21 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 13/23] soundwire: amd: defer dev_set_drvdata() until
- after INIT_WORK()
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-sound@vger.kernel.org, Vinod Koul <vkoul@kernel.org>,
- Bard Liao <yung-chuan.liao@linux.intel.com>,
- Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
- "Dommati, Sunil-kumar" <Sunil-kumar.Dommati@amd.com>,
- "Prasad, Prasad" <venkataprasad.potturu@amd.com>,
- Mario Limonciello <Mario.Limonciello@amd.com>,
- "N, Poojitha" <Poojitha.N@amd.com>,
- Syed Saba Kareem <syed.sabakareem@amd.com>,
- "Harsora, Deep" <Deep.Harsora@Dell.com>
-References: <20261217110108.3531886-1-Vijendar.Mukunda@amd.com>
- <20261217110108.3531886-14-Vijendar.Mukunda@amd.com>
- <sashiko-outbox-275110@kernel.org>
-Content-Language: en-US
-From: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>
-In-Reply-To: <sashiko-outbox-275110@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MA5P287CA0079.INDP287.PROD.OUTLOOK.COM
- (2603:1096:a01:1d8::14) To CY5PR12MB6252.namprd12.prod.outlook.com
- (2603:10b6:930:20::17)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XT6MkzU0
+Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-560211b9935so35797501cf.2
+        for <sashiko-reviews@lists.linux.dev>; Sun, 20 Dec 2026 08:40:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797784807; cv=none;
+        d=google.com; s=arc-20260327;
+        b=iKw2FIz5FTJowXEBG9hMQHA25aXIHS7PowtmJSJOhIKVgDFXK4gtq8xaq43R0/wxcI
+         SpOIgyrQMfcKlaIrQ6f2dYUtP1rPSTPH4YwJlAjQxoG6RTDb/JVLUCK3pBypzGeNTtHs
+         vY4H8NEx/R+SPmkqS1eMsaEtEGUpPx+9D5ORPw87BdQVwa1mmOn1dgLpcO6YTzYXc7Iy
+         AIXEPVhE6L0nDHzwkvUT/Zr3imJybd+J/CoqfVjyZu6tPJ4P77nwJ6BvfDPJHwLYrIxD
+         PBvF29GR4f7cf6rXb4k7nc2mgTpC7v8P0+YmaxV6bNUoPtpWaIXTRRntpqQWHWpIXWxB
+         Ozzw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=FYujcryv50fF9T5YVB6ZR+U8nutbj2LkCVbs1mj4+XI=;
+        fh=RsdDqxKeDVaIDRnjLTJBScOcIyvA2niDudK2DWSP74A=;
+        b=ayfrskooxWRtYuqcsRYuLMJaTdQnCpCD9oxzzDRtyi+j1xBIbkaCRVEkOn8DChjmnE
+         PU1p0CUo8Oq/cyMxnhRLwWcWdi4xbuTNZBz7bSCU8o3p/+57aXK/Z9l0rHZGLdYfGjFy
+         GgYQmd7zeoJliQ5JBZ9rOpJ2qdLgPxRz3WfLu0G2t645bBtVOyKOd7tSTQQd4p2kOfwu
+         x9QzFZjDcgk3dIV4rDh+k9iQBnMGdklUSitVxdfHf0JQiDlDIv0EQ+mj3bJp8ZcKzH1t
+         ggH40yIcGDTpeCpjlJs/EvS4dW5IB9uDfHayygiwg8Y9dCt2jw0paoQUurDylJOgNcLO
+         J/+Q==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797784807; x=1798389607; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=FYujcryv50fF9T5YVB6ZR+U8nutbj2LkCVbs1mj4+XI=;
+        b=XT6MkzU0s4L+Ch9mEDeLwWziGcs5zeGCy2L6P9CA55JasAABTspp4M2rpxGHDOFVaw
+         2oCHUCW4rdIisKjI8YPgTLmxYUOpelqr7i6naGHDZg07bp58Shb/OOHOTR4Pnc4D0lCN
+         +WM1lByjoheOpjXl50+E9xohp7CDupClhhp6z/dHkAKXRFI3C8OApfe0lvyEkpUMt/5/
+         /jqIn9cDqKsUy+5ucqD2jJ3RSws44OJOwRp1w+IoNj4jh0v//HKpGIY+XxgZPWqWfoTC
+         f3pJC5HuNXMS0YIRFCMliDyuMYfIWf4I9CHSgCG+7V+kE0krGPu5Bq02el9XTPyv/NlV
+         bJyg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797784807; x=1798389607;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FYujcryv50fF9T5YVB6ZR+U8nutbj2LkCVbs1mj4+XI=;
+        b=tdg2IUSNtggXrteYnl5VDYcUYuloMnJmwJrNI628pUOg/2gawhaWdoNKum+jVqKAI+
+         QsKUXwxnHZ9a4Cz+YVOqZS4tEnm9Wr2Q0uQ8achTk2vDvjT6FJ7ymeeq2TgKh9jb5RRF
+         X/mOn8kCPEFmmFTeM5yPJSCq4nl0/2oExpKedt/U0+vCESfOX76xcoAGen3RHBPRtoZR
+         DHWz/Yxv8lJXcha++d+HNu1FO1oDKjaO29aZ8Ag9GZi0G/pJHdLtGKepdKpzT6IxNtGQ
+         g47OiuiaFYMHSbG3GqXdqySjZL1674SKuEn3JkevzjLxz71I8sP/23rVpXIjA5RDLzdl
+         tFJw==
+X-Gm-Message-State: AB4q+uEmb7c/xfH9lgMPtY+kI+N1qLPLvKT+8QaxDEHt9rcI4XLLUXLu
+	Q7IQHEEXQkXwWHTpl3ASUbpIY8Wui0h68vnJfzEzf+lY4MLl6PUjPDyQhi8X/MxA6/F+GLvovTX
+	MS9CmssEhUW8JsX+tWuuq/xyq4nAo/t4RQ1IJ2GRpEg==
+X-Gm-Gg: AZFdTZct+41Y06rN9KNhDo+xDKiv3alxOeuzB6rlvcHFA8NvMqel5o2C3/W8WEQsZti
+	3RaB3fWRXeVVv2lt0OyR1d6hKqPlGHXt10odQ6gutr+hYvUThQN1on1H+1wZIi66WfmIdJXVnfH
+	N9yTryzmO65kvQlLChmRemC6krCv+7vjZDfXdxhQ/LChn+vc6x9VysCBfXdrcee33gu6gucvv9Y
+	+fy6Xl+v3A5LOcD4fVizKiw2CiwdgTaFasK6bhxbppwXIkSFXHr+sAK8gpS7Yqj9dTSkeP3IL8F
+	YQ5YU4l7NHkoBIxxoH+QezOCO7vxa/Oy5QzZHQk4CAZOsEoTxnK9WU7fC1U2xG29cSZkUyR7smD
+	xjDy8kMvp6cQoGy+RNgQfDNFv6GdJgAXfElPNhAGFs8zLqXr8DUEyndVAONZc6YhEpF1ImmU5UI
+	Xglkkae1nZxQR6MKgvn7jq73RfwhTpPGA1Nkzv
+X-Received: by 2002:a05:622a:1b92:b0:560:1f8e:14f9 with SMTP id
+ d75a77b69052e-5606a62aae1mr83722761cf.44.1797784807559; Sun, 20 Dec 2026
+ 08:40:07 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -106,149 +104,145 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY5PR12MB6252:EE_|PH8PR12MB999319:EE_
-X-MS-Office365-Filtering-Correlation-Id: ec234de2-f6aa-4501-6868-08df5eb55f17
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|18002099003|22082099003|10067099003|261021123027099003|261021121427099003|261022075727099003|261022105027099003|261009223027099003|261026140227099003|261028144727099003|261026121527099003|261102123227099003|6133799003|5023799004|56012099006|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	1LnxzEKThdX5Df7CIF3xnfvvptHHazCiFFCPiTHZIUUymudtzCSmlzpf1hwVBmRcyfTq/g0fEIeKdvJMArk3Kd/9nhMXGonRR2mOlf8firkmX7uq6jYcberx8e2P1ACxc5KLo8PPV9YqWh5b5ddAlkNYM0aEGU2CWyP1Q0WkDC+A3yz0eeuow7XE+qBo2isG+7ryJzUq63nATxMyhjHt33n5OoRNftIIxq7xF5ap2bRMISv9Imff07tdUq037rTTDW/+Bn10OtfvgHqbtvRIPrHDIksVscGp3+/yyjzNZWbA46QrDjVq6g9msJQ3AmT6BC+/QbnN1ulRRj2UIVQrM7sZB2lJPqXMNtW9TEXHebbDvK3BLgRIOoagUrVS1++cQBbrc27kqGo0WKg8iidHeVMc7w/UYjpJSQNn7osoTI0KVq3ZCFkxKF3FJ6mG/yEnOgfO3wfBuAmlMrFT6vmVICMtcs1XJrY/4WPWFeXlPZOlmwP0YamaH8wmoPkFSl5b1XqYq/MLybeH0QpV/M6x3oeBxO/73xRQSEBXMe2dE12U5LruJsI3u5B8DtB92hPyHhw8v7q5prT+BrNsNTpfb/nAd2i8AOnJrh1HPoO8Iaquock4MqFodPROQ37LxjrwKKtxW92ONxl/CxW6iMRlBgejly2AKLW+5od6MKMflVI=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY5PR12MB6252.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(18002099003)(22082099003)(10067099003)(261021123027099003)(261021121427099003)(261022075727099003)(261022105027099003)(261009223027099003)(261026140227099003)(261028144727099003)(261026121527099003)(261102123227099003)(6133799003)(5023799004)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?bm4zaXpiR1R1MkhhS09xS29sWllwVWNKbEhtNXJIYWdoSUFNQ2xPMVZzTGJh?=
- =?utf-8?B?eDBNbzYvVlJtRlNGMHpGeGxNNitzRGZtRm9lVUNHRWZmUkNwb0t1blNYeU5U?=
- =?utf-8?B?NkZYaVFRQjF6QndpWjBkM1c3UCtmSjVrZ1Y4aVRaTE53bGhVcDI2ek91ZXJs?=
- =?utf-8?B?ampJWUxRQnI3S0FDVlRGUUI3akhMTnpndHdwTmMxQmdtKzBRYVdXR0xXRDNm?=
- =?utf-8?B?VHI1WDNuUElVejJML2NUOWFOMGplZ1NmelVWekRxQVk2MGRHSXJRRVlTUmxh?=
- =?utf-8?B?cXgrY2E5K01Tc0FLUllIV2g2WjhIeWpKdXYxcUJiZTFVSmFRL3ZvQUxlLzl5?=
- =?utf-8?B?bXVIb0w2TmZNTDBIVm81OEhHRm5ZUmhEVGJJcWxMMm1oRUUzWDVQVVpvUEli?=
- =?utf-8?B?eWh6cVV5SkFSRUZEWEVNN3RZcjVBTjZkeDFRZmc4bXR2ODdBTCs0MTljQm9u?=
- =?utf-8?B?SkJtcStabzhCU0pwRzVjNFFZTlUwSkM2UUJyUFJnM3MwWTRZRGxvV1pUVWJJ?=
- =?utf-8?B?RWRsb0NWOUwzckxhWGZtQkJaVk5ZejF3RnAyVEhpT1dDUVA2SGl0Z3cvc0lP?=
- =?utf-8?B?cXFOMWJVcTRHenNIaW5kY2lLaWE4Z3duQnFrb3pEeUsrVDRqTVFWNlFwMy9X?=
- =?utf-8?B?REdNYk9jS2RJRk5KOEthTytIdjZTNXBwVU5VSFRUeE9oQk1oQkFXWXM3N3Bs?=
- =?utf-8?B?Znh4N1JZb3VqT2RMeUF3aWl4RFV5eit5eGovZnJPbEdHU0JPZUo5N1plYkxh?=
- =?utf-8?B?Z1RSRTI4TDlpWE9jUkh0OWtYbTFTMkpFUndpTGE3TGhNdmVxc2xUaUxJM0tO?=
- =?utf-8?B?bS9LVTFjd291d1E1b1dsemxmS1hudVZ5MzNLV0owa1BOL1RiSlhsM1Z2dEZP?=
- =?utf-8?B?WUNwVUdmSEhPRzFVVjFqL0YrWlIzMzdNZjIreldsWWRoa0FlOEhjM1hmQ2F4?=
- =?utf-8?B?dFlvenJRWFh4cXA0aVdDMVI1aGx0aDVKYW1VcnVjVzFOVmt5T1ZXNmJDSnBx?=
- =?utf-8?B?STIvbGpBbUNBa0F5OVI3SGNYbmV6b1ZEcEJ5TWllYmxsK1R3TE9SSU5XY3h4?=
- =?utf-8?B?bWQ0aUxiY25NWmV2ZWdCbHYyR1k5ZUx4Nk1hUGp4anNnWHIza1JZaFp3SXM5?=
- =?utf-8?B?SHRDcWlsY1N0TkJHYkFrUVQrWW1DMmRlMTdGdnZlN1ZVNFh0LzB0c0ZHR3N4?=
- =?utf-8?B?R1lJQXEzWlg3ZHI2clVBTzhoYkFCNDZIR3dxZXUvS3FWcENHSDkrSnZiNTAy?=
- =?utf-8?B?Ynp1QWcyQ2JXZmRGdlpHclAwUTZhaWl2NjF5Z0E1ODlLeXVhZGxpbkZWbUoy?=
- =?utf-8?B?UlcxZitic2hDc1p4WTZXWjhLdEY5YzZyYlQ0QkRkSGxWTWxqZ0RaRStFZGFE?=
- =?utf-8?B?UFpNMGZ1cUhlKzJBeFRneTBhZS96WlJITktReHNkR0FZRHFBMDBlek83a3FO?=
- =?utf-8?B?MDB2ZU1yMUhubU1MaGxPcSszcFZLN3ZvVHVySENPbmVRY3JKODNPUm9pcHdB?=
- =?utf-8?B?YmxvS3V2QkRjeC92V3ZjNXB3ZTlhaTVlVEFtY0E5RDJ1RnpReXJJZnhLWGZr?=
- =?utf-8?B?VjdhM0ViWmxqa0l4V1JPcEV3a2dHY2VrU1JLNnIxR1VtMU83aWlEcTJpMW5l?=
- =?utf-8?B?UXlCRmZ1anlydExwMTFPOUdpNjZMREkzcEFRK1dlZWRFN08rZ0pNMUI1OUQy?=
- =?utf-8?B?UHp4eS9maWV3cWhjVS9nMXA1eEZYWHpZNXhJS3lIVHpRS2RBTFAzclBhTmVP?=
- =?utf-8?B?M3l3TFcyRXZ0Nnp4cXEyYUNIMXVDMGVzZ3BmNzN5SXIwRGQrTUxaai9QaktF?=
- =?utf-8?B?cFFNNkxxWi9LanpROE4zTGVjeXNKeTNqTjV5VnRiMmZnc0ovUFlpeXhzOHBQ?=
- =?utf-8?B?eGZGUnZmekxZS1puVTBmUmtvWklnRHVxaSt4dGFJdTFCQ05WTk91TlpXNWp5?=
- =?utf-8?B?L0ZheVNiRVoyVkdrbnd1U2dQMEFNaW1kd0lCdWFtMXNRM1h4MWwvT1BqVGFq?=
- =?utf-8?B?UUZjOEZIQ0k0YzgwdzVuL29vTitneFlLbWZ4N2hiVk1NMXd6alY2RFJLYys2?=
- =?utf-8?B?aExTWFEzSjBwWG5yZlhFdHZvWkZSLzlua1VORnplSWlCeDY3bjNVWmpUOWIw?=
- =?utf-8?B?U0tYSmJFT2V0Z3JIVWVJT3VDUVhuVUEzYjY3Nkx4RzdWenJDZkwrSWVYK3Vv?=
- =?utf-8?B?U1JRdEFHNHRxblZ3eERRS1VzV3FPZFgrOFhJREttOXJNcWpRL2gvMExWK1hr?=
- =?utf-8?B?ajY5VTBxc3RkeXgyOFc4ZXRoM0U1akk2bnp6aHlocE9obTBpZVVoSTAvK3hH?=
- =?utf-8?B?cDc2MXE1S2l5SFNiODV2bWhEMUhFL3NpdkpLemdHR2tlbnZNem9pZz09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ec234de2-f6aa-4501-6868-08df5eb55f17
-X-MS-Exchange-CrossTenant-AuthSource: CY5PR12MB6252.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 20 Dec 2026 16:21:59.0820
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: bmabewwlPKwS0INkcDD4nE74KtXskz7NJyeEVZVvMvUYtdqdETeNxowyTj1Bk3yJWZifIlyiORog+RETOXp9Ig==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB999319
+References: <20261218-t2n_bringup-v2-0-ffed55f99d27@bp.renesas.com>
+ <20261218-t2n_bringup-v2-4-ffed55f99d27@bp.renesas.com> <sashiko-outbox-278628@kernel.org>
+In-Reply-To: <sashiko-outbox-278628@kernel.org>
+From: Biju Das <biju.das.au@gmail.com>
+Date: Sun, 20 Dec 2026 16:39:56 +0000
+X-Gm-Features: Aa3M54oCUpZOoTrsG_1u1xRQDJ7eB6twL58un_jkvrFbsR3RdY7OT-z5hjWzoWA
+Message-ID: <CADT+UeBHUF0yV05B_6v3meU27vWZD0TDbFoadb06Ag61BirP8g@mail.gmail.com>
+Subject: Re: [PATCH v2 4/9] dt-bindings: clock: renesas,cpg-mssr: Document
+ RZ/T2N support
+To: sashiko-reviews@lists.linux.dev, linux-renesas-soc@vger.kernel.org
+Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, 
+	linux-serial@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, 
+	wsa+renesas@sang-engineering.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-
-
-On 12/17/26 16:45, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] soundwire: amd: missing barrier between INIT_WORK() and
->    dev_set_drvdata()
+On Fri, Dec 18, 2026 at 8:15=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Low] dt-bindings: clock: renesas,cpg-mssr fallback allOf drops clock
+>   constraints
+> - [Low] dt-bindings: clock: r9a07g076: CR52 macros omit requested
+>   underscore
 > --
 >
-> commit 1c327ec5fbb9813e42ba67252ba78c0dbd893125
-> Author: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
+> commit b09588b16065fa63aca8530a773f024d745824ea
+> Author: Biju Das <biju.das.jz@bp.renesas.com>
 >
-> soundwire: amd: defer dev_set_drvdata() until after INIT_WORK()
+> dt-bindings: clock: renesas,cpg-mssr: Document RZ/T2N support
 >
-> This commit moves dev_set_drvdata() after both INIT_WORK() calls in
-> amd_sdw_manager_probe() to avoid exposing the driver data before the
-> work structs are initialized.
+> This commit adds the Renesas RZ/T2N (r9a07g076) CPG/MSSR binding, updates
+> the clock constraints in renesas,cpg-mssr.yaml, and introduces the core
+> clock ID header for r9a07g076.
 >
->> diff --git a/drivers/soundwire/amd_manager.c b/drivers/soundwire/amd_manager.c
->> index b3ac32cfdaa17..08790454a9197 100644
->> --- a/drivers/soundwire/amd_manager.c
->> +++ b/drivers/soundwire/amd_manager.c
->> @@ -1254,9 +1254,9 @@ static int amd_sdw_manager_probe(struct platform_device *pdev)
->>   		sdw_bus_master_delete(&amd_manager->bus);
->>   		return ret;
->>   	}
->> -	dev_set_drvdata(dev, amd_manager);
->>   	INIT_WORK(&amd_manager->amd_sdw_irq_thread, amd_sdw_irq_thread);
->>   	INIT_WORK(&amd_manager->amd_sdw_work, amd_sdw_update_slave_status_work);
->> +	dev_set_drvdata(dev, amd_manager);
-> [Severity: Medium]
-> Can the compiler or CPU still reorder dev_set_drvdata() ahead of
-> INIT_WORK() here?
-Marked as False Positive.
+> > diff --git a/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.y=
+aml b/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yaml
+> > index 655154534c0f1..7693bceadf3d0 100644
+> > --- a/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yaml
+> > +++ b/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yaml
+>
+> [ ... ]
+>
+> > @@ -65,16 +66,18 @@ properties:
+> >
+> >    clocks:
+> >      minItems: 1
+> > -    maxItems: 2
+> > +    maxItems: 3
+> >
+> >    clock-names:
+> >      minItems: 1
+> > -    maxItems: 2
+> > +    maxItems: 3
+> >      items:
+> >        enum:
+> >          - extal     # All
+> >          - extalr    # Most R-Car Gen3 and RZ/G2
+> >          - usb_extal # Most R-Car Gen2 and RZ/G1
+> > +        - sciextclk # RZ/T2N
+> > +        - tck       # RZ/T2N
+>
+> [ ... ]
+>
+> > @@ -119,10 +138,21 @@ allOf:
+> >        properties:
+> >          reg:
+> >            minItems: 2
+> > +        clocks:
+> > +          maxItems: 1
+> >          clock-names:
+> >            items:
+> >              - const: extal
+> > -    else:
+> > +  - if:
+> > +      properties:
+> > +        compatible:
+> > +          not:
+> > +            contains:
+> > +              enum:
+> > +                - renesas,r9a07g076-cpg-mssr
+> > +                - renesas,r9a09g077-cpg-mssr
+> > +                - renesas,r9a09g087-cpg-mssr
+> > +    then:
+> >        properties:
+> >          reg:
+> >            maxItems: 1
+>
+> [Severity: Low]
+> Should this fallback branch also re-constrain clocks and clock-names for
+> the remaining SoCs?
+>
+> Raising the top-level maxItems to 3 and adding sciextclk and tck means
+> all other compatibles now allow three clocks and RZ/T2N-only names during
+> dtbs_check, contradicting the commit message.  Setting clocks and
+> clock-names maxItems to 2 here and limiting clock-names to extal, extalr,
+> and usb_extal would preserve their previous constraints.
 
-ACP IP uses level-triggered, line-based interrupts. The SoundWire
-manager is a child platform device; its IRQ is registered at the
-parent ACP PCI device level.
+OK will add constraints for non T2H clks.
 
-SoundWire interrupts are enabled only in amd_enable_sdw_interrupts(),
-called from amd_sdw_manager_start() -> sdw_amd_startup(). This runs
-only AFTER amd_sdw_manager_probe() has returned successfully.
++++ b/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yaml
+@@ -156,6 +156,15 @@ allOf:
+       properties:
+         reg:
+           maxItems: 1
++        clocks:
++          maxItems: 2
++        clock-names:
++          maxItems: 2
++          items:
++            enum:
++              - extal
++              - extalr
++              - usb_extal
 
-During probe(), ACP_EXTERNAL_INTR_CNTL SoundWire mask bits are zero.
-Hardware cannot set ACP_SDW0_STAT while these mask bits are cleared.
-
-Even if the shared ACP line fires for another sub-block (PDM/DMA)
-during probe(), the IRQ handler checks ext_intr_stat & ACP_SDW0_STAT;
-this evaluates to 0, so dev_get_drvdata() for the SoundWire manager
-is never called and schedule_work() is never reached.
-
-By the time amd_enable_sdw_interrupts() is called in start(), both
-INIT_WORK() and dev_set_drvdata() in probe() have completed and all
-stores are visible to all CPUs. The reordering window described above
-cannot be observed: the hardware gate prevents any SoundWire interrupt
-delivery until well after probe() finishes.
-> With CONFIG_LOCKDEP and CONFIG_DEBUG_OBJECTS_WORK disabled, INIT_WORK()
-> initializes work->data, work->entry, and work->func with plain stores,
-> and dev_set_drvdata() is also a plain store to dev->driver_data.  Since
-> dev and amd_manager do not alias, nothing prevents reordering them.
 >
-> CPU0                              CPU1
-> amd_sdw_manager_probe()
->    dev_set_drvdata(dev, ...)
->    (reordered before INIT_WORK)
->                                    acp63_irq_handler()
->                                      mgr = dev_get_drvdata(...)
->                                      schedule_work(&mgr->amd_sdw_irq_thread)
->                                        <-- uninitialized work_struct
->    INIT_WORK(...)
+> > diff --git a/include/dt-bindings/clock/renesas,r9a07g076-cpg-mssr.h b/i=
+nclude/dt-bindings/clock/renesas,r9a07g076-cpg-mssr.h
+> > new file mode 100644
+> > index 0000000000000..047a40641a764
+> > --- /dev/null
+> > +++ b/include/dt-bindings/clock/renesas,r9a07g076-cpg-mssr.h
 >
-> acp63_irq_handler() in sound/soc/amd/ps/pci-ps.c (and the SOF handlers
-> in sound/soc/sof/amd/acp.c) reads dev_get_drvdata() locklessly and
-> schedules amd_sdw_irq_thread.  If dev->driver_data is seen first,
-> schedule_work() can corrupt workqueue state or hit a NULL func pointer.
+> [ ... ]
 >
-> The concurrent plain store and load on dev->driver_data is also a data
-> race.  Closing this window requires release/acquire ordering (such as
-> smp_store_release() paired with smp_load_acquire() or READ_ONCE()) or
-> explicit synchronization with the parent IRQ handler.
+> > +#define R9A07G076_CLK_CR52C0         3
+> > +#define R9A07G076_CLK_CR52C1         4
 >
+> [Severity: Low]
+> As reported by Geert Uytterhoeven on v1 [1], should these macros be named
+> R9A07G076_CLK_CR52_C0 and R9A07G076_CLK_CR52_C1 with an underscore to
+> match Table 7.2 of the hardware manual?  Fixing the names before merge
+> avoids locking in the mismatch as part of the DT binding ABI.
+>
+> [1] https://lore.kernel.org/r/cc4eedaf-626d-428b-b1c2-ed0922e3488d@app.fa=
+stmail.com
 
+Actually it is Cortex-R52 CPU0 clock (CR52C0CLK) and Cortex-R52 CPU1 clock
+(CR52C1CLK).
+
+Cheers,
+Biju
