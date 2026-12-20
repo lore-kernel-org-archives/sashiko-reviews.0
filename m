@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.134
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797802652;
-	b=yamUZmpxlOCzx8rJKBnKRAPdCHxwU4bVGmFn6oyRw+/h48VEM6LUE5f0Jphru1SqHW9L
-	 7E9b9KxrVYTQvWp8XQvpdFi0DyluacUs5Aaju/lGRTXZEaaIVgCx5s39iUyt9hyOJErkV
-	 VNVl+IoCkQZz3KYaap6/kvb2qjVCi00o+L+dR/EdN+cMH35c3W1EcgzDXu9a42ZbkJl3M
-	 YXIoDyrevpQkQkTJynky7totAchG4cf+fQ5fPo0+qF8wqz9G6NZrrhoikqqdABQuo60i5
-	 +vORFO6JokYn/iKPLQOf9jw0AT+APwolUHLrTiyAbOGm68u2CmJ2AeOH7iT+arvawuQ==
+	t=1797810514;
+	b=B25HGW5uvop44ctxyzjjAe3UHPf6P1jA35hgRCUhPGfPdQ8krt+dy98st05vxmMMCeoI
+	 nfegkfsXxLDu2dS+J09GpEdiMVfy0/nciu97QUbMC2svNAex8pN32tSFrgxsCQZWgLKQS
+	 Cjh7IxUNzDmtsePwPmlvGNbeSkWuGy6PZxbNKUE3zNtj50METj/XvNqzQSZiL6P6toYS9
+	 OEwde2oGmgs09x6uqN9riMepdyJHgHs3c2lbx2KU41lS4FRslTq4tdtYN+Lh5uPlUlhjP
+	 xRe7Wqq6/a/N09QuWQPOT/ZHejxcRj7XxQxEHAHN7kusD6nszfP9Z/yhp5clL7G7zjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797802652;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797810514;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Content-Type:
-	 Mime-Version:Subject:Date:References:To:In-Reply-To:Message-Id:
-	 X-Mailer;
-	bh=k04aWoaCQZ5P9UU5ymh5qQ/EhptpoVFqP+VQ5wsynZ4=;
-	b=rvE2ulY+Slcp52PKnW46kiFzuR1uQKRiA4MxmoOwusPN/zhvLNmIW29LbarrAk79HmVt
-	 HqZvr2q0UX9K1ueLKD/wU5WEjyGsIGaYvUvLtWrlzYMCmS9QWUoT4azU/UrPy7NXsnppN
-	 mNTTGnD6dcf4KtPZd2VNR3MRySdDH+aPySA+jcJHknSbArLZ+6BXY4gSPcEApNdkJBnLD
-	 AXJnGNtuFPkMnH7IPwT33ms0SIzCA6lqiuq3fCIMd2Z0umTcZEQAgYdMTz/DtRh8Xpv3q
-	 FhOFxg3G10a5tbj8rY64sdE60RAXcXEwtd6QhS3e1I9vZo3rAMjm4enTkbrtlvMWQ/g==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:Date:
+	 Message-Id:To:Cc:In-Reply-To:References:X-Mailer;
+	bh=qdoivqX0cNXuB41vSf5jYzE8weQX4uqGKOwQjQtn6qg=;
+	b=2Gq6/K1VS7So5PhfpZy9arze9sOWtA7LsYGB4x7upkdu5FZ1L6VVD3t9j2nX5USut3CB
+	 O+Yq2ztkcSMnIDtKBZVwo7y1zmnrk/6F6iqiglRNmsjJKQnyQNlXi66Nl09qqQ/DP+enp
+	 ow9u5tCJQfjbOMTjK3D063d4FOBYtBalPAF/lwFtrD8sZH+rPhYlJ5eIMUKEHOVGi/oDS
+	 UErmk8tZo98qTwaCTLxUsDSGYLyMkvPc0KBUEdnL2N7LGp7P/SMZLsbdIIbkMegSXX3YV
+	 5lDJV9Gkke2c+2bwkdV4SNbc82HnYskmEfzknWUdQLzZ/BTDV+1eatfBR5Ylz9YUlzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lk6TiG94;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="tu/H/VJ7";
+	arc=none smtp.remote-ip=74.125.229.134
+Received: from mail-dl2-f6.google.com (mail-dl2-f6.google.com [74.125.229.134])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8366E606A31A
-	for <sashiko-reviews@lists.linux.dev>; Sun, 20 Dec 2026 21:37:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8366E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4438E606A332
+	for <sashiko-reviews@lists.linux.dev>; Sun, 20 Dec 2026 23:48:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4438E606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lk6TiG94
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd8d604435so31669365e9.3
-        for <sashiko-reviews@lists.linux.dev>; Sun, 20 Dec 2026 13:37:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tu/H/VJ7
+Received: by mail-dl2-f6.google.com with SMTP id a92af1059eb24-1b5ed0cb6c7so1912028c88.0
+        for <sashiko-reviews@lists.linux.dev>; Sun, 20 Dec 2026 15:48:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797802650; x=1798407450; darn=lists.linux.dev;
-        h=message-id:in-reply-to:to:references:date:subject:mime-version
-         :content-type:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=k04aWoaCQZ5P9UU5ymh5qQ/EhptpoVFqP+VQ5wsynZ4=;
-        b=Lk6TiG94kL7nQzyjvZP67pQyy8xxJJiYckghfwWfjBAy4v7ygCFiEmAz+0fTGKHpvs
-         SVWrwRneIQNQZijY6jEUGQpQj2D3yBsmTtFGSqL9dk1VAuP/bSMiSylJixESrwrWACXm
-         3N95LwQ314kejo+W3dZLnqmYiWikuVmEd8CrtJKGWcC/xrT0hU5JwwMsaP+xVYn5Jxym
-         oRzbLhV5q6NHmFo/Zz7PFkFbWneajRrwpiWKJJh3AJbedgA3S9K6jY1JagxWKU6/v49K
-         rhG5lxPyeRXIhO7CwFPrz0MROPw6IeODjSEw4UfLqE+gt3FWcWw8O1zDezAhbAHZqLUb
-         wCAg==
+        d=gmail.com; s=20260707; t=1797810513; x=1798415313; darn=lists.linux.dev;
+        h=references:in-reply-to:cc:to:message-id:date:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=qdoivqX0cNXuB41vSf5jYzE8weQX4uqGKOwQjQtn6qg=;
+        b=tu/H/VJ7MRG09ENx5ngLjvS5xfSemN9wenShbIKKiiJeiP3/u3fmu2MIdLmeKlglBD
+         r0bfnuJAnmP8Hmr6SP4Z1528694QhZ1LOhzNw9AR2bPTDhpdw6NUhW7MJWal/jFdfSMM
+         zOrRwnXmoBiatuMI6Qw374MhzE4hpNHlxSHh0YlyRQuXwnrfPzYECmEeXInZ8DxRfoDL
+         sHeaUpSk1uzzK5zqQswMoaCoETMN273qGq/P+7AtoZewvYfUECuAnMpxb9yhWgEvuSb5
+         ZjCP7VRlwdFAiszZEoCJw9scFwK5CtBbqjU+JqCRkf9YDz8Q6J31fQnhYU5soEY7eFGm
+         S2PA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797802650; x=1798407450;
-        h=message-id:in-reply-to:to:references:date:subject:mime-version
-         :content-type:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=k04aWoaCQZ5P9UU5ymh5qQ/EhptpoVFqP+VQ5wsynZ4=;
-        b=MxLzJhv+U8kIZB89drRD79FbNgtwor1eE3oj4ppf0LZV/cO/KFqTnQ7UOunVs3HYrZ
-         mC1vLlC5YHOUE6I/JKf2rL2gcFJlAxInlOxAIgoAoMGHv3J6sDutIelkHHFbJFsQWwiy
-         D4hqxhpcogLOLuasUvNrwYsvPK8MTd0yl2FN6exdZ5fPynClAbuJtcrp7yY00mma9bAd
-         XZacOtHNvlQPNnc34Ni9m/YDhRJKCzc15dTW/lbEMF+TKHW6ziDX9y4XUctM/WF0YdRT
-         0rfP04uk6+6NpL7ufcqlcHtK0MiBHuaLhr9faujqvl47eBMc+/HnyIMkuDTKPpavRIg7
-         qZnA==
-X-Gm-Message-State: AB4q+uEhMDCq6kURc952hlO7/3s5+sGPAn4tHAxudsiwr5R1h1CFG0lk
-	TfMq+/kZsAYVOrgooRb5+89Yhwz1/xYsJTKKxWp29IgN37ePAxp3s8zvSglJVQ==
-X-Gm-Gg: AZFdTZdP+GH60YK+2pWz9ZoC+G4Bl61h0kR6gN3UvCf//9ul+ol/NR9nwfGteHoI5ly
-	3fHPbC1woENp/QFdK5LAKDyhrhGgASR5QpYC6jx0EEydJD5MNt/Ari/8lRd709Y3hEvM+8N5IQt
-	eLPC1reZlHET6WLmc9QnyPAvW7BfRXjwJeLW4SL1qtY99GptNWLIxBb2HU8XEZxM4fp9zLsyagR
-	XByAayFhG76GnQ5a1KgfFQb9jyBoayCp0ehGIY4J0S7KNBfSgYkzSLY/Obpq70kPeZANPKUtyak
-	htLvKrhj1JUIdhvEC4gT1dcSyeHYLXZdSxOJ95IgbqKMQfSLUTaRQnVVtnxyeOP0xnBEy9IN03i
-	P/BJgtyRZ+yoCFQ+n8PqJiJFW69SnVXnol2nYMXpQ3MY7RoLrREYcF14eYr2E8PO6RTb96ZbdtJ
-	JpTMXWC7mBtABzr96joOKte0Ls3VJmT5eJYIuqfx2vyAXXKAmkX1KMqhVk5RO1Pq711vPV56GNf
-	JWqsSCzJCjMm+GFFYY3lgh3r5PMwlQNm6lA1v6AFvk4/oWknjxoxzzifU14ytaDS6sMFBoD5/iQ
-	IlL57pWdRNyzCAqRxsiSCE3GnbHfqcQlgRt/ajmTopjaowZ68fL26Luo8xdD0uhHy67n
-X-Received: by 2002:a05:600d:e:b0:4bd:b2e4:9892 with SMTP id 5b1f17b1804b1-4bdb2e499dbmr69066235e9.2.1797802649841;
-        Sun, 20 Dec 2026 13:37:29 -0800 (PST)
-Received: from smtpclient.apple ([185.223.7.111])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4ed191sm153969235e9.9.2026.12.20.13.37.28
-        for <sashiko-reviews@lists.linux.dev>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Sun, 20 Dec 2026 13:37:29 -0800 (PST)
-From: =?utf-8?B?R8OhYm9yIFTDs3Ro?= <tothtechnika@gmail.com>
-Content-Type: multipart/mixed;
-	boundary="Apple-Mail=_E84058CE-AE18-4818-8D89-F8913569ACB4"
+        d=1e100.net; s=20260707; t=1797810513; x=1798415313;
+        h=references:in-reply-to:cc:to:message-id:date:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qdoivqX0cNXuB41vSf5jYzE8weQX4uqGKOwQjQtn6qg=;
+        b=lEfNn039GBR3EEcnV85MIo+qUMGyBQ0j7opTBmVUeP911vw4466PM0JKVnArOGx5aq
+         30G8jtNJBbohLGDu5QsfO4Z65RBNLLbDvhObDwtq8Bz8JWBjPgzLAO4dNLypmRfpjQZL
+         ojY3vtXLhELgxWH6EMzJdWkyWuyPqE9xnhf4xRC0vLglhWC02ldV6cX4UgnP57Hxsddi
+         lcAHHo7NMzalgulbJjn1f1TS8KpI+qGtbVOMDrZtbF2P1feoix9uTkflDtPbxgUpnX9p
+         yB8nUttK9eCnlPiiz0coP/KHWX8GhB5ZAVH5jFf8AbmJ7tgcP48zSJfSVuJM0NzoTjlO
+         n9WA==
+X-Forwarded-Encrypted: i=1; AL+hErFaLMHFCvv2b6/iOxtW4w10TkjrB8szphbdJsbcy+vVytOTTG60LPDyJj8u/VmG+siyR0Kx7ZLxcY896FMeBzk=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHyIjoNWtrdwkbVpAbz3vs60/Pw1xPSD7SiaemMQnALICmwYPYI
+	T8jyNWcTr/2DWg3twKQD3lc/3qaBW//vp25ipXKitBc5noyqN7bKA5XC
+X-Gm-Gg: AZFdTZdsut7icmlhtPkf1VqV5F09NxDT4GFnHIet8dPhP4Egn0D6nJlUGQulRDRIgUx
+	dRjHCHjsCFPvj+Zw7Lgb0Y3oy/BLDIS5WRyq3xBL7AImbwhb9sDak0t0H83fl6UhzgkYccA0e2U
+	FcAD7BhAL8vEFo2H4cM+hZ8Hy9gtlFZndIC05o0drABxLo/uS7eEqNcMvqNCLuqqtCLcQkDcYDg
+	0PxPtaPSpcfxXSiV/Zk5eLMMd+39ojtiCZIrr95lGnwyzZpy/PimEHIHAsWbpJfg413sNjzh8hO
+	tKvHk3I2tUR4eU4v59lPKt+6YLm20fgTH4z7E9j9VQuTeXACQfQ1BhE3mfMX1SUw53L1dqxcDDZ
+	sxfjioG3dPsvRvJOMKpexcZPJQzlNdQSRzO6Hjxj4beLd4WfODLKi1VVKmzgfH/lW4UrP78sR5F
+	dB0SzPF4kdW4h/chGN8Olfam4VFU0tPDxaGNNnLjsHF0KdWoU5EyJHP+oTtfwEiG0Je/CVLRsiz
+	H/jGeB4T6ZfT98cVH6E+9ilJ/yUmthNRTmr24KdFIIKvN0L+V6SIAJC7OZdi+7Fhk+Zwo/fIdf2
+	JIwR+ekTfoIDhryMpjI6595oJQ81S2t6F4dlAsY3cO5t6lcX53awbi8l+5dnXEIdvZvBZ3rGAng
+	a9zpsEt+b87+VierGN/2+IERWUU5ba8vbnMB6UNu5bm774wtbnBvEOea3PEFakaCZa+nU/vpxXS
+	PolMaH54U/
+X-Received: by 2002:a05:701a:694a:20b0:1bb:8e57:ef0d with SMTP id a92af1059eb24-1c14dd4bd04mr5691280c88.8.1797810513135;
+        Sun, 20 Dec 2026 15:48:33 -0800 (PST)
+Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb472absm21118593c88.8.2026.12.20.15.48.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 15:48:32 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -89,162 +89,49 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3826.700.81\))
-Subject: Re: [PATCH v3] ALSA: usb-audio: Add native DSD quirk for TT-DAC
-Date: Sun, 20 Dec 2026 22:37:18 +0100
-References: <8887CFEF-3888-4DC8-B5E7-2823B9252218@gmail.com>
- <sashiko-outbox-280673@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-In-Reply-To: <sashiko-outbox-280673@kernel.org>
-Message-Id: <AC36FC43-D06E-4B04-80DA-4E0EDA9B4046@gmail.com>
-X-Mailer: Apple Mail (2.3826.700.81)
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2] mm/mglru: clear the idle flag on folio accesses
+From: Aveline Noir <jm5905938@gmail.com>
+Date: Mon, 21 Dec 2026 10:47:13 +1100
+Message-Id: <179781043307.43889.4209524417477288864.b4-reply@b4>
+To: Ridong Chen <ridong.chen@linux.dev>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+ Axel Rasmussen <axelrasmussen@google.com>, Barry Song <baohua@kernel.org>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Brian Geffon <bgeffon@google.com>, 
+ damon@lists.linux.dev, David Hildenbrand <david@kernel.org>, 
+ Johannes Weiner <hannes@cmpxchg.org>, 
+ "Jan Alexander Steffens (heftig)" <heftig@archlinux.org>, 
+ Kairui Song <kasong@tencent.com>, "Liam R. Howlett" <liam@infradead.org>, 
+ Lian Wang <lianux.mm@gmail.com>, linux-kernel@vger.kernel.org, 
+ linux-mm@kvack.org, Michal Hocko <mhocko@kernel.org>, 
+ Michal Hocko <mhocko@suse.com>, 
+ Oleksandr Natalenko <oleksandr@natalenko.name>, 
+ Qi Zheng <qi.zheng@linux.dev>, Mike Rapoport <rppt@kernel.org>, 
+ Kairui Song <ryncsn@gmail.com>, sashiko-bot@kernel.org, 
+ sashiko-reviews@lists.linux.dev, Shakeel Butt <shakeel.butt@linux.dev>, 
+ SJ Park <sj@kernel.org>, Steven Barrett <steven@liquorix.net>, 
+ Suleiman Souhlal <suleiman@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
+ Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+ Yu Zhao <yuzhao@google.com>
+In-Reply-To: <2816793f-104f-4366-9fab-7cdc82941781@linux.dev>
+References: <20261219-mm-mglru-clear-idle-v2-1-a582530ed932@gmail.com>
+ <2816793f-104f-4366-9fab-7cdc82941781@linux.dev>
+X-Mailer: b4 0.16.0
 
+Hi Ridong,
 
---Apple-Mail=_E84058CE-AE18-4818-8D89-F8913569ACB4
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain;
-	charset=utf-8
+On Sun, 20 Dec 2026 18:29:11 +0800 Ridong Chen wrote:
 
-Hi,
+> Nit: ac35a4902374 only covers the folio_mark_accessed() part. The
+> look-around and the page table walker were added later by
+> 018ee47f1489 ("mm: multi-gen LRU: exploit locality in rmap") and
+> bd74fdaea146 ("mm: multi-gen LRU: support page table walks"). Maybe
+> add Fixes tags for them as well?
 
-Thank you for the review. v4 is attached: it uses QUIRK_FLAG_DSD_RAW
-instead of the altsetting 3 case, and the changelog no longer contains
-the greeting and submission notes.
+Will do :)
 
 Thanks,
-G=C3=A1bor
-
-
---Apple-Mail=_E84058CE-AE18-4818-8D89-F8913569ACB4
-Content-Disposition: attachment;
-	filename=0001-ALSA-usb-audio-Add-native-DSD-quirk-for-TT-DAC-16d0-.patch
-Content-Type: application/octet-stream;
-	x-unix-mode=0644;
-	name="0001-ALSA-usb-audio-Add-native-DSD-quirk-for-TT-DAC-16d0-.patch"
-Content-Transfer-Encoding: quoted-printable
-
-=46rom=2027ede29ee1cbfef2415825a88a59139528b18994=20Mon=20Sep=2017=20=
-00:00:00=202001=0AFrom:=20=3D?UTF-8?q?G=3DC3=3DA1bor=3D20T=3DC3=3DB3th?=3D=
-=20<tothtechnika@gmail.com>=0ADate:=20Sun,=2020=20Dec=202026=2022:35:21=20=
-+0100=0ASubject:=20[PATCH=20v4]=20ALSA:=20usb-audio:=20Add=20native=20=
-DSD=20quirk=20for=20TT-DAC=0A=20(16d0:15a4)=0AMIME-Version:=201.0=0A=
-Content-Type:=20text/plain;=20charset=3DUTF-8=0A=
-Content-Transfer-Encoding:=208bit=0A=0ATT-DAC=20is=20a=20USB=20Audio=20=
-Class=202.0=20DAC=20with=20an=20asynchronous=20explicit=0Afeedback=20=
-endpoint,=20based=20on=20an=20NXP=20i.MX=20RT1011.=20Its=20USB=20ID=20is=20=
-16d0:15a4.=0A=0AOne=20of=20its=20alternate=20settings=20is=20a=20native=20=
-DSD=20format=20(Type=20I,=0AbmFormats=20=3D=20RAW_DATA,=2032-bit=20=
-slots,=20DSD_U32_BE=20byte=20order).=20The=20clock=0Asource=20is=20set=20=
-to=20the=20DSD=20bit=20rate=20divided=20by=2032=20(DSD64:=2088200=20Hz,=0A=
-DSD128:=20176400=20Hz,=20DSD256:=20352800=20Hz,=20DSD512:=20705600=20=
-Hz).=0A=0AWithout=20a=20quirk=20the=20format=20is=20not=20exposed=20as=20=
-DSD,=20so=20players=20cannot=20use=0Anative=20DSD=20and=20fall=20back=20=
-to=20DoP.=20Set=20QUIRK_FLAG_DSD_RAW,=20the=20same=20way=0Aas=20for=20=
-the=20other=20devices=20that=20report=20RAW_DATA.=0A=0ATested=20with=20=
-native=20DSD64,=20DSD128,=20DSD256=20and=20DSD512.=0A=0ASigned-off-by:=20=
-G=C3=A1bor=20T=C3=B3th=20<tothtechnika@gmail.com>=0A---=0A=20=
-sound/usb/quirks.c=20|=202=20++=0A=201=20file=20changed,=202=20=
-insertions(+)=0A=0Adiff=20--git=20a/sound/usb/quirks.c=20=
-b/sound/usb/quirks.c=0Aindex=200b325ea..da2713d=20100644=0A---=20=
-a/sound/usb/quirks.c=0A+++=20b/sound/usb/quirks.c=0A@@=20-2738,6=20=
-+2738,8=20@@=20static=20const=20struct=20usb_audio_quirk_flags_table=20=
-quirk_flags_table[]=20=3D=20{=0A=20=09=09=20=20=20QUIRK_FLAG_TX_LENGTH=20=
-|=20QUIRK_FLAG_CTL_MSG_DELAY_1M),=0A=20=09DEVICE_FLG(0x16d0,=200x0ab1,=20=
-/*=20PureAudio=20APA=20DAC=20*/=0A=20=09=09=20=20=20QUIRK_FLAG_DSD_RAW),=0A=
-+=09DEVICE_FLG(0x16d0,=200x15a4,=20/*=20TT-DAC=20*/=0A+=09=09=20=20=20=
-QUIRK_FLAG_DSD_RAW),=0A=20=09DEVICE_FLG(0x16d0,=200xeca1,=20/*=20=
-PureAudio=20Lotus=20DAC5,=20DAC5=20SE=20and=20DAC5=20Pro=20*/=0A=20=09=09=
-=20=20=20QUIRK_FLAG_DSD_RAW),=0A=20=09DEVICE_FLG(0x17aa,=200x1046,=20/*=20=
-Lenovo=20ThinkStation=20P620=20Rear=20Line-in,=20Line-out=20and=20=
-Microphone=20*/=0A--=20=0A2.43.0=0A=0A=
-
---Apple-Mail=_E84058CE-AE18-4818-8D89-F8913569ACB4
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain;
-	charset=utf-8
-
-
-
-> 2026. dec. 20. d=C3=A1tummal, 22:32 id=C5=91pontban =
-sashiko-bot@kernel.org =C3=ADrta:
->=20
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Low] ALSA: usb-audio: email greeting and submission notes in commit
->  changelog
-> - [Low] ALSA: usb-audio: use QUIRK_FLAG_DSD_RAW instead of hardcoded
->  altsetting 3
-> --
->=20
-> commit 62b64331f48ae9163216a7ed798ba63a670c30d2
-> Author: G=C3=A1bor T=C3=B3th <tothtechnika@gmail.com>
->=20
-> ALSA: usb-audio: Add native DSD quirk for TT-DAC
->=20
-> This commit adds USB ID 16d0:15a4 for the TothTechnika TT-DAC to the
-> altsetting 3 switch group in snd_usb_interface_dsd_format_quirks() to =
-enable
-> native DSD_U32_BE playback.
->=20
->> Hi Takashi,
->>=20
->> Sorry, v2 was damaged by my mail client (line wrapping and tabs
->> converted to spaces). The correct patch is attached as generated by
->> git format-patch.
->>=20
->> It adds one line to snd_usb_interface_dsd_format_quirks() in
->> sound/usb/quirks.c, in the altsetting =3D=3D 3 group:
->>=20
->> case USB_ID(0x16d0, 0x15a4): /* TT-DAC (TothTechnika) */
->>=20
->> Thanks,
->> G=C3=A1bor
->=20
-> [Severity: Low]
-> This personal greeting and v2 submission note are above the patch =
-body, so
-> git am will record them permanently in the commit changelog.  Per
-> Documentation/process/submitting-patches.rst, correspondence and =
-revision
-> notes belong below the --- separator.
->=20
->> diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
->> index c6dbe5457e7fd..5ffe27b69d9de 100644
->> --- a/sound/usb/quirks.c
->> +++ b/sound/usb/quirks.c
->> @@ -2302,6 +2302,7 @@ u64 snd_usb_interface_dsd_format_quirks(struct =
-snd_usb_audio *chip,
->> case USB_ID(0x16d0, 0x09db): /* NuPrime Audio DAC-9 */
->> case USB_ID(0x16d0, 0x09dd): /* Encore mDSD */
->> case USB_ID(0x16d0, 0x0ab1): /* PureAudio APA DAC */
->> + case USB_ID(0x16d0, 0x15a4): /* TT-DAC (TothTechnika) */
->> case USB_ID(0x16d0, 0xeca1): /* PureAudio Lotus DAC5, DAC5 SE, DAC5 =
-Pro */
->> case USB_ID(0x1db5, 0x0003): /* Bryston BDA3 */
->> case USB_ID(0x20a0, 0x4143): /* WaveIO USB Audio 2.0 */
->=20
-> [Severity: Low]
-> Can this use QUIRK_FLAG_DSD_RAW in quirk_flags_table[] instead of =
-adding to
-> the hardcoded XMOS altsetting =3D=3D 3 switch block?
->=20
-> Since altsetting 3 advertises UAC2 Type I RAW_DATA,
-> parse_audio_format_i_type() already sets fp->dsd_raw =3D true, which
-> snd_usb_interface_dsd_format_quirks() handles via QUIRK_FLAG_DSD_RAW.
->=20
-> Hardcoding the ID here skips the fp->dsd_raw check (making it brittle =
-if
-> firmware changes altsetting numbers) and prevents overriding the quirk =
-via
-> the quirk_flags module parameter.  Adding DEVICE_FLG(0x16d0, 0x15a4,
-> QUIRK_FLAG_DSD_RAW) to quirk_flags_table[] would reuse the generic =
-path.
->=20
-> --=20
-> Sashiko AI review =C2=B7 =
-https://sashiko.dev/#/patchset/8887CFEF-3888-4DC8-B5E7-2823B9252218@gmail.=
-com?part=3D1
-
-
-
---Apple-Mail=_E84058CE-AE18-4818-8D89-F8913569ACB4--
+Aveline Noir
