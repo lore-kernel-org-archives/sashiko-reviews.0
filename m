@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868786;
-	b=EwiMqRIYthHNZmjWgaRtZRVWF6P3LcWmH2z4uJeDue/g4RSm62hyLk24QlLAJ9TmN/g5
-	 HymRy5j7k5v9tLN5J3I1rQT3GNpHUzxWwCI+RioCszAzbS/ahrz5zqmoJ/R29XZnCemoq
-	 xaaLRB4bqhSYYE0u6ENmtR6wv9wBB4E54p6pUQa33Pm1Q9iN9RBBDAM+6Gb1QIZ/p+mwt
-	 EuTdSPD73eS820jBLMJbzuDbdJn7n0yoxKSYIzkVW9c3JF/W+JtRkP2N3VTFlhUwhReA9
-	 QCOb2h48Wmv6Wcae7KAV6jHnNyapqKFOvMFSIGSgtKoBYKO38dnajaEXORjlWIqnhLw==
+	t=1797868905;
+	b=JvBN3HwAS03V6kdcHj12b6VPyjV91FjAbuMuuht5U3dtyKbJgm0lwlF495gbZNnEtLzu
+	 jfGw09ldt/g9LL8PCgJizxY97zKtRLVST8YIax0JvLFJowQDqG5oO44IxHe1HZxG9UKtX
+	 taDdSjnhajMxsMQux0HN2CaPgt8jCaO7cdUMx2M+GsYJuyzt/9YDpB2KIg7Lfa+le1hU5
+	 bTWI4NqvcEHkeDjVTiYZUiZKgJZ0sk8QKWzu+/gPOJ3D+Li8Ow7bYPJtdu+cl8zw9wYqa
+	 BVed6SE5sX6t0Br2XYna3yk2Den7RE0BtF1h5nEf7jxVMkx4yaHWV8KNR6zZYOQQ4xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868786;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868905;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=52TH/jzAZp/0bMSUqCtpTYztbnIsLAiq5tcPRcuFQ7U=;
-	b=Afn6RBpY6C7fHBeGa02szl8IIK0euwS9XwK2NKM4iJYmYrBovAB3Kk+opobFniIT2Ynl
-	 HDT/UqGWwSBPMCoe4Rtci7DOrIZgHp4lvAh1nBzC4ZyhVz8scdDmZcVqyA+PTmxI+UyEP
-	 Sycc2RLWTBTUdHCb70Weoly3m6iuoaBU3VcWd/GVjMoidxizQst23jvU6YiD2w81GwpPV
-	 6QbvO4+IFIRK9t9wilQZUmnNIvGpI4xxoBj/D34htVCMb3eFqno1Rv3esUPdtMv/WcwyX
-	 dhhViXzD5DT/AXqLSe6iWAqd3MoS15ueB+X7y9xscVd6vdS4//fDwp+ZdsPO++h8OwA==
+	bh=+Ucgh1zTrNUrWfsrNCdL7mBXfIGjHfubKqskCFzpALQ=;
+	b=u07tHTJNc7m2z2N4G/J5Mu8ul6LtJZaZmpEEsimFTHMHNomSTy0G4Ai7q8+0/Ft+4CXo
+	 tYn5U+cMeSFJmLrXY3/ikLvWedxiwaaiQrieoaSMl7+13qwYGBOHkU2FSyhy60Ng12Vmb
+	 BvieGxlm5veRpOt/JYg643QhoKbam7N8RVofWnIcq56eZfbWTg9T0oteFonuW+iGou7Bd
+	 ydoawg1yiJG1pJ2FRegagtAAkD6EqIbjdZvq+kgzgfXuJopR48AbQlhIvXV0UzKtiM7W7
+	 e5WOUgPiVDdmQlpz3F46c8n1enYETQWLMj366G5evawbcmX2sKBAKg5imHb/Dy+mjyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TjlnYWxl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KoRXqUzf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6170606A31A;
-	Mon, 21 Dec 2026 15:59:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F5C6606A31A;
+	Mon, 21 Dec 2026 16:01:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TjlnYWxl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2413D1F000DA;
-	Mon, 21 Dec 2026 15:59:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KoRXqUzf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E44511F000D9;
+	Mon, 21 Dec 2026 16:01:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797868786;
-	bh=52TH/jzAZp/0bMSUqCtpTYztbnIsLAiq5tcPRcuFQ7U=;
+	s=k20260515; t=1797868905;
+	bh=+Ucgh1zTrNUrWfsrNCdL7mBXfIGjHfubKqskCFzpALQ=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=TjlnYWxl1DJNoaxjoCdk7FS1oHroVIF/oZjFXLLjQJLi8WFvnUpUGOFjQHTSGsnG0
-	 miGmuXPCY7m4dGMWegWy10OTLOvdgqRLCgwK5CTxQD/WsQ+wfqMr0HUs3Aqdqw28Mf
-	 ngmPBXl410cfZ7pf97cblSc40GZrRe4TnTSp1DpMr83GE0WbnQe5LGjfBs1+eR52ih
-	 Yk3MMeYfjuzoal22UmXYkCGcNgrp9sq4hl9+BOKHikfP4R5UMnVk92vq+H+1bQ97Fc
-	 UOckZCeFq8LGr0WgvMu9q/5UWW1SZNqrUnYDsOyJ+3alIpe+3epr+KkfSpzNR5GElx
-	 U68KupAivDm8Q==
-Message-ID: <3e5fe57d-c3bd-4473-b52b-e2d62eb8f4a2@kernel.org>
-Date: Mon, 21 Dec 2026 16:59:42 +0100
+	b=KoRXqUzfuI6pQJDn+oGitzD1Qiqe//oQNHTfCbQcoOw97Vr3PpFqaR9b8TjjiYQxt
+	 2EQwHSL5NtgfcyYwsz6ARCPqaei1IUBty6yPEIha4LTPAJNIG1atKg9a4coXPH4LRE
+	 IZIq3ZxgR7z4dpX60stKdOe6VpGBSIVk/aWzWz6AeURJLjtY7ud49yr0r4n3EycjoM
+	 mV/gbXIVIYy+xS1M43z3joqKBvLSbV4or5vcdLKOsM+Bqw+CS49K1HYnQJM8Uta7ff
+	 yjDZbVD+H+2iHNR9F6GUSicN4mCK6RKgL7RdSMJ9tLICjBMypm2Pi2LcYs13tyckM3
+	 YphCV4iDTJf2g==
+Message-ID: <8d33c9a1-26a1-4881-8ef4-955e96d3b8ba@kernel.org>
+Date: Mon, 21 Dec 2026 17:01:40 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -52,15 +52,15 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 1/9] dt-bindings: display/msm: hdmi: Add Eliza HDMI TX
+Subject: Re: [PATCH v3 4/9] drm/msm/hdmi: Split PHY init from power up
 To: sashiko-reviews@lists.linux.dev,
  Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
  vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
 References: <20261221-drm-msm-hdmi-eliza-v3-0-cc003c7f5175@oss.qualcomm.com>
- <20261221-drm-msm-hdmi-eliza-v3-1-cc003c7f5175@oss.qualcomm.com>
- <sashiko-outbox-281788@kernel.org>
+ <20261221-drm-msm-hdmi-eliza-v3-4-cc003c7f5175@oss.qualcomm.com>
+ <sashiko-outbox-281789@kernel.org>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -106,26 +106,18 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <sashiko-outbox-281788@kernel.org>
+In-Reply-To: <sashiko-outbox-281789@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 21/12/2026 15:15, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [Low] dt-bindings: display/msm: undocumented qcom,eliza-hdmi-phy in
->   MDSS binding
+On 21/12/2026 15:17, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] drm/msm/hdmi: commit message contradicts pre_enable() power_on
+>   guard
 
-False positive. It is documented in this patch.
+I can improve commit msg a bit.
 
-> - [Low] dt-bindings: display/msm: non-canonical property order in
->   hdmi.yaml
-
-False positive. Keeps existing order.
-
-> - [Low] dt-bindings: display/msm: unused mdss_hdmi_out label in example
-
-Nit, not important
 
 Best regards,
 Krzysztof
