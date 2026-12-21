@@ -1,105 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797866172;
-	b=LldL/ZKEzPKoeMRy/hAY9Bm/CevBP+iRlSlkyYZaBUIY+68L08/Ic8GjmJhyE6s38yfD
-	 USztUztxxwS2d1pEXQLWSxpbt3ajGo3pIytNQbOdMeotULqIndSD1RuaKnxVO9CH43Lm8
-	 ZQk0ulky+7j9NMY6TGfafQnru27VFvDEofEluQqCXK2C00GkE94mM7gjmE1YvnYMYhwe5
-	 D5sRWwQSo4VJMht9R9wuQxE9/Gepmt4HaQcZXcwZKbENyfsbWStfMmM291Ze/9GMYJQkk
-	 vdtz7azLnP1semeNSSbWERS55v/uJyOpiJsYYZug+p8aQktOYhIvFxCFk38nJOK+D8Q==
+	t=1797866180;
+	b=EX2L9WvunFjO1Qaj7wplFRQCcnHvUm8//By0t9xZlEiz8FMsVoAuFruK9PhuCnwSIwBX
+	 +5VkYkDuaF6oC2HG8FcuQeAdyVj5RYtL1WkBD/kHnZ8CpGuR4+X8zwahzQPPH8JHIkMMr
+	 Bbmz6HSVWXJ/dp9W4+JYfTOtLUcrzg4/1/gkZlGErh19qEfv/a5tpfPX3Tkvny0Alt9Cu
+	 WYhXC8tFncl+Tft839asjmMbCllPWiRFoW9g2IV1mVq6rzYQNksXUYe2BU71Fz81qUUwk
+	 ZNkXwFN2QAm1uheUpCRrclOM5HQmxhMvhtsEoLmwiI5eC2KIqnSpQuo2cqpMYwmxgFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797866172;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797866180;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=JmNz9KPPRLhgFavpwflng0EarXagziKr/0nNe+04qb8=;
-	b=XnjfzZC+lMQ+zxoVu/ecuDTlDm8EAK7Oj8ItrmB8TdMcmEVFelbVlGgTDwbpZg0Kb+q+
-	 HFJX8Drec0uxKyKGCksAwOAwQxNQOjhpaDweSJ+bSgl3Fq2PKxek+jPt/XjtWmQiPLGaF
-	 gW1QEgx622UZDGxmsgqdO0dk7bNUCpT5KHSzVwmvsL0npsImNc/6ARu3deZoo5zP9AhYz
-	 V6gccyu8zRuh0gpsPFEM3eYM/TQtgokzwyCSHiQAtUGJgLp4vkJ2kJK1NEAwxyYtVkiJF
-	 xxOZQVftEGEj1zeohvOPqG/UBarLhZ/pm9tDHAbdtHFVF2bYGiys5tvucs550GAv1Yg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:User-Agent;
+	bh=SMfXy3fDBey6mfO3uVDsj4wwaXZ8oR5bKNeakp6iJFs=;
+	b=cwu/NFme7lh5F1XZjqUtSd8ydhj/3VIfVw7WfFxmScr2b3AW0b4ELNn1Oz0GPW9lIjBC
+	 Xe1IrWMYSv1lCV2PetjHPkCVAU4Kq1F4jc1ZW9nHBKHgVIx3UokdSIHo3yKKnDjZnO9Ow
+	 KkBha7BuGKtPSIfHtIav8MOuLYJEC/3El6mgWuCiNRlTnCJrizeg2xaHheuU5Xbd4OdcA
+	 G7qWEFa40MzYrJWvoUsTBe8htYYBds6FE3ZxBlK9yDykWmhmYq/Tbsjdt0AiGZt1rll1N
+	 fCilab7aXJR2t/PjK/gRvMFxVln014gWuQOiKvacZhhC2EXRXdaI+kb8qlLj++jRCKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chrisdown.name;
 	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=MxPpNHoj;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=d0coWcGa;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03D56606A333
-	for <sashiko-reviews@lists.linux.dev>; Mon, 21 Dec 2026 15:16:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03D56606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 723C3606A334
+	for <sashiko-reviews@lists.linux.dev>; Mon, 21 Dec 2026 15:16:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 723C3606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=MxPpNHoj
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4ee4098b973so1570496f8f.2
-        for <sashiko-reviews@lists.linux.dev>; Mon, 21 Dec 2026 07:16:11 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=d0coWcGa
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bdc862b885so6412215e9.2
+        for <sashiko-reviews@lists.linux.dev>; Mon, 21 Dec 2026 07:16:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797866170; x=1798470970; darn=lists.linux.dev;
+        d=chrisdown.name; s=google; t=1797866179; x=1798470979; darn=lists.linux.dev;
         h=user-agent:in-reply-to:content-disposition:content-type
          :mime-version:references:message-id:subject:cc:to:from:date:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=JmNz9KPPRLhgFavpwflng0EarXagziKr/0nNe+04qb8=;
-        b=MxPpNHoj9aXqID/WZbaoq7CA+i8c91m0z8mCNOwWo61nBryeMUw6fW2511nNlk5xPU
-         G/iFCwVtyBD9arN16ZvizGN/su2zZwAZVPW4l27yA33vUNLCm7MheNRI9cQJzkGOG9DV
-         lsmy8ua452cmizNREbBkuvxk7JOmmyki8du6I=
+        bh=SMfXy3fDBey6mfO3uVDsj4wwaXZ8oR5bKNeakp6iJFs=;
+        b=d0coWcGamO7B3DqIaLz8tEwHKARp07Jn8MD/wWaIOUZESuzEo9E/BOen0jJxp7gEhC
+         uJHM/PrCfEYH1xBchvUUXNesujw6YHDP+Ea928+i78bHozzuWpftrRvbrN77rR26UkpP
+         2QNbDkzT67xt9ZP9Cf8z8tXZ7qFsFMQoLquaQ=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797866170; x=1798470970;
+        d=1e100.net; s=20260707; t=1797866179; x=1798470979;
         h=user-agent:in-reply-to:content-disposition:content-type
          :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=JmNz9KPPRLhgFavpwflng0EarXagziKr/0nNe+04qb8=;
-        b=murPvBsp7HLKUHrvpju+qcNClJ2Fq4dRE94mHu5HI7+XGhOyxAJBZzlqvmJO/up6jB
-         eahyEZqSbQV6qXSJ4J+X+f0ULgaVB3SlxZ2ud77cTDjRU4jI6HZLKWL/gLBIowDE4CGm
-         RFAqw5Un9dsSrfTvY2SiAfx61v5XltyItDegaVwp8z5qcMg5NhZytr+N05m7Xdqmw8P4
-         x6wWd17ke1voLmH7SQg2mNf/MT+LwcoEQF3ppVrLuMyXWMMhrsegu3twuWyB2HhxWwhK
-         3f3R6Rk0fGPC0VJl6DE/H0leu/DOshAEcwqcCmtyax9u7+H9RTDdGr1PIeEKAV1XGgR9
-         6AiQ==
-X-Forwarded-Encrypted: i=1; AL+hErH/jzyHfFtD3IpAbk1gh5w9FZtCWDjUp9Vb8XLRkPGjUtnGDgZpadV13/0N32qLzr07R1+TlwKVVJsQS28qfQM=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHZ6cIKt6lbXdu0pblTVAvJIaPiT0M/Vj434sExkzIpzawY8FxO
-	UzY9mGYNEDsdA8GwR1xCXTy2AXyPtX3Mrlwv+BicQ34udCAAgZtDSNWq99LNr+IlJZw=
-X-Gm-Gg: AZFdTZdtLl4ACRtAxnesBtumjiJkz9ZMo+4PPh7wVruovKsa6MyFLEM26tCqm9oBtrR
-	aZ0Uvu6LFUJ/ULbfDjVKmN2snJ4XBeLXxyqyj9p1iQuLTs+yN6YzdFli+evRAajkfKGPLtePmB2
-	hAxjyZ345KFx6dl/wlZbp4ttJA68WiSDDbVMDtlQFaGQRNiLlH7FWKYuJ6JjU+mwNzM3ed9iiyY
-	rxFd7q8yMhLGATEDpngBZrYNdhH6perQ4JAmYG2YO21vkHE08yilHCWfcq0925DpdHmS4m9Vr8T
-	nTycCkJz9OAAI1rjTV3qrTJuH8T7nNSM6u3+9yda8mivcZsY7LehzBbNAt0S8sEzq6hd1C7qCcb
-	Tlx8chUzQKvoldaV5SC1mMfKNVm1aFzOD91rmf5CR8e6KDe1CYonvUONkxCSBEQI7SRhJamICHO
-	hSPP71CYYOP5zwIhjjTj1A3aVFm56srEEmaHU+IvOLeVMN1nqEdlLLXA0WfnU/8PQl/EL/D9K9b
-	N+cAxe/LtE9jgFAW7ioYmaFpDVQyy+QW41ch+eAKO5Gb2IuKwI+Z+vqt7B+ySsqOIdZwo+uVG+Z
-	s0na2+ogwzZWhhoXchPwz3IAS6gsGKs7jyHyXPU8KLkCRuA3F+3co+hKLdoOgRJi/+DuOBP3KT7
-	Ph3H9nQKylqt327qU3K6vFrOhveh2t+w5xZHGit6DpWrd62JCJ6E2A5Po3E1RpGb/gAbb1iFexN
-	dOv+tASCoLElD+t4v2m81hTHMceGweBRVDfCQhPWfIGfR42VHej6MhJp/6RjDM9hLL9wMTrQNnR
-	cUy76eOYNaKFl8fPJcDodxg1d5AJXA=
-X-Received: by 2002:a05:6000:22ca:b0:4a7:8406:1e91 with SMTP id ffacd0b85a97d-4eef5d39500mr10990756f8f.30.1797866170356;
-        Mon, 21 Dec 2026 07:16:10 -0800 (PST)
+        bh=SMfXy3fDBey6mfO3uVDsj4wwaXZ8oR5bKNeakp6iJFs=;
+        b=Mjj5Mc/oNtDU3PIJ9EQEcyf1w+CGePnER7QxrwY9dm0yGaOnd42b8wmBnZuS/s3hGU
+         wgI/sOQxcqEVyvJ/6qJ5aA8QGldI80sEmMoi00RlZjUXyHrqVjTT9D/7gE+p1e/72Xo0
+         TWnjDBHAVk730xP11U082eyn9iPmoQH2p1opZMmlpxb3fpqRa/5oZlQUo82FqzJOKaB2
+         xvDaywncimt7ly2WHdYeZiyli1zFQhoFy4QV9w6o7Ru8ClG05SCcn1VeChIFwA5igvkM
+         Nhpjl31rBo1hj439g1kZNDSw4dwXHxXmRsvx0868BvL5hCAl4JI96npbLGr7wbdqlV1k
+         AyrQ==
+X-Gm-Message-State: AB4q+uHV54T35qpHAPHdFeH4GP2KJow6oUmEzjGPie7NPHil7OWTUXXY
+	WfiIGNEvj78seTJU7OHumfjzI0DYQWJVmLBKSFoEZttRuqceENs4kNCMDCyaWY2WI1o=
+X-Gm-Gg: AZFdTZdmWqSzrn48KCqHafskwq+151G8E/iB0g4SJXDkwjb84T9nmnuRrffV/gBL5AC
+	OrxQ/SOOyPDqLIkiHU+DVK5eyC3MYVyDu6KlCu7dokmL8cIq+GPd5Tli/tGsbZnJ6ZN28CYbKve
+	E6cRyHk9KDu6AFPpjSoWnlcmIHHwI4yCxwPI+ohezGrrywdAx3iDYZMGs6xlEges0EHEAxiNtlg
+	5NbsjKwXD75qfvM77HX1bUuoRSXC5yglHI+FHAjVF00a3Ceq+LCBNnyBV5Md8piLPFZzUapBi73
+	r9EZCUFVrlTAqt7Xk4szqg3Es/1Nmx7KEOgAzwUigGY2CTnfcaja52ORUPeKIkG45Sfq9jb0PAH
+	Qjrvegw+NCeqsDSxIYF6Gx0/1XWXFitvveEKGDN+8W0UERS+OzunwGXNbB//BFugynBAVRZc+Ot
+	fg14Xdhhw7Wo6OIetJGCTd2ehha7P3VGCXf3AyN1wbddcb3k3e1P/AH22c2Tf3fMVgYxS+iZJUt
+	4X3szTWbXQ4cwgAZ7ZN1M1KbGWGoZ64vfJfKvGNeejQZ4lxMacgZfMc7az9DGIXLuft8idlWPAI
+	R6sHAOzN3bzhTY8gVXYXLVI/fJTUBmYc7p0LgzC5GT94HmElORnuxkDig6QmA4jwGsG/lGar/Hy
+	gjUMAuVe4pfvnPeX0oO41k92bIWwd+EI/GG1CZVMpdkal/56hpDWMIdhP0qcS0D2RmqO5xoU46w
+	eNBwHUcrDj66zcRTwHd0ppb7axAmJcSj89XDIg5GDK2I46FOC5XuVz15W19K23wpBv+Sfr9e324
+	fsxH0Rn0w==
+X-Received: by 2002:a05:600c:c096:b0:4bd:b4af:d1ff with SMTP id 5b1f17b1804b1-4bdb4afd3c8mr98334745e9.0.1797866178995;
+        Mon, 21 Dec 2026 07:16:18 -0800 (PST)
 Received: from chrisdown.name ([2600:1900:0:4a05::1])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef02241455sm18452455f8f.23.2026.12.21.07.16.06
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee238c2f9sm18346394f8f.57.2026.12.21.07.16.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 07:16:07 -0800 (PST)
-Date: Mon, 21 Dec 2026 15:16:05 +0000
+        Mon, 21 Dec 2026 07:16:17 -0800 (PST)
+Date: Mon, 21 Dec 2026 15:16:15 +0000
 From: Chris Down <chris@chrisdown.name>
-To: John Ogness <john.ogness@linutronix.de>
-Cc: Petr Mladek <pmladek@suse.com>, sashiko-reviews@lists.linux.dev,
+To: Petr Mladek <pmladek@suse.com>
+Cc: sashiko-reviews@lists.linux.dev,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sergey Senozhatsky <senozhatsky@chromium.org>,
 	Steven Rostedt <rostedt@goodmis.org>,
+	John Ogness <john.ogness@linutronix.de>,
 	Geert Uytterhoeven <geert@linux-m68k.org>,
 	Tony Lindgren <tony.lindgren@linux.intel.com>, kernel-team@fb.com,
 	Joel Granados <joel.granados@kernel.org>, printk@lists.linux.dev,
 	Breno Leitao <leitao@debian.org>,
 	Xuanqiang Luo <xuanqiang.luo@linux.dev>, kernel-team@meta.com
-Subject: Re: [PATCH v9 04/18] printk: Pass the effective loglevel to
- printk_get_next_message()
-Message-ID: <aylCteUq4rdsQhGo@chrisdown.name>
+Subject: Re: [PATCH v9 06/18] printk: Introduce per-console loglevel support
+Message-ID: <aylCv8hWcAWACSqL@chrisdown.name>
 References: <cover.1796617059.git.chris@chrisdown.name>
- <4e07ff0540a4d2ba36549cfd619ec77ba0a44102.1796617059.git.chris@chrisdown.name>
- <sashiko-outbox-253276@kernel.org>
- <axtvrdTnNAbibY6V@chrisdown.name>
- <axwm0OuMqe9xqXSc@pathway>
- <87bj6p9d24.fsf@jogness.linutronix.de>
+ <1ca260445f025f239da5e2991d44bbf5a7aa670b.1796617059.git.chris@chrisdown.name>
+ <sashiko-outbox-253281@kernel.org>
+ <axtvr25gWQdwHibM@chrisdown.name>
+ <ax_-0yFytjSOwPhQ@pathway.suse.cz>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -111,21 +109,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <87bj6p9d24.fsf@jogness.linutronix.de>
+In-Reply-To: <ax_-0yFytjSOwPhQ@pathway.suse.cz>
 User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
 
-Hi John,
+Hi Petr,
 
-John Ogness writes:
->If we can strictly limit @con usage to determining suppression, then I
->agree that passing @con into printk_get_next_message() makes sense. And
->a NULL for no-suppression is an appropriate solution. But please let us
->document that it is _only_ allowed to be used for suppression. I even
->suggest having @con passed on to suppress_message_printing() and never
->touched by printk_get_next_message().
+Petr Mladek writes:
+>I personally prefer the 2nd solution. I would call the flag
+>"LOG_IGNORE_CON". I think that we could set it automatically:
 
-Makes sense, I'll do both in v10. I'll also make @con const there, so
-that nothing can write to the console through it either.
+Ok, I'll do that in v10 instead, as its own patch before this one.
+
+As an aside I think it's needed without this series as well. With LOGGING
+set on printk/for-next, everything kdb prints shows up a second time on
+ttyS0, since an nbcon console only gets to the record once console_loglevel
+has been put back.
+
+>+	/* kdb writes the messages to a console directly. */
+>+	if (kdb_printf_cpu >= 0)
+>+		flags |= LOG_IGNORE_CON;
+
+I'll use kdb_printf_on_this_cpu() here, so that a record stored by another
+CPU in the meantime isn't kept off the consoles as well.
+
+The flag also needs to win over LOG_FORCE_CON, because the sysrq header
+line which kdb's sr command stores ends up with both. So I'll move the
+LOG_FORCE_CON check into suppress_message_printing() next to it.
+
+One other thing thing to be aware of I think is netconsole. Today it prints
+the stored copy once console_loglevel has been put back, so with the flag
+it gets none of kdb's output. I think that's what setting console_loglevel
+there was meant to do anyway, but please tell me if you'd rather it kept
+the copy.
+
+(Also in terms of future work vkdb_printf() then doesn't need to touch
+console_loglevel for this any more, but I'd leave that for a separate patch
+series, lord knows this one has been through enough!)
 
 Thanks!
 
