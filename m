@@ -1,128 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.49
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797835076;
-	b=CE7g4hlo5oMn5heNMrqL62gHodNmN7VLtgjiUVT//mvNbsVTAwoSUYguz45fajDeVEXC
-	 D5kyOTePQXyGUzYT1dAAvfjsJWyLsfHP5drYsL0x7tK9sLYt1lCCjdLGG3zA/Y4XG567G
-	 IkgsbqbV47Rs4pviKm2jj0PZnslkvOXLkz9zyE7wQ3CjK1dHMfARiC0dNvUgqP2yewbJA
-	 9aMAOFBSVT40a34E8nkXLX9+kFh/HEwhg2YOLdnCexBmZPTGVDDKcLtgrZUVvPsMgBrJ6
-	 Z9aE/kiQQKsmqRJckScZFR1wi5d2n3RQ86O/frEmfspEjDocNnib/uJz/4jMMkEnZTw==
+	t=1797835268;
+	b=gxbaYIyFZWQM7e5a/0OqoeSbuF04z73ZF88qh0/oVdIqurwI3sIFOf+lqB+eR1blzaRt
+	 MAe9qHYSmng0xivSTY2B/vX5lynB2JhfyLDiXMpq4iwP+t9d0GNJbDrARa/79bNpGutFl
+	 BjTciTXrZ3ODgsMm+rzWUccBOeZDJ2Z6XVb2YyKDHTrqLFp2sdNFatyDzXzQdUQJmXNb6
+	 b5PNiS1X+mS+L6D0RLbTNVUvtkUvKokfg60TiINawjERmPVh09z9I1YnmksxFeFp9gt6m
+	 +rAyZX1856TnV2Xu3IiuKW7IcodQZLiMv6ttAuwOvA9JYNqzJGNz2fpwkAwDZTXXP3w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797835076;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=xJh9H3xwQXB5ndB+aMPNMA8mJcp01wldJRUbj4uywjg=;
-	b=khEqKGp6JWJXEbHwcWs3Le7v+p4AFbMXkHeybqSOvP0aN1ZZPuhIVewGhQi0pLAH9868
-	 sQ8ag8R46IZSsPsKc6eJKU36tekcfJDFBty4ql9AIK93g2+38LmIxaTVVcxiiXGYAZ7Ix
-	 nCWfNoekBPr+JjCseqPZPTnIrD6e/kLtHSMBRp5bzqwqz9w0s6JZ80Vof4Ymz/tpemuEp
-	 +1sZGuwXPKWQKiOFLw8dYy2W0Q+nrMwzJC+ZfspalGnEbWZR9NHaaklWBH7WqabeP+Fss
-	 L+KQ19g1G0qgEIR6oObfR+4RuRDhj0VSNDJImS5hayD6UF4uJ8qoRAc+uI8KI81JK3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797835268;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Imll3eFhmzCXD76l8f+bn6/v1630phuhy+sCipv6KcM=;
+	b=RoUT8x7vRV/yFpxuHMAlusdq1wWNNmZOXc78JChgD6I10K0/FAuAehC2bS6EzfoBqeJE
+	 m/d+B7IDXOjPYHJhBYrpXOTzXww0IQjlqURBcIB/5eSSS9nFJHh6rQ70Ndj0PLThf6lwt
+	 wvujfhatXDLdPdXgNja9d2pSljVp9ADjigk4c5P9uAR+D+wMnT7SfQggQBOf/5s3GaL0x
+	 to2hzPiDVbMYNPPc/n2fJB0MyEDKDz6eJSfpycvTpr9D6IaFNlQzHj9ZncN0RaV9XVt/c
+	 MG7AuQQv8Z9Q/FBxfKSH3zyMzMGcSwTkw7bbWh4Oj3qLEUGXBLyVNlff2lrvUIB3qzw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aSBlWOAZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r9jCm1oi;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.49
+Received: from mail-lf1-f49.google.com (mail-lf1-f49.google.com [209.85.167.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98235606A333
-	for <sashiko-reviews@lists.linux.dev>; Mon, 21 Dec 2026 06:37:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98235606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6F2F606A333
+	for <sashiko-reviews@lists.linux.dev>; Mon, 21 Dec 2026 06:41:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6F2F606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aSBlWOAZ
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r9jCm1oi
+Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c3a0d969c4so2758825e87.0
+        for <sashiko-reviews@lists.linux.dev>; Sun, 20 Dec 2026 22:41:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797835266; cv=none;
+        d=google.com; s=arc-20260327;
+        b=IRH4LmQa03xGhPgyjVlusWsdB9pOVQYQCQXrkeV44T/1+jwhcnz6wLm0pfyHZhfLiV
+         L0WHQ/JrbDc499demBGaGcwD0XRy7Xcg/2tRXNOAMdTGEyEyoQEo04GHLtt6rxD2tsio
+         O6rVzvOfU9bcAnZ5cL8Jop6YLzCUe/sqHB0uG92NhpznzV/aR5BOw8M0oNqFKWt4oFzl
+         s6zIgG0rBZlCAeLkb+mBOfRAhQ7BZAlpvHAQL3139Jyvxgw7RPdobHVSrPxNQ8n/Fxfa
+         L3ayG4Bv2rcs2MuYT13b3PkycMBmuEZ8OnX0N1Bo6WuMD76hDMkyjEfjKOxbgmQyncDj
+         ynKQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Imll3eFhmzCXD76l8f+bn6/v1630phuhy+sCipv6KcM=;
+        fh=/pNdPGSL7ubAyatZ82+wlnjupiDTvrpwsizegktnd3M=;
+        b=gCfvrdEVNA5AOUeI4x3/APni/kJqsNGgz59UXRO9SyrUnfslc7lo2FrF6jCcLGFnxq
+         vi51/0niv/Rp/CnFObTAJGnELDbpE9DhQ2MmF3iNLlDvI/liUUAQKtmRzS1fncDCj7H/
+         /xr5vma1a/cgLwXC18J8UoTzwpEuF+32GJPUOrGFwd72awF2/6Xj2nl80wNFV8OP5QGj
+         PDGqO7f2srwo8SajDgRDGRTfnuu0QNGoIqKmBNhJurxYRsRNuCReRSdPyGLLvmsmiyEU
+         Yh9A2GVsrNkcFHI7u/9poOdJKt+iXx7BUXBMDeTrsw7skK6Vyx5pRbO6jGH/s4PNjGop
+         iPXQ==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797835076; x=1829371076;
-  h=message-id:date:subject:to:references:from:in-reply-to:
-   content-transfer-encoding:mime-version;
-  bh=xJh9H3xwQXB5ndB+aMPNMA8mJcp01wldJRUbj4uywjg=;
-  b=aSBlWOAZUpke7yKZkBcadOEH/FzeqJDWooRdOas+ZVbgY7TpZwmgNhaI
-   gSe22Ff5FFXdPwXBhUOrnxQDMaKlLi+xkH4kYLQFwK8dGbJLkEoBqUK95
-   jeC6BDb/AqjtdyE1ZVcW/4qOuH+5SubeV2vMPIvBZS7gitGNItlZgX7vQ
-   tViCbo23l1SZ3IXePpZW4xAX6OAttbLVhNmZoPkxWqoHFsbCZBF8pf6Dq
-   hyuzqsKYLtlVixm0kx2D8RULIUkHuOHj4chC/DOeZoHrbqnIB2pwoBIxU
-   jN6/VSJCzRc02VwHDKHPMTtsxK+lIGzxmDv+CjbXulzLc0oWKMMmThcEI
-   Q==;
-X-CSE-ConnectionGUID: kuZUEuqgTUO2BPMNiYU8tg==
-X-CSE-MsgGUID: HyoYGmZ6TvWwqmQmd4lEEQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6792969"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6792969"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 22:37:55 -0800
-X-CSE-ConnectionGUID: UtHCHJNrS8mj0+m92oqCyw==
-X-CSE-MsgGUID: kzNpWtsQSPalJJ1jOhFY9w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="10190866"
-Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
-  by orviesa010.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 22:37:54 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Sun, 20 Dec 2026 22:37:54 -0800
-Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Sun, 20 Dec 2026 22:37:54 -0800
-Received: from CO1PR03CU002.outbound.protection.outlook.com (52.101.46.0) by
- edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Sun, 20 Dec 2026 22:37:54 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xskbMiiGQ3oI4O2X2aHiYcQBdPAzFw5yFXWiMdNQBeAJT1/uMIa+0e7mwIJpw89+xBFQrswXj36d2+6srDmVx+QoeXcYfRWhAZ4Gs0rpqNSk82yBJKjgEiEwB7RgDHFxiomtnbm16+amHGpNM5YT4cxIFHbEHNIcgCQZLMljaO+Bd+rggRIg2LrcHwkHHea31oXE6nCOfYcM2G22G4Leo6gqrdOHy4Cf6SBjr7DkMtFLNBAD13f4yEAiMdnK1W1rgfTrY09PY9/lZkCjOV10NogqJnynIi8E7JI6heFf+lpx1U62GFuFtYjDZof4eIfDl6MSu5FAx6q6S+SCMMwdmQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=xJh9H3xwQXB5ndB+aMPNMA8mJcp01wldJRUbj4uywjg=;
- b=pgcDwgDlgPOSqYyHIMBaEqsXQjimTDJdf+Z/De8b7frobHnw7v7bhpiw74eH9wIunxQUTLzpKSjBx9eAmeTlLCihi9ZJmbvKewTxesahaPeUvNgvMD0h1f5H7bE7FtD/DkbRWBRGg7Wg2Iv00JXr41o5GQI84RXuavKejNfmaQ4bmS2o5KOlhbYh04pxTdXrScztIy4Aeuq1uUeUBQ+kQrpGbxS41FDWEYLCYijPkBgYQaiVB/zU/dWSP5O8kw9vi0Il2BwMu2E1TEMgyv3kp5P0Y5SC50AdHiz26SM9/IhGwRhUswHvLWDdounMA6vh+9LCm9loteZ+kzhQrDwWtw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from IA0PR11MB7862.namprd11.prod.outlook.com (2603:10b6:208:3dc::8)
- by CH3PR11MB8212.namprd11.prod.outlook.com (2603:10b6:610:164::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
- 2026 06:37:47 +0000
-Received: from IA0PR11MB7862.namprd11.prod.outlook.com
- ([fe80::3b4e:43a6:6e22:22f]) by IA0PR11MB7862.namprd11.prod.outlook.com
- ([fe80::3b4e:43a6:6e22:22f%4]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 06:37:47 +0000
-Message-ID: <75af2250-9653-4b56-9f83-216ed9180387@intel.com>
-Date: Mon, 21 Dec 2026 12:07:39 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1] drm/xe/vram: Use drm_info for VRAM information
-To: <sashiko-reviews@lists.linux.dev>, <intel-xe@lists.freedesktop.org>
-References: <20261221061412.2622343-2-mallesh.koujalagi@intel.com>
- <sashiko-outbox-281013@kernel.org>
-Content-Language: en-US
-From: "Mallesh, Koujalagi" <mallesh.koujalagi@intel.com>
-In-Reply-To: <sashiko-outbox-281013@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MA5P287CA0262.INDP287.PROD.OUTLOOK.COM
- (2603:1096:a01:1f1::16) To IA0PR11MB7862.namprd11.prod.outlook.com
- (2603:10b6:208:3dc::8)
+        d=gmail.com; s=20260707; t=1797835266; x=1798440066; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Imll3eFhmzCXD76l8f+bn6/v1630phuhy+sCipv6KcM=;
+        b=r9jCm1oi6Ih6zqNELRQNBMP9bxoDjfQu3vWDaTqWzXXrpgLA+A53Qk3rHYmkYTiPat
+         KZdtQxvTqwrhjfE51UuUqhgDHPiEK+UBfXq2AH8BWaXz+Fqdmu3ByuCXASupUIXZ+9qG
+         gd0uKo8uGKdO7BJiwZdzdUUF6EO1P+cVFxdSe/0Lr+kpnUYGer7Z0xLFh2L533etpQ2f
+         3879tTbJuqvip9ieQxfvJp6hUw/MTwJm2JejGTk2odHrIV0e131mWHLC6q6Apeq3ghtd
+         8C5mT5A1yepGg6N4BF4jUmZXO6+JLTERz6Fi/qLZ0/eXjyaTh9N2FydNThgBpi0LnIdS
+         BOGQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797835266; x=1798440066;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Imll3eFhmzCXD76l8f+bn6/v1630phuhy+sCipv6KcM=;
+        b=Bw5qeRKvJNEYi4LgvVe/N0qVcpQXrL6Yp/6/MMsdVUlhC2mFYrO0Opa1s1r5BdUVbT
+         1gGOHPo9dw7qYtW40HfeJ4vw7dSIvuFNADpd2x27F+T3mUDJbwGIxuuwd6Hke3jqwvjC
+         J/1hTZI1vF3JRdQ/i1/CPf9ZYElrIghSrHhU9TRSAbj2h+Lgy6B0nlleP5YitMYI5Q68
+         T6JywPBK4vkNHPRESOmijCVYLha3BeGEUAkFHnJrWSap6dwjxNWj9fGbO5Ud8j0BxHQN
+         htHx2asLNqVZamd/6YJOLJxEc8W63tCKW8/y7BuEqm8DUwI2fLJghwAUEksMZSvIT8M/
+         mulQ==
+X-Gm-Message-State: AB4q+uESMa5fYA3iFpLeXVfWKfUTep75ZRaT0vO2HlJJkYNBEmss4sWq
+	9/SKvmod+pxuuO+aPyQc/BJfpV2W3xZDe2Fs0xeCumzD72iNNk+4Di6Lu3I7l6PTcpYA4C1P68n
+	gITLIuMSeSAZvEVj4//jFlfsogdreoYaBPQ==
+X-Gm-Gg: AZFdTZddjB6zDOhm4SkV0fMEa9HBeM7M+tS9CWQqcqRHN0/e8fQFaS+ziYYCMutd2jQ
+	UE10YGUsvfQbK1OkWeI3u+prdCt3RwtqezECQvqq5XAcYwJEBsVpKDEHZY0wSHRs2ybeOgTWWtv
+	QYpdxeQQE6iIKY78O0I/Zjq23vyXGg8+jAN1+7EDynUPQnLUSi6oLERnU8VOyEkKdjI0E22EZxy
+	P8pJ2+eR4HxGneT9njbVHQLTg9EJjzr3H5GNm7xKLmRaZX8QBR4gekBS+TbFBUMx6msQvZ8VHYF
+	lK+2TlXA2a8cr61vdqYHJHD+Boiyvpm/s9/GshrGENA7M4jyBHLAKKJ9jo4E6gGS54GDu0u7kzS
+	ZE5qClHjiLzIwgBZymjG+ErZi3SCOHNW8St7kUEDePXhVQiWzAGsstyqCcA==
+X-Received: by 2002:a05:6512:31d0:b0:5c5:1094:9149 with SMTP id
+ 2adb3069b0e04-5c5808bafc2mr1120864e87.9.1797835265511; Sun, 20 Dec 2026
+ 22:41:05 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -132,139 +103,182 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA0PR11MB7862:EE_|CH3PR11MB8212:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4653e1ff-271a-4fde-d3f6-08df5f2ced18
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|56012099006|4143699003|11063799006|6133799003|18002099003|22082099003|261102123227099003|261028144727099003|261022075727099003|261022113327099003|261009223027099003|261021121427099003|261022105027099003|261026140227099003|10067099003;
-X-Microsoft-Antispam-Message-Info: tS6NOu4kKucItnL3HCO93bj+Tv0iioupTjn+kn6vzz7va2uaWThuZ/+igEN+COILkBDUGnFv0HYe+sI4JJGCtbUnGNLduTBuhKtJJ8tEc9Jgm0h1eWn0frNjAJHXVTDDtpXhxP196aSyvWehYC7A1mhIoni9vEOIosgrdwfLyiqikQv/A95jFzEMnmIDLPgZamM0QDcJdM7y/qxlf4gXQ3oteQ9NkptnEB52YMZ7qp5N1KrnN/Wu5mqb49YdWgPEv1kPcrwz0QOSyw9xAM1+rSuH4v4G9GbVqpfPcQwtNuXHlrlU9IRgqJFyBb1OahY5TGI5cw0Lc7w2T0SN3cowFEVyOz8jwhwpfC5Kldqtw19VT9vRXkmDSfKyIpDom/OJB3+hTUyftlc4lH1g+nh35Otwy7L59wloq3LZcEz5oeqQa6i509+xOX4LZ0n1B7syXPSZgRHU3LH+bcb3+V7OOF97wFhWJ2y9LxIHCyVzo0S+1XUepiUCLCwvQzMWBr2B4xNaLQwLNqr0/pXKBUt2kExJkBSt7+v3dz44WpYZgmzyTfFxFOidhL2HooEvsrsqrzdH7BINwRz/WxNeKiAsw68KpJuvsfWDQpFHwfdWpFHw591YFaNzgEYe4ckBTni/xEkhLjJDSYTOT95T05gXFFq85p4XBJ6cv4RJr0tahC4=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR11MB7862.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(56012099006)(4143699003)(11063799006)(6133799003)(18002099003)(22082099003)(261102123227099003)(261028144727099003)(261022075727099003)(261022113327099003)(261009223027099003)(261021121427099003)(261022105027099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?NEUzakU2emw2dzMvbDEvTHAvczlXYS95bXpxaUNFRGF5cFV4WnEwMG9ZUHpJ?=
- =?utf-8?B?VHR0OVNDc0RxYzloOTdDakZCb2VldGVyVTYzeFMzbnl5QUZZMkJjblFJQkRl?=
- =?utf-8?B?NFFoak5OdUhCSExvRUhBSmpxdGJIU1hod2h3ZjBMUC83RTU2cE0xVHpDL1pW?=
- =?utf-8?B?SGZuMVlJTGprWE9pak40Z0Vkd2ZmSFlnTUFzWlNIT3c2ZnVqTFl0TkI0VkZa?=
- =?utf-8?B?WDIyRGswdE9GRFdUQXNTbHcyTHVabCttVTh3bWk5T2tqeHIzMjBlbitBckpT?=
- =?utf-8?B?djhXR0JDekhQM29Zc2k3OHk5L1dOdjN3VXkzSXdraVd1UWFCekk3TWNyTCs5?=
- =?utf-8?B?UGpJWEtFcTFyQVlyMGgrK2p4YzNDSlZBK0gxby9zelZvK3FocVZQazVseEFP?=
- =?utf-8?B?Ym1RSXUwWkx6Z3dMZkJYOXkzRGJCdDhVQUdWTXAzY0twNFpuK0gvNmd1eGVo?=
- =?utf-8?B?bTl1Z1N5QnVRZVBhdnM1cjJmM3dYUEZNZG1lT0pkQi9qZmRKb2wvaXg5dDlr?=
- =?utf-8?B?YWdlMFhOMnVNZ0lMQy9yeUZPcUp3ajlaV3IxZ2puNEpId0lPQkUzbkYzZWtr?=
- =?utf-8?B?VVJpSUljMFU0Q3kzQ3dpeVhKcG1CdWdETTNQZDJZTktDR01ZM3gwSE5NWUkx?=
- =?utf-8?B?SzczbnptZ3pVUEdEaUpxVm1xWkVYQXpkN0ZPTDFyMFZCQWhMWHZyOFkzUGg3?=
- =?utf-8?B?YXZ0OENuZGc0cUUxdHk0NkgxT3NHV0ZOckdGZkREa2VFT2taeFRHc25JekxQ?=
- =?utf-8?B?bzRFOHlFT2pBbndtb2xHc3VqSHhZbTUvNXc3YzNjRG13YjFsSk0vY0ZuOGM2?=
- =?utf-8?B?UUFXRGJVY1U3T0J0MlpnakJjVFBUMndheE9hckVDVzlXMWo0L1B1dlgyN1Na?=
- =?utf-8?B?STI3UmlSaHpFWGdNc05sd1p6ajluNThqeno0VWFRZDlTcklJZi8zai9CdUxC?=
- =?utf-8?B?NFhqN0QzaWgzTndjL3VyQTlYSTg2Vy9EZ3NEYm5taGgvcElUTk9kMUZRYWFz?=
- =?utf-8?B?d08zQy9weFkwUjlWeFg3bzkzV2NGeEJqUkZreEVGNUs0bm1meUNJbjdjbjV4?=
- =?utf-8?B?SWU1Z3BTVVVCeFJJREJyMTViZXhUdmoyczBLVWJpc0tHZEJPbC85SnFMSHZu?=
- =?utf-8?B?aThjT0tWZWtnZG83WElXRXl3enN2V1BFY0hKa3ByNTZVZUhIYUxWVWFYdEFW?=
- =?utf-8?B?S3B2SktQK3NXYlNmTU84TGszbjg0cVk0YWp1dzlSU2ZDOEZQVDVZM3dTcEh1?=
- =?utf-8?B?VVRSRjRaLy9Ebk1RTU5xVnZSVldKNVkydTRnQVYvY0FXaTgydHZxWlcxMjFW?=
- =?utf-8?B?REV0eUtjSzdDaitZK1MrODViZTBUT2V0WGJGbU5uN1NZempBVjRBelR3andV?=
- =?utf-8?B?RzFrL0IyYnFvaDFkdVBzbUNmY3RmcUtEWGs0aHNpMFBNSXBWa0tDbk5rL0ZQ?=
- =?utf-8?B?WU16YjFDdTJJKzhNKzRxb1ZrMkx1eEFicFQwVk1jVEJtSGxybGYxTG5oSGcx?=
- =?utf-8?B?TW9idE5EWkFTVDhiZU5vWTlQK2FETG1iV2JsUWNJMVZaRDAzRFJzSWJYMno1?=
- =?utf-8?B?TXpXVXNZMWxQRG5vTTZjM1RXd3NrS1QraVE0ZGlZMVVvY0J0amxKS3NqWjlp?=
- =?utf-8?B?K005bzBTUE8vcy9lY2RSeE5yRDIzSEx3UVRIb3FVQXdQaHBMV2hzWW9rWmU0?=
- =?utf-8?B?cHQxcW52emtnazdSVzlqdW9FY3p5ZHJqQ2FkdlJvRnllKzZORWRUbW0zL0tj?=
- =?utf-8?B?T1k0YkFSaElOamZyZDFJTXhkbkp0Nlk2aDRrUTlmbGZJVXE2NHNrNUNvRE9Z?=
- =?utf-8?B?d2NiTFczaklCeVZoaitmOW1kQ0NkUWhLS1ZnT2gvYVNtbFF6WDFJUWYzSjdE?=
- =?utf-8?B?Ri9ZUnN2b2RGckM0ei9yS0tRVjdldkFwazB2dnZMTlljS21sYmFhdTMxWUZl?=
- =?utf-8?B?TCtRaTBxWDRLbjhqVXdnNEpjMXJ3WU0rdGIwWTJQYXM2WGhTdTExODVlcU1q?=
- =?utf-8?B?anN5SkY2dDdVRFpaVE1ZWVRCNjFLU093SWhLL0tub3pvMU96MEhIaWpyYXIy?=
- =?utf-8?B?algvRU9lQmg5Tm42N3BjeEVuMklpU3hsN3ZRUE42RlBaNXJxMmQycXRFdXJ6?=
- =?utf-8?B?QjFrZS80SndacDhPU3JUaXA3bW5KaXU5SW5MYnI0SkhqVUxaMzQzQWtodmNo?=
- =?utf-8?B?NzlPNGxOaGVUSlhpa011MkM1OEJ1azF5bUx3Nnpvcm1Da3NYeG9jbVZYK0FL?=
- =?utf-8?B?a1huek1YUTVMeFh2NUpkYTh2dUhiQmtRb2JlYURyWVgwWlRNUXp6eTNvMWJC?=
- =?utf-8?B?RldWUkRHWG1BVmxZVENmdXZtU2l1MzJ5TjJlK3FVYUVpTU5LajJnTzFPenRn?=
- =?utf-8?Q?Q6IxmRn5lHf8TrSs=3D?=
-X-Exchange-RoutingPolicyChecked: D0jyYUpCW+De8Zj1BsyXksGjeidtgxo+Ig4ZhLRvrLpkfQGAUr+opyhNuKTUB+1g8x8xQuBptim0UVK1GLlrDAeta7omQrMtq4HfCUBzTbW8ZbjlE1U5FcdHdBiqjvlaGULX1iFKftNcKfo6EBM5MojPEyPx8JWxSfX+hIndG9F/zVR534mnZbFiOyldtQ37zwmt9oXj/iutplfh30pCz7oqSM1jWNUPTx+vLYBVAJ82CFXITLgT6B9JXxUPw29G/oYCLlHlT4Syn05d/1IqGWZfAyCWmGk5W3Kk+ASrL6k+tJzuqSgHOjF0v4PCcy4a5x2HP4kClS1Al9hDkfyRnA==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4653e1ff-271a-4fde-d3f6-08df5f2ced18
-X-MS-Exchange-CrossTenant-AuthSource: IA0PR11MB7862.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 06:37:47.2212
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: cFwWvoCPg7ZGQLbb1ZvkwEbDp8xlLdmEZALQ2hWL2a+CZZuyJmJpLkFm4pUHZrlMveMT1HjE+IMYBl4vojUBZNOkPuUQk3/I4fDWhLbKrb0=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR11MB8212
-X-OriginatorOrg: intel.com
+References: <20261215084216.426-1-kanchanapsridhar2026@gmail.com>
+ <20261215084216.426-5-kanchanapsridhar2026@gmail.com> <sashiko-outbox-272549@kernel.org>
+In-Reply-To: <sashiko-outbox-272549@kernel.org>
+From: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
+Date: Sun, 20 Dec 2026 22:40:51 -0800
+X-Gm-Features: Aa3M54pVyEtJkImVa2yk7QnRnS-YGTvPdIo0IPRpnEarcziuLR_tO8rM11JiJ0o
+Message-ID: <CACpmpodEwcUKcnHTxhgCd1KTec9MY1-GisuogQUGNtPKL3Q__A@mail.gmail.com>
+Subject: Re: [PATCH v7 04/10] mm: zswap: Batched objcg charging/referencing
+ and pool referencing
+To: sashiko-reviews@lists.linux.dev
+Cc: hannes@cmpxchg.org, yosry@kernel.org, nphamcs@gmail.com, 
+	chengming.zhou@linux.dev, akpm@linux-foundation.org, linux-mm@kvack.org, 
+	herbert@gondor.apana.org.au, davem@davemloft.net, 
+	linux-crypto@vger.kernel.org, rientjes@google.com, willy@infradead.org, 
+	senozhatsky@chromium.org, 
+	"Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-
-On 21-12-2026 11:50 am, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
+On Wed, Dec 16, 2026 at 12:43=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 3 potential
 > issues to consider:
-> - [Low] drm/xe: missing VRAM prefix in print_vram_region_info()
->    drm_info() logs
-> - [Low] drm/xe: missing Fixes trailer for commit 95ef64e67a23
+> - [High] mm: zswap: partial-batch xa_store() failure skips refcounting
+>   and accounting
+> - [Medium] mm: zswap: batched obj_cgroup_charge() defeats obj_stock on
+>   64KiB pages
+> - [Low] mm: zswap: split objcg and pool ref batching into separate
+>   patches
 > --
 >
-> commit 4f9e0eba26fb4bf6f4623b64f3eab533ddf6e04c
-> Author: Mallesh Koujalagi <mallesh.koujalagi@intel.com>
+> commit 98d5a2edab47c9a9c3aa9b95f5814a7284a24132
+> Author: Kanchana P. Sridhar <kanchanapsridhar2026@gmail.com>
 >
->> drm/xe/vram: Use drm_info for VRAM information
->>
->> VRAM size and range messages describe the device configuration,
->> not errors. Use drm_info() to avoid reporting them with a SIGID.
->>
->> Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
->> Cc: Riana Tauro <riana.tauro@intel.com>
->> Cc: Badal Nilawar <badal.nilawar@intel.com>
->> Cc: Aravind Iddamsetty <aravind.iddamsetty@linux.intel.com>
->> Signed-off-by: Mallesh Koujalagi <mallesh.koujalagi@intel.com>
+> mm: zswap: Batched objcg charging/referencing and pool referencing
+>
+> This commit adds obj_cgroup_charge_zswap_many() and moves zswap pool
+> referencing, objcg referencing/charging, and zswap page counter updates
+> in zswap_store_pages() out of the per-page loop to run once per batch.
+>
+> > diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+> > index f077e59a339fb..cfc888ba912fb 100644
+> > --- a/mm/memcontrol.c
+> > +++ b/mm/memcontrol.c
+> > @@ -6348,14 +6348,18 @@ bool obj_cgroup_may_zswap(struct obj_cgroup *ob=
+jcg)
+> >  }
+> >
+> >  /**
+> > - * obj_cgroup_charge_zswap - charge compression backend memory
+> > + * obj_cgroup_charge_zswap_many - bulk charge compression backend memo=
+ry
+> > + *                                from compressing a batch of pages.
+> >   * @objcg: the object cgroup
+> > - * @size: size of compressed object
+> > + * @size: total compressed length of a batch of compressed objects
+> > + * @nr_pages: # of pages that were compressed to store in zswap
+> > + * @nr_incomp_pages: # of incompressible pages to store in zswap
+> >   *
+> >   * This forces the charge after obj_cgroup_may_zswap() allowed
+> >   * compression and storage in zswap for this cgroup to go ahead.
+> >   */
+> > -void obj_cgroup_charge_zswap(struct obj_cgroup *objcg, size_t size)
+> > +void obj_cgroup_charge_zswap_many(struct obj_cgroup *objcg, size_t siz=
+e,
+> > +                               u8 nr_pages, u8 nr_incomp_pages)
+> >  {
+> >       struct mem_cgroup *memcg;
+>
+> [Severity: Medium]
+> Does passing the full batched byte size to obj_cgroup_charge() defeat the
+> per-CPU obj_stock fast path on 64KiB base-page kernels?
+>
+> When PAGE_SHIFT =3D=3D 16, struct obj_stock_pcp's nr_bytes[] is uint16_t =
+(max
+> 65535), so any 4-page batch averaging at least 16KiB per compressed page
+> has size >=3D 65536 and always misses in __consume_obj_stock().
+>
+> Each miss then calls obj_cgroup_charge_pages() followed by
+> refill_obj_stock(), where stock_nr_bytes > U16_MAX overrides
+> allow_uncharge =3D=3D false and immediately triggers
+> obj_cgroup_uncharge_pages(objcg, 1), causing charge/uncharge thrashing on
+> consecutive batches.
+>
+> Charging whole pages via obj_cgroup_charge_pages() and passing only
+> size & (PAGE_SIZE - 1) to obj_cgroup_charge() would preserve the obj_stoc=
+k
+> fast path across all page sizes.
+
+Thanks Sashiko, for the suggestion, which I have incorporated in v8.
+
+>
+> [ ... ]
+>
+> > diff --git a/mm/zswap.c b/mm/zswap.c
+> > index 8343d0505b47c..66c6a1ae42bda 100644
+> > --- a/mm/zswap.c
+> > +++ b/mm/zswap.c
+>
+> [ ... ]
+>
+> > @@ -1668,6 +1657,25 @@ static bool zswap_store_pages(struct zswap_store=
+_context *zc,
+> >               zswap_lru_add(entry);
+> >       }
+> >
+> > +     /*
+> > +      * Each batch entry is successfully compressed and stored in the =
+tree,
+> > +      * and further failures will be cleaned up in zswap_store().
+> > +      * Next, we do bulk accounting for the batch: grab refs to the po=
+ol and
+> > +      * objcg, charge zswap memory, increment zswap_stored_pages and
+> > +      * zswap_stored_incompressible_pages. The opposite actions will b=
+e
+> > +      * performed by zswap_entry_free() when the entry is removed from=
+ the
+> > +      * tree.
+> > +      */
+> > +     zswap_pool_get_many(pool, zc->nr_pages);
+> > +     if (objcg) {
+> > +             obj_cgroup_get_many(objcg, zc->nr_pages);
+> > +             obj_cgroup_charge_zswap_many(objcg, total_batch_comp_leng=
+th,
+> > +                                          zc->nr_pages, nr_incomp);
+> > +     }
+> > +     atomic_long_add(zc->nr_pages, &zswap_stored_pages);
+> > +     if (unlikely(nr_incomp))
+> > +             atomic_long_add(nr_incomp, &zswap_stored_incompressible_p=
+ages);
+> > +
+> >       return true;
+> >
+> >  store_pages_failed:
+>
+> [Severity: High]
+> Can a mid-batch xa_store() failure underflow pool and objcg refcounts and
+> zswap accounting?
+>
+> When xa_store() returns -ENOMEM at batch index i > 0, zswap_store_pages()
+> sets store_fail_idx =3D i and jumps to store_pages_failed, skipping this
+> post-loop block while leaving entries [0, i) published in the xarray and
+> LRU without pool refs, objcg refs, memcg charges, or counter increments.
+>
+> zswap_store() then drops its own pool and objcg references and calls
+> zswap_invalidate() -> zswap_entry_free() on those i entries.  That can
+> drop pool->ref or objcg->refcnt to zero early (leading to premature
+> teardown and use-after-free) and permanently underflows the refcounts,
+> memcg zswap stats, and zswap_stored_pages counters.
+>
+> Later commit "mm: zswap: Batched entry initialization and xarray stores" =
+in
+> this series unwinds those entries locally, but this commit breaks
+> bisectability on its own.  Unwinding entries [0, store_fail_idx) in
+> store_pages_failed or accounting for them before returning false would ke=
+ep
+> this patch self-contained.
+
+Good catch. Resolved.
+
+>
 > [Severity: Low]
-> This looks like a bug fix for reporting VRAM configuration messages with
-> a SIGID.  Should this include:
->
->    Fixes: 95ef64e67a23 ("drm/xe/vram: Report VRAM errors using structured xe_log API")
-Fix tag is not required, simply it will emit dmesg log without SIGID.
->> diff --git a/drivers/gpu/drm/xe/xe_vram.c b/drivers/gpu/drm/xe/xe_vram.c
->> index 9469702362081..dfaec2d15a506 100644
->> --- a/drivers/gpu/drm/xe/xe_vram.c
->> +++ b/drivers/gpu/drm/xe/xe_vram.c
->> @@ -229,15 +229,17 @@ struct xe_vram_region *xe_vram_region_alloc(struct xe_device *xe, u8 id, u32 pla
->>   
->>   static void print_vram_region_info(struct xe_device *xe, struct xe_vram_region *vram)
->>   {
->> +	struct drm_device *drm = &xe->drm;
->> +
->>   	if (vram->io_size < vram->usable_size)
->> -		xe_log_info(xe, VRAM, "Small BAR device\n");
->> -
->> -	xe_log_info(xe, VRAM,
->> -		    "[%u]: Actual physical size %pa, usable size exclude stolen %pa, CPU accessible size %pa\n",
->> -		    vram->id, &vram->actual_physical_size, &vram->usable_size, &vram->io_size);
->> -	xe_log_info(xe, VRAM, "[%u]: DPA range: [%pa-%llx], io range: [%pa-%llx]\n",
->> -		    vram->id, &vram->dpa_base, vram->dpa_base + (u64)vram->actual_physical_size,
->> -		    &vram->io_start, vram->io_start + (u64)vram->io_size);
->> +		drm_info(drm, "Small BAR device\n");
->> +
->> +	drm_info(drm,
->> +		 "[%u]: Actual physical size %pa, usable size exclude stolen %pa, CPU accessible size %pa\n",
->> +		 vram->id, &vram->actual_physical_size, &vram->usable_size, &vram->io_size);
->> +	drm_info(drm, "[%u]: DPA range: [%pa-%llx], io range: [%pa-%llx]\n",
->> +		 vram->id, &vram->dpa_base, vram->dpa_base + (u64)vram->actual_physical_size,
->> +		 &vram->io_start, vram->io_start + (u64)vram->io_size);
->>   }
-> [Severity: Low]
-> Should these drm_info() format strings restore the "VRAM" prefix?
+> As reported by Yosry Ahmed on v5 [1], should objcg charging/referencing
+> (obj_cgroup_get_many() and obj_cgroup_charge_zswap_many()) and pool
+> reference batching (zswap_pool_get_many()) be split into separate patches
+> with separate incremental benchmark numbers?  Bundling them together with
+> the atomic counter batching prevents independent review and separate
+> performance attribution for each change.
 
-It would not restore VRAM prefix, since we are using drm_info helper 
-function instead of
-
-xe_log_*() helper.
-
-Thanks,
-
--/Mallesh
+My understanding is that all of these were to be in a single patch:
+batching objcg
+charging/referencing, and pool references.
 
 >
-> xe_log_info(xe, VRAM, ...) prepended "VRAM: ", which is why commit
-> 95ef64e67a23 ("drm/xe/vram: Report VRAM errors using structured xe_log
-> API") dropped it here.  With drm_info(), probe now logs bare "[0]: Actual
-> physical size ..." and "[0]: DPA range: ..." lines without VRAM context.
+> [1] https://lore.kernel.org/r/axcHGVsHU-iawF6f@google.com
 >
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215084216.42=
+6-1-kanchanapsridhar2026@gmail.com?part=3D4
