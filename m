@@ -1,81 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797862230;
-	b=0Uq3yRgUjSxalUzVL91+5cko7EmXaJN1XnFla/ML90gkiNEoq4WHpdI4zv5PdlWgsPdw
-	 thE3XdXTScsgE2SbZ5dd1HT6RkbMgVSNYl26Pa3wTdaYMkLQHpoP2sBwg59PE4WZ8erMn
-	 +uBW9Ucc0dicCYwtqrFMKbKgrUeKKnbpc0dSAaoLYr8AC+aLkcaLCzdee864UA2tilA5J
-	 4hn4BOZZW5YybZyPZ5RJ9ZMXH5+7oQ/ukqImIHlh3B62uqWLH56c0BtWFrUsi8379nZLI
-	 PTas8EirIJbLdKZaWlPszG4oHVegIADFL/Uc8SoH9p+64VTo28s6tqqfNxEKRD8TqZw==
+	t=1797863061;
+	b=yH9JWaPLCyCqNvJoqyPp4ircfKFL3YhZAeMb66kEmgk7jbavSpBv7VwMC9CflCYw7JEl
+	 emSCxxcCHSDnVJ0fv3UKAu9nHB4eEnkDjJTLUZssWnqZPJ4ptNOJaAr3PjvLL0HHG7c3n
+	 S9jQ6rJ7x2ahtEE+SeeAM/nn334zpps8bH9TK5lhYyi0TXyWMhQaQBH+1EXyYZ44cXDCh
+	 Uj+/t1ofcdms9UNOQwKZL4VE4jHD9P6IhmE7CqBM18ZNmf56zenFBlV2YpHIwvx/eHSH1
+	 ink8lUESoSByAxOPGmw+TonwAxyuri1+GkzmGuDgkICOjy/iiA8/Md3JwxeHC53DNyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797862230;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=foQrf2RKpVbQyAi29qjLuBpttIxk/I/78Ka3+jJ77ys=;
-	b=RC5KwA6db1ppDSKzxI/u+D8cBJKtzns/ib29SMVP0RfnZhxudDAI7NEn/uCQA68jZENs
-	 jHr50fbzHGJStBpmlJOu/sDD1KBL4m+wto0jz6kPvVNwfqRsBVnMxRGtT/K/Yy30cCP+S
-	 Q1KltRFfLTRmV/YIfBzmSOrtiWjX3/0562vaG6luV4TmCaqJFivJUdT2YnW1/+rTl1tLP
-	 rPzI3bn+LEx9/8YlKF0q0LO+6n5fWUfcE2FPCKoi7yNxjP6t+o3PSP9kcng5Ofj4Tf2j0
-	 FaSrepJsJbkH5z5ZdH/vg8r7MjoDzF35fNp5dHJwnyh6ac6KOKPwHNSfhLf1uRKnw2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797863061;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=OVeBN55WjtlogyRT1LdnnO5w/k13GTbNqLc+Fsb9f4c=;
+	b=RlAE2l1LkkBJFi78FLJbZ66JA0UZUXQE/YMLLvrj8iwJ973xzPiUN9mxcv63OJpQBf0J
+	 ogj+nLgEYTJHv3Lcp7l94DAvP0w2a/93XTt0VmyhfnpepodyH/rvzolIL+Fc7FC8EB+Sl
+	 oXKihb0bK87v6jC3tF7QjRPTfs3zp9hlzZXgHy75+iz1wBAtZ9BJYgu5B/1DGK6l10oMr
+	 G5inXrDQhpMoFfgwhf1dW+9Ax7oodrUN1tTwRGJ7XS6ohB2fUqgE9086N4ZVv6NcCBoR+
+	 gwDkpzXPUTLfoi1GCI1O8dhvpklSqI5YKhVOtI5KRiHovqMVcAjZ9HO2IIpKaTwFoyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=NnlbTAdi;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wgc5ABFI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C429606A31A;
-	Mon, 21 Dec 2026 14:10:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C429606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3116606A33D;
+	Mon, 21 Dec 2026 14:24:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=NnlbTAdi
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBUKWN1444502;
-	Mon, 21 Dec 2026 14:10:29 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=foQrf2
-	RKpVbQyAi29qjLuBpttIxk/I/78Ka3+jJ77ys=; b=NnlbTAdiXxjUf/2WfKLHpo
-	qZ/Zbm3FCKsvklBdG3QfZvqOZRjJhkAB407gJLzPk+A7YOSED2kVuGxVAdUtaWFG
-	80lmfish7DWNZjA2ZodNiztyqFOhohV2Mj42ghIIFZbKGkXXemkDGLmicEQG9LK+
-	OcNv5IJ8xIKPDXK5E+t7+cJ1LSyU4ZI20ZyvrehdB0SzVI9igrncyk05yN3ld75R
-	Va23JkdYG49DZQchJHCWQwYAaiguieiQGrv7uoH9RL4UCi/rSIzvYIC00PbhaeWE
-	3Mz5veUS7gpYhKSGEvrW0vCNCoP+l+zFC/D9l5F56vxse6IMjx3NtFBJa0+QWegQ
-	==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkmk8xsq-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 14:10:28 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBYHch3326986;
-	Mon, 21 Dec 2026 14:10:28 GMT
-Received: from smtprelay02.dal12v.mail.ibm.com ([172.16.1.4])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp6xycu7t-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 14:10:28 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
-	by smtprelay02.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BLEARCk21299720
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 21 Dec 2026 14:10:27 GMT
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 5A84B5803F;
-	Mon, 21 Dec 2026 14:10:27 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id B78485805A;
-	Mon, 21 Dec 2026 14:10:26 +0000 (GMT)
-Received: from [9.61.137.152] (unknown [9.61.137.152])
-	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 21 Dec 2026 14:10:26 +0000 (GMT)
-Message-ID: <ff6b073b-e4e4-43ac-94b9-22d748fe7b2d@linux.ibm.com>
-Date: Mon, 21 Dec 2026 08:10:27 -0500
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wgc5ABFI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A90B1F000DC;
+	Mon, 21 Dec 2026 14:24:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797863060;
+	bh=OVeBN55WjtlogyRT1LdnnO5w/k13GTbNqLc+Fsb9f4c=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Wgc5ABFIWC4RUZglthbQO1NHFhalastoeDXZVIAx7kyFUuIY4xDMkvrJn6/+CSbq3
+	 d9cDdSos+YQdxs7bPlcBTAKcz5km8RBGkdXyJH1GrO77hWA5tx4Y55DCkIGlUmvust
+	 5uXT3CGdFCbeXKLdIb2x5y7bO5UAi68cIO6rCbeSSg22BhrBbU5qidISdyZuEyrdoj
+	 zh/2K+Y8Vpwis+iZMNKWvg+aFTeuGLSJxh0bY78PJRt2x6Rb/c/sA7DqnEFn7m0C9v
+	 02qYoh/iNrXJtvRQdBtQgimNCq99n9ErIA9CyN4xt6UTynDg/ieO6oYLo5vO2pizoY
+	 gbqtIfPuSarmg==
+From: SJ Park <sj@kernel.org>
+To: Enze Li <lienze@kylinos.cn>
+Cc: SJ Park <sj@kernel.org>,
+	sashiko-reviews@lists.linux.dev,
+	shuah@kernel.org,
+	damon@lists.linux.dev,
+	linux-mm@kvack.org
+Subject: Re: [PATCH v2] selftests/damon: skip drgn-dependent tests when drgn dump fails
+Date: Mon, 21 Dec 2026 06:24:07 -0800
+Message-ID: <20261221142408.99053-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <e4f0099d-24d7-4162-8e1a-20f465d7c301@kylinos.cn>
+References: 
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -85,98 +61,51 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 4/7] s390/vfio-ap: Hold a private NIB page reference
- when a reset is unconfirmed
-To: Matthew Rosato <mjrosato@linux.ibm.com>, sashiko-reviews@lists.linux.dev,
-        linux-s390@vger.kernel.org
-Cc: Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Anthony Krowiak <akrowiak@linux.ibm.com>,
-        Jared Rossi <jrossi@linux.ibm.com>
-References: <20261211183954.526982-1-jjherne@linux.ibm.com>
- <20261211183954.526982-5-jjherne@linux.ibm.com>
- <sashiko-outbox-264467@kernel.org>
- <1da9a6bb-9b21-4baf-be7d-a6d18a9972c2@linux.ibm.com>
- <3cd63fc3-fade-40c5-b791-2ca212ee772a@linux.ibm.com>
-Content-Language: en-US
-From: "Jason J. Herne" <jjherne@linux.ibm.com>
-In-Reply-To: <3cd63fc3-fade-40c5-b791-2ca212ee772a@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: RXKPNU5zKEV9Nhi-OkUdupitn0SsUszv
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzMyBTYWx0ZWRfXxj7nq1At7Gs6
- 6p6Ij4504RbMI92lVS8tXWrUP4UDMldsxLdH2r73k+xGVoLJAuduVD6FAGG+uOezWjsM02xdg4X
- TiyCY5z3xUlxzV1R5nrDueTM08NuvUk=
-X-Proofpoint-ORIG-GUID: RXKPNU5zKEV9Nhi-OkUdupitn0SsUszv
-X-Authority-Analysis: v=2.4 cv=W5mtxhWk c=1 sm=1 tr=0 ts=6b293354 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=dzqxYXk-TiCgdiES:21 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22
- a=4kBkZK-MKesnpWwssucA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzMyBTYWx0ZWRfXwvuVi3hFWaB5
- y8DJK5UHyy3J5lHr1FALVbBTu89JMNWFuO/q7oxDhd1LVPkr1ONGnGGMa5SaMmGp3Gb7oCgTcZz
- ohS2RnMHK/ObUscW/xiuXVj249XXxl9E/GpIPi5Y1L9SotmqWdetpb9JmDhR1w3Abs59FDvMdCg
- 9qnnaAI7vhlPc1+kH203J1HdGTiDCMWLclYEfpiT3w5+P4339U3zouRIUv3PTxb2sZSGxjfNViv
- zow44nPQYU2ZEg1i9TQpx0ikm5njxZBAv/Gdaooth3BN4bqX2h1IiuB3yFcHSp7j1xtH4iEOQ7a
- uP15W/8rhX1yN3DXSWv381c+mT0Re1vuDzNJfesNZ+u1+pyVKaXxrMk+1il0ohSCg1lJzr830QI
- Z9c2SpTDrnKDVQNaSjN9TeCAYazeb7L3hQ/eL5LB7tNxQUji9Eb12o7V9+NC8qDWOkwWQz73FZj
- Sp13zGX0+MatWmk3VoQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 clxscore=1015 impostorscore=0 priorityscore=1501 malwarescore=0
- adultscore=0 lowpriorityscore=0 spamscore=0 bulkscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210033
 
+On Mon, 21 Dec 2026 17:06:57 +0800 Enze Li <lienze@kylinos.cn> wrote:
 
-
-On 12/15/26 10:06 AM, Matthew Rosato wrote:
+> Hi sashiko,
 > 
->>> [Severity: High]
->>> Can unprivileged VFIO userspace still leak unbounded host memory and
->>> bypass
->>> RLIMIT_MEMLOCK via VFIO_IOMMU_UNMAP_DMA and VFIO_DEVICE_RESET?
->>>
->>> vfio_ap_leak_aqic_resources() takes a permanent reference on the whole
->>> backing folio (including 1MB or 2GB huge pages) and immediately calls
->>> vfio_unpin_pages(), which refunds RLIMIT_MEMLOCK in
->>> vfio_unpin_page_external().  Because KVM only intercepts PQAP(AQIC)
->>> and not
->>> PQAP(RAPQ) or PQAP(ZAPQ), a guest vCPU can keep the queue busy or
->>> resetting
->>> across the ~100ms retry window in unmap_iova() -> vfio_ap_irq_disable(q,
->>> true), or across the 2-second timeout in apq_reset_check() during
->>> VFIO_DEVICE_RESET.
->>>
->>> Neither path clears the queue from shadow_apcb or the guest APCB, so a
->>> non-root VMM can map a new folio, re-enable AQIC, and repeat until
->>> host RAM
->>> is exhausted.  While earlier discussion noted this as deferred to
->>> follow-up
->>> work, both paths remain reachable without elevated capabilities, and
->>> VFIO_DEVICE_RESET is not subject to the VFIO DMA-unmap unpin requirement.
->>>
->>> [ ... ]
->>>
->>
->> Addressed in my reply to Sashiko's V2 comments.
->>
-> Looking back at that comment, I agree doing it elegantly could be
-> complicated, but I wonder if a simple "quick" fix would be to put a sane
-> upper-limit on how many times we let this leak occur before we simply
-> stop allowing VFIO to acquire new resources at all for the mdev?  That
-> allows room for the error to occur naturally but could put guardrails on
-> runaway userspace?
+> On Mon, Dec 21 2026 at 8:44:45 AM +0000, sashiko-bot@kernel.org wrote:
+> [...]
+> > [Severity: Low]
+> > This fixes a selftest bug where missing drgn caused test failures instead
+> > of skips.  Should this include:
+> > 
+> >   Fixes: 4ece01897627 ("selftests/damon: add python and drgn-based DAMON sysfs test")
+> >   Fixes: 10725cd2b09a ("selftests/damon: test no-op commit broke DAMON status")
+> 
+> Oops... They were left out of v2 by mistake.  I'll add them in v3.
 
-I took another look at this. With huge pages being so huge (up to 2GB) 
-runaway memory leaks get very severe very fast. Without a way (hopefully 
-coming soon) to eventually reclaim these pages, I think it does make 
-sense to limit the damage. A solution is coming in v4: Limit to a single 
-leak per queue, then fence the queue until an administrator takes action 
-to unbind/rebind. This limits memory loss to a maximum of (page_size * 
-queue_count) without an admin overriding queue state.
+I will add those.  No need to post v3.
+
+> 
+> [...]
+> > [Severity: Medium]
+> > Does unconditionally exiting with _damon_sysfs.ksft_skip mask post-commit
+> > regressions and json.load() errors as skips?
+> > 
+> > In sysfs_no_op_commit_break.py, reaching the after-commit
+> > dump_damon_status_dict() call means the first dump succeeded, so drgn is
+> > working.  If commit() causes kdamond to exit or corrupts DAMON state,
+> > returning ksft_skip hides the regression as a skip.
+> > 
+> > The same applies in sysfs.py, where main() calls assert_ctxs_committed()
+> > multiple times after the first dump succeeds.  In both tests,
+> > dump_damon_status_dict() also conflates json.load() failures after drgn
+> > exits 0 with drgn unavailability.
+> > 
+> > Only the initial drgn execution failure should skip; subsequent
+> > post-commit dumps and json.load() failures should still exit with 1.
+> 
+> The unconditional skip is intentional, matching what SJ suggested in v1:
+> skip on any drgn execution failure.
+
+Yes, I agree.
+
+
+Thanks,
+SJ
+
+[...]
