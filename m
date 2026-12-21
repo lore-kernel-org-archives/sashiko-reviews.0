@@ -1,88 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797814036;
-	b=p+kUp+x2Lk0emNX9zQshKSf8uQukeRdF/BwRZpSyyOzuRfZkYasfNRE/QpocVNmi1er1
-	 odjAKFV2fVltTi+uzoPL7g39/qWb1Ay2Oa36Lkw8zX0dALPOW5WyCcZZsljDRqt0wcUzR
-	 mFqQmhiw8pWoPq8cvqUa39PFmS2KuEYuecWd1OyG9TW9YBIDT1oKzhIFOM7N+vRz68aat
-	 cIofjjcUbszc6JCZngxHoe2oVMe15jBrTcrKYX+xomhA0yjkyU+yyn6rGeAePKbu0NLqr
-	 u3fBwwNF5P0NM1hxFn1HOdghqwOObUGqQ4QtCXgglh0m2aed2LTJ9atCcJkrlg5VB0w==
+	t=1797819352;
+	b=zG0PAKuPXszi5pbKuX3F6XvMgsa4xjumuRM+2fHNEJJ9i8Amvti6/jQ60yugTlwMbREo
+	 LMaUZz/PLtuFkbc4fGQm/hiLy4kGQp0oB80cQcFukEkAzf6v3UXFl2D3tmtuzlku1EEnA
+	 8hgLEAH4pLjLcHYOkx+BTns5ZqAhmkZef/FHtiD8X/yCdN4VHzaSl/T6znIHhiyzAGWK1
+	 1XhnZoQtIQzi/yCTNyOYHdSpI39BMyhDHWF7Z6IDaUt/Zndfr2cZBTjsQaKeCn4Cvvxag
+	 V2PRt8DBk/beFl+rN+0Sm3BXFXo/d2WU4bff8i4MldZ3sgXFstK8G8qGCMJcniEruJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797814036;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=PbYoCkUr5vlXJ4vC/4WABHw7ZWlA78WJqBfz8fltjgE=;
-	b=3DMmedlpYmIsOAZDyJ3Eyvpa3q++uN96+p3Q21aht11YoGNycrrt2NQZr+eOmtw699sn
-	 rY5J31wVvuQKxb9MbTvfznPCv/JUdCX3sP3ZZrtsikVKRXUvRCU74QxL0yFzJjdwZEx0Y
-	 5L78wwXGVg4fniZKrl1ZJOY1rMO8HA7E3Bk31zS9sRE4wrf4UQocyBsilhNq7ZFWKa+mU
-	 KIfBmub4L5iL4B7yZ2iXPp6fFLr4KEsCRNOu2YkArkVsBp9u+OxMPFLzxOfp73So6u0+k
-	 vTztnuD1NUzsiD2ObdLriqJ+gjjG9Z5vnFCsy8jO5hL1TbRiWWzMEBDu1VQrYGqGPyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797819352;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
+	 X-Mimecast-Originator:Content-Language:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=YTAzF+swqSiWFtOrkzBqZx9LbmeXhMxpLJ2CbQg43wc=;
+	b=AuHuOel0MqS2I6ix8Lh/ElIiCjn/NUiNE90pjVwipk3Tn3Qmn0LQ/znWe06Gdhsgqlx2
+	 EFwdl6+wwqaoCel6VoVNl/YSKXVYaEmm6eDIygFgtyy8xGRx0D58mJeZYCsZ0vNOnGtjr
+	 sj2l44bkxiU97KB4igQvx3wr9v5Kjjf4MmtBjcd4A0HpQ4OS6T+RpVgfSzBUyykMnkNqc
+	 akoJEdo4JUGHN/cH/yUMwPbWUOyacCo0qzfTpaGmC52A0nFodTPtsByRhs30DnxAywqBB
+	 esljYsJr6ih8E5YnBmhurahK/m9IqsubCbcE6GPnoM1Tpp7g7nC+PoiDLYw412KLAWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="FQ/eReTG";
-	arc=none smtp.remote-ip=74.125.227.135
-Received: from mail-pj2-f7.google.com (mail-pj2-f7.google.com [74.125.227.135])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZjI77Xam;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CC9B606A332
-	for <sashiko-reviews@lists.linux.dev>; Mon, 21 Dec 2026 00:47:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CC9B606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EFE2606A31A
+	for <sashiko-reviews@lists.linux.dev>; Mon, 21 Dec 2026 02:15:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EFE2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FQ/eReTG
-Received: by mail-pj2-f7.google.com with SMTP id 98e67ed59e1d1-3b532dd0fb2so1140303a91.0
-        for <sashiko-reviews@lists.linux.dev>; Sun, 20 Dec 2026 16:47:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797814035; x=1798418835; darn=lists.linux.dev;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=PbYoCkUr5vlXJ4vC/4WABHw7ZWlA78WJqBfz8fltjgE=;
-        b=FQ/eReTGbYEqr5hRmAJGez55Ngd7zQf/l7ZkIaEM4K1aFmgP/3dmje9npLJN5/1cIL
-         V8oiTZiCJ+ZMbYcvIUBV8aZ1KXQmJOUCliPBsUbtFxdgPfaW+XjOwGWaRk0w2zK+p/mq
-         27gzUwrsViZKAFrkFb/DGTQjtH05NTQa1AuxdTacES5BUbxiWOcAbc6o4ICKtyzpXECS
-         MuF6XDXuuxDSimBVszTwtK/e92Y0aQSIIsrSY6kJoS7pYMxXrJjLB+RZ9baPBTTGQRYq
-         Mwcsg8S8OIq4MVYT4mNzaATZfM/j2S4dfrWLv1AhlCdejq8TF7cZsEXY5lIuWWcwL5fa
-         7+Aw==
+	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZjI77Xam
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797819351;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=YTAzF+swqSiWFtOrkzBqZx9LbmeXhMxpLJ2CbQg43wc=;
+	b=ZjI77XamhomrNOLKKuxjxDOkH5c5AWVDbxqIYyZnWOeMy57aAMYS4cJDvyk3Z7KcXNhYpB
+	hjl7Czxkrq3mVnfn6BIUN4lCdF63ZJ/CwzS/iqVu7QnHfkMARyZ91FQQlIf/FYMrvniDQo
+	FW4SrS6AVdNn+ptbA+Q0zgMAPDgBAZI=
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com
+ [74.125.82.198]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-634-bvCkBu1tMJqUAfMkqL3v9Q-1; Mon, 21 Dec 2026 02:15:49 +0000
+X-MC-Unique: bvCkBu1tMJqUAfMkqL3v9Q-1
+X-Mimecast-MFC-AGG-ID: bvCkBu1tMJqUAfMkqL3v9Q_1797819348
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38ab915dc72so889020eec.0
+        for <sashiko-reviews@lists.linux.dev>; Sun, 20 Dec 2026 18:15:49 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797814035; x=1798418835;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=PbYoCkUr5vlXJ4vC/4WABHw7ZWlA78WJqBfz8fltjgE=;
-        b=w1O3FTuUs/zpp0t26xTV6klYQZ5zx3jvfbvWE/0F7CPzwo+hi9ORxqegawS8fuMze+
-         K6/ZWGYs/s7thWccCLQe6yNuJ5unnNZoMqmO85UB9eWiXFc3gMMMFVfb0llal87JM5SP
-         vdj9gFG/mz5JqU3aSczq8Oy8fW7R4T5T/Y/6u/KlXqU8P729cWjykj9gQb1a5fB0uWj/
-         PyUVXJW2JZVEjdDHE0/hAjzh9F8ZmYJSsqDNE4T0dZeHMzZatGWUYi8QrNHaKH/yzBLF
-         b/xxEec4A1cBl/9JJegdOtBisIXsV2hfF0xHWjAlzFAbf8Qb1hj7iTQQC//nMHR9AO0h
-         jncA==
-X-Forwarded-Encrypted: i=1; AL+hErFU2vL2PUXeJ1Rj2NQ+RIClZKhm1Yi81NbOmrMKp5N+hhr5FXrxplpR3QvB25GL2PJwaQMGTbMGtzlTfsbWM0E=@lists.linux.dev
-X-Gm-Message-State: AB4q+uF2JtV4qFs0mH0bsY+6wePCNLkGmzl8MpBooRwpHtsOPPw7Gp4e
-	XwXi6QHDUQ/daF3FViOsNenelUBzqwq2jR+8vTUPNCIW/XFJMN+pvfst
-X-Gm-Gg: AZFdTZdJ4Ypzqvyg18nm5H/EKreG6jg4ahNlGw1MLLHym2rchGH7MFhuRbvrwDF0n4k
-	fAmahR7Vw7tiIQamkDyCkJRB1lY7fUKbAm1lgCXSHkfvF0NAYYToxcm8+CFyNnUuzLKY5tQsYX6
-	CQ0Ja6ap35CmhUJ1Eli3VxuM2nN0zUyzeJhPXllCY2WtUyXZhTztl4Te4SpGD9PZPneU9iUglx0
-	vpgS/WDN6nplPTCKqpGwNCYb5c4eF3VWZWrK9DAx0nO2xfb1oV/AnIo6fiAz+xHCwkzkSlnJPvH
-	yWN1KWslIyBoQIPnUIAIk+BybJITRPIGuabRZZ6Ot13tEDks4SCBAOGelGGCrQjiLctI7moQqcx
-	5cmMIs2pc9m3xyS5eyo2opdNVeyZS5O38Z0q5vo6U/4+zQVycblLAjHP0Ep8T86VFa7EfswsLcT
-	6v+vcNzwnzVqn0K/MmkSuhgv99zApFfqR0IJd7ne8bGhFonT2xJbDzpay/JfQYdBj8Kqfl5BGbU
-	z3n3ZrC+qB6ARIJg+l09UUmCAvyYOzQw89pcavA29pGtiIb2dxc9LM3E3N3+kx2JnnfkSPz/AGx
-	IPo9By3JBHM0bhRfptxBzKmb2V0SByTiWo1JvXspkwgsTCv37vNqv8EZSU5YZPDmYmIVScpiK1i
-	i/LBxB0dUljNoVdG7CZ4XJL+gp7myqMXPvD4NuS13w1oEq1dEXLKNGb1dgzSS0Bkq6oJejhHp5I
-	RIfg2oZijZ
-X-Received: by 2002:a17:90b:4c4d:b0:3bb:6693:8b6d with SMTP id 98e67ed59e1d1-3bb66938bfdmr2502772a91.61.1797814034753;
-        Sun, 20 Dec 2026 16:47:14 -0800 (PST)
-Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f245d9c3a2sm3897343b3a.0.2026.12.20.16.46.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 16:47:14 -0800 (PST)
-From: Aveline Noir <jm5905938@gmail.com>
-Date: Mon, 21 Dec 2026 10:58:05 +1100
-Subject: [PATCH v3] mm/mglru: clear the idle flag on folio accesses
+        d=1e100.net; s=20260707; t=1797819348; x=1798424148;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=YTAzF+swqSiWFtOrkzBqZx9LbmeXhMxpLJ2CbQg43wc=;
+        b=HPnWSY4pXO9hdIR+BUYau/x2GtZ35x7/DdGdDdEMF4f6kFH1Ezf+y71NmgwEJDLcbT
+         G5+wZ6K3MMsspz1AznHFaM2GK8bwsrOkYkPeW9EWMCh4Mq3G0RDIoGRafCRZygQfbVRc
+         xa7324v2ipDlfooT4qpvkXr402t6jRao0IWpRqJvsdvuILwOogL4NLnbaqFyGh9pWbST
+         AthNLJCRWF9a8264bSzk4BUGkud+g3WSNdYdnR9qRp0yTIZvrTtkQ4kerUpU//VLjADN
+         7DkMoBbM8hhAuHcjLSdw532ChGvr5A3ZTmB0+v3equXAZN31Q/juWdTwzLs+4dN4Qolr
+         A+CQ==
+X-Gm-Message-State: AB4q+uFMFLT/BnHiBff7bv3ii7CmoHfEYKhMTXz3SFPj+rhQEcTW5TpY
+	CSszpBSvMmY4Ueiddjv4Mj3dLhOPfHFIpj7cyTh1zzl1gUF/RjcnjN7kPPD0SB6m6A4JaIFeV+R
+	dm19apoyaCigCfbOJIdL8suWOAoMtMsb1qXt1OtfXL0nC+JwtwXGKjeQPhQeK3e0Fu+uvGIDTS7
+	3tecpO8tG/NdLEj0DgBknqbDtQjZTwMlA9BJSM93e7xIg6Jkyc9A==
+X-Gm-Gg: AZFdTZcwJ+oW0HzRqyyP+qGCaO+4nkh7CROvNzs4G/xYC4P5Bn26IyYs43RmJy70lix
+	E4cGqOd6WymjOkLbwu5qmMSzDCzm5zd63SgLvkL9iAPsFaLPw956Cuf0YcUOZs5LU9f93WSEEPl
+	OEozS7Z0V323taBk9QgUL0GZXY5JL0ppBs1JqPN8F0UBb3dpsyRSrDsh772Nimquizk8+oT3qlP
+	Pg5Ojw3QmlYFLYQkEzBFpc3en03xuLdPySZBK+P2GzmG9JqjXeqc2coQqpz5wYcFtnb0yC30gTY
+	JfO+8yLNzJ+rpBckEAM3Xf0AaH+TEbzhWbObZImCjqYrxqF8439JYXc1oCWf6Bi42+Xa0TPQ4lE
+	U3BhjNAjVY6aZ94bVSLB1/x+4kCNzZ2pa4heZJYU8xJYS9oDPS43fAyxz495Zz9mi1bZN8hRe4k
+	ooBpNE9A8Xeyx4f30IClGBp0zkRw==
+X-Received: by 2002:a05:7301:418a:b0:38a:ba87:7158 with SMTP id 5a478bee46e88-38aba877227mr2400078eec.22.1797819348022;
+        Sun, 20 Dec 2026 18:15:48 -0800 (PST)
+X-Received: by 2002:a05:7301:418a:b0:38a:ba87:7158 with SMTP id 5a478bee46e88-38aba877227mr2400030eec.22.1797819347366;
+        Sun, 20 Dec 2026 18:15:47 -0800 (PST)
+Received: from [192.168.68.52] (n175-34-8-244.mrk21.qld.optusnet.com.au. [175.34.8.244])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a99cd3e62sm19136449eec.0.2026.12.20.18.15.37
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 20 Dec 2026 18:15:46 -0800 (PST)
+Message-ID: <7870578f-dce5-4b9c-8716-a8c4f4fc5dd9@redhat.com>
+Date: Mon, 21 Dec 2026 12:15:34 +1000
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -92,162 +98,153 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFCv1] mm/mglru: Remove protection on prefaulted folios
+To: sashiko-reviews@lists.linux.dev, linux-mm@kvack.org
+Cc: david@kernel.org, liam@infradead.org, vbabka@kernel.org, rppt@kernel.org,
+ mhocko@suse.com, akpm@linux-foundation.org, kasong@tencent.com,
+ baohua@kernel.org, qi.zheng@linux.dev, shakeel.butt@linux.dev,
+ axelrasmussen@google.com, yuanchu@google.com, weixugc@google.com,
+ baoquan.he@linux.dev, baolin.wang@linux.alibaba.com, peterx@redhat.com,
+ fdeutsch@redhat.com, shan.gavin@gmail.com
+References: <20261221010121.157247-1-gshan@redhat.com>
+ <sashiko-outbox-280807@kernel.org>
+From: Gavin Shan <gshan@redhat.com>
+In-Reply-To: <sashiko-outbox-280807@kernel.org>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: Fj7qfyAv8AdntKf65WJZOvrC7_pEa78A-Gt2HtzEEXk_1797819348
+X-Mimecast-Originator: redhat.com
+Content-Language: en-US
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261221-mm-mglru-clear-idle-v3-1-536e215b2909@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22Oyw6CMBBFf4V07ShT5OXK/zAs2jJADQXTAtEQ/
- t0W40qXd+bck7syR1aTY5doZZYW7fQ4+JAcIqY6MbQEuvaZ8ZhnyDEGY8C0vZ1B9SSs//YEHM+
- NLFCUaV4z33xYavRzt96qT3azvJOagioQUjgCacWgunAy5vQjDUhAO+2m0b72hQsG5XcM/h2zI
- CCUSVrwtE5EmeXX1gjdH9VoWLVt2xupbruT8wAAAA==
-X-Change-ID: 20261210-mm-mglru-clear-idle-214fb81a957d
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Axel Rasmussen <axelrasmussen@google.com>, 
- Barry Song <baohua@kernel.org>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Baoquan He <baoquan.he@linux.dev>, Brian Geffon <bgeffon@google.com>, 
- damon@lists.linux.dev, David Hildenbrand <david@kernel.org>, 
- Johannes Weiner <hannes@cmpxchg.org>, 
- "Jan Alexander Steffens (heftig)" <heftig@archlinux.org>, 
- Kairui Song <kasong@tencent.com>, "Liam R. Howlett" <liam@infradead.org>, 
- Lian Wang <lianux.mm@gmail.com>, linux-kernel@vger.kernel.org, 
- linux-mm@kvack.org, Michal Hocko <mhocko@kernel.org>, 
- Michal Hocko <mhocko@suse.com>, 
- Oleksandr Natalenko <oleksandr@natalenko.name>, 
- Qi Zheng <qi.zheng@linux.dev>, Ridong Chen <ridong.chen@linux.dev>, 
- Mike Rapoport <rppt@kernel.org>, Kairui Song <ryncsn@gmail.com>, 
- sashiko-bot@kernel.org, sashiko-reviews@lists.linux.dev, 
- Shakeel Butt <shakeel.butt@linux.dev>, SJ Park <sj@kernel.org>, 
- Steven Barrett <steven@liquorix.net>, 
- Suleiman Souhlal <suleiman@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
- Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, 
- Yu Zhao <yuzhao@google.com>
-X-Mailer: b4 0.16.0
 
-With MGLRU, folio_mark_accessed() returns right after updating the LRU
-refs and never clears the idle flag. A buffered read of an unmapped
-file folio leaves no young PTE either, so page idle tracking and DAMON
-paddr monitoring miss the access.
+On 12/21/26 11:24 AM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] mm/mglru: incomplete revert leaves stale refs check in
+>    lru_gen_set_refs()
+> - [Low] mm/mglru: lru_gen_folio_seq() diagram contradicts active
+>    generation logic
+> --
+> 
+> commit 91d595c8548423171ded5e3601eb7332cf7216e3
+> Author: Gavin Shan <gshan@redhat.com>
+> 
+> mm/mglru: Remove protection on prefaulted folios
+> 
+> This commit stops calling folio_mark_accessed() on newly faulted
+> non-workingset folios in folio_add_lru() and stops treating PG_referenced
+> like PG_workingset in lru_gen_folio_seq(), placing prefaulted folios into
+> the oldest generation.
+> 
+>> diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
+>> index 71fa0596ff6f7..fd10b03a19e15 100644
+>> --- a/include/linux/mm_inline.h
+>> +++ b/include/linux/mm_inline.h
+>> @@ -313,7 +313,7 @@ static inline unsigned long lru_gen_folio_seq(const struct lruvec *lruvec,
+>>   	 * +-----------------------------------+-----------------------------------+
+>>   	 * | PG_active (set while isolated)    |                                   |
+>>   	 * +-----------------+-----------------+-----------------+-----------------+
+>> -	 * |  PG_workingset  |  PG_referenced  |  PG_workingset  |  LRU_REFS_FLAGS |
+>> +	 * |  PG_workingset                    |  PG_workingset  |  LRU_REFS_FLAGS |
+>>   	 * +-----------------------------------+-----------------------------------+
+>>   	 * |<---------- MIN_NR_GENS ---------->|                                   |
+>>   	 * |<---------------------------- MAX_NR_GENS ---------------------------->|
+> 
+> [Severity: Low]
+> Does this diagram change contradict the active-generation logic right below
+> it?
+> 
+> For PG_active folios, lru_gen_folio_seq() still computes
+> gen = MIN_NR_GENS - folio_test_workingset(folio), so only workingset folios
+> land in the youngest generation while non-workingset ones land in the
+> second-youngest column.  Removing the divider and PG_referenced label merges
+> both active generations under PG_workingset.
+> 
+> [ ... ]
+> 
 
-The page table walker and look-around also clear the young bit in PTEs
-without clearing the idle flag. Clear it in folio_inc_lru_refs() and
-folio_inc_lru_refs_walk() to cover them all, and in
-folio_mark_accessed() for unevictable folios, which skip the refs update.
+The point is PG_referenced isn't used to sort out the generation for PG_active
+folios. After PG_referenced is removed from the diagram (for PG_active case)
+by this patch, the diagram is consistent to the existing code on how the
+generation is calculated for PG_active folios.
 
-Fixes: ac35a4902374 ("mm: multi-gen LRU: minimal implementation")
-Fixes: 018ee47f1489 ("mm: multi-gen LRU: exploit locality in rmap")
-Fixes: bd74fdaea146 ("mm: multi-gen LRU: support page table walks")
-Suggested-by: Kairui Song <ryncsn@gmail.com>
-Suggested-by: Lian Wang <lianux.mm@gmail.com>
-Signed-off-by: Aveline Noir <jm5905938@gmail.com>
----
-Based on mm-stable, which has MGLRU-FG now.
+>> diff --git a/mm/folio.c b/mm/folio.c
+>> index 7a3394e7c5dca..7d37ddaa32c27 100644
+>> --- a/mm/folio.c
+>> +++ b/mm/folio.c
+>> @@ -501,19 +501,15 @@ void folio_add_lru(struct folio *folio)
+>>   	VM_BUG_ON_FOLIO(folio_test_lru(folio), folio);
+>>   
+>>   	/*
+>> -	 * For refaulted workingset folios, set PG_active so they
+>> -	 * can be added to active generations.
+>> -	 * For prefaulted file folios, folio_mark_accessed() sets
+>> -	 * PG_referenced so lru_gen_folio_seq() places them into
+>> -	 * the second oldest generation.
+>> +	 * For refaulted workingset folios, set PG_active so they will be
+>> +	 * added to the most active generation. For prefaulted folios, they
+>> +	 * will be added to the most inactive generation, waiting to be
+>> +	 * promoted if they're really active enough.
+>>   	 */
+>>   	if (lru_gen_enabled() && !folio_test_unevictable(folio) &&
+>> -	    lru_gen_in_fault() && !(current->flags & PF_MEMALLOC)) {
+>> -		if (folio_test_workingset(folio))
+>> -			folio_set_active(folio);
+>> -		else if (!folio_test_referenced(folio))
+>> -			folio_mark_accessed(folio);
+>> -	}
+>> +	    lru_gen_in_fault() && !(current->flags & PF_MEMALLOC) &&
+>> +	    folio_test_workingset(folio))
+>> +		folio_set_active(folio);
+>>   
+>>   	folio_batch_add_and_move(folio, lru_add);
+>>   }
+> 
+> [Severity: Medium]
+> Does removing folio_mark_accessed() here also require reverting the
+> folio_lru_refs(folio) > 1 guard in lru_gen_set_refs()?
+> 
+> Commit 6cbdd9726fb5 ("mm/mglru: use folio_mark_accessed to replace
+> folio_set_active") added that check because folio_add_lru() pre-set
+> PG_referenced:
+> 
+> mm/vmscan.c:lru_gen_set_refs() {
+>      ...
+> 	/* Promote on second access */
+> 	if (folio_lru_refs(folio) > 1) {
+> 		folio_set_workingset(folio);
+> 		folio_set_lru_refs(folio, 0);
+> 	} else {
+> 		folio_mark_accessed(folio);
+> 	}
+>      ...
+> }
+> 
+> With newly faulted folios starting at refs == 0 again, a second access
+> reaching folio_check_references() -> lru_gen_set_refs() sees refs == 1 and
+> calls folio_mark_accessed() instead of setting PG_workingset.  evict_folios()
+> then resets lru_refs to 0 before move_folios_to_lru(), so these folios land
+> in MIN_NR_GENS with PG_workingset and PG_referenced both clear and lose
+> workingset protection under memory pressure.
+> 
+> In walk_update_folio() when walk is NULL, the same guard delays PG_workingset
+> promotion until a third access and leaves stale refs == 2 on the activated
+> folio.  Already-workingset folios with refs == 0 also take the else branch
+> and spuriously call folio_mark_accessed().
+> 
+> Restoring lru_gen_set_refs() to unconditionally call folio_set_workingset()
+> and folio_set_lru_refs(folio, 0) once the initial unreferenced check passes
+> would match folio_update_gen() again.
+> 
 
-Tests passed in x86_64 and i386 QEMU.
+Well, I knew you're going to raise this question when I posted the patch. Here
+is the answer I had in my mind: The logic of promoting the folio on the second
+access in lru_gen_set_refs(), added by commit 6cbdd9726fb5, gives a bias to
+accesses through page-table with more weight in the promotion path. This is
+consistent to MGLRU design and this is intentionally kept.
 
-Changes in v3:
-- Clear the 32-bit page_ext idle flag outside the cmpxchg loops, as
-  pointed out by Sashiko.
-- Add Fixes tags for the look-around and the page table walker, as
-  suggested by Ridong.
+Thanks,
+Gavin
 
-Changes in v2:
-- Use folio_inc_lru_refs*() instead to also cover the page table
-  walker and look-around, as suggested by Kairui and Lian.
-- Update the subject and description to match.
-
-v2:
-https://lore.kernel.org/linux-mm/20261219-mm-mglru-clear-idle-v2-1-a582530ed932@gmail.com/
-
-v1:
-https://lore.kernel.org/linux-mm/20261211-mm-mglru-clear-idle-v1-1-935825d3a967@gmail.com/
----
- mm/folio.c  |  2 ++
- mm/vmscan.c | 23 ++++++++++++++++++++++-
- 2 files changed, 24 insertions(+), 1 deletion(-)
-
-diff --git a/mm/folio.c b/mm/folio.c
-index 367627e85b31..38f66f67b2ed 100644
---- a/mm/folio.c
-+++ b/mm/folio.c
-@@ -396,6 +396,8 @@ void folio_mark_accessed(struct folio *folio)
- 	if (lru_gen_enabled()) {
- 		if (!folio_test_unevictable(folio))
- 			folio_inc_lru_refs(folio, 0);
-+		else if (folio_test_idle(folio))
-+			folio_clear_idle(folio);
- 		return;
- 	}
- 
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index 6dd70ee19225..62e7f9cdc070 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -856,6 +856,22 @@ enum folio_references {
-  * LRU_REFS_WORKINGSET independently to make full use of tiering.
-  */
- 
-+static inline void lru_clear_idle_flags(unsigned long *flags)
-+{
-+#if defined(CONFIG_PAGE_IDLE_FLAG) && defined(CONFIG_64BIT)
-+	*flags &= ~BIT(PG_idle);
-+#endif
-+}
-+
-+/* On 32-bit, the idle bit is stored in page_ext, so clear it separately. */
-+static inline void lru_clear_idle_page_ext(struct folio *folio)
-+{
-+#if defined(CONFIG_PAGE_IDLE_FLAG) && !defined(CONFIG_64BIT)
-+	if (folio_test_idle(folio))
-+		folio_clear_idle(folio);
-+#endif
-+}
-+
- /**
-  * folio_inc_lru_refs - Update the folio's LRU refs and lazily promote it.
-  * @folio: The folio being accessed.
-@@ -882,6 +898,7 @@ void folio_inc_lru_refs(struct folio *folio, unsigned int flags)
- 	BUILD_BUG_ON(LRU_REFS_ACTIVATED < LRU_REFS_WORKINGSET);
- 	BUILD_BUG_ON(LRU_REFS_WORKINGSET <= LRU_REFS_REFERENCED);
- 
-+	lru_clear_idle_page_ext(folio);
- retry:
- 	old_flags = READ_ONCE(*folio_flags(folio, 0));
- 	do {
-@@ -929,6 +946,7 @@ void folio_inc_lru_refs(struct folio *folio, unsigned int flags)
- 		lru_set_refs_flags(&new_flags, refs);
- 		if (gen != old_gen)
- 			lru_set_gen_flags(&new_flags, gen);
-+		lru_clear_idle_flags(&new_flags);
- 		if (new_flags == old_flags)
- 			break;
- 	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
-@@ -1041,11 +1059,13 @@ static int folio_inc_lru_refs_walk(struct folio *folio, struct lruvec *lruvec,
- 				   const vma_flags_t *vma_flags, int *new_gen,
- 				   int *old_refs, int *new_refs, int *type)
- {
--	unsigned long new_flags, old_flags = READ_ONCE(*folio_flags(folio, 0));
-+	unsigned long new_flags, old_flags;
- 	unsigned int refs;
- 	int old_gen, max_gen;
- 	unsigned long max_seq;
- 
-+	lru_clear_idle_page_ext(folio);
-+	old_flags = READ_ONCE(*folio_flags(folio, 0));
- 	do {
- 		max_seq = READ_ONCE(lruvec->lrugen.max_seq);
- 		max_gen = lru_gen_from_seq(max_seq);
-@@ -1071,6 +1091,7 @@ static int folio_inc_lru_refs_walk(struct folio *folio, struct lruvec *lruvec,
- 			*new_refs = min(refs, LRU_REFS_MAX);
- 			lru_set_refs_flags(&new_flags, *new_refs);
- 		}
-+		lru_clear_idle_flags(&new_flags);
- 		if (new_flags == old_flags)
- 			break;
- 	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
-
----
-base-commit: 68d9de88d78d51fdc175aef5cb7b8be61336bc86
-change-id: 20261210-mm-mglru-clear-idle-214fb81a957d
-
--- 
-Aveline Noir <jm5905938@gmail.com>
 
