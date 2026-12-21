@@ -1,61 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797846617;
-	b=W7eLG6hkntqKmVIxPBMn1mmYrNlsHGQ2ivNI1Mgnjz9JC7Bd0J5OW863y20YdqnTZbpp
-	 HxCrXi8oEchBOhWzpL4sk3w2vbLZOjA1atRB2//zZTUIXuPQSkdUDO4dCSp/XgzNO2cW2
-	 aVRMCQQ1SoXBLwETEakqXT+onwGTY/NPweYK5CcRBzdq2hBOp2AjQoLNUTqlDlcGhDqFZ
-	 Z9ot50sZL5ipNUl3Vu/SrhXmasCd2bzwr+dE5ksItTcSXK0oa+PSaipUDIWpfVwnQc8Ml
-	 4/RaeRhHZoFRHHK7G16UbwLMDaX4Mehiuqu45U+pX05xzVywk8TcSf82+VZ5CsEu0uQ==
+	t=1797847388;
+	b=k9wfppdSborUxuRCuATD8utgYjjD4bPek8/LvQTwEcFPbz5MPWJmtriDsuyJwaBZ6LRp
+	 fDA7/f8gN5NRMh+jskXVN4dNqe74OFhozYNeZmlBg4Zr8EVubI8UE1pedWekCWj8sdMKD
+	 11XfPTAc/bOQi4GreBjPewl2emvF6nqB/nUItNdwEWvS05/+HuT/XYc4SV/Vv9G9xNo7V
+	 aB2F5sKBRVINT3YWP50icgj+RbjCbBzUKmD8+WSB5VZkpbQmJR+HPpJpaSM6DVJVLMie8
+	 eICn1FCTbUVanQ98Re5COcAQFDEiuasFRgYvCL4Vc1SNwUyxYBG9XI1Bnl8K+/eGRmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797846617;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:X-Priority:
-	 X-Mailer:In-Reply-To:References:X-NTES-SC:Content-Transfer-Encoding:
-	 Content-Type:MIME-Version:Message-ID:X-Coremail-Locale:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=fQj/lkOqrvnCmDBzJLzNhlTdy8E6rGdNiLed0Sqw9OU=;
-	b=MYm5R10Fe2jKVKNKJiiE3DKN17wVaUHQA4PWEJXOc/e64S0ihlhMC6D89gJF3xVRrX0o
-	 1QfP5vEfrgmCvF7j5ajj95VZ1A3eoGeMv4Z9pSphJP46BxB8tt+QPs1KRFrQFtR2SZGPu
-	 /RpU+ehYXeqcPhli0TOxeJP1tIEanV7rrQI4ydC/ZKbYE4b1D41e5mmkCK8LiKnFJkUsC
-	 LJhLEMA/ex3lWVR0N9GH3HGGO474quVj4U3mFRLSkI/ZeOe3JnN9UPXGDZw4qG4m2jMFe
-	 ZbtcSmZM5vJNX3E7wEKpSdKisn4ZfDVV2NiFLqW5p4Hsc7IJaYLPKBx+wAXjDBQqPCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797847388;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=iYxkI6mSPJ8KelQLg6PCRHsmvFhiITV2euHLMrXakfw=;
+	b=cNDR1/2n53q2IJ6I/txWibqQY2dUS6gQvrE5fzNJBDPxTITLBZpRGJ+IOUS8I6Dr7S1Y
+	 bwlLiVCchKniLkP3qWPm92ZtJXK1WdacOkoISHX5zUMmFh4SMNSOPw+SgqbhAGZsSuxH5
+	 EWZ4Oe3YNAf3gr7IoVn8lFS3bnGVl87J8+QBEsnPeR0VK1NJ5aBcVH/h4j2xXXrYqzRLW
+	 2EIs4cW2/qRBEs0kXBAEG7WkUZh0Gg9ao84y0tuBa+SX1iWZyULlEqo8h7WKT2ZB1hGoW
+	 IBKduNBOM5hS6za6NnByiH5fu0QHoeWoATBXK1jOvqg2FLBwRZWrl0O2EFQI5A7UQ5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=qWw5OVOk;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DEBD606A31A
-	for <sashiko-reviews@lists.linux.dev>; Mon, 21 Dec 2026 09:50:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DEBD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=fsvGwk3M;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5FC57606A31A;
+	Mon, 21 Dec 2026 10:03:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FC57606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=qWw5OVOk
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Date:From:To:Subject:Content-Type:MIME-Version:
-	Message-ID; bh=fQj/lkOqrvnCmDBzJLzNhlTdy8E6rGdNiLed0Sqw9OU=; b=q
-	Ww5OVOkgSGPhrLaaPx2oPX8EDGQTEqkGS5XX6DGV7uKgSpjF/NfZ2CDpBx53eNd/
-	j6NNwBycAOs0r3IAzZ3WUKxNx/A6PXmI75/R/KnPFtL457ADKdDT2OjSj8AieIYh
-	XhIuTdsK6irmXnYwOHpV0yX0UI+W1KTqCpjQM8etMU=
-Date: Mon, 21 Dec 2026 17:50:03 +0800 (CST)
-From: =?GBK?B?wO7T07roIA==?= <dayou5941@163.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-raid@vger.kernel.org, yukuai@fygo.io
-Subject: Re:Re: [PATCH 3/6] md/raid10: fix wrong data offset for read error
- with reshape
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2023.4-cmXT build
- 20260511(2e539873) Copyright (c) 2002-2026 www.mailtech.cn 163com
-In-Reply-To: <sashiko-outbox-277121@kernel.org>
-References: <20261218085425.1168894-1-dayou5941@163.com>
- <20261218085425.1168894-4-dayou5941@163.com>
- <sashiko-outbox-277121@kernel.org>
-X-NTES-SC: AL_Qu2SBfSfuU4r5SCYYOkckk4Wjug8Wcexufwj34NTc+4GpCXuwDwBRWdIPXTK8sGWKQ2ItTyrQCVh8813U4h/mhaB7+b4DayN+8gG6/GxHQ==
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=GBK
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=fsvGwk3M
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 278101477;
+	Mon, 21 Dec 2026 02:03:04 -0800 (PST)
+Received: from [10.57.34.110] (unknown [10.57.34.110])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E91BE3F85F;
+	Mon, 21 Dec 2026 02:03:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797847386; bh=BHVTm6+7QWbA8IxFTD9TpeXd5mNQ/IQxMKxF8su9IV8=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=fsvGwk3MvcWxKkne6ixwfpPHfveIz3PqDVIN0S1snuc8XZTVDAPDPVGXMWpTIo8NN
+	 nx7xWsOIEaEcphfYIrdcHcJ+NMAK5g271MPSZmn3T2cdMZ0tyN+ktT0DUQLk0Kxf+g
+	 wFbEbzAkZ0AyvcJtAQ0tELfjisZVa+LCWpxWdQLk=
+Message-ID: <73a62a6c-624a-4cac-bad7-2ffc3188798a@arm.com>
+Date: Mon, 21 Dec 2026 10:03:03 +0000
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -65,91 +53,106 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <180e8175.8b8d.1a298021505.Coremail.dayou5941@163.com>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID:jygvCgDXv4lM9ihron08AA--.14269W
-X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC3Qy1ZGso9kwN1wAA3j
-X-Coremail-Antispam: 1U5529EdanIXcx71UUUUU7vcSsGvfC2KfnxnUU==
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/1] firmware: arm_rmm: Delay RMM activation
+Content-Language: en-GB
+To: Catalin Marinas <catalin.marinas@arm.com>,
+ Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
+Cc: sashiko-reviews@lists.linux.dev, kvmarm@lists.linux.dev,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ Will Deacon <will@kernel.org>, Gavin Shan <gshan@redhat.com>,
+ linux-arm-kernel@lists.infradead.org, linux-coco@lists.linux.dev,
+ Steven Price <steven.price@arm.com>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ Sudeep Holla <sudeep.holla@arm.com>, Mark Rutland <mark.rutland@arm.com>
+References: <20261203190500.429721-1-suzuki.poulose@arm.com>
+ <20261203190500.429721-2-suzuki.poulose@arm.com>
+ <sashiko-outbox-248492@kernel.org>
+ <b58dd64c-58fa-47e8-b9f5-649b806e890c@arm.com> <ayV4DSrCOVzC3G-n@arm.com>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <ayV4DSrCOVzC3G-n@arm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-CgoKCgoKCgoKCgoKCgoKCgpBdCAyMDI2LTEyLTE4IDE3OjEzOjQ2LCBzYXNoaWtvLWJvdEBrZXJu
-ZWwub3JnIHdyb3RlOgo+VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBB
-SSByZXZpZXcgZm91bmQgMSBwb3RlbnRpYWwKPmlzc3VlIHRvIGNvbnNpZGVyOgo+LSBbSGlnaF0g
-bWQvcmFpZDEwOiBmaXhfcmVhZF9lcnJvcigpIHVzZXMgd3JvbmcgZGF0YV9vZmZzZXQgdmlhCj4g
-IGNob29zZV9kYXRhX29mZnNldCgpCj4tLQo+Cj5jb21taXQgOGNjZDIzNWNjY2FjYmE4Yzg4YzBj
-M2RjMjZjYTMzYWVhYjYwYzVjYQo+QXV0aG9yOiBMaSBZb3Vob25nIDxsaXlvdWhvbmdAa3lsaW5v
-cy5jbj4KPgo+bWQvcmFpZDEwOiBmaXggd3JvbmcgZGF0YSBvZmZzZXQgZm9yIHJlYWQgZXJyb3Ig
-d2l0aCByZXNoYXBlCj4KPlRoaXMgY29tbWl0IGFkZHMgc3luY19wYWdlX2lvX2F0KCkgc28gY2Fs
-bGVycyBjYW4gcGFzcyBhbiBleHBsaWNpdCBkYXRhCj5vZmZzZXQsIGFuZCB1cGRhdGVzIHJhaWQx
-MCByZWFkLWVycm9yIGhhbmRsaW5nIHRvIHVzZSBpdCB3aXRoCj5jaG9vc2VfZGF0YV9vZmZzZXQo
-KSBpbnN0ZWFkIG9mIHN5bmNfcGFnZV9pbygpLgo+Cj4+IGRpZmYgLS1naXQgYS9kcml2ZXJzL21k
-L3JhaWQxMC5jIGIvZHJpdmVycy9tZC9yYWlkMTAuYwo+PiBpbmRleCA4YTNiZmQwNDIxZDM3Li43
-MGFlMzZkZGQ4OGNkIDEwMDY0NAo+PiAtLS0gYS9kcml2ZXJzL21kL3JhaWQxMC5jCj4+ICsrKyBi
-L2RyaXZlcnMvbWQvcmFpZDEwLmMKPgo+WyAuLi4gXQo+Cj4+IEBAIC0yNjE1LDEyICsyNjE5LDEz
-IEBAIHN0YXRpYyB2b2lkIGZpeF9yZWFkX2Vycm9yKHN0cnVjdCByMTBjb25mICpjb25mLCBzdHJ1
-Y3QgbWRkZXYgKm1kZGV2LCBzdHJ1Y3QgcjEwCj4+ICAJCQkJCSAgICAgIHIxMF9iaW8tPmRldnNb
-c2xdLmFkZHIgKyBzZWN0LAo+PiAgCQkJCQkgICAgICBzKSA9PSAwKSB7Cj4+ICAJCQkJYXRvbWlj
-X2luYygmcmRldi0+bnJfcGVuZGluZyk7Cj4+IC0JCQkJc3VjY2VzcyA9IHN5bmNfcGFnZV9pbyhy
-ZGV2LAo+PiAtCQkJCQkJICAgICAgIHIxMF9iaW8tPmRldnNbc2xdLmFkZHIgKwo+PiAtCQkJCQkJ
-ICAgICAgIHNlY3QsCj4+IC0JCQkJCQkgICAgICAgczw8OSwKPj4gLQkJCQkJCSAgICAgICBjb25m
-LT50bXBwYWdlLAo+PiAtCQkJCQkJICAgICAgIFJFUV9PUF9SRUFELCBmYWxzZSk7Cj4+ICsJCQkJ
-c3VjY2VzcyA9IHN5bmNfcGFnZV9pb19hdChyZGV2LAo+PiArCQkJCQkJCSAgcjEwX2Jpby0+ZGV2
-c1tzbF0uYWRkciArCj4+ICsJCQkJCQkJICBzZWN0LAo+PiArCQkJCQkJCSAgczw8OSwKPj4gKwkJ
-CQkJCQkgIGNvbmYtPnRtcHBhZ2UsCj4+ICsJCQkJCQkJICBSRVFfT1BfUkVBRCwKPj4gKwkJCQkJ
-CQkgIGNob29zZV9kYXRhX29mZnNldChyMTBfYmlvLCByZGV2KSk7Cj4+ICAJCQkJcmRldl9kZWNf
-cGVuZGluZyhyZGV2LCBtZGRldik7Cj4+ICAJCQkJaWYgKHN1Y2Nlc3MpCj4+ICAJCQkJCWJyZWFr
-Owo+PiBAQCAtMjY2Niw3ICsyNjcxLDggQEAgc3RhdGljIHZvaWQgZml4X3JlYWRfZXJyb3Ioc3Ry
-dWN0IHIxMGNvbmYgKmNvbmYsIHN0cnVjdCBtZGRldiAqbWRkZXYsIHN0cnVjdCByMTAKPj4gIAkJ
-CWlmIChyMTBfc3luY19wYWdlX2lvKHJkZXYsCj4+ICAJCQkJCSAgICAgcjEwX2Jpby0+ZGV2c1tz
-bF0uYWRkciArCj4+ICAJCQkJCSAgICAgc2VjdCwKPj4gLQkJCQkJICAgICBzLCBjb25mLT50bXBw
-YWdlLCBSRVFfT1BfV1JJVEUpCj4+ICsJCQkJCSAgICAgcywgY29uZi0+dG1wcGFnZSwgUkVRX09Q
-X1dSSVRFLAo+PiArCQkJCQkgICAgIGNob29zZV9kYXRhX29mZnNldChyMTBfYmlvLCByZGV2KSkK
-Pj4gIAkJCSAgICA9PSAwKSB7Cj4+ICAJCQkJLyogV2VsbCwgdGhpcyBkZXZpY2UgaXMgZGVhZCAq
-Lwo+PiAgCQkJCXByX25vdGljZSgibWQvcmFpZDEwOiVzOiByZWFkIGNvcnJlY3Rpb24gd3JpdGUg
-ZmFpbGVkICglZCBzZWN0b3JzIGF0ICVsbHUgb24gJXBnKVxuIiwKPj4gQEAgLTI2OTgsNyArMjcw
-NCw4IEBAIHN0YXRpYyB2b2lkIGZpeF9yZWFkX2Vycm9yKHN0cnVjdCByMTBjb25mICpjb25mLCBz
-dHJ1Y3QgbWRkZXYgKm1kZGV2LCBzdHJ1Y3QgcjEwCj4+ICAJCQlzd2l0Y2ggKHIxMF9zeW5jX3Bh
-Z2VfaW8ocmRldiwKPj4gIAkJCQkJICAgICByMTBfYmlvLT5kZXZzW3NsXS5hZGRyICsKPj4gIAkJ
-CQkJICAgICBzZWN0LAo+PiAtCQkJCQkgICAgIHMsIGNvbmYtPnRtcHBhZ2UsIFJFUV9PUF9SRUFE
-KSkgewo+PiArCQkJCQkgICAgIHMsIGNvbmYtPnRtcHBhZ2UsIFJFUV9PUF9SRUFELAo+PiArCQkJ
-CQkgICAgIGNob29zZV9kYXRhX29mZnNldChyMTBfYmlvLCByZGV2KSkpIHsKPj4gIAkJCWNhc2Ug
-MDoKPj4gIAkJCQkvKiBXZWxsLCB0aGlzIGRldmljZSBpcyBkZWFkICovCj4+ICAJCQkJcHJfbm90
-aWNlKCJtZC9yYWlkMTA6JXM6IHVuYWJsZSB0byByZWFkIGJhY2sgY29ycmVjdGVkIHNlY3RvcnMg
-KCVkIHNlY3RvcnMgYXQgJWxsdSBvbiAlcGcpXG4iLAo+Cj5bU2V2ZXJpdHk6IEhpZ2hdCj5DYW4g
-Zml4X3JlYWRfZXJyb3IoKSByZWFkIG9yIG92ZXJ3cml0ZSB0aGUgd3JvbmcgZGF0YSBvZmZzZXQg
-d2hlbiBhIHJlc2hhcGUKPmlzIGZyb3plbiwgaW50ZXJydXB0ZWQsIG9yIHJlc3RhcnRpbmc/Cj4K
-PmNob29zZV9kYXRhX29mZnNldCgpIGNoZWNrcyBNRF9SRUNPVkVSWV9SRVNIQVBFIHJhdGhlciB0
-aGFuCj5jb25mLT5yZXNoYXBlX3Byb2dyZXNzOgo+Cj5kcml2ZXJzL21kL3JhaWQxMC5jOmNob29z
-ZV9kYXRhX29mZnNldCgpIHsKPglpZiAoIXRlc3RfYml0KE1EX1JFQ09WRVJZX1JFU0hBUEUsICZy
-ZGV2LT5tZGRldi0+cmVjb3ZlcnkpIHx8Cj4JICAgIHRlc3RfYml0KFIxMEJJT19QcmV2aW91cywg
-JnIxMF9iaW8tPnN0YXRlKSkKPgkJcmV0dXJuIHJkZXYtPmRhdGFfb2Zmc2V0Owo+CWVsc2UKPgkJ
-cmV0dXJuIHJkZXYtPm5ld19kYXRhX29mZnNldDsKPn0KPgo+V2hlbiBhIHJlc2hhcGUgd2l0aCBu
-ZXdfZGF0YV9vZmZzZXQgIT0gZGF0YV9vZmZzZXQgaXMgZnJvemVuIHZpYSBzeXNmcyBvcgo+aW50
-ZXJydXB0ZWQsIG1kX3JlYXBfc3luY190aHJlYWQoKSBjbGVhcnMgTURfUkVDT1ZFUllfUkVTSEFQ
-RSB3aGlsZQo+Y29uZi0+cmVzaGFwZV9wcm9ncmVzcyBhbmQgbWRkZXYtPnJlc2hhcGVfcG9zaXRp
-b24gc3RheSBhY3RpdmUuICBGb3IgYW4KPmFscmVhZHktcmVzaGFwZWQgc2VjdG9yIChSMTBCSU9f
-UHJldmlvdXMgY2xlYXJlZCBieSByYWlkMTBfZmluZF9waHlzKCkpLAo+Y2hvb3NlX2RhdGFfb2Zm
-c2V0KCkgcmV0dXJucyByZGV2LT5kYXRhX29mZnNldCBpbnN0ZWFkIG9mCj5yZGV2LT5uZXdfZGF0
-YV9vZmZzZXQsIHJlZ3Jlc3NpbmcgYWdhaW5zdCBzeW5jX3BhZ2VfaW8oKSB3aGljaCBjaGVja2Vk
-Cj5tZGRldi0+cmVzaGFwZV9wb3NpdGlvbiAhPSBNYXhTZWN0b3IuCj4KPkluIGFkZGl0aW9uLCBm
-aXhfcmVhZF9lcnJvcigpIGV2YWx1YXRlcyBjaG9vc2VfZGF0YV9vZmZzZXQoKSBzZXBhcmF0ZWx5
-IGZvcgo+dGhlIHJlYWQsIHdyaXRlLWJhY2ssIGFuZCByZWFkLWJhY2sgd2l0aG91dCBleGNsdXNp
-b24gYWdhaW5zdAo+bWRfc3RhcnRfc3luYygpLCB3aGljaCBza2lwcyBtZGRldl9zdXNwZW5kKCkg
-d2hlbiByZXNoYXBlX3Bvc2l0aW9uICE9Cj5NYXhTZWN0b3I6Cj4KPkNQVTAgKHJhaWQxMGQpICAg
-ICAgICAgICAgICAgICAgICBDUFUxIChtZF9taXNjX3dxKQo+Zml4X3JlYWRfZXJyb3IoKQo+ICBj
-aG9vc2VfZGF0YV9vZmZzZXQoKSAtPiBkYXRhX29mZnNldAo+ICBzeW5jX3BhZ2VfaW9fYXQoLi4u
-LCBSRVFfT1BfUkVBRCkKPiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBtZF9zdGFy
-dF9zeW5jKCkKPiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIG1kX2Nob29zZV9z
-eW5jX2FjdGlvbigpCj4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIHNldF9i
-aXQoTURfUkVDT1ZFUllfUkVTSEFQRSwgLi4uKQo+ICBjaG9vc2VfZGF0YV9vZmZzZXQoKSAtPiBu
-ZXdfZGF0YV9vZmZzZXQKPiAgcjEwX3N5bmNfcGFnZV9pbyguLi4sIFJFUV9PUF9XUklURSkKPiAg
-ICA8LS0gd3JpdGVzIHN0YWxlIGRhdGEgdG8gbmV3X2RhdGFfb2Zmc2V0Cj4KPlRoYXQgaW50ZXJs
-ZWF2aW5nIHNpbGVudGx5IGNvcnJ1cHRzIHRoZSBtaXJyb3Igd2l0aCBzdGFsZSBkYXRhIGZyb20K
-PnJkZXYtPmRhdGFfb2Zmc2V0LiAgQ2hlY2tpbmcgY29uZi0+cmVzaGFwZV9wcm9ncmVzcyA9PSBN
-YXhTZWN0b3IgaW4KPmNob29zZV9kYXRhX29mZnNldCgpIChhcyByYWlkNSBkb2VzIGluIHVzZV9u
-ZXdfb2Zmc2V0KCkpIGFuZCBjYWNoaW5nIHRoZQo+Y2hvc2VuIG9mZnNldCBhY3Jvc3MgdGhlIHJl
-YWQgYW5kIHdyaXRlLWJhY2sgaW4gZml4X3JlYWRfZXJyb3IoKSB3b3VsZCBhdm9pZAo+Ym90aCBp
-c3N1ZXMuCj4KCj4tLSAKCgpjaG9vc2VfZGF0YV9vZmZzZXQoKSBhbHJlYWR5IGhhcyB0aGlzIHBy
-b2JsZW0gYmVmb3JlIHRoaXMgc2VyaWVzLgpJIHdpbGwgZml4IGl0IHdpdGggYSBzZXBhcmF0ZSBw
-YXRjaC4KClRoYW5rcwpMaSBZb3Vob25nCgo+U2FzaGlrbyBBSSByZXZpZXcgoaQgaHR0cHM6Ly9z
-YXNoaWtvLmRldi8jL3BhdGNoc2V0LzIwMjYxMjE4MDg1NDI1LjExNjg4OTQtMS1kYXlvdTU5NDFA
-MTYzLmNvbT9wYXJ0PTMK
+Hi Catlain
+
+On 18/12/2026 18:14, Catalin Marinas wrote:
+> (replying to sashiko is annoying because it drops linux-arm-kernel and
+> other recipients, then my filters move this into different mailboxes; we
+> might as well get sashiko subscribed to linux-arm-kernel since these
+> messages are cross-posted to other lists anyway)
+
+Sorry, I missed adding the whole list back while replying.
+Yes, it is really annoying when the Cc list gets dropped
+and it is not natural, but I will get used to adding the
+CC list back.
+
+> 
+> On Thu, Dec 03, 2026 at 10:51:14PM +0000, Suzuki K Poulose wrote:
+>> On 03/12/2026 19:23, sashiko-bot@kernel.org wrote:
+>>>> +/*
+>>>> + * rmm_activate - Activate the RMM if it is usable.
+>>>> + *
+>>>> + * Returns 0 on success. i.e., when the RMM has been activated (or is already
+>>>> + * ACTIVE).
+>>>> + */
+>>>> +int rmm_activate(void)
+>>>> +{
+>>>> +	int ret;
+>>>> +
+>>>> +	guard(mutex)(&rmm_mutex);
+>>>> +
+>>>> +	if (!READ_ONCE(rmm_ready_for_activation))
+>>>> +		return -ENXIO;
+>>>> +	if (READ_ONCE(arm64_rmi_is_available))
+>>>> +		return 0;
+>>>> +	if (READ_ONCE(arm64_rmm_active))
+>>>> +		return -ENXIO;
+>>>> +	ret = rmm_do_activate();
+>>>> +	if (ret)
+>>>> +		rmm_ready_for_activation = false;
+>>>> +	return ret;
+>>>> +}
+>>>> +EXPORT_SYMBOL_GPL(rmm_activate);
+>>>
+>>> [Severity: High]
+>>> Can rmm_activate() bypass the kexec and kdump guard when an image is
+>>> preloaded before RMM activation?
+>>
+>>   We expect the users, KVM to activate at boot. On arm64,
+>> KVM is always builtin. The PCI TSM IDE driver, not sure if that can
+>> be built as a module and can be used without KVM. Anyways, I can
+>> make this safe by using something like a refcount on RMM activation
+>> "blockers"
+> 
+> Could we instead block kexec and hibernation based on kvm-arm.mode=rmm,
+> similar to what we do for pKVM via cpus_are_stuck_in_kernel()? We can
+> combine it with the boot-time probe so that we don't block kexec on a
+> host without an RMM and save it to a ro-after-init flag. kexec,
+> hibernation and rmm_activate() would all check this flag. It is fixed
+> before user space starts. Interestingly, TDX goes the other way, it
+> requires "nohibernate" on the command line before activating it.
+
+That would work too, the only issue is that the kvm-arm.mode patches
+are comin later with the CCA patches, unless Oliver & Marc are happy
+to pull it in as separate patch. I could send something in the next
+cycle.
+
+> 
+> For PCI TSM IDE, I guess we could refuse it without the kvm mode. When
+> actually needed without kvm-arm.mode=rmm, we can make sure proper
+> tear-down of delegated pages and RMM deactivation is possible. At that
+> point we can also reduce the restrictions on kexec.
+
+Ack
+
+> 
+> My proposal was deferred activation thinking it's the easiest but the
+> actual problem to address was blocking kexec and hibernate simply
+> because the firmware advertises the RMM even if no-one was using it.
+> 
+
+Agreed
+
+Suzuki
+
