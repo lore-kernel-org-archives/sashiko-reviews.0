@@ -1,89 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797843224;
-	b=VOI0/9r3mE1WrWGY6MIWUCU/4JUYRL23FGKvTR49jM5rcfm94SA9xpkb+Niz5XJdyHN2
-	 xCr0ndD3i2bj2QNWuRTYV+LPr1AO/cSeCDKkXOV55VPQBqA/CM+lJkvvqnu87gyVT9N95
-	 VNBo/UGBT9P2rTRBOjVWWaJTfmuMRC5aFAXbDSCT3kxtJMwb53DX6CETd+1iYmRv7GkTd
-	 sP3Y9K2XexLcGFShfYorUumvokxp8lUJnuoGZPeigYNFHlilBjBeIkcxcZzs1QKsPt0mX
-	 0Zrj0EvKVM9EarayhN9C+tFYgi6zYmToArSqiYO9QD9onawoSc7CYhv8LE2UEXjEBGA==
+	t=1797843639;
+	b=M2Eir0xWuleGEby1sOu4d50+L3kkV554aJp8Ezxw+TB6LYxhX/BoN1oI5NmQcgqFzK2Y
+	 0sUYy1O6SI/2gndfMJ6GIneZiIyZMSpYt95SfdJTnwnWb6utNcinyCSwrgsdSwPQGpM/I
+	 izH7OBja+g35Ufz4JVcOihJnMKEjrd6FyCHYvJn6D+JV+n3bPpasJ+Et2Bc6/AnfW7IB6
+	 m3dbPb4SloWYCpGqUDFr+KKtURQ/OhyH5ogFkIYlLtu6hZUsa7/7FGUdoSNjOVGf4beDA
+	 yPXNhXLbhkXN8bszYWQnT4Msc7vOv2CqoSQUTOtZruqrJsWdqemRxbmBpDb1N2EVyug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797843224;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797843639;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-TM-AS-GCONF:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=buv2+LDZxvJ2Ql07k9i8xE9RWlX6xpDMdP4qeIm1rxU=;
-	b=t8OmrHFH56AGwH6vN8Ato8RD/jyi5IKaVQ1iPTAdSEyyfkn2gGNYRYTmDzXcx1+N8sLp
-	 Jh2DYRKj2u5UfJkDObjr78DWdS5YHwA7MtvoO1HS+hFR+cWrAWWxw5u21fKlljlyPX52M
-	 NvC35FqCjlM3NcWQQBJimZuLnEZ32joz3gcKhKGUensmhNTf4J9QG7HibmwbmT3ctTvpV
-	 cbUA3OYGSBedaoSthtBqMY4RNMLpOt48o7nwgervbujDMPpQ28Ir5OU2fBK2T7ZBj0zRr
-	 1uV+KWBe2Mo1JcTthteRYk8rPd0th3nVREEQvECWvktKtnoTY+f7r8VqHVbQsujYLOg==
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=pvXChbuvqDd2qyXUckiJWPqMTk/EGWQvlCyE6PyaBH4=;
+	b=U3T580LMY6LvPL8wc0zfXvZOO3YSnbr4FzFFRusY1tL2lwsVGK0U2mzy9cTBAY1uH2fx
+	 4TRM1M0liADGhpy5dYEx08MGeqLgQI3qSjLCtzIt6dseZB9LsVDnQuGmJGnR2owfUqS6e
+	 a9vAQ+bnZ+ZAZ2cfavBctxfIx4yD0U9k9D/f46T0l4KMzSUr7/LKF4IXa/GW1JDiPIJwQ
+	 aNdxPT2wXnsE1DM+c1pwEdYWVtYFbXlEkeL26KoxXOdftv6tZb0B8TWe4F/V8RV4VNfgC
+	 qS5UiAJfgKcTy/wZHPutTbrZgRqoPsNhhfvTsMrMQ19uRHN9mAcEy/N/n0v7OuZefTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Td+vKkmE;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=XzbqHUCA;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EA74606A31A
-	for <sashiko-reviews@lists.linux.dev>; Mon, 21 Dec 2026 08:53:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EA74606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95BD1606A31A;
+	Mon, 21 Dec 2026 09:00:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95BD1606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Td+vKkmE
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL80E7b3512294;
-	Mon, 21 Dec 2026 08:53:43 GMT
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=XzbqHUCA
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL80RO53876972;
+	Mon, 21 Dec 2026 08:59:58 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=buv2+L
-	DZxvJ2Ql07k9i8xE9RWlX6xpDMdP4qeIm1rxU=; b=Td+vKkmEfRe9EV5OTpbd2R
-	D2LnnfFxAJ7/jbxGzWRriSA7MtXswjVsjalAsBC9oad18IMFOHZGbuwjrlyBq6Si
-	cA/5uFp/NLs1iaXOBPSWwqqasMvPG/jyG3polxAa+bhCXk7+82JaYZfxVGuCzsGt
-	goBWI969OlTV0BWoYhmaXFx65tWGFEKwSr5iuvqE9kLbacMdwE3hTTtjh5WsG4To
-	MqcTSB+k/al1cuPWFY/5VnLlBawpb/lctVLZFaDwLSJNHcUPCRKfERcf2Hu5+iiT
-	hMEJrzKiU4J8s84BifXcOgM94k82gTRh4DS56WnB8Ul7e1dPQSJjyzjBo48hBS1g
+	:message-id:mime-version:references:subject:to; s=pp1; bh=pvXChb
+	uvqDd2qyXUckiJWPqMTk/EGWQvlCyE6PyaBH4=; b=XzbqHUCAxlrXHbPMDRo2uV
+	oSQQTQfa0YL53cAwDduQ30fhDoJyH41xWW0F3h2b69NfR5pjA1TGXXZfxJOi5xDF
+	XFX8ykwotG0NprzjyvDn18a9ReqJMfQb1oSXjifv+1U4ErAiwrAYWb6s3w+Ys5bi
+	W/gGrAI95S4UqTAAaOLziGmInCmXTHYMvq+J9SljJ4U06COY1rMVneJbf9Wcxw4T
+	Skuq0s0nIVZyas78Gn/kb51TTHmnzRjY7/WmFUlZ2tx5l0vQfvj5Pr189uuuBuN4
+	wVRMvWdp3lrYdza1n1vMuIUPQGkeeVkRQSdVR7SmwcQ0wlO0aR3lPqcGvSl8npng
 	==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkpkytsy-1
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jp2sfn1w8-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 08:53:43 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL7oKPJ3088970;
-	Mon, 21 Dec 2026 08:53:42 GMT
-Received: from smtprelay06.fra02v.mail.ibm.com ([9.218.2.230])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp6xybtbb-1
+	Mon, 21 Dec 2026 08:59:57 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL7oLFu2365037;
+	Mon, 21 Dec 2026 08:59:57 GMT
+Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jp4mvc64t-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 08:53:42 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay06.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BL8reBY41943332
+	Mon, 21 Dec 2026 08:59:57 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
+	by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BL8xtFL2753204
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 21 Dec 2026 08:53:40 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 9343A20043;
-	Mon, 21 Dec 2026 08:53:40 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 3276320040;
-	Mon, 21 Dec 2026 08:53:39 +0000 (GMT)
-Received: from li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com (unknown [9.39.19.187])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTPS;
-	Mon, 21 Dec 2026 08:53:28 +0000 (GMT)
-Date: Mon, 21 Dec 2026 14:23:26 +0530
-From: Ojaswin Mujoo <ojaswin@linux.ibm.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
-Subject: Re: [PATCH v3 07/14] ext4: add support to track convert pending
- ranges in ext4_map_blocks()
-Message-ID: <ayjpBjd-u30SIRmR@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
-References: <20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com>
- <20261220-ext4-endio-zero-bug-v3-7-4c55cd5fb5ae@linux.ibm.com>
- <sashiko-outbox-280193@kernel.org>
+	Mon, 21 Dec 2026 08:59:55 GMT
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 6720758051;
+	Mon, 21 Dec 2026 08:59:55 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id F22CA5805A;
+	Mon, 21 Dec 2026 08:59:50 +0000 (GMT)
+Received: from [9.67.84.197] (unknown [9.67.84.197])
+	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 21 Dec 2026 08:59:50 +0000 (GMT)
+Message-ID: <1f58c402-8150-451e-b7b6-647d42cd724c@linux.ibm.com>
+Date: Mon, 21 Dec 2026 14:29:49 +0530
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -93,275 +86,141 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-280193@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v9 9/9] pseries/plpks: expose PKWM wrapping key management
+ to userspace via sysfs
+To: sashiko-reviews@lists.linux.dev, keyrings@vger.kernel.org
+Cc: maddy@linux.ibm.com, ritesh.list@gmail.com, sshegde@linux.ibm.com,
+        mpe@ellerman.id.au, npiggin@gmail.com, christophe.leroy@csgroup.eu,
+        James.Bottomley@HansenPartnership.com, jarkko@kernel.org,
+        zohar@linux.ibm.com, linux-security-module@vger.kernel.org,
+        nayna@linux.ibm.com, rnsastry@linux.ibm.com
+References: <20261220175139.503636-1-ssrish@linux.ibm.com>
+ <20261220175139.503636-10-ssrish@linux.ibm.com>
+ <sashiko-outbox-280602@kernel.org>
+Content-Language: en-US
+From: Srish Srinivasan <ssrish@linux.ibm.com>
+In-Reply-To: <sashiko-outbox-280602@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAyMyBTYWx0ZWRfXypD+BUjpVQXf
- 3HFIW2nXsZZzzGFUs4hRg0C3giw8/BoPzly9F4V38Ut8a0ON/Gv0ZZ+4ANZ6Hmz7XaukWnp4rU5
- 0ufq888REZn6sd04N8C2tceuxqZdGrJjmhULbN4Cvamd+pyg4uhSAE0y8dTp/rDt6x5IDu5Z4eE
- IQAXFxEuLdjdIqmSdkdqbexH/5KqzJRcevigjcm1rhynzF/NP6pX6rTw5A1OTvyIjVo+k1XCdIu
- FC/+xpKOUk+UuTFOHTzxMw3tAoHraZEaHE9hOmInUim81Ihn3SVfD1MtHNLsytN4LhkQ7QQH/tH
- rfTr2fJMWcus42hl/z/LcMLXhKSUtDytQwcjTmdree7YTMgejRZbEuweWkAIggU4basG0ZFJqTh
- cCK5+/eMrt+/vPlrTXCfbabh6kXjbG9odTAbCLitgSug6CPnxBzwrFxntI+iCRbIksF165e0Om4
- eZuR7gyH4s0Ig/cmD4w==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAyMyBTYWx0ZWRfX/xDl5fbH1f1R
- zZwzrhdwHod4rACBZQLqArCtlzIZwrmqat10GztqbKJ0z43R4bvtvYW+fcvmBah8KO3g6843you
- Wl3eRjpkUfuqT5Gi1npU4EZmo+2V+T4=
-X-Proofpoint-GUID: 9q5qxJou6KIhtD94sJSk6QYHs-XCc0vs
-X-Authority-Analysis: v=2.4 cv=fphJ914f c=1 sm=1 tr=0 ts=6b28e917 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=c92rfblmAAAA:8
- a=VnNF1IyMAAAA:8 a=VwQbUJbxAAAA:8 a=K8cc5M7EC9B9ONJg3A4A:9 a=3ZKOabzyN94A:10
- a=wPNLvfGTeEIA:10 a=GvGzcOZaWPEFPQC_NcjD:22
-X-Proofpoint-ORIG-GUID: 9q5qxJou6KIhtD94sJSk6QYHs-XCc0vs
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: Rmvk1ks9fZV4UIpBNNmU9p2ZLsibMRsi
+X-Proofpoint-GUID: MI6nbCUnxTo8Ov8MLdmeRM_EvJINV9OH
+X-Authority-Analysis: v=2.4 cv=frBJ914f c=1 sm=1 tr=0 ts=6b28ea8d cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=jwk6eImKoywLHBJdVlMA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAyNCBTYWx0ZWRfX8mnl/ppEpzqK
+ ynu0ZYNCZOnW4ffsGgXv+KeEkODMcm6Skj0s8T20KmuSqdpeKVUdaU7hsw62oqPeRAMlJHj2PUf
+ LMaVOLWTjkIYLDghQ3+w4apaRCItPRE=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAyNCBTYWx0ZWRfX+b1lIZ7opgrX
+ AFU/wJFdCSRKBu2QIMCKeWnM2fz/MOW2bYdDgzHeAktrZbTeDqtDsYhirFzqRRBWWnmI5KVXA69
+ p6CCvjeRR3V74hh62q0LvOH/yzrYq9Xhm0jWyYNXu7tSnvsqVzQnLEx0sf6h1W+qtJsn+8fNFNF
+ +MYPRozVUB6OVqYkNK3lWRzJAnTpZTdJIebpL84Ne0mdUN2D14FA9G1QWcYtCJEpa5vT7MrsUvw
+ 0nvgP5KKzEQd5yuQqdcsdiekBvi7OkNrJUPybAD/4FjDG8+/E0tjtYQPTcsWQ8konwLFZUtmaG1
+ o83E6UiHe/6Zi6QQKbanQbb5ivEjnxS/9Yi9zgsM+FB/9jX5mRYtaplYcImb9j1C98uqx243gob
+ dXFXjRVdYX+DLcIQdMIgNxlucsWQh0ogt1diUwbD9bfWAAiTThZkgRQBU1fzNqVoLyLdc79umxT
+ rxuUsdZA0XR/3Zg6AuQ==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-21_03,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 priorityscore=1501 lowpriorityscore=0
- clxscore=1015 malwarescore=0 adultscore=0 impostorscore=0 bulkscore=0
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612210023
+ spamscore=0 suspectscore=0 adultscore=0 malwarescore=0 bulkscore=0
+ impostorscore=0 lowpriorityscore=0 phishscore=0 clxscore=1015
+ priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612210024
 
-On Sun, Dec 20, 2026 at 09:04:39AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 6 potential
+
+On 12/20/26 11:44 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
 > issues to consider:
-> - [Medium] ext4: double lock and ES rewrite on cache miss in
->   ext4_map_blocks()
-> - [Medium] ext4: redundant ES write lock and split on CONVERT_PENDING
->   cache hits
-> - [Medium] ext4: retry cascade dropping down_read(i_data_sem) in
->   ext4_map_blocks()
-> - [Medium] ext4: ext4_map_blocks() clamping on CONVERT_PENDING demotes
->   atomic DIO writes
-> - [Low] ext4: EXT4_GET_BLOCKS_CONVERT_PENDING unused in
->   EXT4_EX_QUERY_FILTER
-> - [Low] ext4: CONVERT_PENDING entry left pinned if
->   check_block_validity() fails
+> - [Medium] pseries/plpks: create_store() skips rollback on non-timeout
+>    flush errors
+> - [Low] pseries/plpks: wrapkey_populate_keys() omits PLPKS_MAX_NAME_SIZE
+>    check
 > --
-> 
-> commit f5b3bd8e334540d2ebba0a400ad68e2f1da63d6a
-> Author: Ojaswin Mujoo <ojaswin@linux.ibm.com>
-> 
-> ext4: add support to track convert pending ranges in ext4_map_blocks()
-> 
-> This patch adds the EXT4_GET_BLOCKS_CONVERT_PENDING flag and updates
-> ext4_map_blocks() and ext4_map_create_blocks() to record unwritten extents as
-> EXTENT_STATUS_CONVERT_PENDING in the extent status tree under i_data_sem.
-> 
-> > diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
-> > index dc2c181337a16..46a237decceb9 100644
-> > --- a/fs/ext4/ext4.h
-> > +++ b/fs/ext4/ext4.h
-> 
+>
+> commit 128da07904b4ddc2c07a202b9823d088c72769b3
+> Author: Srish Srinivasan <ssrish@linux.ibm.com>
+>
+> pseries/plpks: expose PKWM wrapping key management to userspace via sysfs
+>
+> This commit adds a sysfs interface under /sys/firmware/plpks/wrapkey to
+> create, enumerate, revoke, unrevoke, and delete user-created PKWM
+> wrapping keys.
+>
+>> diff --git a/arch/powerpc/platforms/pseries/plpks-wrapkey-sysfs.c b/arch/powerpc/platforms/pseries/plpks-wrapkey-sysfs.c
+>> new file mode 100644
+>> index 0000000000000..e7f3f993f1aa1
+>> --- /dev/null
+>> +++ b/arch/powerpc/platforms/pseries/plpks-wrapkey-sysfs.c
 > [ ... ]
-> 
-> > @@ -767,7 +773,8 @@ struct ext4_new_flex_group_data {
-> >   */
-> >  #define EXT4_EX_QUERY_FILTER	(EXT4_EX_NOCACHE | EXT4_EX_FORCE_CACHE |\
-> >  				 EXT4_EX_NOFAIL |\
-> > -				 EXT4_GET_BLOCKS_QUERY_LAST_IN_LEAF)
-> > +				 EXT4_GET_BLOCKS_QUERY_LAST_IN_LEAF |\
-> > +				 EXT4_GET_BLOCKS_CONVERT_PENDING)
-> 
+>
+>> +static int wrapkey_populate_keys(void)
+>> +{
+> [ ... ]
+>
+>> +	for (i = 0; i < obj_labels_count; i++) {
+>> +		obj_label_len = get_unaligned_be16(entry);
+>> +		namelen = obj_label_len - PLPKS_MAX_LABEL_ATTR_SIZE;
+>> +		label = (const char *)entry + PLPKS_OBJLABEL_LEN_FIELD_SIZE +
+>> +			PLPKS_MAX_LABEL_ATTR_SIZE;
+>> +		entry += PLPKS_OBJLABEL_LEN_FIELD_SIZE + obj_label_len;
+>> +
+>> +		if (!namelen)
+>> +			continue;
+>> +
+>> +		if (namelen == strlen(PLPKS_DEFAULT_WRAPKEY_LABEL) &&
+>> +		    !memcmp(label, PLPKS_DEFAULT_WRAPKEY_LABEL, namelen))
+>> +			continue;
+>> +
+>> +		if (!is_wrapkey_label_alnum(label, namelen))
+>> +			continue;
+>> +
+>> +		rc = wrapkey_key_add(label, namelen);
 > [Severity: Low]
-> Is EXT4_GET_BLOCKS_CONVERT_PENDING actually used by any callee of
-> ext4_map_query_blocks()?
-> 
-> ext4_map_query_blocks() is the only user of EXT4_EX_QUERY_FILTER, and neither
-> it nor ext4_ext_map_blocks() or ext4_ind_map_blocks() inspects this flag.
-> ext4_map_query_blocks() still caches unwritten extents as
-> EXTENT_STATUS_UNWRITTEN, while ext4_map_blocks() marks them convert-pending
-> separately later.
-
-Ahh, seems like this is left in FILTER from an older design and might
-not be needed anymore.
-
-> 
-> > diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-> > index 922ba406fdc5a..52ac425b2cffe 100644
-> > --- a/fs/ext4/inode.c
-> > +++ b/fs/ext4/inode.c
-> > @@ -745,6 +745,9 @@ int ext4_map_create_blocks(handle_t *handle, struct inode *inode,
-> >  
-> >  	status = map->m_flags & EXT4_MAP_UNWRITTEN ?
-> >  			EXTENT_STATUS_UNWRITTEN : EXTENT_STATUS_WRITTEN;
-> > +	if (status == EXTENT_STATUS_UNWRITTEN &&
-> > +	    flags & EXT4_GET_BLOCKS_CONVERT_PENDING)
-> > +		status = EXTENT_STATUS_CONVERT_PENDING;
-> >  	ext4_es_insert_extent(inode, map->m_lblk, map->m_len, map->m_pblk,
-> >  			      status, flags & EXT4_GET_BLOCKS_DELALLOC_RESERVE);
-> >  	map->m_seq = READ_ONCE(EXT4_I(inode)->i_es_seq);
-> 
-> [Severity: Low]
-> Can this leave an unreclaimable EXTENT_STATUS_CONVERT_PENDING entry pinned in
-> the extent status tree if check_block_validity() fails?
-> 
-> After ext4_map_create_blocks() returns, ext4_map_blocks() calls
-> check_block_validity() and returns -EFSCORRUPTED without clearing or
-> downgrading the entry.
-> 
-> On a corrupted filesystem mounted with errors=continue, the caller never
-> submits I/O or runs endio conversion, and ext4_es_must_keep() prevents the
-> shrinker or ext4_clear_inode_es() from reclaiming the entry until the inode is
-> truncated or evicted.
-
-Hmm, well leaving a convert pending entry here leads to zeroout fallback
-being disbaled and es cache being fragmented untill we do an io on this
-range which shall clear it. This should be least of the worries if we
-want to continue over a corrupted FS :) 
-
-> 
+> Should wrapkey_populate_keys() skip labels with namelen > PLPKS_MAX_NAME_SIZE?
+>
+> plpks_get_object_labels() only bounds entries by PLPKS_OBJLABEL_BUF_SIZE, so a
+> pre-existing key on a hypervisor with maxobjlabelsize > 255 can exceed
+> PLPKS_MAX_NAME_SIZE.
+>
+> Any such entry under keys/<label> cannot be queried, revoked, or deleted
+> through sysfs, because plpks_read_var(), construct_label(), and
+> wrapkey_prepare_var() all reject names longer than PLPKS_MAX_NAME_SIZE.
+>
 > [ ... ]
-> 
-> > @@ -821,7 +823,9 @@ int ext4_map_blocks(handle_t *handle, struct inode *inode,
-> >  	else
-> >  		ext4_check_map_extents_env(inode);
-> >  
-> > -create_retry:
-> > +retry:
-> > +	map->m_flags = 0;
-> > +	map->m_len = orig_mlen;
-> >  	/* Lookup extent status tree firstly */
-> >  	if (ext4_es_lookup_extent(inode, map->m_lblk, NULL, &es, &map->m_seq)) {
-> >  		if (ext4_es_is_written(&es) || ext4_es_is_unwritten(&es)) {
-> 
-> [Severity: Medium]
-> Does clamping map->m_len to a single extent_status entry here demote atomic
-> direct I/O writes on contiguous unwritten extents to the slow path?
-> 
-> Marking a sub-range with ext4_es_mark_convert_pending() splits a cached
-> unwritten extent in i_es_tree, because ext4_es_can_be_merged() will not merge
-> EXTENT_STATUS_CONVERT_PENDING with an adjacent EXTENT_STATUS_UNWRITTEN entry.
-> ext4_map_blocks() only looks up the single entry at map->m_lblk and clamps
-> retval and map->m_len to its length.
-> 
-> When an IOMAP_ATOMIC write spans both sub-ranges of the same contiguous
-> on-disk unwritten extent, ext4_map_blocks_atomic_write() sees ret < m_len and
-> falls back to ext4_map_blocks_atomic_write_slow() with synchronous zeroout and
-> ext4_force_commit().
-
-Hmm, this means we are mixing dio atomic writes with buffered writes on
-the same range. Users should ideally not be doing this, but even if they
-do a performance degradation should be fine.
-
-> 
+>
+>> +static ssize_t create_store(struct kobject *kobj, struct kobj_attribute *attr,
+>> +			    const char *buf, size_t count)
+>> +{
 > [ ... ]
-> 
-> > @@ -898,10 +903,28 @@ int ext4_map_blocks(handle_t *handle, struct inode *inode,
-> >  		    !(flags & EXT4_GET_BLOCKS_CONVERT_UNWRITTEN))
-> >  			goto out;
-> >  		if (map->m_flags & EXT4_MAP_UNWRITTEN &&
-> > -		    (flags & EXT4_GET_BLOCKS_UNWRIT_EXT) &&
-> > -		    !(flags & EXT4_GET_BLOCKS_CONVERT)) {
-> > +		    (flags & (EXT4_GET_BLOCKS_UNWRIT_EXT |
-> > +			      EXT4_GET_BLOCKS_CONVERT_PENDING) &&
-> > +		     !(flags & EXT4_GET_BLOCKS_CONVERT))) {
-> > +			/*
-> > +			 * If the extent status tree changed since the lookup,
-> > +			 * the mapping is stale and must be looked up again.
-> > +			 */
-> > +			if (flags & EXT4_GET_BLOCKS_CONVERT_PENDING) {
-> > +				down_read(&EXT4_I(inode)->i_data_sem);
-> > +				if (map->m_seq !=
-> > +				    READ_ONCE(EXT4_I(inode)->i_es_seq)) {
-> > +					up_read(&EXT4_I(inode)->i_data_sem);
-> > +					goto retry;
-> > +				}
-> > +				ext4_es_mark_convert_pending(inode, map->m_lblk,
-> > +						map->m_len, map->m_pblk);
-> > +				up_read(&EXT4_I(inode)->i_data_sem);
-> > +			}
-> > +
-> >  			/* Contains EXT4_GET_BLOCKS_CREATE - mark mapped. */
-> > -			map->m_flags |= EXT4_MAP_MAPPED;
-> > +			if (flags & EXT4_GET_BLOCKS_CREATE)
-> > +				map->m_flags |= EXT4_MAP_MAPPED;
-> >  			goto out;
-> >  		}
-> 
+>
+>> +	rc = plpks_gen_wrapping_key(&var);
+>> +	if (rc) {
+>> +		pr_err("creation of wrapping key <%s> failed. rc = %d\n",
+>> +		       (char *)var.name, rc);
+>> +		if (rc == -ETIMEDOUT)
+>> +			wrapkey_rollback(&var);
+>> +		goto out_unlock;
+>> +	}
 > [Severity: Medium]
-> On an extent status cache miss, does this double-acquire i_data_sem and
-> i_es_lock and immediately rewrite the entry just cached?
-> 
-> ext4_map_query_blocks() runs under down_read(&i_data_sem) and caches the
-> unwritten extent as EXTENT_STATUS_UNWRITTEN under write_lock(&i_es_lock).
-> ext4_map_blocks() then drops i_data_sem, only to re-acquire it here, re-check
-> map->m_seq across the unlocked gap, and take write_lock(&i_es_lock) again to
-> overwrite the entry with EXTENT_STATUS_CONVERT_PENDING.
-> 
-> This happens on every unwritten-extent cache miss with
-> EXT4_GET_BLOCKS_CONVERT_PENDING, including writeback paths that pass
-> EXT4_EX_NOCACHE.  Recording EXTENT_STATUS_CONVERT_PENDING directly in
-> ext4_map_query_blocks() while i_data_sem is already held would avoid the extra
-> lock round-trip and rewrite.
-
-Yes but ext4_map_qeury_blocks() is only called on cache miss and since
-unwrit blcoks is already present, chances are high that it'd be cached so
-the performance benfits of the suggestion here would be minimal. Keeping
-it the way it is right now is also a bit cleaner so I think we can
-let it be.
-
-> 
-> [Severity: Medium]
-> Will this take down_read(&i_data_sem) and exclusive write_lock(&i_es_lock) on
-> every cache hit for an extent that is already EXTENT_STATUS_CONVERT_PENDING?
-> 
-> ext4_es_is_unwritten(&es) returns true for both EXTENT_STATUS_UNWRITTEN and
-> EXTENT_STATUS_CONVERT_PENDING, collapsing both into EXT4_MAP_UNWRITTEN.
-> Concurrent or repeated writes into sub-ranges of an already convert-pending
-> extent therefore still call ext4_es_mark_convert_pending().
-> 
-> That acquires exclusive write_lock(&i_es_lock), invalidates tree->cache_es,
-> and splits and re-merges extent_status nodes in __es_remove_extent() and
-> __es_insert_extent() for a no-op status change.  Tracking whether the lookup
-> already found EXTENT_STATUS_CONVERT_PENDING would let cache hits skip this
-> path.
-
-Yeahh, i didn't want to add a new EXT4_MAP_CONVERT_PENDING status wiht
-all the handling around it that's why it's kept this way. I think it
-should be okay, if in future we feel it's regressing the performance, we
-can fix it.
-
-> 
-> [Severity: Medium]
-> Why drop down_read(&i_data_sem) and jump back to an unlocked retry when
-> map->m_seq is stale?
-> 
-> Under concurrent direct I/O writes to a preallocated file, every endio
-> conversion on any offset of the same inode runs
-> ext4_convert_unwritten_extents() -> ext4_map_blocks() under
-> down_write(&i_data_sem) and bumps i_es_seq:
-> 
-> CPU0 (write submit)               CPU1 (endio conversion)
-> ext4_es_lookup_extent()
->   map->m_seq = S
->                                   ext4_convert_unwritten_extents()
->                                     down_write(&i_data_sem)
-> down_read(&i_data_sem) [blocks]
->                                     ext4_es_insert_extent() /* i_es_seq++ */
->                                     up_write(&i_data_sem)
->   map->m_seq != i_es_seq
->   up_read(&i_data_sem)
->   goto retry;                     <-- re-queues behind next writer
-> 
-> Every submitting thread that blocks behind an endio writer is guaranteed to
-> wake up with a stale map->m_seq, release i_data_sem, and loop back to an
-> unlocked lookup.  Re-looking up or re-querying the extent while i_data_sem is
-> already held for reading would avoid this retry cascade.
-
-I guess this describes the starvation issue which is known. This is
-something we also have in the iomap paths but I don't think we've seen
-the starvation in real life workloads yet. It can be ignored for now
-imo.
+> Can a non-timeout error from plpks_confirm_object_flushed() leave a newly
+> created wrapping key stranded without a sysfs entry?
 
 
-Regards,
-ojaswin
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com?part=7
+Yes, this is a valid finding. I will fix this.
+
+
+>
+> After H_PKS_GEN_KEY succeeds, plpks_gen_wrapping_key() calls
+> plpks_confirm_object_flushed(), which returns pseries_status_to_err(rc) (such
+> as -EBUSY or -EIO) rather than -ETIMEDOUT on any non-zero hcall status.
+>
+> Because create_store() only calls wrapkey_rollback() on -ETIMEDOUT, the
+> active key remains in PLPKS with no keys/<label> directory, so it cannot be
+> revoked, deleted, or recreated until reboot.
+>
