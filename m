@@ -1,141 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.60
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797863756;
-	b=SAMZ/f9YFZebQvv/0/vVK2B7pVdIYm9vRec6tsLAXsvqs+Tt5OdHgFlXWvQnzd5I3jC/
-	 7GQxtyWc4SXnHXShO4XwKyeVWPiVkW8Rp+gnimMDTTSXad4pRQ3oURGUGx4XIBgwKLIjg
-	 eLhnn0y6/S2C0FKCfJTPnCOCyUMgxBe5kN60+5FittAh2w58zNYAUlo5DaqSgEUyMW15Q
-	 W5bUHKsdUtl25WZKhjRsCkqsbDFlcPQ+p5HzC2l/4OlQFmbY4LruTKfqztoSi1Oln3BCD
-	 UBNN82EtfTd/iaJWQkI+O0FOzfLsI821LNiR4F7nTuakZhw5AMbVqiCZp5V4h36lPjQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797863756;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=7nB5WaiM0UmbrvzGJxalxsdKijquPZv5tQfaOAjc028=;
-	b=LvPFvEsmtbe3Zu54bVozDCRa+gNs/F7DmC9BEgsWwWmUVAkMDkDIW9W66tawAaGdKE5G
-	 Y6pWdTkVbC7LlZHx35MtviB8iKeELrEHfoSWho8EBVbrZC7Cx3XynnYpoEqjRpbHfMix1
-	 DZ1FVVVEr8+avlox7jrUhZ7EEKCdVv0kgo0EgBTUR/0GRTuX/KvY7vm2dUfjJC/rbqwZJ
-	 bckw8SMlrCRNFVAs7yRTIf3bKexhK4PhT2zK2pIIS5nlowM442K5htRSKLSXgxX/2UMxl
-	 2E04thBV+uyTrfbsYu8BECscRfW70IWApnMIXdLGhjIS9YHwdooguGLk65GV2/6xDTw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=pn49UP8s;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.60
-Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011060.outbound.protection.outlook.com [40.107.208.60])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797864181;
+	b=kROFf7Btde0RxVn9J68ESd7rRRAzWYND88hsC8Xvy/clLjazp4coif/2uYQfuLjq8cYk
+	 u4UbqRO+ly2gTy/qW0Sr8q1RYlRBl1VCInRwb5lF9E+1m5fK9Z7YsgspyvvTvi2Zh8Wv/
+	 fB/UnOzodaNOU2USHcI0LfVFJoxHihGJvxPqcvFofsR15PDm+hanMN6OzRrtIyqF4bQYt
+	 fQD2Q44NrQC0kXwdTMuPdd5NbAFUeCtwyinwx0YHto4qskBuh0c5C0AwUnuKQyacfvBBi
+	 vTQpH6haN0zno+qmRSxrlOgjgAf7Fav99tRCB0l5yNAMjbhSmG8ZFN8igv33KId9oFA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797864181;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:User-Agent;
+	bh=YcPVJCH9nRzdTWCyEYIxxweIFbPpxypTbaFbv3B6S2o=;
+	b=L9iobSecpNAuLZemukTgi6y6PJmlxJMm9s8HlSQuPXJc+T5xumfcoKPGNQf7lLCm50H0
+	 IA5oSkADshjN/IneYT+ws+R83swPr2kDbMn2I8hKYjFenHBOQ1F2kg0qTRLredDJmxKav
+	 A0BcXVgV6AZW4ICF8Z1CKauFOhpH/HGnR+UbKANLxlMoAP/T2asLUo727J2I7XlQCYq3K
+	 eNUfAaEnHqrh1Qlsae7ic4s+Df70KqRfXmgRPmqsuGiu3Pym/s4PulgGlbZVYZq8jPeZy
+	 r0nLChzptnZ+zsPsMiZ6A+ne7pDcBLG4z1dEFjgisuINKxAd35ZbUiog1Oni1+vht+g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=dlcVAsj7;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FC0E606A335
-	for <sashiko-reviews@lists.linux.dev>; Mon, 21 Dec 2026 14:35:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FC0E606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEC6F606A339
+	for <sashiko-reviews@lists.linux.dev>; Mon, 21 Dec 2026 14:43:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEC6F606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=pn49UP8s
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=dcNrzpDhOBYzpB/pSc890/YKmoc7yb7k4xTaK++JpvQzqX/x+vBRJLEAl2yxPIiaxEc7Cwe7X3kQSnrNunrtXsyARyT1y7brrVibI7z0f9mZYvAs6vbYrJrAcH/hJeV7X9dOiSy91NPtxGAjQMNgZ0Iy3Gd5KgE8adJ+WsrkgJQ5395ZJQLtykcR8glYPR+BmizzSypku5jL9H/mVbwN1kE6/mGlRncR026Ko4JFIg0SfsRi32VbLFN8rUyljQe6CTsieM3k0R0lA8bfBIE/NDhyE/VGNgb3IkyfiaHzbItj837fp2HKfcgexOCM7939NjHBLIxhi6QvVwnL+x/XbA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=7nB5WaiM0UmbrvzGJxalxsdKijquPZv5tQfaOAjc028=;
- b=QKC2KCg/j+wQZWH5IN3Y8b52rNnxagSx3Utrs8g1SCFytHts1f5Lb8PTfh1aC0CghW+Ig3ZZY5XBk4Xgh9eq62dPuvHP2v1S+BBkpeTt7UxDgOQB6tp84BPyjC39riFpnGE3R+yJNzLLmQw1wgJvh60U3ByUWJuBL3j9snLKUCjSTKWO1pir1nN0cI2LClia7oOtJO7wJ0h33/qW/LCF9iy6wWSxR4rszAGreLBWrpZL96ghMqTrEx4FmwEHA+kNqu/StS6NlSsLAQs6HJd6aHd2yBcBSFdhDUJg5p0glBdIKZhlVA4EqoOaqQ0kfAwCYn3BlDrkcgR8xpdfZIsyOA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=7nB5WaiM0UmbrvzGJxalxsdKijquPZv5tQfaOAjc028=;
- b=pn49UP8sJXg+LPZYirROvA4CZhiKD/m/wKObLVQPiRNiiOMtZcfNb2Ae0hmFsmSRirYYRuKXWHF3OvBfTc/Aohl/Qx7OqON7PSBWZNNtpu1XXrAGxdVQtOUJuSdhrqyzqDXFE4lPUR4SfNG/KwHixn5IUpuONUoI9QmFFp+ygFE=
-Received: from CHAPR12MB999247.namprd12.prod.outlook.com
- (2603:10b6:610:2ff::7) by PH8PR12MB7231.namprd12.prod.outlook.com
- (2603:10b6:510:225::9) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
- 2026 14:35:47 +0000
-Received: from CHAPR12MB999247.namprd12.prod.outlook.com
- ([fe80::d727:e84d:1883:b74]) by CHAPR12MB999247.namprd12.prod.outlook.com
- ([fe80::d727:e84d:1883:b74%4]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 14:35:46 +0000
-From: "Francis, David" <David.Francis@amd.com>
-To: "amd-gfx@lists.freedesktop.org" <amd-gfx@lists.freedesktop.org>,
-	"sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>
-Subject: Re: [PATCH] drm/amdkfd: retry svm set attr during CRIU restore
-Thread-Topic: [PATCH] drm/amdkfd: retry svm set attr during CRIU restore
-Thread-Index: AQHdjjvKm0ZzLOBBjEug4J/cX7f7SrdhXs8AgAY1qIc=
-Date: Mon, 21 Dec 2026 14:35:46 +0000
-Message-ID:
- <CHAPR12MB999247CA82EA84B86F3FF2EA4BEF592@CHAPR12MB999247.namprd12.prod.outlook.com>
-References: <20261217153139.1998825-1-David.Francis@amd.com>
- <sashiko-outbox-275589@kernel.org>
-In-Reply-To: <sashiko-outbox-275589@kernel.org>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
- MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Enabled=True;MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SiteId=3dd8961f-e488-4e60-8e11-a82d994e183d;MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SetDate=2026-12-21T14:35:46.204Z;MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Name=AMD
- General;MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_ContentBits=1;MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Method=Standard;
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: CHAPR12MB999247:EE_|PH8PR12MB7231:EE_
-x-ms-office365-filtering-correlation-id: b14b5fc4-5379-4782-f9df-08df5f6fb36e
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|22082099003|18002099003|261026140227099003|10067099003|261028144727099003|38070700021|261022075727099003|261022105027099003|261021121427099003|261009223027099003|261102123227099003|261026121527099003|56012099006|4143699003|11063799006;
-x-microsoft-antispam-message-info:
- IFpvZ++NjBOOrr9fdniu0WNOKFp7P6QggKnji7Yms3/SPwTTC7txWrCVbRTlKn7CsqmWLBlQ4YLJpiiiwxPiIEB06PbfRbWNEIexAd+5VQzkK8ue8AZ60EF5wzA7AuMNH0iNkKl58ridEXNidDj+LD9mro0PxTzkd0MfT9vKYbOYg+L25KOEOk35+sjeXDgo48RYwnTU2k8x9gPH0jeUbk3uQ9gHck/MUnOJ/Iuv7umCYKutHco2vCz76HxMslcC6SYs4MlF7H7mtIFeu9/wjyoZ9IW6vDkPNq7VP0gc2BdHS2oplu74YZ/0irN4e7Mf4/Qz2ZsVCPEuRRKBItcpUtx01PJl5449tkAJoZ72mo4UtYhtd+RofieafousROCXJpkuqWLVr0a+3e34UHOV//R3w5ml4hZ3X5ffaGdYYM3lO14QPZL2eLXXS5FDxnraSQ7z3nsou8JxgTb2wNb+hOtOATI5/Ifk8EN/YO+kU5M0kzfsDr+7ndZzuz77PgZ4hT/w6GX07SpIKlhhluh1hOb7ocTlz/xoPxVcOto7ASFIfuAfZEjqlMuWno85MreKCFJ8Vz8NaP88ctpyjQG7DuQyJczZpD+VxzRXjeS0QSfc9cU2HQBWsRutJgUF6IuFqFJ66GHvQPL9rXCzRyvo4w==
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHAPR12MB999247.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(22082099003)(18002099003)(261026140227099003)(10067099003)(261028144727099003)(38070700021)(261022075727099003)(261022105027099003)(261021121427099003)(261009223027099003)(261102123227099003)(261026121527099003)(56012099006)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?cU6aujKWNB31Cl4olpVArBEsOd6RP4Bx0iiEGt8hce9OQoMktypZbtTKiZ?=
- =?iso-8859-1?Q?T0FNLXUo+LsxlN2sjLWnxK2NdgrtEVaFARzidhM1NXnukm8DU7G8zztoy+?=
- =?iso-8859-1?Q?Lpv8W8q7JEIm3e3LHJCEO+ORilW4SGKBzy6kuRSSay4OkGj93kqNLycRwL?=
- =?iso-8859-1?Q?P75BXnoNwUkvN+ANZdUjIAzOoup2tfjdT9iWCAawrdPyxb+OfEX9U0wKGk?=
- =?iso-8859-1?Q?aV9GCGMjpUgCnZXM42J0CPowjTwNTbHIruqZyDYO0CVj1ojlG5rEP5PjnW?=
- =?iso-8859-1?Q?YsBKyqwz56LXuRsVbIYRMtrcOz1NNt1sJvAuUyf0QFZsYckvFvj6awh+nr?=
- =?iso-8859-1?Q?czyAA+7fewtvL2rToDWePS/HhCuObTXaxNZONs/1NiZD6K12etSi/UPpah?=
- =?iso-8859-1?Q?PQt9hZ6qcTkSgwj4a+WXMGOP1bc7969994VnRprq6pbjeMKlj1nEO30Li9?=
- =?iso-8859-1?Q?AKBs4MYHcbhyN6DEg6RZ3ptXbPh//MCK1AtLz1NewA/HOOrvMZPFhY2GOE?=
- =?iso-8859-1?Q?laHgEIxz+GHcIJNiIGwezasV9SjpguhaIYB4RLi3c9y/cCr0ppsWsgZxH+?=
- =?iso-8859-1?Q?++kxOZ7kQ6TJTw31FurMwmmm71nNaJSwFVeOwjZ3CYjrEg+BbvPW9rDj8l?=
- =?iso-8859-1?Q?NGUUsxOyjxVY1Xk4cWBds+qN55zOYFbsp64ind2fBUyleppsyozhyh/zUn?=
- =?iso-8859-1?Q?ABPlOZXTrJcOc6weY39jXhuXFrCZ3HQajTX/2MFOWktKfBhnpQ8WdVKRq4?=
- =?iso-8859-1?Q?NUyUsLxwwcir+dmIy3jD7okaPaKHRs6gCUcRGZ75EcSUAuGyOobIbBYG20?=
- =?iso-8859-1?Q?v6YisM7QnpmbOoe+XBwRJV97NJWJWxHeibXv1Z2ZgOxWqkUihCpIOf2nUg?=
- =?iso-8859-1?Q?VnIYngTLYyfWYfVWo0RAtxQbce23AgoGxZlIbdNiQxhlLXkG67X9QO08OS?=
- =?iso-8859-1?Q?G98jGrkN5MsdnNUs6O8e0Qa1ocEBRyWORNTNKsENWfVFMS4XCbgImt8UDz?=
- =?iso-8859-1?Q?x9VsTNAV7ed6LdRDsf/WDkZbEzWH6XaFruqmfOgiXcOzJHvwTSkcrsNf15?=
- =?iso-8859-1?Q?tbdrkeeRPS3BGV7fXbN5Yt9v7cQqssZpCHMQWwmM9gq6UhhMEtTrDgFUm3?=
- =?iso-8859-1?Q?hCJsAu/DKAN6xLylsTuNdqEdVYCu8vPRcMwsb3y+ODilU9QdQBXmRfsLn8?=
- =?iso-8859-1?Q?JKm/+pd3GEu/BeRTyoge2YYHiT/ly+Z9SgvwVHbgbkB6Hdw5mZ0nurhEl+?=
- =?iso-8859-1?Q?4kEuN4t/ETmQ/n5vs/WxNfoDBUOj+XLp6Egvx82hHyF4Uld41GYkcl0MX5?=
- =?iso-8859-1?Q?BR3gcUnf3dUbn8BXvU6BtCREVzAWmEG4UynVCNDJikY7glCjRbm/4YUBIF?=
- =?iso-8859-1?Q?DP5eqYhXc0s3osblSjaK7kaavFS85nOQyo9sU1duDxnI+o9ztTCxgQUpKB?=
- =?iso-8859-1?Q?wlsE+fDAqU3U0Slgbh7GOSdJOQvB5yIjIPjAYSst1eg76sJclTOsTMMIuB?=
- =?iso-8859-1?Q?J9U5u37yi6thgceiQsy4Mrlw1G2ERToYXp8NfZRJ7zRGDbjqFo3o2jvoTl?=
- =?iso-8859-1?Q?zQFJ3y8cUhglXzrIW7ww6lQoFgWB8pQud67z9M0y3eYSjJeDhMHW7IAB8i?=
- =?iso-8859-1?Q?p8bAKAn+BN6JO1EIcfwTloMQKh3IsFiVyoo4SNA+PvnRXOANGcSxnHrkoQ?=
- =?iso-8859-1?Q?qOSAToBLu/qc7VbBIy1D5yMhrgT96o3k+eMwA6qGWB6rR+PuSteJmAGuFe?=
- =?iso-8859-1?Q?t6JtI3V+gUAM4471H03uJQe+r1ytTQCBwwNJNb7tS3a18c?=
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=dlcVAsj7
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4ed8035ab61so200373f8f.1
+        for <sashiko-reviews@lists.linux.dev>; Mon, 21 Dec 2026 06:43:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1797864179; x=1798468979; darn=lists.linux.dev;
+        h=user-agent:in-reply-to:content-disposition:content-type
+         :mime-version:references:message-id:subject:cc:to:from:date:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=YcPVJCH9nRzdTWCyEYIxxweIFbPpxypTbaFbv3B6S2o=;
+        b=dlcVAsj7h8oiSpdxsuMS39sXFOH+lgSnOCJFsux+LK1rPI1UMo0pglxp/x64uKQB2x
+         Tq8LgvaIO9lYd4COd7N55TSNLEMwd93IktVDBfb/lGMLmrw1LUcKwmc5tkk8B6fTSg1o
+         V0LgA1LHQ5yOsy/on95EVcdlJuXgDgLSEC4ak=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797864179; x=1798468979;
+        h=user-agent:in-reply-to:content-disposition:content-type
+         :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YcPVJCH9nRzdTWCyEYIxxweIFbPpxypTbaFbv3B6S2o=;
+        b=ltbWErQ48CBl597QWtEqz0+oVYdzP3G8FfBY+3ne6Q+8WL5nrk8l8iFMHl2gTONeKP
+         aRBzgzc5UD3dk4ESaKLXz3W4vnNNaKYyTetDzZfD0c+qUIZYUAbhX+b4ghObWRZHpc6Y
+         +AtZehqWeY+AtsFNi8M3fB+oA5usII5i8jQUclurPUcoMSfT6xaO7e/b0POcEeG/Kiv4
+         jsDCgReD7ESiBUHNtkkp+qkn7gPduPpoDXbLXiTcSFrqwXCaqslp7Lrci5pVRMmNOpwW
+         7ujhozFqD7/5sKAML+xYSqvnplTBfguQyt8j6n5LWxMCtsCYFQM3b0xaXe0BQffk5faC
+         V1MQ==
+X-Gm-Message-State: AB4q+uEAxIlVUTRFDSdUagy6ezVWRDWmQFKlpT2+jXiQ+GHzyk1k2Xq2
+	wGD0LCwBCZp64e1BObBIrgQsbs9nWCeQc0tme6FWDrzmV5Ak9G5RWmHe+guhhxDY9hV6O8Cf7Qy
+	+XhynnBs=
+X-Gm-Gg: AZFdTZdGNu8DlqytGLm6sko45N8e2Czu9dIwh7PX7U8SB3E5XhpUOPLEshCBqHAnoDp
+	GNIGWlM8c2dgl8fjwNI1qJ88c8NN0p8P1Nnm5VnnN1ilkNETV9vQC4wmu8MutYrhz2zNC9B0JNS
+	9vSqCEQuve6know3MWA92/ZYoQumwPHWA6WyRvsz1koME/zPuFV9crJyHRlFSILUizTem4gNFxO
+	p0r2eUOzCHfyrGbLkbyoFpSH9Q8SYeBKIwVYy1/YTziXf+YPAyFC9eQjvJQ5nZCecShgTN9lzVH
+	mZxC+ZhiMzDHu79VmEiUpuXtB7GufLJrrfOTfEl856WGQfSZvJ/6j/gDCmevTLv/saNKV8BSfm3
+	u4+n9AKgbewNpON1gYwcyjW5KqnpPjfgntemgtTlCKbwYm3zb2qpTOINp0aN1nA7Z5u+Gnb3bE2
+	6Gi7wMcIRiA+m7o7X2xEmBQhskTaHjWxdwOU61bfuVIDCe2sNY5FODKxQB/zsVoKRbSlI0bYHgn
+	8KZl0EaRs87bKAkHEI7Ydl1X9DQ2vxypHmRkFYUnd/2GTMbUVlDSADMSkV6M4vRSIlSHPAqCA2M
+	J5QgIJ5BGNqcn5ZBxcD3KVkSf0vhBi/ZLiH3olbTZ0IWu297iHC3fIeugpTmQZKzzyBX5w/m/bv
+	4RLYY+0SrqdYqAxJhmPjSVVjm7MBiTItDJciV1CvEPj0aN7ZjJUyif0xhjZNN2Y2+1uj7LfFZ/H
+	5ym4zynFQnGTdyV19ZtiVAyNDe2dZz8YW2SVQ2bOdei/YIKFgvsNOOAtGfhOa14/dcsOXYfJr0X
+	eAnmtD8gw==
+X-Received: by 2002:a05:6000:29d5:b0:4ef:eee0:2474 with SMTP id ffacd0b85a97d-4eff79a3e08mr377415f8f.13.1797864179156;
+        Mon, 21 Dec 2026 06:42:59 -0800 (PST)
+Received: from chrisdown.name ([2600:1900:0:4a05::1])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f460e1sm17683533f8f.16.2026.12.21.06.42.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 06:42:58 -0800 (PST)
+Date: Mon, 21 Dec 2026 14:42:56 +0000
+From: Chris Down <chris@chrisdown.name>
+To: sashiko-reviews@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Kairui Song <kasong@tencent.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	"Liam R. Howlett (Google)" <liam@infradead.org>,
+	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+	Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Michal Hocko <mhocko@kernel.org>, linux-mm@kvack.org,
+	David Stevens <stevensd@google.com>,
+	Ridong Chen <ridong.chen@linux.dev>,
+	Thomas Andersson <thomas.andersson@gmail.com>,
+	Yuanchu Xie <yuanchu@google.com>, kernel-team@meta.com
+Subject: Re: [PATCH 1/2] mm/mglru: actually full walk on memcg_full_walk
+Message-ID: <ayk68C-rhhHm_HsL@chrisdown.name>
+References: <cover.1797540904.git.chris@chrisdown.name>
+ <aecb4711f69942b318211b87becbd12accf42f87.1797540904.git.chris@chrisdown.name>
+ <sashiko-outbox-276318@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -145,114 +113,29 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: CHAPR12MB999247.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b14b5fc4-5379-4782-f9df-08df5f6fb36e
-X-MS-Exchange-CrossTenant-originalarrivaltime: 21 Dec 2026 14:35:46.6112
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: v+BPKRYFoo3NRkY1UiF8KQhD3GvG6tF5qBBc/nUvDgOtHupcG0hc1Hh2SonO7Ioh
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB7231
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-276318@kernel.org>
+User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
 
->Can exhausting these 3 retries silently drop SVM ranges if userspace
->retries KFD_CRIU_OP_RESUME?
-They could, but userspace does not retry KFD_CRIU_OP_RESUME or
-any other CRIU ioctl - it just fails.
+sashiko-bot@kernel.org writes:
+>Should this be cond_resched_tasks_rcu_qs() to match shrink_many()?
 
-David Francis
+Will fix in v2.
 
-________________________________________
-From: sashiko-bot@kernel.org <sashiko-bot@kernel.org>
-Sent: Thursday, December 17, 2026 10:45 AM
-To: Francis, David; amd-gfx@lists.freedesktop.org
-Subject: Re: [PATCH] drm/amdkfd: retry svm set attr during CRIU restore
+>Can calling shrink_one() directly here cause O(N * D) protection
+>recalculations and ancestor cacheline contention?
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] drm/amdkfd: kfd_criu_resume_svm() frees metadata on -EAGAIN
-  retry exhaustion
-- [Low] drm/amdkfd: missing Fixes trailer for commit 2a909ae71871
---
+shrink_one() already does that for every memcg that shrink_many() visits
+in direct reclaim, so it's not new here. shrink_all() also only runs after
+a whole attempt at every priority has reclaimed nothing, so I'd rather not
+give it a different way of calculating protection from the path everything
+else takes.
 
-commit 04d6b40e9efda8d9a790205e5adce32ede649bfd
-Author: David Francis <David.Francis@amd.com>
+>Does this loop need to check should_abort_scan(lruvec, sc) and stop early?
 
-> drm/amdkfd: retry svm set attr during CRIU restore
->
-> svm_range_set_attr can return -EAGAIN if it is called while
-> another svm operation is in progress.
->
-> When this is called from the svm ioctl, userspace does this
-> retry, but when called from within the kernel during CRIU
-> restore, there is no retry
->
-> Put a modest 3 retries into the CRIU path
->
-> Signed-off-by: David Francis <David.Francis@amd.com>
-
-[Severity: Low]
-This looks like a bug fix for CRIU SVM restore.  Should this include:
-
-  Fixes: 2a909ae71871 ("drm/amdkfd: CRIU resume shared virtual memory range=
-s")
-
-> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c b/drivers/gpu/drm/amd/a=
-mdkfd/kfd_svm.c
-> index 3356894ded960..3517bf3f3e1b5 100644
-> --- a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
-> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
-
-[ ... ]
-
-> @@ -4239,11 +4239,19 @@ int kfd_criu_resume_svm(struct kfd_process *p)
->               set_attr[num_attrs].type =3D KFD_IOCTL_SVM_ATTR_CLR_FLAGS;
->               set_attr[num_attrs].value =3D ~set_flags;
->
-> -             ret =3D svm_range_set_attr(p, mm, criu_svm_md->data.start_a=
-ddr,
-> -                                      criu_svm_md->data.size, num_attrs =
-+ 1,
-> -                                      set_attr);
-> +             for (retries =3D 3; retries > 0; retries--) {
-> +                     ret =3D svm_range_set_attr(p, mm, criu_svm_md->data=
-.start_addr,
-> +                                              criu_svm_md->data.size, nu=
-m_attrs + 1,
-> +                                              set_attr);
-> +                     if (ret =3D=3D 0)
-> +                             break;
-> +                     if (ret !=3D -EAGAIN) {
-> +                             pr_err("CRIU: failed to set range attribute=
-s\n");
-> +                             goto exit;
-> +                     }
-> +             }
->               if (ret) {
-> -                     pr_err("CRIU: failed to set range attributes\n");
-> +                     pr_err("CRIU: ran out of retries setting range attr=
-ibutes\n");
->                       goto exit;
->               }
-
-[Severity: Medium]
-Can exhausting these 3 retries silently drop SVM ranges if userspace
-retries KFD_CRIU_OP_RESUME?
-
-The loop retries immediately without backoff, so a concurrent MMU
-notifier invalidation (such as page reclaim) can keep
-amdgpu_hmm_range_get_pages() returning -EAGAIN across all 3 attempts.
-
-Jumping to exit then frees every entry on svms->criu_svm_metadata_list
-while still returning -EAGAIN through criu_resume().  If userspace
-retries KFD_CRIU_OP_RESUME, kfd_criu_resume_svm() sees an empty list and
-returns 0, letting criu_resume() resume queues with those ranges lost.
-
-Unlinking and freeing each criu_svm_md entry only after
-svm_range_set_attr() succeeds would preserve un-restored ranges on retry.
-
---
-Sashiko AI review =B7 https://sashiko.dev/#/patchset/20261217153139.1998825=
--1-David.Francis@amd.com?part=3D1
+It now stops on a signal for proactive reclaim, as shrink_many() does.
+Stopping at the reclaim target is intended though given a full walk in
+shrink_node_memcgs() doesn't stop there either, since the point of this
+attempt is to get to every memcg rather than to whichever ones the iterator
+reaches first.
