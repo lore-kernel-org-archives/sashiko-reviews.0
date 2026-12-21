@@ -1,58 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.189.121.228
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797887263;
-	b=gxsFyv7utXFgglYmGi0hrUTd0bzPPJkw7BdAFK9N4Rpr7dq+g+LL7KAqKdhAXQsPx+9c
-	 bqf/DgaRb4cP02zOardHwgoA8ZVkeDFCTeAyuYCQ3fiJq/aItWnvZzdUvTOtArnXUW7Ku
-	 hr8so9i8LVMr0TeG/hTLYyPOl8sEgg2bXeLnw4I7vvSqz5jMHpWv+96NjiEJ08zaOiscm
-	 ERS2CqurGRpi5x2jMKcydOkKO4rx8VNUxllyYmQQNMc7KheN6fJQm0REAF+6SbSsCP5JJ
-	 GKCpbaur2d9s5ckK+PXsGEY37C/PhHZyqZWvNRGRoABPoR8YpOXukzxtnDB9MdeRXuw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797887263;
-	h=DMARC-Filter:Message-ID:DKIM-Signature:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Content-Type:MIME-Version;
-	bh=HodW36F2FY8Kx4+8TrJiM/m1Rp+Tnmr/G4cchVBMJOU=;
-	b=J+SXMtpweIfsRkOa+YZCNtcYTfN6qGYryXOUspXLEN5bi36iFLdOUXR8O5n90qVOEV8B
-	 IMRrBi2FwwQsPWE3gTu2r7sQMrFXlL0GyUuGee8XokPOl77aqeduElLZ2xvdrpzVX0609
-	 L/OB4iFCrcox6jQ/M6wQ68zFyMmdmnoLYxbH0AU+r65pyAXFuHPHdoz4wvwc0hkqKHmsf
-	 HYXcU38msrUFSUSKAipcnnDi1plHQ3BQ18tu2uavPPAdbSCyUFIm3Y7ODJIqZFqUudjLV
-	 t3aSlwnJiR5yajCiqrr4g3+s6VD+xXx6BocPNCM7/Hh48fWzS1o2IQvcnixw03AorLA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=itx.no;
-	spf=pass smtp.mailfrom=itx.no;
-	dkim=pass header.d=itx.no header.i=@itx.no header.a=rsa-sha256 header.s=mx.itx.no header.b=FIzUgVoo;
-	arc=none smtp.remote-ip=91.189.121.228
-Received: from mx.itxnorge.no (itx-kvm-14.itxnorge.no [91.189.121.228])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.8
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797893499;
+	b=a/SkMh7gDSuq6pWZgMd+h6YfKCn1dJZkvS/H3hsa9imoowUdoMtI4AnTMv8y1t7IkTCh
+	 YMWhVFe/0j3PYxIkbiDi0uuGs05I8a71CmKDciMlJdjtu9c+JOF+EEKvqZYg42+o8QeCT
+	 BPza0HiUs5NFjf2ytjUAH3ER6MX4JJeTBzq2OZeGLvU5vLBhYuX0rP2drMgRDyqltJVbp
+	 puwOTZZ8nCVB3CYQ+dyu6z2bXkyCkHz3s/yBjrYt9YC/9f1Z/tFuKZcYtLOzBVON9oAxi
+	 X6DUiXcIeXoXSB7IXccFh7m8xQAxmBjs+br4QEJOZI6HLMF5t2r9yXYMGyaVRyGh1MA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797893499;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=kdMdJrhg5a8gaGI/H4+nu7bip7xeR4lcvj+CqezXWXE=;
+	b=lXCCohmiR1KmkNRdWU3WLBTXBqgYRBu39hlDXCHauWLS6BoitZmFRg2tGmNYRpGcSWOl
+	 Ac85qKCSJZdGgvpck6DAPQAoOHRrShv1Iao/yemhfAHda4pFBXJq+KEpte7IWa7tQQvuT
+	 r6NnMbJfwz9va+497ib3D/90EmeTmXZz1wsXfPP0a807pfgiey9U4+sUFgnVJPpRq8Cnw
+	 p3kuKCcK7snCw202U+FQaaqjGDNnyyKfmAFUTzgc+4DH247Tcs00HdXn1PxSiPVNg/u4m
+	 TFkyWIIbVnrSeKMB8DcsQ277VgVZ78D/p5fR+8KwVcHWuptySXI1LV4ifniDGPUQLxw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Bpe05tta;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB7E2606A31A
-	for <sashiko-reviews@lists.linux.dev>; Mon, 21 Dec 2026 21:07:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB7E2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=itx.no
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=itx.no
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F882606A31A
+	for <sashiko-reviews@lists.linux.dev>; Mon, 21 Dec 2026 22:51:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F882606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=itx.no header.i=@itx.no header.a=rsa-sha256 header.s=mx.itx.no header.b=FIzUgVoo
-Message-ID: <d30abd2bb3d572931de9e83b29a49df2db7b9f85.camel@itx.no>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=itx.no; s=mx.itx.no;
-	t=1797887260;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=HodW36F2FY8Kx4+8TrJiM/m1Rp+Tnmr/G4cchVBMJOU=;
-	b=FIzUgVooLS6ZECyMAACrbVa0pM+twzQ4ErPZOl8sQKS8s6vRpmLsF4NotSRE8irahE7Rxm
-	bRNPiwCcStA76CREZ2ZBinzR1xAdvBN/GMeIZsc0R76Nr5sS1H8TIT79fLIkkqy9XcUhZj
-	lqt4MN70wWhPQEg4HveCJSN6U2aIZow=
-Subject: Re: [PATCH v3] sparc64: vdso: Flush the D-cache after updating the
- time data
-From: Stian Halseth <stian@itx.no>
-To: sashiko-reviews@lists.linux.dev
-Cc: sparclinux@vger.kernel.org
-Date: Mon, 21 Dec 2026 22:07:39 +0100
-In-Reply-To: <sashiko-outbox-283259@kernel.org>
-References: <20261221200901.515739-1-stian@itx.no>
-	 <sashiko-outbox-283259@kernel.org>
-Content-Type: multipart/signed; micalg="pgp-sha512";
-	protocol="application/pgp-signature"; boundary="=-CfpfNP5Rm3kzHg7AH+gY"
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Bpe05tta
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797893499; x=1829429499;
+  h=message-id:date:subject:to:references:from:in-reply-to:
+   content-transfer-encoding:mime-version;
+  bh=kdMdJrhg5a8gaGI/H4+nu7bip7xeR4lcvj+CqezXWXE=;
+  b=Bpe05ttaOV77IqgMI3VihlH9AzTH3V8bKtbzOFya1yCO/5Nj8VQErbOV
+   yI1K/0lRwYbhnfPljJbFYbmri0gar58xgGwvGYKUFnY1/vUnCKJalm0ps
+   BUy9yZNJ773FjdNWXixl+sy9kwaSb1GOZXEyCAt4mLQz6ZCfqu/v3UScR
+   yaMLBsSVmqxnBvSJbk7HVcXVz+wB2c3k1i18B7cNkp5/uD29mT6DGwrBt
+   cU/XtZObnFTj1ik/Tq/mDGM31zthFa/ZWu+wZm93s0k6KKxwYcaDPVhGZ
+   NTYsBTdVFG1g84nbICq862oaYyop1zEmSKQr4Knfl5gYprnUT3p7dmtzK
+   g==;
+X-CSE-ConnectionGUID: aqMLc5gXRTymWpDA3Z/naw==
+X-CSE-MsgGUID: q5uTVK9ITq+kJMoRg0Khjg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6877582"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="6877582"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 14:51:27 -0800
+X-CSE-ConnectionGUID: qBIsGqbfSiiuUbJ8gG2cgQ==
+X-CSE-MsgGUID: TnqV5+IRThm2aKgwAZRBxQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="19178790"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
+  by fmviesa007.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 14:51:27 -0800
+Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 21 Dec 2026 14:51:26 -0800
+Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
+ FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Mon, 21 Dec 2026 14:51:26 -0800
+Received: from PH8PR06CU001.outbound.protection.outlook.com (40.107.209.51) by
+ edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 21 Dec 2026 14:51:26 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=l6pqq5/VyMH5bfKpjA62PJshcGF+TwndZtU/M8VZgTUV29XKUEh6N1rQq10ZolHS/KLUzcjZiIUR2Ljc+VrKEjGb2+Aci8Q+oQ8r6K/Hz86JEExkwSm8WOCLcxrpP0TXBdPJgrB6/yXlSMy4BjapHkm3nev8QUuIO4O92Q8xwiTjYl37ROdU2ytz4/g3A4aRGwG0+WIt3w4zaAPqLErs1C4RknjITqkV7iazvDaNe4HCwsTn2YVHLMr1UGE1sEtj2PXRgVuH3yzvgKQ5dLGYIW4lwIx8N/3I+7pzgWgHILrAfIE/lrv7z186mPi7lv7p54UsF4JM3+8eqdc6J8HXrA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=kdMdJrhg5a8gaGI/H4+nu7bip7xeR4lcvj+CqezXWXE=;
+ b=eXtnn90fnFMzZHCqM6RaW/w2ok8VcbVgI9ZCMT+zhF9Cgfb2gMlb3PlA0kTTpOfTTjK5q/cCAMrDO5KsXFC4zfVR3xfdBILmGkQBNkXd/qY6dLNWRG8AzpOjN8B2ASVCYwljT+5rWmQxaGvlRP+5lrNv7tyYvr8XGWl0LSeBu2gmPxpnMhPHULcO2RNzaOeTcYzr8CglHS1uXgNKNPR4cu7iUmEBHrvTiih169cB/PJDqxrslsCXvs11MN2rijXs/18EivL3bslUI+K4MuGBxtaY6Br2UxICo9ZzPssX0EMebXt2qqjVhoe++4+B2vJgvVEwuH6wuY34RqFRL2UCHQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from BL4SPRMB0036.namprd11.prod.outlook.com (2603:10b6:208:624::9)
+ by LVXPR11MB9729.namprd11.prod.outlook.com (2603:10b6:408:387::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
+ 2026 22:51:24 +0000
+Received: from BL4SPRMB0036.namprd11.prod.outlook.com
+ ([fe80::dd0d:6ff4:8091:d853]) by BL4SPRMB0036.namprd11.prod.outlook.com
+ ([fe80::dd0d:6ff4:8091:d853%6]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
+ 22:51:24 +0000
+Message-ID: <850df7f2-4692-48a5-9061-cfdbeaadb01c@intel.com>
+Date: Mon, 21 Dec 2026 14:51:22 -0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH iwl-net] idpf: quiesce completion queue cleaners before
+ the SW marker poll
+To: <sashiko-reviews@lists.linux.dev>, <intel-wired-lan@lists.osuosl.org>
+References: <20261218160855.38591-1-emil.s.tantilov@intel.com>
+ <sashiko-outbox-278200@kernel.org>
+Content-Language: en-US
+From: "Tantilov, Emil S" <emil.s.tantilov@intel.com>
+In-Reply-To: <sashiko-outbox-278200@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MW4PR03CA0278.namprd03.prod.outlook.com
+ (2603:10b6:303:b5::13) To BL4SPRMB0036.namprd11.prod.outlook.com
+ (2603:10b6:208:624::9)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -62,50 +133,259 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL4SPRMB0036:EE_|LVXPR11MB9729:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5f59cbfa-01b9-4614-f142-08df5fb4f0a1
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|56012099006|4143699003|11063799006|5023799004|6133799003|18002099003|22082099003|261021121427099003|261021123027099003|261102123227099003|261028144727099003|261022105027099003|261022075727099003|261026140227099003|261026121527099003|261009223027099003|10067099003;
+X-Microsoft-Antispam-Message-Info: AJmMWAiMaiQBbdeqcuQIJcCryigDYvABrnSwStmha3uyHcgm3lSDo3kJDAFgy/mQm+jE7oFdDKWDw9OAMdGVLVIZXw08BQ15+dBbsl8bX5HRHSObqyvqfO8q1X7e7bMumsgUx2wNlhRl4mkP9R9Lhb+P9IGnD9lg0IkkRENgxXWvhVJhUbP+8z59JcPuDN/wzrpfOXnSJ/ZemX4rdTCJnM62m1eOqj6NZW+qk6tyi9p8rT/0Lu/wzDG2mLWz9/m9JgNHa/y/+30sFlsjHIPzzMbWT41fNYWCjUsWNcSipqt2++6K/vx7qDDdzXkqnIIARbugdQChxlZsdScoftaswyUu9GqRqipIsf0FhONOeTwBhk4h/qMLyxwBwZe7mDE8N7nUuQkQdUaTNao99wTN3UMvyf+E5iB/PfnvCcQBdp27lwHaFA1QulF1XS8Pt8E3gbGRNMw6eWHQHRKMbuRJUp0qLfosQPxCvoY+LwInZ2HAxmPFPZlf/OV9suniJ9HSGTVyEDa3p45IYxalFyjGQmfc97g//lRslrCFAfrXAhGypZvMoHWWceIuZllG9yavK18REMOA6z4/V2Qc87BxHc22RvvX5uUKlksYlXe373dUscPD18iLVhgsbyKYELTRCq8W3cXf55WrB+hvBgGpuxDetgALbag74c2qr6/JZys=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL4SPRMB0036.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(56012099006)(4143699003)(11063799006)(5023799004)(6133799003)(18002099003)(22082099003)(261021121427099003)(261021123027099003)(261102123227099003)(261028144727099003)(261022105027099003)(261022075727099003)(261026140227099003)(261026121527099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?ZDVGVmhpaW1GRFQyS21pRDViTVlRcFVmQW9OSlpSVm1WeW9aSW5YZHpaNlBs?=
+ =?utf-8?B?eitLU0VNZ1kvYUwrR3JReGxkVytaUWpNRld5Y1RGQVQwM2tVbXk2cTEyRjVl?=
+ =?utf-8?B?T1k3UURDWURXcGdza2FTdUdaWFRKVXdnSkY5WVdJSm9kZ0RJR2ZCem1aaTNa?=
+ =?utf-8?B?RWZOaUE3MGs1Z1NEbGI2Sy9YQUp5OGplcE44YzVFemw3YmtnRE4yMURmZ0x3?=
+ =?utf-8?B?Uy90ekhIV3dQS1FlUzFHblRVNU1WU1NrREo2T01HYXoxbUNpbUQwYnlFQVdu?=
+ =?utf-8?B?dTgvYzZWbkY1V3A4V0x1S3BpYitiUFMyenVOS0tlRUJRKzB1M3dtMno3aStQ?=
+ =?utf-8?B?NmpKekRlWERnYlpBVjY0cjBHYmUyZkpmUTNXYjlFMFB0aTE4UkdneWRWVCtl?=
+ =?utf-8?B?TEpCZFdlVWI2U3pyK0JlV3VXWjF1am9vbk45QUtjMjdLME5henFJNEpnQmxE?=
+ =?utf-8?B?ZU03d202Y3lZaUtTdHNGY0tjQkg4cFRwc3NUUjcvSjJ5UkJEQ25yamJhTDFW?=
+ =?utf-8?B?NE1ua3E4dWRFeFhTVWN4TnZYVGVTVnIwNVFSM3NIOTBTWXVLamtTZFFEd0RB?=
+ =?utf-8?B?UkVMWUpkZVJTVlMvSGZ5WFd3cWlDVEMvZ095cTNCRUJzUHpLZVpobElOSG85?=
+ =?utf-8?B?eWFHYjY4UUJxUy9Bdml3dmNuSjlYT0gwZEo2dktYaTZxK1k0eVp5RGR0eXls?=
+ =?utf-8?B?dklHbnNjQjdjU1I0bHhkSGJTQWhNMGZQOGFXTW1RbDR5eURhTksxaCtzOS81?=
+ =?utf-8?B?Q1FEWU1JUWNJZEtNYkVabWM0bE1mL1hSaDUvS2ZINjFCZm16dFVwQWpVbzhl?=
+ =?utf-8?B?cThEMzJqZGFvZGIrY2pvY2NrNE01VTlhUzFRRnJPUG15bUVYRHVnUGNSQnN3?=
+ =?utf-8?B?aWdBNnJ3VE0yVElxNzhodVdZd0Y0ODVEUGNkMkQzblJPK3haZG5tem56NzRE?=
+ =?utf-8?B?TDFoUmpLVzNxbEYxOFB4UjNxTTJCVG1xTUpMbGNXREFVT0liYUJKejNaVHIy?=
+ =?utf-8?B?QThsN2NLUnFicld2dkQyazB4ZVBVYTM3cUlVZUVzdk5rTEZzT0U4WEpCOUc2?=
+ =?utf-8?B?c2VPZW5iMnYzOHdPNkVXR1RTS1hkWmk2UlhYVnltNDRsZ3F0bENCajdpZWJV?=
+ =?utf-8?B?R2t2QnptRklNYWVoc2JkTDQxakczYnB1Q0Y3anFKN2thOHRBVm1hSi9uaVcx?=
+ =?utf-8?B?ekR2dERRYlFVNUVPNWQ2c0xNYUdTQ0pzY2NpbHc2R0RpQy93ck9BVXJGM0NC?=
+ =?utf-8?B?TS85L1RZaU5iWVc5eFI0Z0h2ZThMZ0VKUXhRaGNmRytEYlMvVEExcTh2UHFl?=
+ =?utf-8?B?WVZJOW0vT3NuTFR6Mi9USG44L0YyMk05NDM0TVpnRlgxYlhOdDlRU3VqTXdz?=
+ =?utf-8?B?OHkzdWFqcWxtWklHbkxKZ2xxci8wbm9RWm1yY1FFYWI5cDdqK3MzNWFoOXFs?=
+ =?utf-8?B?Zk10dzFXZTFCOUE4azNqbjRpWEh5a1FXSWdrNGEvNXI1cUxYRkRjQVNCbytZ?=
+ =?utf-8?B?TUl2UHJIY2wxYTdQaW14a2syaUhvcUlkZW1SeXl0OW50Um4vWG5kN0JQMW1n?=
+ =?utf-8?B?Q3pRV2ZuN2JIYXlSUEI4VnBoY294SnJiM25iRy8rbElxZHNnd3c2ZHFocmds?=
+ =?utf-8?B?YVE0eDlCQ1lMdTRicVZGOGY0dVczamFaVG05c2RxZFIyVzM3TlNTY3cvdUVa?=
+ =?utf-8?B?azd3em9KMFpIc0Z2RzArOVRTQzQ4YWdzRzRNVE5RWnZ1aHk3R3FDUjhhOVYv?=
+ =?utf-8?B?b05GYmhNRW53bWdHWFRjdXVmVXdZbURsNitGOU9EOHI4aWVzbFozWGFuVnFP?=
+ =?utf-8?B?YzVIbkt2UWdDdHlrWDl1Y0wwT3N1K3gwd0JlQlBWYnk1V0wyMnVEUUZtQzRK?=
+ =?utf-8?B?cXVPNU14WnExeWNBNGd1OURNU2VWOFRwK1hhSnFWelIyWTFmRktsaFdzclo3?=
+ =?utf-8?B?V1o0U0l4RUNkbWFaY0JGSzFyOVNOeXBTLytOWldiRURCT2JWZXZRZkYrRUMy?=
+ =?utf-8?B?OWg2N01xYlVJcGZlMWlXYzBnQnNqcjFKNHc4U2JTaXhyRUZ4M1lTbXVGcWdF?=
+ =?utf-8?B?a2o2VWkvRkJ3MmFjbTZlNVhQNVR4VmVpRnVnTjEwNFV4RzUvM1NFS3ZWcnJw?=
+ =?utf-8?B?SnpRZVdaS2RPeW9WSE9FRXJzbEhTS05NbjFnV2xpNWluVDE4d3RhcUJQRzVp?=
+ =?utf-8?B?c1E4c0tHUlkwZDVYOTVpQk15RnBEaWh0Y3A5OVZOUUp4ZVl1Y1picGNGNnJJ?=
+ =?utf-8?B?Vmc5VWJ5TVFyU1hUZnVUSG1OYVBwL0g1TmlyMHlpSWFhUXozcXlCaWo0aXNR?=
+ =?utf-8?B?MUovZGZHekgzQkRjU2JjOHE1TXNCWTRWcEFqTVE4Y2JIWis1MVlxc1AxSG5H?=
+ =?utf-8?Q?OFPsrh4gONc1FOUU=3D?=
+X-Exchange-RoutingPolicyChecked: jRFdz4HSjQw6n2Bg3nJ/WC77Q5mkAwX038iJuK5lEO2zE9Cj5u3vVVh6YwDB4P0ouqDeeWq7DrxSXlZYyEo561hR0OjSZ83dO2hemkRBYgWZQQQt1QisxllOQIoS3LCbDyQ9CBQ6ZsH/K3ICzrzt7ifP90RshcMHBGpahHD8qQiIAZVpbsCjLDUKlXsaPNUvVK+lDwn4MJJIeqJmCPch1LXBAQ7+TLo/jjj38/XFRu8BEuAGnwpd7QkjOiF6pW/pmhSUih9hQmnFnSJMM7+O2QefOFascOIRImW4pt2+CCP1vB5IJV+bUEmbqKel7Eel++OdHJ8m58ByIa9j44ZjGQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5f59cbfa-01b9-4614-f142-08df5fb4f0a1
+X-MS-Exchange-CrossTenant-AuthSource: BL4SPRMB0036.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 22:51:24.6675
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: FGgV66tvqqqjW5+KvJlkaUBVlYkXMoRUGBcssqf7QrVRnfMTls7sypCGX0j2RK6h970ZqQmkddKuxrlHkTXGp97H0zXKfsmfAAudqI8tuxw=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LVXPR11MB9729
+X-OriginatorOrg: intel.com
 
 
---=-CfpfNP5Rm3kzHg7AH+gY
-Content-Type: text/plain; charset="ISO-8859-1"
-Content-Transfer-Encoding: quoted-printable
 
-On Mon, 2026-12-21 at 20:31 +0000, sashiko-bot@kernel.org wrote:
->=20
+On 12/18/2026 8:45 AM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [Medium] idpf: early IDPF_VPORT_UP clear races idpf_set_rx_mode() on
+>    soft reset
+> - [Medium] idpf: napi_disable() before dyn_ctl zero races NAPI poll tail
+>    re-arm
+> - [Medium] idpf: idpf_xdpsqs_quiesce() skipped if XDP detached during
+>    remove
+> --
+> 
+> commit afa52c9cdec95210a18ebae309bc799ecd00dc39
+> Author: Emil Tantilov <emil.s.tantilov@intel.com>
+> 
+> idpf: quiesce completion queue cleaners before the SW marker poll
+> 
+> This commit introduces idpf_vport_intr_dis() and idpf_xdpsqs_quiesce() to
+> disable NAPI, mask vector interrupts, disable DIM, and stop XDPSQ cleanup
+> timers before sending DISABLE_QUEUES in idpf_vport_stop(), the
+> idpf_vport_open() unwind, and idpf_qp_disable().  It also clears
+> IDPF_VPORT_UP at the start of idpf_vport_stop() and checks it in
+> idpf_xdp_xmit().
+> 
+>> diff --git a/drivers/net/ethernet/intel/idpf/idpf_lib.c b/drivers/net/ethernet/intel/idpf/idpf_lib.c
+>> index f0ebc0f186204..0332ffd41d5ac 100644
+>> --- a/drivers/net/ethernet/intel/idpf/idpf_lib.c
+>> +++ b/drivers/net/ethernet/intel/idpf/idpf_lib.c
+>> @@ -1017,8 +1017,13 @@ static void idpf_vport_stop(struct idpf_vport *vport, bool rtnl)
+>>   	if (!test_bit(IDPF_VPORT_UP, np->state))
+>>   		goto unlock;
+>>   
+>> +	/* Link events and ndo_xdp_xmit() now see the vport as down */
+>> +	clear_bit(IDPF_VPORT_UP, np->state);
+>>   	netif_carrier_off(vport->netdev);
+>>   	netif_tx_disable(vport->netdev);
+>> +	/* The SW marker poll in DISABLE_QUEUES must not race other cleaners */
+>> +	idpf_vport_intr_dis(rsrc);
+>> +	idpf_xdpsqs_quiesce(vport);
+>>   
+>>   	chunks = &adapter->vport_config[vport->idx]->qid_reg_info;
+> 
 > [Severity: Medium]
-> Does flushing the entire 8KB page with flush_dcache_page() add unnecessar=
-y
-> IRQ-off latency under tkd->lock on every timer tick?
+> Can clearing IDPF_VPORT_UP here leak hardware MAC filters during a soft
+> reset?
+> 
+> During idpf_initiate_soft_reset(), IFF_UP remains set, so __dev_mc_del()
+> can invoke idpf_set_rx_mode() under netif_addr_lock_bh() without
+> rtnl_lock or vport_ctrl_lock while idpf_vport_stop() is running:
+> 
+> CPU0 (soft reset)                 CPU1 (multicast del)
+> idpf_initiate_soft_reset()
+>    idpf_vport_stop()
+>      clear_bit(IDPF_VPORT_UP, ...)
+>                                    __dev_mc_del()
+>                                      ... -> idpf_del_mac_filter()
+>                                        IDPF_VPORT_UP clear, skip HW del
+>                                        __idpf_del_mac_filter()
+>      idpf_remove_features()
+>        idpf_remove_mac_filters()   <-- entry gone, filter leaked in HW
+> 
+> Because idpf_del_mac_filter() skips the virtchnl delete when
+> IDPF_VPORT_UP is clear but still removes the entry from mac_filter_list,
+> idpf_remove_mac_filters() never deletes it from hardware and the soft
+> reset reopens the same vport with the filter leaked.  A concurrent
+> idpf_add_mac_filter() in the same window inserts an entry without
+> programming hardware, so idpf_remove_mac_filters() then sends a spurious
+> VIRTCHNL2_OP_DEL_MAC_ADDR for it.
+> 
+> [ ... ]
+> 
+>> diff --git a/drivers/net/ethernet/intel/idpf/idpf_txrx.c b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
+>> index e3a68b4e97d59..7b4c5d00d46c1 100644
+>> --- a/drivers/net/ethernet/intel/idpf/idpf_txrx.c
+>> +++ b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
+> 
+> [ ... ]
+> 
+>> @@ -4271,17 +4280,31 @@ static void idpf_vport_intr_dis_dim_all(struct idpf_q_vec_rsrc *rsrc)
+>>   	}
+>>   }
+>>   
+>> +/**
+>> + * idpf_vport_intr_dis - Disable NAPI, the interrupts and DIM of the vport
+>> + * @rsrc: pointer to queue and vector resources
+>> + */
+>> +void idpf_vport_intr_dis(struct idpf_q_vec_rsrc *rsrc)
+>> +{
+>> +	idpf_vport_intr_napi_dis_all(rsrc);
+>> +
+>> +	for (u16 v_idx = 0; v_idx < rsrc->num_q_vectors; v_idx++)
+>> +		writel(0, rsrc->q_vectors[v_idx].intr_reg.dyn_ctl);
+>> +
+>> +	idpf_vport_intr_dis_dim_all(rsrc);
+>> +}
+> 
+> [Severity: Medium]
+> Can a NAPI poll tail still overwrite writel(0, ...dyn_ctl) and re-arm
+> the vector interrupt after idpf_vport_intr_napi_dis_all() returns?
+> 
+> napi_complete_done() clears NAPIF_STATE_SCHED before returning to
+> idpf_vport_splitq_napi_poll() (and idpf_vport_singleq_napi_poll()),
+> which then calls idpf_vport_intr_update_itr_ena_irq() or
+> idpf_vport_intr_set_wb_on_itr():
+> 
+> CPU0 (vport stop / qp disable)    CPU1 (NAPI poll)
+>                                    idpf_vport_splitq_napi_poll()
+>                                      napi_complete_done()
+>                                        clears NAPIF_STATE_SCHED
+> napi_disable() returns
+> writel(0, ...dyn_ctl)
+>                                      idpf_vport_intr_update_itr_ena_irq()
+>                                        idpf_net_dim()
+>                                        writel(intval, ...dyn_ctl)
+>                                          <-- re-arms vector interrupt
+> 
+> Because idpf_net_dim() runs across all queues before the register write,
+> the poll tail can re-enable the vector interrupt (and set
+> dyn_ctl_swint_trig_m) during DISABLE_QUEUES.  idpf_qp_disable() has the
+> same napi_disable() before writel(0, dyn_ctl) ordering, and never calls
+> idpf_vport_intr_deinit() afterward.  Waiting for in-flight poll tails
+> with synchronize_net() before zeroing dyn_ctl would prevent this race.
+> 
+> [ ... ]
+> 
+>> diff --git a/drivers/net/ethernet/intel/idpf/xdp.c b/drivers/net/ethernet/intel/idpf/xdp.c
+>> index cbccd45467681..fc206909cd92f 100644
+>> --- a/drivers/net/ethernet/intel/idpf/xdp.c
+>> +++ b/drivers/net/ethernet/intel/idpf/xdp.c
+>> @@ -228,6 +228,32 @@ void idpf_xdpsqs_put(const struct idpf_vport *vport)
+>>   	}
+>>   }
+>>   
+>> +/**
+>> + * idpf_xdpsqs_quiesce - stop the cleaners of the XDPSQs before disabling them
+>> + * @vport: vport whose XDPSQs are about to be disabled
+>> + *
+>> + * Must be called with IDPF_VPORT_UP clear and NAPI disabled, so that neither
+>> + * ndo_xdp_xmit() nor XDP_TX can queue the cleanup timers again.
+>> + */
+>> +void idpf_xdpsqs_quiesce(const struct idpf_vport *vport)
+>> +{
+>> +	u32 sqs;
+>> +
+>> +	if (!idpf_xdp_enabled(vport))
+>> +		return;
+>> +
+>> +	/* Wait for ndo_xdp_xmit() calls that saw the vport up */
+>> +	synchronize_net();
+>> +
+>> +	sqs = vport->dflt_qv_rsrc.xdp_txq_offset;
+>> +	for (u32 i = sqs; i < vport->num_txq; i++) {
+>> +		struct idpf_tx_queue *xdpsq = vport->txqs[i];
+>> +
+>> +		if (idpf_queue_has(XDP, xdpsq))
+>> +			libeth_xdpsq_deinit_timer(xdpsq->timer);
+>> +	}
+>> +}
+> 
+> [Severity: Medium]
+> Can idpf_xdpsqs_quiesce() be skipped if an XDP program is detached while
+> device removal or shutdown is in progress?
+> 
+> idpf_remove() and idpf_shutdown() set IDPF_REMOVE_IN_PROG before
+> acquiring rtnl_lock or vport_ctrl_lock:
+> 
+> CPU0 (remove / shutdown)          CPU1 (XDP detach)
+> idpf_remove()
+>    set_bit(IDPF_REMOVE_IN_PROG, ...)
+>                                    idpf_xdp_setup_prog(..., NULL)
+>                                      sees IDPF_REMOVE_IN_PROG
+>                                      vport->xdp_prog = NULL
+>                                      returns without teardown
+>    ... -> idpf_vport_stop()
+>      idpf_xdpsqs_quiesce()
+>        !idpf_xdp_enabled(vport)    <-- returns early, timers stay live
+> 
+> With vport->xdp_prog cleared while vport->num_xdp_txq is still non-zero,
+> idpf_xdpsqs_quiesce() skips synchronize_net() and timer cancellation, so
+> in-flight ndo_xdp_xmit() and XDPSQ timers can still race the SW marker
+> poll in idpf_send_disable_queues_msg().  idpf_xdpsqs_put() then returns
+> early on the same check, leaking each xdpsq->timer and skipping
+> libeth_xdpsq_put().  Checking vport->num_xdp_txq instead of
+> idpf_xdp_enabled(vport) in both helpers would avoid this.
+> 
 
-It flushes more than it has to, yes. It is the same call arm uses, and
-v2 did the same. I have not measured what it costs on sun4u. I would
-rather keep the fix simple and look at a narrower flush separately, if
-the cost turns out to matter.
+All appear valid. Will address in v2.
 
->=20
-> [Severity: Low]
-> Can preemption in update_vsyscall_tz() migrate the task away from the
-> writing CPU before flush_dcache_page() runs?
+pr-bot: cr
 
-Yes, I think that can happen. flush_dcache_page() only flushes the
-local CPU for this page. The other callers run with interrupts off.
-update_vsyscall_tz() does not.
+Thanks,
+Emil
 
-It only affects the two timezone fields. I'd rather skip this one,
-but I could make a patch that disables preemption around the stores
-and the sync in update_vsyscall_tz(). Leaving that for the maintainers
-to decide.
-
-/Stian
-
---=-CfpfNP5Rm3kzHg7AH+gY
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQTK1ph9OaYoND1R57zoeAEuJe36VgUCaymVGwAKCRDoeAEuJe36
-Vi54AQCTG+C26c41Hy0ZvTPWyH+AouUm0qYver51gubqxx2JIQEAhTiTYOpAzCac
-R4M9IZ1afdMa76f6Ll8R2sT0vo+j1wg=
-=3jOp
------END PGP SIGNATURE-----
-
---=-CfpfNP5Rm3kzHg7AH+gY--
