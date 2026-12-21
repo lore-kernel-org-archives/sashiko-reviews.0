@@ -1,88 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797842515;
-	b=jUwo6E8SmNpSCpWunCXdJhwLCAz3uaAYgta/ZEJNSGDHFjEnzxt+UrUneXMounfXl1ci
-	 jH8zTYFCrDS0YuVsKV63zh1rSRoh6gQHFnsYTDDELUcMgX4bAAJ6jIgybo9ohVKnlfgAH
-	 dZJSkmUgAkuSp6Co1HkOH7kQIk+gKgGS2t/33QncL7eKbhHoIopNNpjUv13mOHySeT1bS
-	 v7sysnf5OXkHm+sEdPKnJB+vj+Q+BaM4utJaXRqpF21n020qgpVohYiHc8XcDRyWLLOGL
-	 2YVDkahrULHMjHB1yPzj4oRmx6KarkliAwomF0sYK8VvIuwjUZHDKKVzxMd8kE0aZkA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797842515;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=4lrMfSe9kNuexHdRCwm+c6mCef4IsxiULEGKI3JVesU=;
-	b=1KODu1Uozl0iqHAUL7/PsqTYJNi219EnY5V4eCWpePjk89D0FRHfb8AJpT3cGOqaoEX3
-	 XxWoWkMXOR5VocZ+H+aPGmnfKjvsSbcD1gqUkHy2s2U2wI+sY7UEnWyZzLxXUxrH8RwCb
-	 L3duRt7pxw3+BFzGgNyzxG6CRuHYIevNPPSrs7NzbgzvhJSMhH4ZMp47HeohZBeqNwiYi
-	 YINUSZpFQcv4e9dgR2K9c30X6q0XBkkMZR0NgWUFBU7p/l9vndr43O6HjCbH5XLEpm5VX
-	 JLd9WcqFZBkBrMWn7aJsaMGJyEHLBVRLrQeHX0GWCOLOvwL3DGkPevbNYCA8ZbPbCAg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=CiToeQR7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797843224;
+	b=VOI0/9r3mE1WrWGY6MIWUCU/4JUYRL23FGKvTR49jM5rcfm94SA9xpkb+Niz5XJdyHN2
+	 xCr0ndD3i2bj2QNWuRTYV+LPr1AO/cSeCDKkXOV55VPQBqA/CM+lJkvvqnu87gyVT9N95
+	 VNBo/UGBT9P2rTRBOjVWWaJTfmuMRC5aFAXbDSCT3kxtJMwb53DX6CETd+1iYmRv7GkTd
+	 sP3Y9K2XexLcGFShfYorUumvokxp8lUJnuoGZPeigYNFHlilBjBeIkcxcZzs1QKsPt0mX
+	 0Zrj0EvKVM9EarayhN9C+tFYgi6zYmToArSqiYO9QD9onawoSc7CYhv8LE2UEXjEBGA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797843224;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-TM-AS-GCONF:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=buv2+LDZxvJ2Ql07k9i8xE9RWlX6xpDMdP4qeIm1rxU=;
+	b=t8OmrHFH56AGwH6vN8Ato8RD/jyi5IKaVQ1iPTAdSEyyfkn2gGNYRYTmDzXcx1+N8sLp
+	 Jh2DYRKj2u5UfJkDObjr78DWdS5YHwA7MtvoO1HS+hFR+cWrAWWxw5u21fKlljlyPX52M
+	 NvC35FqCjlM3NcWQQBJimZuLnEZ32joz3gcKhKGUensmhNTf4J9QG7HibmwbmT3ctTvpV
+	 cbUA3OYGSBedaoSthtBqMY4RNMLpOt48o7nwgervbujDMPpQ28Ir5OU2fBK2T7ZBj0zRr
+	 1uV+KWBe2Mo1JcTthteRYk8rPd0th3nVREEQvECWvktKtnoTY+f7r8VqHVbQsujYLOg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Td+vKkmE;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F3F0606A334
-	for <sashiko-reviews@lists.linux.dev>; Mon, 21 Dec 2026 08:41:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F3F0606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EA74606A31A
+	for <sashiko-reviews@lists.linux.dev>; Mon, 21 Dec 2026 08:53:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EA74606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=CiToeQR7
-Received: from ptx.office.stw.pengutronix.de (ptx.office.stw.4.pengutronix.de [10.9.0.3])
-	(Authenticated sender: relay-from-ptx.office.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 4AFCA202000;
-	Mon, 21 Dec 2026 09:41:52 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797842512;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=4lrMfSe9kNuexHdRCwm+c6mCef4IsxiULEGKI3JVesU=;
-	b=CiToeQR7u3RxNXM++4LnvTA+ZDG3lvu6OrOvRfK1RVGbOkkijIBqEZ9cByZSNNNzCmY5YX
-	MhpWrguiqWHCf9wjQ3wggFhVW7fClIt3zjNNsNBMGak6Pp68fYKNLDqeXb4MTdNFppHOvP
-	h8nrdFlMspteLZudsa84Jw2AvAMoSKcxsIjx7lKoyOFi5ap5nzwHoA2PAiUWI0QPoI1NyX
-	3P2tNVmkGNsvDho9wySo+um/Bvil1GRPaCWDZXcblI6BDyG8JOr5mvII1J+nmK0H+ZvYxP
-	3MwAxhwUmTThXl9uy6vmyRtU0Ebxre9R9AuGzgHq/0upW6JpDiJ6k7BVaqXOHQ==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797842512; a=rsa-sha256;
-	cv=none;
-	b=QZGOGh7m4mogzV/YUKY+qVe8tnHDesS4u9bx0qrQ53oPciAQWmRSQdxty8iDAdNJ92Mc0E
-	k28BAUS/XBq4qKSZNNGsVY1ICarMTiFwuyfrP3n6tv8oxfH2XmGo7Gq1lC3baV0Y+koSVA
-	YfGimgGZc9LNxFP5ycMIVDJX37ETw28DXTNOhlkJV+EDz4SohVHojurkjTwyJaUrkkOv01
-	oxJwynQ8uNZYO+jS6SqKESozH7uYUBPN/UmLMfiHpZesETHXogYa+g+nv4ogWHzJ7NmQB8
-	2j42yept4WDup4o4fzk8MA02xKdZOfnNpj4kmbz2d7dw61gnHM/hjKV5XTkxCA==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=relay-from-ptx.office.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797842512;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=4lrMfSe9kNuexHdRCwm+c6mCef4IsxiULEGKI3JVesU=;
-	b=RcVrIHm1ofTIQ4vEWNfTeTSInSvQSewXzlWrtnyJfY/SAqG7wvsBPVD7B6HjNeOW2R+tti
-	kiY/rjFoqUvZmAFJFFawndG9Ail29qjAFYexJXBIIuXXpyXcL2Eh5+wKUWdGU948RTjzKd
-	qlHNNRMU42jb4mCgHzKijyRX0DuUgyiKLwQhE61YHN66aMGMRK1jdNtBK1XOKqquybpP5G
-	m+M15QX457NaK/fMUoQwCpXNI8pfFchANWmYSUmCdyvH0ztqpfTowmxN8GL/w2x5xgXU0G
-	DeeFL1OlDIzLpAyuSMgxVuYComTYmDX7CDy3YSbOn4nptOjybLcNkbxnPWXXGw==
-Received: by ptx.office.stw.pengutronix.de (Postfix, from userid 1058)
-	id 34EB91BF90B; Mon, 21 Dec 2026 09:41:52 +0100 (CET)
-Date: Mon, 21 Dec 2026 09:41:52 +0100
-From: Oleksij Rempel <o.rempel@pengutronix.de>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Td+vKkmE
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL80E7b3512294;
+	Mon, 21 Dec 2026 08:53:43 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=buv2+L
+	DZxvJ2Ql07k9i8xE9RWlX6xpDMdP4qeIm1rxU=; b=Td+vKkmEfRe9EV5OTpbd2R
+	D2LnnfFxAJ7/jbxGzWRriSA7MtXswjVsjalAsBC9oad18IMFOHZGbuwjrlyBq6Si
+	cA/5uFp/NLs1iaXOBPSWwqqasMvPG/jyG3polxAa+bhCXk7+82JaYZfxVGuCzsGt
+	goBWI969OlTV0BWoYhmaXFx65tWGFEKwSr5iuvqE9kLbacMdwE3hTTtjh5WsG4To
+	MqcTSB+k/al1cuPWFY/5VnLlBawpb/lctVLZFaDwLSJNHcUPCRKfERcf2Hu5+iiT
+	hMEJrzKiU4J8s84BifXcOgM94k82gTRh4DS56WnB8Ul7e1dPQSJjyzjBo48hBS1g
+	==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkpkytsy-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 21 Dec 2026 08:53:43 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL7oKPJ3088970;
+	Mon, 21 Dec 2026 08:53:42 GMT
+Received: from smtprelay06.fra02v.mail.ibm.com ([9.218.2.230])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp6xybtbb-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 21 Dec 2026 08:53:42 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay06.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BL8reBY41943332
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 21 Dec 2026 08:53:40 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 9343A20043;
+	Mon, 21 Dec 2026 08:53:40 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 3276320040;
+	Mon, 21 Dec 2026 08:53:39 +0000 (GMT)
+Received: from li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com (unknown [9.39.19.187])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTPS;
+	Mon, 21 Dec 2026 08:53:28 +0000 (GMT)
+Date: Mon, 21 Dec 2026 14:23:26 +0530
+From: Ojaswin Mujoo <ojaswin@linux.ibm.com>
 To: sashiko-reviews@lists.linux.dev
-Cc: linux-can@vger.kernel.org, Marc Kleine-Budde <mkl@pengutronix.de>,
-	Oliver Hartkopp <socketcan@hartkopp.net>,
-	Vincent Mailhol <mailhol@kernel.org>
-Subject: Re: [PATCH can 4/4] can: j1939: transport: honour the packet count
- of an ETP DPO
-Message-ID: <ayjmUNtDFlbLrP4D@pengutronix.de>
-References: <20261215-ore-j1939-rx-fixes-2026-12-13-v1-0-aff464566204@pengutronix.de>
- <20261215-ore-j1939-rx-fixes-2026-12-13-v1-4-aff464566204@pengutronix.de>
- <sashiko-outbox-270030@kernel.org>
+Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
+Subject: Re: [PATCH v3 07/14] ext4: add support to track convert pending
+ ranges in ext4_map_blocks()
+Message-ID: <ayjpBjd-u30SIRmR@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
+References: <20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com>
+ <20261220-ext4-endio-zero-bug-v3-7-4c55cd5fb5ae@linux.ibm.com>
+ <sashiko-outbox-280193@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -92,18 +93,275 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-270030@kernel.org>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-280193@kernel.org>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAyMyBTYWx0ZWRfXypD+BUjpVQXf
+ 3HFIW2nXsZZzzGFUs4hRg0C3giw8/BoPzly9F4V38Ut8a0ON/Gv0ZZ+4ANZ6Hmz7XaukWnp4rU5
+ 0ufq888REZn6sd04N8C2tceuxqZdGrJjmhULbN4Cvamd+pyg4uhSAE0y8dTp/rDt6x5IDu5Z4eE
+ IQAXFxEuLdjdIqmSdkdqbexH/5KqzJRcevigjcm1rhynzF/NP6pX6rTw5A1OTvyIjVo+k1XCdIu
+ FC/+xpKOUk+UuTFOHTzxMw3tAoHraZEaHE9hOmInUim81Ihn3SVfD1MtHNLsytN4LhkQ7QQH/tH
+ rfTr2fJMWcus42hl/z/LcMLXhKSUtDytQwcjTmdree7YTMgejRZbEuweWkAIggU4basG0ZFJqTh
+ cCK5+/eMrt+/vPlrTXCfbabh6kXjbG9odTAbCLitgSug6CPnxBzwrFxntI+iCRbIksF165e0Om4
+ eZuR7gyH4s0Ig/cmD4w==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAyMyBTYWx0ZWRfX/xDl5fbH1f1R
+ zZwzrhdwHod4rACBZQLqArCtlzIZwrmqat10GztqbKJ0z43R4bvtvYW+fcvmBah8KO3g6843you
+ Wl3eRjpkUfuqT5Gi1npU4EZmo+2V+T4=
+X-Proofpoint-GUID: 9q5qxJou6KIhtD94sJSk6QYHs-XCc0vs
+X-Authority-Analysis: v=2.4 cv=fphJ914f c=1 sm=1 tr=0 ts=6b28e917 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=c92rfblmAAAA:8
+ a=VnNF1IyMAAAA:8 a=VwQbUJbxAAAA:8 a=K8cc5M7EC9B9ONJg3A4A:9 a=3ZKOabzyN94A:10
+ a=wPNLvfGTeEIA:10 a=GvGzcOZaWPEFPQC_NcjD:22
+X-Proofpoint-ORIG-GUID: 9q5qxJou6KIhtD94sJSk6QYHs-XCc0vs
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_03,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 phishscore=0 priorityscore=1501 lowpriorityscore=0
+ clxscore=1015 malwarescore=0 adultscore=0 impostorscore=0 bulkscore=0
+ spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612210023
 
-On Tue, Dec 15, 2026 at 05:57:55AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
+On Sun, Dec 20, 2026 at 09:04:39AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 6 potential
 > issues to consider:
-> - [High] can: j1939: j1939_xtp_rx_dpo_one() computes block end from
->   pkt.dpo
-> - [Medium] can: j1939: lockless race on pkt.last in
->   j1939_xtp_rx_dpo_one()
+> - [Medium] ext4: double lock and ES rewrite on cache miss in
+>   ext4_map_blocks()
+> - [Medium] ext4: redundant ES write lock and split on CONVERT_PENDING
+>   cache hits
+> - [Medium] ext4: retry cascade dropping down_read(i_data_sem) in
+>   ext4_map_blocks()
+> - [Medium] ext4: ext4_map_blocks() clamping on CONVERT_PENDING demotes
+>   atomic DIO writes
+> - [Low] ext4: EXT4_GET_BLOCKS_CONVERT_PENDING unused in
+>   EXT4_EX_QUERY_FILTER
+> - [Low] ext4: CONVERT_PENDING entry left pinned if
+>   check_block_validity() fails
+> --
+> 
+> commit f5b3bd8e334540d2ebba0a400ad68e2f1da63d6a
+> Author: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+> 
+> ext4: add support to track convert pending ranges in ext4_map_blocks()
+> 
+> This patch adds the EXT4_GET_BLOCKS_CONVERT_PENDING flag and updates
+> ext4_map_blocks() and ext4_map_create_blocks() to record unwritten extents as
+> EXTENT_STATUS_CONVERT_PENDING in the extent status tree under i_data_sem.
+> 
+> > diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
+> > index dc2c181337a16..46a237decceb9 100644
+> > --- a/fs/ext4/ext4.h
+> > +++ b/fs/ext4/ext4.h
+> 
+> [ ... ]
+> 
+> > @@ -767,7 +773,8 @@ struct ext4_new_flex_group_data {
+> >   */
+> >  #define EXT4_EX_QUERY_FILTER	(EXT4_EX_NOCACHE | EXT4_EX_FORCE_CACHE |\
+> >  				 EXT4_EX_NOFAIL |\
+> > -				 EXT4_GET_BLOCKS_QUERY_LAST_IN_LEAF)
+> > +				 EXT4_GET_BLOCKS_QUERY_LAST_IN_LEAF |\
+> > +				 EXT4_GET_BLOCKS_CONVERT_PENDING)
+> 
+> [Severity: Low]
+> Is EXT4_GET_BLOCKS_CONVERT_PENDING actually used by any callee of
+> ext4_map_query_blocks()?
+> 
+> ext4_map_query_blocks() is the only user of EXT4_EX_QUERY_FILTER, and neither
+> it nor ext4_ext_map_blocks() or ext4_ind_map_blocks() inspects this flag.
+> ext4_map_query_blocks() still caches unwritten extents as
+> EXTENT_STATUS_UNWRITTEN, while ext4_map_blocks() marks them convert-pending
+> separately later.
 
-ack, more work to do.
+Ahh, seems like this is left in FILTER from an older design and might
+not be needed anymore.
 
-pw-bot: cr
+> 
+> > diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+> > index 922ba406fdc5a..52ac425b2cffe 100644
+> > --- a/fs/ext4/inode.c
+> > +++ b/fs/ext4/inode.c
+> > @@ -745,6 +745,9 @@ int ext4_map_create_blocks(handle_t *handle, struct inode *inode,
+> >  
+> >  	status = map->m_flags & EXT4_MAP_UNWRITTEN ?
+> >  			EXTENT_STATUS_UNWRITTEN : EXTENT_STATUS_WRITTEN;
+> > +	if (status == EXTENT_STATUS_UNWRITTEN &&
+> > +	    flags & EXT4_GET_BLOCKS_CONVERT_PENDING)
+> > +		status = EXTENT_STATUS_CONVERT_PENDING;
+> >  	ext4_es_insert_extent(inode, map->m_lblk, map->m_len, map->m_pblk,
+> >  			      status, flags & EXT4_GET_BLOCKS_DELALLOC_RESERVE);
+> >  	map->m_seq = READ_ONCE(EXT4_I(inode)->i_es_seq);
+> 
+> [Severity: Low]
+> Can this leave an unreclaimable EXTENT_STATUS_CONVERT_PENDING entry pinned in
+> the extent status tree if check_block_validity() fails?
+> 
+> After ext4_map_create_blocks() returns, ext4_map_blocks() calls
+> check_block_validity() and returns -EFSCORRUPTED without clearing or
+> downgrading the entry.
+> 
+> On a corrupted filesystem mounted with errors=continue, the caller never
+> submits I/O or runs endio conversion, and ext4_es_must_keep() prevents the
+> shrinker or ext4_clear_inode_es() from reclaiming the entry until the inode is
+> truncated or evicted.
+
+Hmm, well leaving a convert pending entry here leads to zeroout fallback
+being disbaled and es cache being fragmented untill we do an io on this
+range which shall clear it. This should be least of the worries if we
+want to continue over a corrupted FS :) 
+
+> 
+> [ ... ]
+> 
+> > @@ -821,7 +823,9 @@ int ext4_map_blocks(handle_t *handle, struct inode *inode,
+> >  	else
+> >  		ext4_check_map_extents_env(inode);
+> >  
+> > -create_retry:
+> > +retry:
+> > +	map->m_flags = 0;
+> > +	map->m_len = orig_mlen;
+> >  	/* Lookup extent status tree firstly */
+> >  	if (ext4_es_lookup_extent(inode, map->m_lblk, NULL, &es, &map->m_seq)) {
+> >  		if (ext4_es_is_written(&es) || ext4_es_is_unwritten(&es)) {
+> 
+> [Severity: Medium]
+> Does clamping map->m_len to a single extent_status entry here demote atomic
+> direct I/O writes on contiguous unwritten extents to the slow path?
+> 
+> Marking a sub-range with ext4_es_mark_convert_pending() splits a cached
+> unwritten extent in i_es_tree, because ext4_es_can_be_merged() will not merge
+> EXTENT_STATUS_CONVERT_PENDING with an adjacent EXTENT_STATUS_UNWRITTEN entry.
+> ext4_map_blocks() only looks up the single entry at map->m_lblk and clamps
+> retval and map->m_len to its length.
+> 
+> When an IOMAP_ATOMIC write spans both sub-ranges of the same contiguous
+> on-disk unwritten extent, ext4_map_blocks_atomic_write() sees ret < m_len and
+> falls back to ext4_map_blocks_atomic_write_slow() with synchronous zeroout and
+> ext4_force_commit().
+
+Hmm, this means we are mixing dio atomic writes with buffered writes on
+the same range. Users should ideally not be doing this, but even if they
+do a performance degradation should be fine.
+
+> 
+> [ ... ]
+> 
+> > @@ -898,10 +903,28 @@ int ext4_map_blocks(handle_t *handle, struct inode *inode,
+> >  		    !(flags & EXT4_GET_BLOCKS_CONVERT_UNWRITTEN))
+> >  			goto out;
+> >  		if (map->m_flags & EXT4_MAP_UNWRITTEN &&
+> > -		    (flags & EXT4_GET_BLOCKS_UNWRIT_EXT) &&
+> > -		    !(flags & EXT4_GET_BLOCKS_CONVERT)) {
+> > +		    (flags & (EXT4_GET_BLOCKS_UNWRIT_EXT |
+> > +			      EXT4_GET_BLOCKS_CONVERT_PENDING) &&
+> > +		     !(flags & EXT4_GET_BLOCKS_CONVERT))) {
+> > +			/*
+> > +			 * If the extent status tree changed since the lookup,
+> > +			 * the mapping is stale and must be looked up again.
+> > +			 */
+> > +			if (flags & EXT4_GET_BLOCKS_CONVERT_PENDING) {
+> > +				down_read(&EXT4_I(inode)->i_data_sem);
+> > +				if (map->m_seq !=
+> > +				    READ_ONCE(EXT4_I(inode)->i_es_seq)) {
+> > +					up_read(&EXT4_I(inode)->i_data_sem);
+> > +					goto retry;
+> > +				}
+> > +				ext4_es_mark_convert_pending(inode, map->m_lblk,
+> > +						map->m_len, map->m_pblk);
+> > +				up_read(&EXT4_I(inode)->i_data_sem);
+> > +			}
+> > +
+> >  			/* Contains EXT4_GET_BLOCKS_CREATE - mark mapped. */
+> > -			map->m_flags |= EXT4_MAP_MAPPED;
+> > +			if (flags & EXT4_GET_BLOCKS_CREATE)
+> > +				map->m_flags |= EXT4_MAP_MAPPED;
+> >  			goto out;
+> >  		}
+> 
+> [Severity: Medium]
+> On an extent status cache miss, does this double-acquire i_data_sem and
+> i_es_lock and immediately rewrite the entry just cached?
+> 
+> ext4_map_query_blocks() runs under down_read(&i_data_sem) and caches the
+> unwritten extent as EXTENT_STATUS_UNWRITTEN under write_lock(&i_es_lock).
+> ext4_map_blocks() then drops i_data_sem, only to re-acquire it here, re-check
+> map->m_seq across the unlocked gap, and take write_lock(&i_es_lock) again to
+> overwrite the entry with EXTENT_STATUS_CONVERT_PENDING.
+> 
+> This happens on every unwritten-extent cache miss with
+> EXT4_GET_BLOCKS_CONVERT_PENDING, including writeback paths that pass
+> EXT4_EX_NOCACHE.  Recording EXTENT_STATUS_CONVERT_PENDING directly in
+> ext4_map_query_blocks() while i_data_sem is already held would avoid the extra
+> lock round-trip and rewrite.
+
+Yes but ext4_map_qeury_blocks() is only called on cache miss and since
+unwrit blcoks is already present, chances are high that it'd be cached so
+the performance benfits of the suggestion here would be minimal. Keeping
+it the way it is right now is also a bit cleaner so I think we can
+let it be.
+
+> 
+> [Severity: Medium]
+> Will this take down_read(&i_data_sem) and exclusive write_lock(&i_es_lock) on
+> every cache hit for an extent that is already EXTENT_STATUS_CONVERT_PENDING?
+> 
+> ext4_es_is_unwritten(&es) returns true for both EXTENT_STATUS_UNWRITTEN and
+> EXTENT_STATUS_CONVERT_PENDING, collapsing both into EXT4_MAP_UNWRITTEN.
+> Concurrent or repeated writes into sub-ranges of an already convert-pending
+> extent therefore still call ext4_es_mark_convert_pending().
+> 
+> That acquires exclusive write_lock(&i_es_lock), invalidates tree->cache_es,
+> and splits and re-merges extent_status nodes in __es_remove_extent() and
+> __es_insert_extent() for a no-op status change.  Tracking whether the lookup
+> already found EXTENT_STATUS_CONVERT_PENDING would let cache hits skip this
+> path.
+
+Yeahh, i didn't want to add a new EXT4_MAP_CONVERT_PENDING status wiht
+all the handling around it that's why it's kept this way. I think it
+should be okay, if in future we feel it's regressing the performance, we
+can fix it.
+
+> 
+> [Severity: Medium]
+> Why drop down_read(&i_data_sem) and jump back to an unlocked retry when
+> map->m_seq is stale?
+> 
+> Under concurrent direct I/O writes to a preallocated file, every endio
+> conversion on any offset of the same inode runs
+> ext4_convert_unwritten_extents() -> ext4_map_blocks() under
+> down_write(&i_data_sem) and bumps i_es_seq:
+> 
+> CPU0 (write submit)               CPU1 (endio conversion)
+> ext4_es_lookup_extent()
+>   map->m_seq = S
+>                                   ext4_convert_unwritten_extents()
+>                                     down_write(&i_data_sem)
+> down_read(&i_data_sem) [blocks]
+>                                     ext4_es_insert_extent() /* i_es_seq++ */
+>                                     up_write(&i_data_sem)
+>   map->m_seq != i_es_seq
+>   up_read(&i_data_sem)
+>   goto retry;                     <-- re-queues behind next writer
+> 
+> Every submitting thread that blocks behind an endio writer is guaranteed to
+> wake up with a stale map->m_seq, release i_data_sem, and loop back to an
+> unlocked lookup.  Re-looking up or re-querying the extent while i_data_sem is
+> already held for reading would avoid this retry cascade.
+
+I guess this describes the starvation issue which is known. This is
+something we also have in the iomap paths but I don't think we've seen
+the starvation in real life workloads yet. It can be ignored for now
+imo.
+
+
+Regards,
+ojaswin
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com?part=7
