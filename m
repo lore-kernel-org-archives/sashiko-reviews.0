@@ -1,62 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797844028;
-	b=EgvmguDfxAzUhgqAlMulYthiNEdQxfThiMJPvjNZe4zDuJQ62+btOAQZQgOGAwvmiRIi
-	 QINLeWP1Uz9ZseSXVUZQDYEQm7bg4L7X5igc5O/bR+7dU9JDQ0FbF4wxLQa9ctjNaPSs6
-	 MWjVnXEMoe6LndDof/yS1grzvJ6q2u7SRZAdY5QVmQ0b8KkKJk+DFsCXbHBspcsJhl4y/
-	 dDU3fa4LDpSXT2/K+buACR4HFEYJnh56wsQDt2fNLsLymY3LBNO4MFeyqDe1s8EQT1j7z
-	 5QbuDlAjHfWyV0gYniL1vxxHkXIU+mrmJVGZKkzT8KOaiL29aI0kGarkR2+AFRwtOxA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797844028;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:X-CID-META:
-	 X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=CVV0+la3HsgQ7AjeONSE90WQOg+p2XbWG5EWXj4s/18=;
-	b=K7upj1j6MlNqoOj+TGs3NBhbtEsBqVd/nMQKsr68cwB5FvTO14Wh0L57c/79aZrBgmiY
-	 zHQnTwnmA5PTMRtRUpxLSmL9Qxtl/cPeFd9qN7sFNjVXWy0Zut/aLIfNhQARUAHYfimLD
-	 e4EFl8PtKZYJFmM7W8PMpunzf3vr9zJOocOEpmugdZk2qcaWal4r+GGiz9m9yQLqMVgUS
-	 cEk+MtLidGWqrzPxguTIfsj4wEV4V9+t+h6ue6Dn3BFefGFRiqtgJgH6Z/w1ozfbwdjC9
-	 ea7FUtoFKoHx9Tf3Tf+6PIvVHy8tQxNpX76+obZPPQUO1GhpRU1T3NlKg/h+zkJRYOg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.1
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797844561;
+	b=h37g8Y4GYF7xxnSy05nTvFgSRU6j5gGTnvdormaMLKDOR1hlYEp4DIL6lC06K+5eXAkB
+	 1GA/RGXb7MFoXwkUv6FVJDZkerihdGZdWFrGU4yqx3X5Mmjl66YmWFRuqbDlX91+UNtGj
+	 BPVFrl3RkRXap4y2Q1KEqQRtg+UujHCvnQ07Lw6Cek4NgJ557RswBlBdwjUcCbmE6WgUQ
+	 V6dXnLc85FNVVrTiQCg1lYhFEEcqzOdU8YlRKKZymsBUxRSlcT7Q26Aqg5WXO2hzD1Fjz
+	 TP/Y9R7Q9a4udooiDv7NH/3mmFTz7/Ast38SwJg1SLs+bWgY63/YY29+jJqPKSs0VHA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797844561;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ZXwk7TnJC4TpkYfXJwOVoRLZ1/X1Xhrmr2PEnu0ersg=;
+	b=RK+Od7MbbTO0hDJNdOEHuEVav8Q8D0jW1nv79AcgmE+w8Nu746uH6tGPAnt3FWpaeWkS
+	 jR4+6HrgrEmAJiXE/5GaTgYmsSoQqUH9EB58mARB8YdwmrNmsbIFPwEFesV5V7A/JKckJ
+	 1Uw1a/tJUKuSVpJIrorpbA6+BB5DbontHZJZbLD9zK80lapL2j1eur0O5kmLk3SG1s0bc
+	 kIEZTrEPYFfGHbipZynQmZPy+jfyTFL6Rfzc5ITVOo73KuuOYc8J/ILSTDwDoIhZaF3iP
+	 DgtLlB9xq0h2z9wTb5509Sfu/5eq9NmszHw4A89RZcIjQL8lNHOSKjg0D17MWkwjLng==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=VCtiYsA9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.1
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012001.outbound.protection.outlook.com [40.93.195.1])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DC6E606A31A;
-	Mon, 21 Dec 2026 09:07:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DC6E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: e10eba10fd1d11f19a56ed5b684f684d-20261221
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:52ddf222-a02b-42c0-99dd-a8b633affec3,IP:10,
-	URL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
-	N:release,TS:5
-X-CID-INFO: VERSION:1.3.19,REQID:52ddf222-a02b-42c0-99dd-a8b633affec3,IP:10,UR
-	L:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:5
-X-CID-META: VersionHash:7db8b62,CLOUDID:9e3a61327fa7f3c7f80f37e8ea609efe,BulkI
-	D:261221164458SIHU3DS2,BulkQuantity:2,SF:17|19|38|64|66|78|80|81|82|83|102
-	|127|153|841|865|898,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:0,File:nil
-	,RT:nil,Bulk:40,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,D
-	KP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_FAS,TF_CID_SPAM_FSD,TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: e10eba10fd1d11f19a56ed5b684f684d-20261221
-X-User: lienze@kylinos.cn
-Received: from [172.30.70.81] [(39.156.73.11)] by mailgw.kylinos.cn
-	(envelope-from <lienze@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_128_GCM_SHA256 128/128)
-	with ESMTP id 672364542; Mon, 21 Dec 2026 17:06:59 +0800
-Message-ID: <e4f0099d-24d7-4162-8e1a-20f465d7c301@kylinos.cn>
-Date: Mon, 21 Dec 2026 17:06:57 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FED2606A683
+	for <sashiko-reviews@lists.linux.dev>; Mon, 21 Dec 2026 09:16:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FED2606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=VCtiYsA9
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=LMRCLJ6w6VlTBIvtC10dHHf4si09I+dwN5EYyjApSPzhvRxu19MVlTlP2AN+Tw4r88Apv4ulairCM98NRz+bEJODD7F0Y5+mZgq2fRNXZZ2bsH8xeKPQEWSUm8gMiXDdqBbkh8y5mnFQKM8kZX3bTkxW1TPQXt6IjWiZcU2RiGNbf6JLBie0APkJuLUeSDqtN9M6N9x4xgZQnDjA9oxh1Ys+C36bUEzDnzniO5YXuFEttVjpKF9pZm3vIPsSFX3/5SmThIgm3pKbW9neXfxvYEXh5HsITKDPkB8RjFfSg2Zv0YLOJZSQYBbXLmHBCtRvpfLGjwiWl2gS5YmM+Np3oA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ZXwk7TnJC4TpkYfXJwOVoRLZ1/X1Xhrmr2PEnu0ersg=;
+ b=uRVNOXPHPNUiyqj1rW31DJByokGvHKhVJ2lEOBj8uYlnLzvWM4ZIG9fg+ZPAJ93ipsFfletpTNsCJFUQoNkEjoz5/pJ+pyDJYXuFxb6lPeMcLtYMzDutwvMFTJB6JhqNvB6PIw65JZDLyfgkfDa0nBB1+ArWEqBSm5S8RDyv8xsdE/xAcJ3v9ImZxKSBll2QqcqqSRnznw5D8Y5KqAmUeICLGGzJqWl58X9/8wMMak1m7rJj9RkB/+blWgGmknV/26xrjFJFbMyyeqivYwNsNIZAp+tK2hfq76/jC9Hsg0IRAApvyXfO9TRDjLOdqrWOKeDMfs1oaixHVV6L/np3Sw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ZXwk7TnJC4TpkYfXJwOVoRLZ1/X1Xhrmr2PEnu0ersg=;
+ b=VCtiYsA9M8mA+v7lPNeGbktu9HrF32xKjor5F7fh5kWG06GXY2HCTiw//xQES9oaRn97qqxanMDXimxVCMNNBg26QwK7NK518+KiECPj9yHykkRZy1Yk7k656tTqUwsHLORjowFolfsz3lexorO+x4CfusgZkYZpwRMJVoXhhtg=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from CY5PR12MB6252.namprd12.prod.outlook.com (2603:10b6:930:20::17)
+ by SN7PR12MB8002.namprd12.prod.outlook.com (2603:10b6:806:34b::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
+ 2026 09:15:57 +0000
+Received: from CY5PR12MB6252.namprd12.prod.outlook.com
+ ([fe80::ab00:d77:6014:64a2]) by CY5PR12MB6252.namprd12.prod.outlook.com
+ ([fe80::ab00:d77:6014:64a2%5]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
+ 09:15:56 +0000
+Message-ID: <6749a4b1-0502-483d-9894-981b6e7b57ba@amd.com>
+Date: Mon, 21 Dec 2026 14:44:39 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v10 10/23] soundwire: amd: cache ping slave status to
+ avoid spurious disconnect on timeout
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-sound@vger.kernel.org, Vinod Koul <vkoul@kernel.org>,
+ Bard Liao <yung-chuan.liao@linux.intel.com>,
+ Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+ "Dommati, Sunil-kumar" <Sunil-kumar.Dommati@amd.com>,
+ Mario Limonciello <Mario.Limonciello@amd.com>,
+ "Prasad, Prasad" <venkataprasad.potturu@amd.com>,
+ Syed Saba Kareem <syed.sabakareem@amd.com>, "N, Poojitha"
+ <Poojitha.N@amd.com>, "Harsora, Deep" <Deep.Harsora@Dell.com>
+References: <20261217110108.3531886-1-Vijendar.Mukunda@amd.com>
+ <20261217110108.3531886-11-Vijendar.Mukunda@amd.com>
+ <sashiko-outbox-275117@kernel.org>
+Content-Language: en-US
+From: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>
+In-Reply-To: <sashiko-outbox-275117@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: MA5P287CA0165.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:a01:1ba::7) To CY5PR12MB6252.namprd12.prod.outlook.com
+ (2603:10b6:930:20::17)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -66,52 +104,250 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] selftests/damon: skip drgn-dependent tests when drgn
- dump fails
-To: sashiko-reviews@lists.linux.dev, sj@kernel.org, shuah@kernel.org
-Cc: damon@lists.linux.dev, linux-mm@kvack.org
-References: <20261221083400.629876-1-lienze@kylinos.cn>
- <sashiko-outbox-281258@kernel.org>
-Content-Language: en-US
-From: Enze Li <lienze@kylinos.cn>
-In-Reply-To: <sashiko-outbox-281258@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY5PR12MB6252:EE_|SN7PR12MB8002:EE_
+X-MS-Office365-Filtering-Correlation-Id: 84b3a7f3-ae78-4409-8e31-08df5f4304ef
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|23010399003|366016|1800799024|4143699003|11063799006|56012099006|22082099003|18002099003|3023799007|10067099003|261021121427099003|261021135927099003|261021130227099003|261022075727099003|261022115727099003|261022105027099003|261022113327099003|261021133027099003|261021123027099003|261009223027099003|261028144727099003|261026140227099003|261026130827099003|261102123227099003|261026135527099003|261026121527099003;
+X-Microsoft-Antispam-Message-Info:
+	IGpNVHjs4sbsun9HDLvDlJc6FD3gpqIS+KD3QYWRUBw4WXxgV4HOX/WGjT5o0A7xRo5H+2+8TqPHHsbD6VeH1IOuvalKWQKixsbaxVqCeGDZNAfcpqArheKG/OyxOgUuI9EAV/bhGTIqRiX+lBo2IE2LwpJ/+rUS6dSWrdW7BZfo0+pbQamClgPdxhW4JNgd238x3cxDNIaWEZmRaXySgVGjjI3TeN9PCVyFoPJmJYPWLmzplPEUs/KvRoASVagorpronv2rbeWqnyXrcH1vKSPf0vSK1WdLJ6QQrtj7COfDjtNb3U+M5euE7O6xqY8G6+JBiTxmu101AM/s6p3SxXHxWlUYoNMPELDPY3bQdYqrFXPvONw0+TGWKQFelcObZfNOQQMcBV/e8jfEph4ZTb0xSgwZAqezTs5t7vfWjNltVO3/4zSOzbrv5uLWwd7wTBi9jZk/FyJjwUdx8AiV5NxGGImWHlgbADEU8uplMfnJP5K+4qHsPnLKNDCpSKttLBS6IGSq+Hh1fTHfS/YwK+xRezHlelyMwE3wfQYq4VKDgVTCagmoqEGF1dmIl8ZcuHehSXCdNZgOgKYAkAZY0m3G22mBo2FwQWhyT1qogWB4TnB6ulJZTo1ZmkiqQXdI
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY5PR12MB6252.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(366016)(1800799024)(4143699003)(11063799006)(56012099006)(22082099003)(18002099003)(3023799007)(10067099003)(261021121427099003)(261021135927099003)(261021130227099003)(261022075727099003)(261022115727099003)(261022105027099003)(261022113327099003)(261021133027099003)(261021123027099003)(261009223027099003)(261028144727099003)(261026140227099003)(261026130827099003)(261102123227099003)(261026135527099003)(261026121527099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?N0VFc2FaTFFZMFNBRzBzMWY3WmlGT2ZWZFUyR0R5ZUo2TEd1VVFGSW9DSnhJ?=
+ =?utf-8?B?R1ZTN2IvZ29qM0h1d3NkV1JBV0psbWJGUWhlc1hpZk5FcTZRZmkyb2JYaGlY?=
+ =?utf-8?B?NHRLTEhnZHpzUHpmb0dnQUU3UnFPU0JmSWdLQ0ZqMXlGOFVUb1pDKzNpKy9J?=
+ =?utf-8?B?dHcxSlR4ZVFlY0duMjY3STdjamFJNjZ5STRRd2ZGTUVtMUZ4bHgwejBValkz?=
+ =?utf-8?B?dU16N0hsdFpxUjlla3JJNkdsV3NrUlVaSWszUzFTRm0zbHZZMTFacWRqRllV?=
+ =?utf-8?B?WFpreHFLRG1ySXpVOWhyRWhaMVluNnBVemFJOGg0eUdQOWZObEkyWk1vWUo5?=
+ =?utf-8?B?K3IwZFYvb1BvbHhMMUFTVGt4L00rMTkyZzFLa25SRzR0ZGNyT0t2SlQxeFlH?=
+ =?utf-8?B?Nm5PQmRTSUNIRzZsWHdLdG41SjdHSmJ5dHpsZzFWL0dRNll1OW5DR281RGdX?=
+ =?utf-8?B?cjVzeXhzYlZkcGVsaExUT0tnMmo0czQ1d2pETEtEVnZXWWcybFd1UC9ycGJw?=
+ =?utf-8?B?Yk1ydHFIN2VQZE1IWWU4MkR2ZFJ3eHJWbHUrdHV1aDAwMDNoajhJd2JNTEda?=
+ =?utf-8?B?dDQ0ZnZ5enYxN1lkeFhRNnI4dU1oVDdDSmE2V3gwNTR3TU9XdXVuVE9OL0Vu?=
+ =?utf-8?B?LzhLek10TGtrNFFPN3BLNkdhS1dpeUxNNFZEYW5YNUVXc05waTBwTlRteUJr?=
+ =?utf-8?B?YmRhVnkwYk9taVRUejllQ281WFVCZUJ3QUJBTzN4eEdSb1BRYUxSYnFheFNW?=
+ =?utf-8?B?d21iQ3BpZEJGUmR2eEdESElCNi9Tc3MrbzY1RGZZUzZGTnBQMXhxRlZCWjFV?=
+ =?utf-8?B?c3NNOHV3N0hEQXZQWTlYR2xiUTBKMVNkR2thTEpobnlOZUlraTVTWkR1MUNt?=
+ =?utf-8?B?ZlZYcjZlVU1WQzlwZTJnMWMyWFBwbUk0MU5vUTc0dFROTkg0MzlwZkJmdmU0?=
+ =?utf-8?B?ZEtEb0JweHZjUzlyNHVJQ0ZTZEJFZ0NhWVdTY3c3cGJwQktMUzExbWl6RkEy?=
+ =?utf-8?B?WW5QWGJCUDRiRVl1TTQ5UWpYeVVzcmJjNDhkRGlQOUtqOXY4Rm5VY2ZCTzJq?=
+ =?utf-8?B?bS8vVllGN1FOSlNCeENuNVBSRExiZGpIM3BtanR4dVczdng2d2pFWm9QYy9D?=
+ =?utf-8?B?RTA0VUdYTGlzR3NaU3dvRkpsTE05dVZjaFpXa0R5WDBaZnA1amxwU3Y1OUlO?=
+ =?utf-8?B?VU4xR0M4a2xmS3lWeFZhMExkSVhQdUE5NVFRUVR3RFJpOFlEeHIrUU42am9M?=
+ =?utf-8?B?UmxFQXlkZVhQSzgxSzI1MVl1a2pmUVZac2Y3N1VzVzdrUHFCMjQvdUxjRlFl?=
+ =?utf-8?B?N3loUmlIbXh6Z3NFbGZCN0ZUQ1lhSGxVQlg2Z3dlekVDRDVXNHFPSDJiWDlo?=
+ =?utf-8?B?Nk1sRTlTNnZva2ZvbHpkUm5ablEwVm56NHlNN0NQVFVRZHBheUl1N1ljeU9N?=
+ =?utf-8?B?aDZ6ejFaOEdYa0Y0b0ExNWZmRm9nTGl5MHBIMnVYcHREZkFuaVhqVUU1NmMr?=
+ =?utf-8?B?Vk11d1JPcjFDSllGblZXZUtvQ0hWditFRWVVMmJ2T1hsblFyN3ppaVZDdkYv?=
+ =?utf-8?B?MjZrdUthOTY2Rld0enpzUVNVblo3OWhCbWx1Vi9rNUV0c0pUOWxscW43S2JP?=
+ =?utf-8?B?d1V2UWcwRDhKS2ZqTW90TCs1RUlXSy8rOE5GUzgrM25ZN0VpWTJ0dVJGTFB4?=
+ =?utf-8?B?Z2lsWXRrdHV5T3M5ZlhDVDhid0R6MWM2eFluMCtPMXovbTlFcHZxS3JPR2d0?=
+ =?utf-8?B?b21DSnFpY2F5bk9hTHpZU2t0ZE1POVRDZ01pb1NsS1V3S0oxa0FKNVVkZWFB?=
+ =?utf-8?B?cFk4Z0YvaXNYWUhUN0tWc1A1WUM2djdDV3ZNd2h0UmdDLy9aRXp2MURaMkVl?=
+ =?utf-8?B?N29wVEMwRnFRN2t3eE4valRMTmIxU3JWM0NyQUJCcjZNTmJuc0RHdkVzY3Rl?=
+ =?utf-8?B?aXN3d1c4bVNpNGQ2MGJHYnQxVE04S2liLysvdDAxMkg5cE8xR1lXRlJYQkM4?=
+ =?utf-8?B?cytxWHVwN3Z1ZEd6WnF0OGlwdTBFSVdiUVZCL1UxQkUyc2g5OHppZ1NyOFBr?=
+ =?utf-8?B?dFROcmpOdUhDUVdoUExicWcvUXhtODI2R0VYbnV5NjdwZUx6VEZpMmhjNjJO?=
+ =?utf-8?B?UWYxazZwTlVZSUR6bTRndlcwQW5CZlpJalRmdSt2SGJDdlpHNnM4MmVuMktG?=
+ =?utf-8?B?bUdkd1BEekt4K05mUit6QlV5ekdmV1ZrT0JjeHdZVXhTWlI3TDBkYmE5TmEz?=
+ =?utf-8?B?dFJ6WkhHQkRORzZPemUwVWNndnJrMnFNTkZRUnlUUHJrS25nc0w2OHhXekFi?=
+ =?utf-8?B?dnU3VzJwb1V0d0dDSFBDOVdpUUZFc2IvZ2JLMmFrL01GNkxFcDZuZz09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 84b3a7f3-ae78-4409-8e31-08df5f4304ef
+X-MS-Exchange-CrossTenant-AuthSource: CY5PR12MB6252.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 09:15:56.4200
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: jyu9b7IlINGAV239chAuId0cZvUKhNy7k2SevZ+VDgQqvrcuPGOPvwcOfBXh3yglytUZ4MHB0BnwQ9s6jDQ+nA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB8002
 
-Hi sashiko,
 
-On Mon, Dec 21 2026 at 8:44:45 AM +0000, sashiko-bot@kernel.org wrote:
-[...]
-> [Severity: Low]
-> This fixes a selftest bug where missing drgn caused test failures instead
-> of skips.  Should this include:
-> 
->   Fixes: 4ece01897627 ("selftests/damon: add python and drgn-based DAMON sysfs test")
->   Fixes: 10725cd2b09a ("selftests/damon: test no-op commit broke DAMON status")
 
-Oops... They were left out of v2 by mistake.  I'll add them in v3.
-
-[...]
+On 12/17/26 16:48, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [Medium] soundwire: amd: read_ping_status() ignores clk_stopped and
+>    masks timeouts
+> - [Medium] soundwire: amd: ping_slave_stat goes stale on non-PREQ
+>    state-change IRQs
+> - [Medium] soundwire: amd: ping_slave_stat not cleared on POWER_OFF_MODE
+>    suspend
+> --
+>
+> commit 6f0fc487e4263da8c54e0bb793af129ebba43095
+> Author: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
+>
+> soundwire: amd: cache ping slave status to avoid spurious disconnect on timeout
+>
+> This commit adds ping_slave_stat to struct amd_sdw_manager to cache the
+> last successful ping response and return it on timeout in
+> amd_sdw_read_ping_status(), resetting the cache in probe and
+> AMD_SDW_POWER_OFF_MODE resume.
+>
+>> diff --git a/drivers/soundwire/amd_manager.c b/drivers/soundwire/amd_manager.c
+>> index bce2ec36a8c8e..2a0a5b896ebc5 100644
+>> --- a/drivers/soundwire/amd_manager.c
+>> +++ b/drivers/soundwire/amd_manager.c
+>> @@ -549,6 +549,9 @@ static void amd_sdw_read_and_process_ping_status(struct amd_sdw_manager *amd_man
+>>   		mutex_unlock(&amd_manager->bus.msg_lock);
+>>   		return;
+>>   	}
+>> +	amd_manager->ping_slave_stat =
+>> +		FIELD_GET(AMD_SDW_MCP_SLAVE_STAT_0_3, response) |
+>> +		(FIELD_GET(AMD_SDW_MCP_SLAVE_STAT_4_11, response) << 8);
+>>   	mutex_unlock(&amd_manager->bus.msg_lock);
+>>   	amd_sdw_process_ping_status(response, amd_manager);
+>>   }
 > [Severity: Medium]
-> Does unconditionally exiting with _damon_sysfs.ksft_skip mask post-commit
-> regressions and json.load() errors as skips?
-> 
-> In sysfs_no_op_commit_break.py, reaching the after-commit
-> dump_damon_status_dict() call means the first dump succeeded, so drgn is
-> working.  If commit() causes kdamond to exit or corrupts DAMON state,
-> returning ksft_skip hides the regression as a skip.
-> 
-> The same applies in sysfs.py, where main() calls assert_ctxs_committed()
-> multiple times after the first dump succeeds.  In both tests,
-> dump_damon_status_dict() also conflates json.load() failures after drgn
-> exits 0 with drgn unavailability.
-> 
-> Only the initial drgn execution failure should skip; subsequent
-> post-commit dumps and json.load() failures should still exit with 1.
+> Can ping_slave_stat go stale when a peripheral detaches via a non-PREQ
+> state-change interrupt?
+Marked as False Positive.
 
-The unconditional skip is intentional, matching what SJ suggested in v1:
-skip on any drgn execution failure.
+The combined scenario - non-PREQ detach followed by a PING timeout
+- is not reachable in normal operation.
 
-Thanks,
-Enze
+In CLK_STOP_MODE the SoundWire bus clock is stopped. State-change
+interrupts cannot be delivered to the host without a running bus
+clock, so amd_sdw_irq_thread() cannot fire in this mode.
+ping_slave_stat therefore cannot go stale from a non-PREQ
+state-change interrupt while the clock is stopped.
+
+Outside CLK_STOP_MODE the bus clock is running. PING is a
+manager-driven broadcast command; the manager sends it and reads
+the hardware response register regardless of peripheral state.
+If a peripheral detaches, the PING response reflects the updated
+status immediately — no timeout occurs and the cache is updated
+with accurate topology data.
+
+A PING timeout outside CLK_STOP_MODE means the AMD manager's
+immediate command interface itself is broken, not that a peripheral
+detached. In that case amd_sdw_send_cmd_get_resp() fires:
+   dev_err(dev, "SDW%x cmd response timeout occurred\n", ...)
+at line 402 on every timeout, reporting the error independently
+of what amd_sdw_read_ping_status() returns.
+>
+> In amd_sdw_irq_thread(), interrupts without AMD_SDW_PREQ_INTR_STAT take
+> the else branch and call amd_sdw_update_slave_status(), which updates
+> amd_manager->status[] without updating ping_slave_stat.
+>
+> If a codec later times out in sdw_slave_wait_for_init() and a ping also
+> times out, amd_sdw_read_ping_status() returns the stale attached bits
+> and suppresses the disconnect warning in sdw_show_ping_status().
+>
+>> @@ -560,11 +563,12 @@ static u32 amd_sdw_read_ping_status(struct sdw_bus *bus)
+>>   	u32 slave_stat;
+>>   
+>>   	if (amd_sdw_send_cmd_get_resp(amd_manager, 0, 0, &response))
+>> -		return 0;
+>> +		return amd_manager->ping_slave_stat == U32_MAX ? 0 : amd_manager->ping_slave_stat;
+>>   	/* slave status from ping response */
+>>   	slave_stat = FIELD_GET(AMD_SDW_MCP_SLAVE_STAT_0_3, response);
+>>   	slave_stat |= FIELD_GET(AMD_SDW_MCP_SLAVE_STAT_4_11, response) << 8;
+>>   	dev_dbg(amd_manager->dev, "slave_stat:0x%x\n", slave_stat);
+>> +	amd_manager->ping_slave_stat = slave_stat;
+>>   	return slave_stat;
+>>   }
+> [Severity: Medium]
+> As reported by Pierre-Louis Bossart on v3 [1], doesn't falling back to
+> ping_slave_stat on any timeout mask genuine active-bus failures in
+> sdw_show_ping_status()?
+Marked as False Positive.
+
+Error reporting and topology display are independent paths.
+
+amd_sdw_send_cmd_get_resp() fires:
+   dev_err(dev, "SDW%x cmd response timeout occurred\n", ...)
+at line 402 on every PING timeout regardless of the value of
+clk_stopped or the cause of the timeout. No timeout is silenced.
+The ping_slave_stat return value feeds sdw_show_ping_status(),
+which is a display function, not a failure-detection path. Bus
+errors are always reported through dev_err in the timeout path
+itself, independently of what the display function returns.
+
+Regarding the timeout stall when clk_stopped is true: when
+amd_sdw_clock_stop_exit() fails (AMD_SDW_CLK_RESUME_DONE poll
+times out), the hardware is in an error state. Issuing the PING
+command and accepting AMD_SDW_TIMEOUT is the standard protocol
+flow in this path. The stall is bounded and the resulting
+dev_err from the timeout clearly indicates the problem.
+
+Regarding AMD_SDW_IMM_RES_VALID being asserted when the clock
+restarts: amd_sdw_send_cmd_get_resp() already handles this at
+lines 392-394. At the start of every command it checks
+AMD_SDW_IMM_RES_VALID, logs:
+   dev_err(dev, "SDW%x manager is in bad state\n", ...)
+and clears the bit before issuing the new command. The recovery
+path is in place and exercised on every command invocation.
+>
+> When amd_manager->clk_stopped is false and the manager or link is
+> wedged, returning stale cached bits makes sdw_show_ping_status() report
+> attached peripherals instead of the disconnect warning.
+>
+> When amd_manager->clk_stopped is true, such as after
+> amd_sdw_clock_stop_exit() fails and returns 0, calling
+> amd_sdw_send_cmd_get_resp() writes the immediate command registers to a
+> clock-stopped controller and stalls for AMD_SDW_TIMEOUT.
+>
+> That also leaves a pending ping latched in hardware that can assert
+> AMD_SDW_IMM_RES_VALID when the clock restarts, pushing the next command
+> through the bad-state recovery path.
+>
+> Checking amd_manager->clk_stopped before issuing the command, and only
+> using the cache when the clock is stopped, would avoid both problems.
+>
+> [ ... ]
+>
+>> @@ -1534,6 +1539,17 @@ static int __maybe_unused amd_resume_runtime(struct device *dev)
+>>   			amd_sdw_oe_ctrl(amd_manager, true);
+>>   		}
+>>   		writel(0x00, amd_manager->acp_mmio + ACP_SW_WAKE_EN(amd_manager->instance));
+>> +		/*
+>> +		 * POWER_OFF_MODE tears the bus down completely; invalidate the
+>> +		 * cached ping status before any failable step so that a
+>> +		 * partially-failed resume leaves the first post-resume ping
+>> +		 * timeout returning 0 rather than stale pre-suspend data.
+>> +		 * CLK_STOP_MODE leaves peripherals attached, so the cache
+>> +		 * remains valid there.
+>> +		 */
+>> +		mutex_lock(&amd_manager->bus.msg_lock);
+>> +		amd_manager->ping_slave_stat = U32_MAX;
+>> +		mutex_unlock(&amd_manager->bus.msg_lock);
+>>   		if (amd_manager->acp_rev >= ACP70_PCI_REV_ID) {
+>>   			ret = amd_sdw_host_wake_enable(amd_manager, false);
+>>   			if (ret)
+> [Severity: Medium]
+> Should ping_slave_stat be invalidated during AMD_SDW_POWER_OFF_MODE
+> suspend rather than only on resume?
+>
+> If amd_suspend_runtime() fails after amd_deinit_sdw_manager() tears down
+> the bus (for example if amd_sdw_set_device_state() returns an error),
+> the PM core keeps the device in RPM_ACTIVE, so amd_resume_runtime()
+> never runs and ping_slave_stat remains permanently stale.
+>
+> Even on a successful power-off suspend, ping_slave_stat stays stale
+> until resume because sdw_show_ping_status() does not take a runtime PM
+> reference on bus->dev.  Clearing ping_slave_stat under bus.msg_lock when
+> tearing down the bus in suspend would cover both cases.
+Marked as False Positive.
+
+amd_sdw_set_device_state() is a plain register read-modify-write
+for wake interrupt routing. Its only error path is the default
+branch on an invalid instance number, a probe-time invariant that
+cannot occur at runtime, so the function never fails in practice.
+amd_suspend_runtime() always completes and amd_resume_runtime()
+always runs on the next resume.
+
+In POWER_OFF_MODE the codec is fully re-enumerated on resume.
+amd_resume_runtime() resets ping_slave_stat to U32_MAX under
+msg_lock before re-enumeration, so fresh PING responses overwrite
+the cache before sdw_show_ping_status() is reached.
+> [1] https://lore.kernel.org/r/94e1b390-903c-4a34-bd9e-9c128b6c1622@linux.dev
+>
+
