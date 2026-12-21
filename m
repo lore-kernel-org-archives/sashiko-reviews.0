@@ -1,55 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875047;
-	b=fUAg6hVoJxd+xfSE+wDcz7bqcFug4ZTtDrBHlfwqT0LTckfIQqai6UxybVzq+T8+UG0g
-	 U9eWovHckVlP3O/Uj9P69E4DT23mePvrH4mMQEk6EyLoXznbycs/sP+OEx8JSgkVO53dV
-	 a6qfE0/BrZjYegF32dCbEIjTX0BPhqN8ZQjeMtT2nqiztpYE+20B0IUBotLI41yGkwLC9
-	 mG0mAsaCS4MqbJL4Sx4iYY9cQ39bD1KhUtnzUReZmIe9BKssAOBRIawtlAPPOUe6S7GlT
-	 Ai2v0Qgy6fOgCn0JYGJV6mZfMWmf7ArHBKSHt8uOSbIEIuhm3lXHuh8CkudBjxxGp5g==
+	t=1797875290;
+	b=Xpq++xOfTaC9QG0TQU/wEL2BQMWucsBJwzD6G+SqVeqKm57H+PlLCvMJzwHp7s2ZPPGA
+	 LS+vylHU0ZDtDm3BsnUTP7e/8Ih22fd6I+NMLAyJwilpQD5JG03eeZzTRGhotd+2B+chr
+	 t9S0FNRjIZW3A78gejQ6yp+1ambYuTw7ieyCniIEM4WM0ifGEdCrfuhMxwvcU5Upjc4Pq
+	 kQR0G9weRdiWnk3bE/X1A/cTn0KJzYOcd6RW60Bgq7fErhFW9+iK+6I8Tg6+aSGcxeDBz
+	 /SxRRsC5OAcU7IArJAcw44lofFkmC/jmJFpgWfntDIgRyH/yYr1TN0T4RPUeghGINyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875047;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:Cc:To:
-	 From:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=tGZUbENQDU6LBFRB7Y6E5ARZFlOa+EV3/OXDLMxjYME=;
-	b=fFwUOInQ5OuTgLLwk9F6dqyN9ZTomME7b0UgAfRFmP7mNHZT4a0+vDqObzTViiCXgChJ
-	 YtmMPhUlMAajPVAn7GvFCu9vJeuzmIvABVMCl1JIXIVqzDVr1M9Ng2xr6gkMm9/fnFCLr
-	 XXl3FZwrbxPqAiAcSW8QNgOOBo1PkNRcatV36h6l76mWU5BaDjlZy72YxYZNaIrKt1t7m
-	 jvhfmS98L42M38THJ3N3eKJG2Jww8aJbmrz7ofz/ee8V+3ucphKCWhBzZhfL6cu2iTrpr
-	 nISuMxG/tN+z8UUurVKADo6lVTxg/H/aIp82qfNqdxRpbITTrm82RYIoPR6vzprgauQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875290;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=dN3zTM6HhFJKRmWhRsCueIUuVQ6lk8XOt2hkjEAhT58=;
+	b=0lqGcq/ihN8AfzKxb3xCeUYq5A6gKOEuIrix4FkOpZX7UuIQFwbVOEaN/keKTEhWpvCk
+	 q3PwEAak0eBQ6PjsrquHe++oVh+KGypWMJY+zCut/7pZ1wpZh+sQKIkqpXN8qiXpKWDJG
+	 adq0PMA48aTGl3BOgFnai41GYsFTrm5xs3nHPcgnfl7116X7KfZA7mAARJqHJ5PM9ac8d
+	 u/Y9Z93Xym/HBtCqJTj416MPPJHL0b8NrGl9E9gR6SdD2YctskwPz8MhKkb6B++t0bbZH
+	 5l3FR1C11ufwta7IpxFk7rKx9d45P/zXxgSHng3MWeV0dUJBv4MJ8/z3/4epdXLMh0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=BssugsJp;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Wprt45xB;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EF3B617434E
-	for <sashiko-reviews@lists.linux.dev>; Mon, 21 Dec 2026 17:44:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EF3B617434E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42AC86074F84
+	for <sashiko-reviews@lists.linux.dev>; Mon, 21 Dec 2026 17:48:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42AC86074F84
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=BssugsJp
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 275ABC10B74;
-	Mon, 21 Dec 2026 17:44:24 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id BA25260360;
-	Mon, 21 Dec 2026 17:44:04 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C0866103C1963;
-	Mon, 21 Dec 2026 18:44:02 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797875044; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=tGZUbENQDU6LBFRB7Y6E5ARZFlOa+EV3/OXDLMxjYME=;
-	b=BssugsJpItuLPstOdfTLfeZSsybrxHvdWdO8uoeDoInXpDHHnHNSIMxpvfj27GqSoaxgnQ
-	65WcL87V04Qw6huZnpAru7bPSIhWVh0oTiIeLDCO8n5cKd4uLjNvotQ/2bS6cfccMiS/Oa
-	FWhkyQljvDAjU5+1WY4ROpY/Hhd73q9PdSMFXy6GEGQ7O3OcuMZ8TfNvnfo83YXY//G+eN
-	8N9XRFz/cVTmnEMQMmSb8uBPXYjpOm22hPyGCkMAAi4lVnxTXWdTl4J3YemJsHF/yIaYPZ
-	iKcnIAuYjrT2NlUb6zbY7IFjow7jqlwYecIyNN6Fqp5WKCXByDTTIo3DSVLnvw==
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Wprt45xB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1797875288;
+	bh=KZypWz9YI8YU5o+uNP1JCBIoeNaORsMN9lS1NVo/FeM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Wprt45xB3hYzTNUQm5skkVJIdiazmtBqtkDEdzUfP/ZUo9suT2QOdumKzkv3XbDjC
+	 8Fd74GA4JRijlAGp13Btx7T92I7Be3W3Z3CCWQt720usfkbM0KAaQmybOfYyHaVKbM
+	 GNaTVaGX0ioxjAcxhLYAIARRsozCiUgeaUv1COiWYLQ05iO3TDu9IL4q0dBZb6iktX
+	 Eb6VrSKcXUFW5GLjisgdIoxFCiMNu7QeGw7WRxezKbXZ7BDw/7D8c/qt5sRMk7nop0
+	 cZnZMVvwJqLyPbV/nef4sLuN0q2fH/hwpoua86aAl/iOtr2TeaU678jZkdvG2pYXA4
+	 QwaBLQna5oDhQ==
+Received: from [100.64.0.241] (unknown [100.64.0.241])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519)
+	(No client certificate requested)
+	(Authenticated sender: cristicc)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 3EC4017E04DD;
+	Mon, 21 Dec 2026 18:48:08 +0100 (CET)
+Message-ID: <d78899cc-5d99-4730-acf8-f7f5ec273d5d@collabora.com>
+Date: Mon, 21 Dec 2026 19:48:07 +0200
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -58,85 +60,87 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/3] drm/display: hdmi-state-helper: Reject scrambled
+ rates without sink SCDC
+To: Alexey Charkov <alchark@flipper.net>, sashiko-reviews@lists.linux.dev,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: dri-devel@lists.freedesktop.org
+References: <20261221-hdmi-scdc-max-rate-v1-0-d0c2a13cb690@flipper.net>
+ <20261221-hdmi-scdc-max-rate-v1-1-d0c2a13cb690@flipper.net>
+ <sashiko-outbox-281515@kernel.org>
+ <CAKTNdwE7upF=wKsB=MNyytssn49TY9YrLY5gUrjK8BWZrG-3qQ@mail.gmail.com>
+Content-Language: en-US
+From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+In-Reply-To: <CAKTNdwE7upF=wKsB=MNyytssn49TY9YrLY5gUrjK8BWZrG-3qQ@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Date: Mon, 21 Dec 2026 18:44:01 +0100
-Message-Id: <DNQLIFW31Q2I.3NE50Q6T6V05Q@bootlin.com>
-Subject: Re: [PATCH 10/21] MIPS: traps: enable interrupts before sending
- SIGBUS on bus error
-Cc: <linux-rt-devel@lists.linux.dev>, <linux-perf-users@vger.kernel.org>,
- <kvm@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-To: <sashiko-reviews@lists.linux.dev>
-From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
- <20261218-rt-mips-preempt-rt-v1-10-860f28dc63e9@bootlin.com>
- <sashiko-outbox-281673@kernel.org>
-In-Reply-To: <sashiko-outbox-281673@kernel.org>
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 
-Hello sashiko-bot,
+Hi Alexey,
 
-On Mon Dec 21, 2026 at 2:16 PM CET,  wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] mips: local_irq_enable() before die_if_kernel() in do_be()
->   breaks kernel oops
-> --
->
-> commit 51ccaf6269de3ef123672029c4e268b940148c63
-> Author: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
->
-> MIPS: traps: enable interrupts before sending SIGBUS on bus error
->
-> This commit calls local_irq_enable() before die_if_kernel() and
-> force_sig(SIGBUS) in do_be() so that sending SIGBUS runs with interrupts
-> enabled on PREEMPT_RT kernels.
->
->> diff --git a/arch/mips/kernel/traps.c b/arch/mips/kernel/traps.c
->> index 8ec1e185b35ce..ec75112d36b43 100644
->> --- a/arch/mips/kernel/traps.c
->> +++ b/arch/mips/kernel/traps.c
->> @@ -490,6 +490,7 @@ asmlinkage void do_be(struct pt_regs *regs)
->>  		       SIGBUS) =3D=3D NOTIFY_STOP)
->>  		goto out;
->> =20
->> +	local_irq_enable();
->>  	die_if_kernel("Oops", regs);
->>  	force_sig(SIGBUS);
->
-> [Severity: Medium]
-> Can calling local_irq_enable() before die_if_kernel() break kernel-mode
-> bus error handling?
->
-> Unlike floating-point traps, bus errors can occur in hardirq context or
-> with an IRQ-safe lock held.  Enabling interrupts before die() runs allows
-> a pending interrupt to re-enter or self-deadlock before oops_enter() and
-> show_registers(), turning a diagnosable oops into a hang or stack overflo=
-w.
->
-> It also triggers lockdep's hardirqs-on checks before oops_enter()
-> disables lockdep.  Moving local_irq_enable() after die_if_kernel() limits
-> it to user-mode faults while adding only an inline !user_mode(regs) check
-> to the irqs-off section.
+On 12/21/26 1:33 PM, Alexey Charkov wrote:
+> On Mon, Dec 21, 2026 at 3:03 PM <sashiko-bot@kernel.org> wrote:
+>>
+>> Thank you for your contribution! Sashiko AI review found 1 potential
+>> issue to consider:
+>> - [Low] drm/display: hdmi_clock_valid() omits info->is_hdmi in
+>>   scrambling check
+>> --
+>>
+>> commit e3b4dc1f771dfc3b8cd360e5f6654a71fdab80ec
+>> Author: Alexey Charkov <alchark@flipper.net>
+>>
+>> drm/display: hdmi-state-helper: Reject scrambled rates without sink SCDC
+>>
+>> This commit rejects TMDS character rates above 340 MHz in hdmi_clock_valid()
+>> when the sink does not advertise SCDC scrambling support.
+>>
+>> Link: https://lore.kernel.org/all/20260901193938.547E11F000E9@smtp.kernel.org/
+>>
+>>> diff --git a/drivers/gpu/drm/display/drm_hdmi_state_helper.c b/drivers/gpu/drm/display/drm_hdmi_state_helper.c
+>>> index 7cdb7ca3dc12f..0d56701611da4 100644
+>>> --- a/drivers/gpu/drm/display/drm_hdmi_state_helper.c
+>>> +++ b/drivers/gpu/drm/display/drm_hdmi_state_helper.c
+>>> @@ -566,6 +566,11 @@ hdmi_clock_valid(const struct drm_connector *connector,
+>>>           clock > connector->hdmi.max_tmds_char_rate)
+>>>               return MODE_CLOCK_HIGH;
+>>>
+>>> +     /* Rates above 340MHz need scrambling, which is set up through SCDC */
+>>> +     if (clock > HDMI_1_3_TMDS_CHAR_RATE_MAX_HZ &&
+>>> +         !info->hdmi.scdc.scrambling.supported)
+>>> +             return MODE_CLOCK_HIGH;
+>>
+>> [Severity: Low]
+>> Should this check also require info->is_hdmi (and info->hdmi.scdc.supported)
+>> to match drm_scdc_sink_supports_scrambling()?
+>>
+>> drm_parse_cea_ext() parses HF-VSDB/HF-SCDB via drm_parse_hdmi_forum_scds()
+>> independently of the HDMI 1.4 VSDB, so a malformed EDID with HF-VSDB/HF-SCDB
+>> and SCDC_Present but no H14b-VSDB leaves info->is_hdmi false while setting
+>> info->hdmi.scdc.scrambling.supported.
+>>
+>> In that case a >340 MHz 8 bpc RGB mode passes hdmi_clock_valid(), and
+>> drm_connector_hdmi_enable_scrambling() then fails with -EINVAL at enable time
+>> because drm_scdc_sink_supports_scrambling() requires info->is_hdmi, leaving
+>> the link unscrambled.
+> 
+> I don't think this one is real. I've tried overriding the EDID on my
+> 4k@120Hz monitor (dropping the HDMI 1.4 VSDB), and it detected the
+> clock and locked all three channels with all error counters at 0 using
+> a 3840x2160@60 mode in a now "DVI" mode. No errors, contrary to what
+> Sashiko fears. None of this is spec compliant, of course.
 
-This is correct, I reproduced the lockdep splat intertwined in the BE:
+Thanks for checking this out. The spec compliance is why I overlooked the
+initial finding from Sashiko, so it's good that we have this covered now.
 
-   CM_ERROR=3D20c102409140001f CMBIU_AXI_RESP_ERR <>
-   CM_ADDR =3Df00000
-   CM_OTHER=3D0 0x0
-   Data bus error, epc =3D=3D c0000000000e0094, ra =3D=3D c0000000000e0090
-   ------------[ cut here ]------------
-   WARNING: kernel/locking/lockdep.c:4448 at trace_hardirqs_on+0xd0/0x138, =
-CPU#1: swapper/1/0
+> I can add `!info->is_hdmi ||` to the check for v2 out of abundance of
+> caution (it's cheap). `info->hdmi.scdc.supported` check is not needed,
+> because `info->hdmi.scdc.scrambling.supported` can only be set when
+> `info->hdmi.scdc.supported` is set anyways.
 
-The local_irq_enable() call will be moved just below die_if_kernel().
+Yeah, if v2 is required you may add it, though I'd leave it out regardless.
 
-Thanks,
-
---
-Th=C3=A9o Lebrun, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
-
+Cristian
