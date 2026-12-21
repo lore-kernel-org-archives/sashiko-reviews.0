@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797837669;
-	b=Y3hKe3Q31u/O6ewHUPLB4bpD/kpIxefpVarjEJ0E3MlSCzUkEUhIU2sng27hNpmdTzRJ
-	 iTvj53GKUJJoBdUiCaYSJtHcGx0RF0oyzvOnCfZIRzdbuRgTjfZ94jf/ZDaw/jRSlSz+C
-	 KLKH44bRAtbutMIjlzM+AfSWOSZO7JfMP4zaLUcyrqM6UraNaxP2zaa5lpRaA4qwXS1TK
-	 p/LZjF52H73+j3OLniXELFHjwkCh388H5cnj/g/Wtuk8yiBitgxLUGDiLJIUrzFHyrW8R
-	 T4P/OEGCacGcsFVb2ktQEyRTSm+HvWHdyABhG5qujvGUxmSjWII0akK5c/m5dk4yIBg==
+	t=1797840052;
+	b=TujxMluMZizGZYnfy2VBaB8O1t1DzVmjzeTNFzpD9O26nOoarFfJCFvmU7kS39T3tgoC
+	 GSP1wPEttHELCZuE9Ki0RGoL4EY6xo8NKcMdCAIMIdiGncCKrvRcefZTbkZyMLt2vad5j
+	 8GpSNx3KMVWDrjP07Tdq271OcRcs5Ved+8KyYUS/eD1exDmrOIIDKa3Aw9aQY0AEJ0KCr
+	 moEosPtL7S6f+M19SHXK92RHUrY62f1UAdk0lzbyxSb4pMQIHM5SKYiBiEAYnfAgbw/vV
+	 CscBoJjYPuLkXe6sqGa/xVwmyynqDKyFHtNe0CsuD55Tqsy38sPJk3gPIHSnuWF3LIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797837669;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797840052;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=oCABWUsTUgZm7pPshq/vI/Iv8gCrG41oNOtd38xoNX4=;
-	b=E74Gema6WDs434BQQ14K/J86ejzROZjK06pSUnaaxUrIEYZx6GUhxxzmX5lPO3UO5l5u
-	 7hBF62I32mcWMMOLDCKMndQHqmNwiM2Uw30BkT+eeuL0SIKabQOWig21NEdXImJ/m750J
-	 nbW151wFRYmIcdqkDE2TyGyEX3JGXn6VLK2cOcKszkb7nkMt2iDuRJoS+rBYcusl8aWH2
-	 sE2L/2wCedP1Zz+0CYCohKCxxwVWZOCLH1Kv0+fCSXylqw6smcu5NdK4KchmgngOS+z0k
-	 /pEMON4h/vLdDnLi9me8EHeY8ayTdoSQS5UxA7OPyqeUkUwM43TYcMlsUbLPF/FFUiQ==
+	 Content-Transfer-Encoding:In-Reply-To:X-TM-AS-GCONF:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=SBvPVyXbiQNJNbs9NMOgqUnLOskg62oLeqpact4Ilxw=;
+	b=a2SOD2xiD5h4XYk4ekpepXlaUKFOezCxFGAvN1KkQysWQKhftrpVjhUhLkYiny5WooAL
+	 908lnTUG/HZdXWSHRjRZLNgLG5gSV8SNfj420sWQQS3ASdejPEi/FlErRvwpPjVWouWHO
+	 Iw6ZhIMc74QkGXLzDvvhhbO0ve9B0n36bCxfaCLim7J4QRVK6ZkPexHQVrkH9zxhJL1/0
+	 N1Ih2FYf3i4LnlQih1INM4aBuoJMFkM9TT6vq4NoPBcxk5Q0SgAyWLAKnDMtlopWp8DGN
+	 BVvJ8v9iUh61xfpD7/gXjgY9NiSdYiWFi+56Bx1RHfJsjMK41Vgqa9O/6QiCC68kOHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Xc2E4S1s;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=iuy6smUL;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70932606A335
-	for <sashiko-reviews@lists.linux.dev>; Mon, 21 Dec 2026 07:21:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70932606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CA53606A31A
+	for <sashiko-reviews@lists.linux.dev>; Mon, 21 Dec 2026 08:00:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CA53606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Xc2E4S1s
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL50NII535595;
-	Mon, 21 Dec 2026 07:21:08 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=iuy6smUL
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL80IqJ924456;
+	Mon, 21 Dec 2026 08:00:51 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=oCABWU
-	sTUgZm7pPshq/vI/Iv8gCrG41oNOtd38xoNX4=; b=Xc2E4S1sx8XvoDO0cSGw+r
-	tXDrvde+e/KZEfDn+1FppR+lQz2pkQNN0zoE5FEAsRZBqYpFFiAzmYKnuScQ9wlP
-	z72F1oBt169cvytC5MPBcHNc37xYtuGAMFsDUjnI9KQtFTxAFisiULdv41InKShR
-	Xsyq/mTOucRtpDv1Z22DC5sZ3R0hLgAD4C1ARCsYwrIcuLd4vYLGy2F9C6RM3DZL
-	47miVHnq7cAdPLsGo1VAlFfHZH0sfiBHJV5EloAoGCjT0cs2tPQaPoZmTetOtZey
-	8zveJR2WQLezwFJzSMd59h/L6SNu9UoPJ57HH01GyBHoRt8mgEXEiJDTVlIpAU9A
+	:message-id:mime-version:references:subject:to; s=pp1; bh=SBvPVy
+	XbiQNJNbs9NMOgqUnLOskg62oLeqpact4Ilxw=; b=iuy6smULtj9eFIibRTPXX4
+	EOXh3fNHkzQcEyvi7b9ww985nVDjGgrxIqkKgUzvZmLvdwynnknhXQJilh3wk7fM
+	EytUs+QMe3KoyBUh+H+50JVPHYoARCX2RPCfcoYKdlOZPumF8mm5VdV4oJJW/vHg
+	n92RYgMssEaF0NTjw24WuXu2FIvrCIy990lDWf95Bhv+beGgT5K+tRQYMOSi0SxK
+	jikG2T4ppYgMrI5WixXY6LxCEUdzYGR0pnPwQ1JgXELc2IspFNFP68xpMjA2N44d
+	/TOXYKU3GD6X+ZaeFOszR99s+uTHO2NGdnB3daOP1amm/CDGQbEvkIMXHcOpev0Q
 	==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkmk7epd-1
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkusqm7c-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 07:21:08 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL4bAmN4013223;
-	Mon, 21 Dec 2026 07:21:07 GMT
-Received: from smtprelay07.fra02v.mail.ibm.com ([9.218.2.229])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jp5rgusb3-1
+	Mon, 21 Dec 2026 08:00:51 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL7oKIt2975403;
+	Mon, 21 Dec 2026 08:00:50 GMT
+Received: from smtprelay05.fra02v.mail.ibm.com ([9.218.2.225])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp48pv2sh-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 07:21:07 +0000 (GMT)
+	Mon, 21 Dec 2026 08:00:50 +0000 (GMT)
 Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay07.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BL7L5I448431394
+	by smtprelay05.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BL80mxX45875704
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 21 Dec 2026 07:21:05 GMT
+	Mon, 21 Dec 2026 08:00:48 GMT
 Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 4B6DC20043;
-	Mon, 21 Dec 2026 07:21:05 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id A989020043;
+	Mon, 21 Dec 2026 08:00:48 +0000 (GMT)
 Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 2699620040;
-	Mon, 21 Dec 2026 07:21:04 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 77E1620040;
+	Mon, 21 Dec 2026 08:00:47 +0000 (GMT)
 Received: from li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com (unknown [9.39.19.187])
 	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTPS;
-	Mon, 21 Dec 2026 07:21:03 +0000 (GMT)
-Date: Mon, 21 Dec 2026 12:51:01 +0530
+	Mon, 21 Dec 2026 08:00:47 +0000 (GMT)
+Date: Mon, 21 Dec 2026 13:30:44 +0530
 From: Ojaswin Mujoo <ojaswin@linux.ibm.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
-Subject: Re: [PATCH v3 02/14] ext4: only drop es cache if extent changed
- during split
-Message-ID: <ayjTXU2lf9Qt-lyw@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
+Subject: Re: [PATCH v3 03/14] ext4: introduce CONVERT_PENDING extent status
+ type
+Message-ID: <ayjcrAgbuY9OQqZO@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
 References: <20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com>
- <20261220-ext4-endio-zero-bug-v3-2-4c55cd5fb5ae@linux.ibm.com>
- <sashiko-outbox-280187@kernel.org>
+ <20261220-ext4-endio-zero-bug-v3-3-4c55cd5fb5ae@linux.ibm.com>
+ <sashiko-outbox-280189@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -96,115 +96,118 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-280187@kernel.org>
+In-Reply-To: <sashiko-outbox-280189@kernel.org>
 X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: LxhY9XI3ZQkpUBeJlhRsPah1GEqrqsIi
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAxOSBTYWx0ZWRfX3EL9sTmzO+OU
- rJEdIY9aOTM/QcLW+zO6MIkN7YW818zZWscsvlEvVQvYI4MZMyeYIcPjptkNFplSS/a/6Vlo/6R
- A1uWOpgJk9JaUGY6i15cxuycPizJPYA=
-X-Proofpoint-ORIG-GUID: LxhY9XI3ZQkpUBeJlhRsPah1GEqrqsIi
-X-Authority-Analysis: v=2.4 cv=W5mtxhWk c=1 sm=1 tr=0 ts=6b28d364 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAyMiBTYWx0ZWRfX7Gn+1uqlTNwS
+ MMWQGe8IUvhgsiFTfOXbL4gmFfCJaxlPKDNh/J0FBEVNHjC443cSzE9jET0qPLDGGctgDsgqxTJ
+ 2K8hVUnjZuUi00x+mnu/StD/Uq5ByAuQ4Pspp4r0NrUiqowj2q9qldXZnKPSvNGhiKO4pBEr447
+ yowp3f6v/Qy7gBJqbQc+WQGJJu++flT8R+v6c9ftgaveF4TjmfRzVg5V0W9wHxiKf9XytPgQ0AV
+ 2mOd+ggGwcjgF4vw4JnR2SlbMxfdqP86Yc/eMmb9W4UeovjnQssZ+QIZLYRwziGxNzgD4eiC9FE
+ sUlxCyZmmWDRyMMga8pLmUZmSy5OeDjHvUuHrQugqQFV784lisYPHc+OO8iYLnq9VaXeqoRmwMt
+ r6a/tcQAE4xgO+M5cgLrQrNtEKXoXcCFVtLFtUrMdDjrOh7Ea42q7qdqWgiw8QVssevodQ9AMYE
+ 0f507o5sy8sMulOTL1g==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAyMiBTYWx0ZWRfX9EQX049xVFhQ
+ h9qYxQd4aa7CbbXZ20LPU28F8fD2HRMjlWPkcKIXHEal6JwWlIRARI1+wf7O/6PnLoUHlnAo57Y
+ PvOlWHvn6lMxS5PKQdhDdJVTQQxX+3I=
+X-Authority-Analysis: v=2.4 cv=U6oHnuru c=1 sm=1 tr=0 ts=6b28dcb3 cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
  a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=c92rfblmAAAA:8
- a=VnNF1IyMAAAA:8 a=VwQbUJbxAAAA:8 a=JbQ5QfNL5EJ5RG3b1zcA:9 a=3ZKOabzyN94A:10
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=c92rfblmAAAA:8
+ a=VnNF1IyMAAAA:8 a=VwQbUJbxAAAA:8 a=Eoft9CNJZOMfurRiK3cA:9 a=3ZKOabzyN94A:10
  a=wPNLvfGTeEIA:10 a=GvGzcOZaWPEFPQC_NcjD:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAxOSBTYWx0ZWRfX40KnGQ53Pd44
- rGi8EPbpAjm675rqMLHBMZshiLEekFT4NyK8NCDzgQYzeksmPTc9+/kAy6tU/vMx3TKE0h39WzT
- hPvriGiHOLK/n1WVlX6waTFg0zO/tjhU+YYnyha6Bbm/GoEM+i6YFPunZI0QqwKE3A5MGEIZPid
- O0bhoomt4dhOEBae7FCWHjOXSlTDSz/XiwlXtFRvv7wdskWpTzVNdS3o5hbw/ONR3J2+N5JtWNx
- 3kfHZZJmGkORcmk0MWKZpJZc5JSSV5P3JnGjuHAda5k/RBUswkZ/n+vQSGTUZJabmSE1RQiDxFU
- e0X2Ge/n43zPyMUAvlz5yByhP0dG2WHfWPNx6R3o9zvcqQDv3Q/FVcowSGx+io9YQhDDm9NERYb
- ePUz63LRe28xTE6CM3HnvvpE8+WPMoosJWn7cyw+pfvOo0kFLLnaI0OV2KxtkUAP1Fi0r1kbwJq
- FaJKAvOAeCEMyPhkjCw==
+X-Proofpoint-ORIG-GUID: FDcujpB7Kdju-qHXUGMQKfQrq0Aua0BC
+X-Proofpoint-GUID: FDcujpB7Kdju-qHXUGMQKfQrq0Aua0BC
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_02,2026-12-18_01,2025-10-01_01
+ definitions=2026-12-21_03,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 clxscore=1015 impostorscore=0 priorityscore=1501 malwarescore=0
- adultscore=0 lowpriorityscore=0 spamscore=0 bulkscore=0 suspectscore=0
+ priorityscore=1501 bulkscore=0 clxscore=1015 phishscore=0 adultscore=0
+ malwarescore=0 spamscore=0 suspectscore=0 impostorscore=0 lowpriorityscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210019
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210022
 
-On Sun, Dec 20, 2026 at 08:58:10AM +0000, sashiko-bot@kernel.org wrote:
+On Sun, Dec 20, 2026 at 08:58:47AM +0000, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Medium] ext4: ex_changed cleared after partial insert ENOMEM in
->   ext4_split_extent_at()
+> - [Medium] ext4: ext4_es_cache_extent() evicts unwritten extents on
+>   CONVERT_PENDING
 > --
 > 
-> commit 31606c5e83c1a98596d986bf610529c651c7ec30
+> commit 05c41f5fba64f793567e835052afb91965f7ddb7
 > Author: Ojaswin Mujoo <ojaswin@linux.ibm.com>
 > 
-> ext4: only drop es cache if extent changed during split
+> ext4: introduce CONVERT_PENDING extent status type
 > 
-> This commit adds an ex_changed flag to ext4_split_extent_at() so that
-> ext4_es_remove_extent() is only called on error if the extent tree was
-> modified and not restored back to its original length.
+> This commit adds the EXTENT_STATUS_CONVERT_PENDING extent status type to
+> track unwritten extents with in-flight I/O awaiting endio conversion,
+> keeping them in the extent status tree under memory pressure and allowing
+> them to conflict with on-disk unwritten extents during caching.
 > 
-> > diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
-> > index a8d0a0aa1d11a..7fb48bbece43f 100644
-> > --- a/fs/ext4/extents.c
-> > +++ b/fs/ext4/extents.c
+> > diff --git a/fs/ext4/extents_status.c b/fs/ext4/extents_status.c
+> > index b7fb8502f9d46..ac9ba117c64ca 100644
+> > --- a/fs/ext4/extents_status.c
+> > +++ b/fs/ext4/extents_status.c
 > 
 > [ ... ]
 > 
-> > @@ -3319,13 +3322,15 @@ static struct ext4_ext_path *ext4_split_extent_at(handle_t *handle,
-> >  fix_extent_len:
-> >  	ex->ee_len = orig_ex.ee_len;
-> >  	err = ext4_ext_dirty(handle, inode, path + path->p_depth);
-> > +	if (!err)
-> > +		ex_changed = false;
-> >  out:
-> >  	if (err || insert_err) {
-> >  		ext4_free_ext_path(path);
-> >  		path = err ? ERR_PTR(err) : ERR_PTR(insert_err);
-> >  	}
-> >  out_path:
-> > -	if (IS_ERR(path))
-> > +	if (IS_ERR(path) && ex_changed)
-> >  		/* Remove all remaining potentially stale extents. */
-> >  		ext4_es_remove_extent(inode, ee_block, ee_len);
-> >  	ext4_ext_show_leaf(inode, path);
+> > @@ -1076,6 +1080,15 @@ void ext4_es_cache_extent(struct inode *inode, ext4_lblk_t lblk,
+> >  	    ext4_es_type(&chkes) == EXTENT_STATUS_DELAYED)
+> >  		return;
+> >  
+> > +	/*
+> > +	 * An ondisk unwritten extent is allowed to conflict with
+> > +	 * convert_pending since the latter signifies an ondisk unwritten extent
+> > +	 * about to be converted to written due to endio.
+> > +	 */
+> > +	if (status == EXTENT_STATUS_UNWRITTEN &&
+> > +	    ext4_es_type(&chkes) == EXTENT_STATUS_CONVERT_PENDING)
+> > +		return;
+> > +
+> >  	ext4_warning_inode(inode,
+> >  			   "ES cache extent failed: add [%d,%d,%llu,0x%x] conflict with existing [%d,%d,%llu,0x%x]\n",
+> >  			   lblk, len, pblk, status, chkes.es_lblk, chkes.es_len,
 > 
 > [Severity: Medium]
-> Can clearing ex_changed here skip ext4_es_remove_extent() even though
-> ext4_ext_insert_extent() already mutated the extent tree?
+> Can this silent return leave preceding unwritten extents evicted from the
+> extent status tree?
 > 
-> ext4_ext_insert_extent() increments eh->eh_entries and writes newex into
-> the leaf before calling ext4_ext_correct_indexes() and ext4_ext_dirty().
-> Neither error path rolls back that insertion.
+> Suppose an on-disk unwritten extent [0, 1000) is split in the extent status
+> tree into [0, 500) unwritten, [500, 10) EXTENT_STATUS_CONVERT_PENDING, and
+> [510, 490) unwritten.  When ext4_cache_extents() caches [0, 1000),
+> ext4_es_cache_extent() calls __es_remove_extent().
 > 
-> On a root node (p_bh == NULL), ext4_ext_dirty() can fail with -ENOMEM
-> via ext4_mark_inode_dirty() -> __ext4_get_inode_loc() ->
-> ext4_sb_getblk().  Because ext4_split_extent_at() treats -ENOMEM as a
-> transient error, it jumps to fix_extent_len and restores ex->ee_len.
+> Because __es_remove_extent() removes entries incrementally, it erases the
+> matching [0, 500) unwritten entry before returning -EINVAL on the
+> EXTENT_STATUS_CONVERT_PENDING entry.  ext4_es_cache_extent() then skips
+> __es_insert_extent() and returns silently here.
 > 
-> Under errors=continue, if that rollback ext4_ext_dirty() succeeds,
-> ex_changed is cleared and ext4_es_remove_extent() is skipped.  That
-> leaves the extent status cache populated and out of sync with the
-> overlapping extents now in the tree.
+> The [0, 500) range stays uncached until endio clears the pending conversion,
+> causing repeated extent status misses and EXT4_FC_SNAP_ERR_ES_MISS fallbacks
+> in ext4_fc_snapshot_data_ranges().  Stopping at the first pending entry also
+> masks any genuine status conflict after it.
 
-Okay so this is a valid issue but the root cause seems to be an existing
-bug.
+Hmm so I've been thinking a bit about this and yes it's unfortunate to
+have the entry dropped when caching but there are a few things that make
+it not that big of a problem:
 
-Apparently, ext4_ext_insert_extent() can return errors like ENOMEM after
-adding the extent to the leaf. This causes us to reach fix_extent_len:
-and then corrupt the extent tree because we restore the split extent
-while the other half has also been inserted. This patch only makes it so
-that we don't punch the es cache for this, but the underlying tree
-corruption is preexisting.
+1. The fact that we have this state implies the write/falloc paths would
+already have read the leaf extents from disk and cached them in the es
+cache. Which means chances of ext4_es_cache_extent() running are pretty
+low for this leaf/range and will mostly show up when the es cache is
+reclaimed or when the leaf ex bh is reclaimed or becomes unverified.
+This means we are probably in memory pressure scenario which is not a very
+fast path anyways.
 
-I think a cleaner approach might be that if ext4_ext_insert_extent()
-fails after inserting the extent, we shall remove the extent from
-the leaf.
+2. CONVERT_PENDING entries are short lived, they shouldn't exist for too
+long and we should eventually be able to cache the extent back.
 
-Regardless, since this is a pre existing issue, I think we can fix it
-separately.
+Although we can do some smart caching around here, I think its okay to
+let it be for now because of the above 2 reasons. In case we do see this
+affecting performance in real world scenarios, we can revisit. Thoughts?
 
 Regards,
 ojaswin
 
 > 
 > -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com?part=2
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com?part=3
