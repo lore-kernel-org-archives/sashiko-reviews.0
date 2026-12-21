@@ -1,94 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797864525;
-	b=E05RP+hpBGg/qVsdb5NJDtyv9gHH0KF874yUsrxazdUfOWzRDt5IVby5GWChlUSjCcF7
-	 88l/RwDCOKkfl54NKsfiwDjB4L/ZNDTxeZL0k2pTe+yOn/DkZZHsazDqiPmO6ujRKAIaF
-	 e9vsXKg9wR/iDIuj3i/CxotGUbt2Nzcedszj3YGyEDFlX9v0jZtP7nWOwnxNqoKZQe8PB
-	 UjbgkXryMjegOnhIii181ylvvLLREzztPrN8vcDTL0sIw+hkgQGPDUAuN2ggM0wan4Nz/
-	 toVSegeV5xzO9vY5Nxxu+epvI8T+7vSVTnsJv7tr7QM22MYpsIIa8NJHWf2jBJMwrNw==
+	t=1797865258;
+	b=2b0hQmLx3XFJFzsZyZRSC4YUF1NFfPZcvnZXSjd54UiJrZqJkNKktMAlwFoPih1qvgtl
+	 xVr6iC8Pb9WDY29+t6pogUEZD0m0W8fE94Xw7l4+E9scnlGbAKSpvMrvRq09nVNJBms8A
+	 5Cpun+nB69nnrICUehN2KKvDBLvXpzTcNOo4/ykwlyJc416REkyW9ES6jrkf05P1RgiVd
+	 PlxEqnnfoNNBVN+P+YF7U4BXbcFUZZux/U+jS4d9J/baqf9RVLKIyBv4FFCi4EWH51bCR
+	 qLMlk+/I9zOX4Vu3h8h7v8yihwzlTVXQ8CsYYhFYmPD0CHnw1+18mHl+T+puv5jdgtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797864525;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797865258;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:User-Agent;
-	bh=kGZAeiOQJ56NcpmQVLU/o0wobWdXPafsL8NgV3yrFlc=;
-	b=GPjEsLqfUTs+55AUWnnaOy4nTpS4TbgMouhLcm1/zelX5Hw9cswWNnAaYsf+Fk8k8bju
-	 +95kE7U5SHXeLhsVuP1klVUL8r/+zct9DE+8RvU1gt9O2vKLF/QUQl+6Yx4tDqUBZLCrp
-	 sagwuH75druHGhOEhvUwh8xzVqt2oUPK4hi2TazHm4QCF47v59ZTATRXKnjyyPdOxIFpt
-	 6FPG2TOC56IKN4IluoW4m3143uOrKau82EHUBT9feD/eE6zI1Oh9Ip+P7kZ/p1Uz176Or
-	 wIIp4Ku6Xh+sKPpkaVh9fHwA9hztyfn0BVKvcqe8Pd6YA9oeDZXS3ItwJ1NXLIHY6Xg==
+	bh=Kincl2s6PTvY2kSDlPRUY1uVu97wNkP2hM9+aOnFPJA=;
+	b=u2kNFt3IDFjdcvnfo+BXR5xM+5Oh3hsk3s0XA/4/kpdUX1BrRPgHbbYtYaBoggXYVI9F
+	 EEoPRMLFhbgXR/QaQruU43sDaRw78qo5AOwPTs/oZ3FWU2sjwfDT99dLgjMoqU9D1eGeh
+	 foZ+ju77aBZdTNQDsftWdcUPOzct4/BI9UZHha12NFn8eGPeNznGhG1QLtMJMRVGpNorv
+	 jJqPpQbEt/Nx1tCwKfVOfd5ZOyHFHhgkImiJOdXp4hqu7MT6aFCEzAXNknMEHEmPLudq5
+	 mwZj/ehwue+zAxMVLhMQG60TjuQaYrWwAZReo1w39sZHOAgLRfRhd1ocLS/jOTm21gQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chrisdown.name;
 	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=Z0D0GaOf;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=nqeknjnH;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1772C606A68C
-	for <sashiko-reviews@lists.linux.dev>; Mon, 21 Dec 2026 14:48:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1772C606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C84A606A31A
+	for <sashiko-reviews@lists.linux.dev>; Mon, 21 Dec 2026 15:00:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C84A606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=Z0D0GaOf
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bdc22dc8efso9922025e9.1
-        for <sashiko-reviews@lists.linux.dev>; Mon, 21 Dec 2026 06:48:44 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=nqeknjnH
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4efa6ffc0efso163309f8f.0
+        for <sashiko-reviews@lists.linux.dev>; Mon, 21 Dec 2026 07:00:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797864523; x=1798469323; darn=lists.linux.dev;
+        d=chrisdown.name; s=google; t=1797865256; x=1798470056; darn=lists.linux.dev;
         h=user-agent:in-reply-to:content-disposition:content-type
          :mime-version:references:message-id:subject:cc:to:from:date:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=kGZAeiOQJ56NcpmQVLU/o0wobWdXPafsL8NgV3yrFlc=;
-        b=Z0D0GaOfYAPFqqWIq7/uZ1KYVCPlUls4FMZPhBW6fnZlOHINmGeebuTkfF4WyiSFxN
-         4RqaBr23/MNZ2M2JUJV0IP9y5SEJ9VZdjoxrlbp2AZrWOxqow3p4FMxC86XAmK6PBn07
-         /cNiSdzHXynY+Duzh697zfUrHhjn1ReEkwtqo=
+        bh=Kincl2s6PTvY2kSDlPRUY1uVu97wNkP2hM9+aOnFPJA=;
+        b=nqeknjnH+TCbcsjREZ8UgaLqaBqbBnxiKvgLxNiJlrODv+x0OWOg4kN3wTkaVkRfb0
+         sGebpWxtAGufE3LAYwEPZKaAcZOz3haHuYimvu9h3RBJhM3WPmDIGjy+DdSyr2Eg5+Oq
+         wpDHajTx/QzfoktwGX+ZCU2FTIbIh1EModhP0=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797864523; x=1798469323;
+        d=1e100.net; s=20260707; t=1797865256; x=1798470056;
         h=user-agent:in-reply-to:content-disposition:content-type
          :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=kGZAeiOQJ56NcpmQVLU/o0wobWdXPafsL8NgV3yrFlc=;
-        b=nTMz7uGw7sLe+zo6jrcq59zD4xW8mYrnFZZKqMNvDMYQniQsmwZNtnl7PnYBRbs5dc
-         ujYn7VWTZ6HoW5b5C779QqhGE0/aNvfTv/yYua7FVpIBKwWIbTTmq/uLXVM008P3kWfd
-         yzWjOOJb7S31FK/0HJRTC8P3ELe+OaP2JWcUDagcpuB93gUahdKt+NgYNgqRRX7JdRjs
-         ZGS9yihfJYa+mKhgkf4O3AY/G6xnOjH1D5q76MtfcCLVXwQPbCdUjMnfFFYukp4Mksh+
-         cscTBI6mzgOYT/iMz90jDbsVxE2fX3DtB8ZCdsP1JdZFIVuNFzlU254kBTLZddxKoZcu
-         o28Q==
-X-Gm-Message-State: AB4q+uE0ZyOmzKvK2qSUuDzgnQNnm05L1gzySNBBaunyrSSxnpDXCW+h
-	QB2FxzRmSC8MVmq+EFhUD0zTkgCslBiAGT9dwqIX+F/BMzs9U5b5v6WnjJrRzYni2kOMUqwf0mp
-	Cm3BuZJM=
-X-Gm-Gg: AZFdTZejLLeO44wMz39K1IX9YPeqAr1kb7Vm6ZY3FtKDW1IdYKt1WxbLfOkxG3IZcHj
-	dpX5ewsNzJw4T9HQ30ymSUDTng+X8Pg8BRNk3j15JulpOg6iRx8EKN26EHr9fo529h6AQG44T15
-	eQsA3vYfHI7pjSMt1TFBvgRu9JI/rq9XvvP/ngDp58MrBML7vYkL8YJHDVvX9IVKJmz/3wTzcdB
-	iAD8zfYrwMgZEZJoh3P2FZ45XPf+38PDNdezvdItfQeG7x+lpCfTYZxQcFYLBi2hgn8wWZ6+qXs
-	pWlLQjWJPOwINBw9MEFE8nLyBIvn2KssUvNjg3jcwao9feMBAEuqQOpGpza2rVBIYLK3YDFxLSN
-	I4qo9G/L6W5KVJJp21TWglXylfLd3UFjfbPUR3ZRM2nlP5EviafaiSohclmGYLnfIvs+u8oXifR
-	j8mypMjnp1wfK7SQ1JZWVVRk66vGb6JMAvqSxX47zEZ0TFf9f20Ixgl4vqZeZR98C48p0CU+kKF
-	AIlWzJ3LC7qa0oN8M8lH2jm3dXcvXpw4IZ1JnE7Rey1UDLUjan05s+6VArlj0PLbg38T1YA4Z8h
-	xbe4Ptfj4Tzc1MnOE/cgIz9lAH+V4gCvcG1mXTtiJB0aQ2V9j2TIE3LU+IvbbQ6XRH4CQrGXH2Z
-	silwr1CKZYx7Ta6f6H63/92RG1hifmW1QQW0eLDtkA1JrvTSI9GjW8eHoiNr6WmrdxqonpO2122
-	MugdzHa2rvqNen6ZGvj48nLgJhVCk7NE3ypJMUewqaXDKYCLLAUtb4ZvzKlRoss1K7BrH8h+4mU
-	x69hysDLg==
-X-Received: by 2002:a05:600c:64c6:b0:4bc:319b:358 with SMTP id 5b1f17b1804b1-4bdb2545b3fmr111245845e9.6.1797864523396;
-        Mon, 21 Dec 2026 06:48:43 -0800 (PST)
+        bh=Kincl2s6PTvY2kSDlPRUY1uVu97wNkP2hM9+aOnFPJA=;
+        b=aVzS/AfCvZjsx4yKBcYdqD4d851PozfpB5TmIJzceZxBN/dgfdKajSkAy8S+YNeJC2
+         eMP2beWd0w6SWLVwH4C/UGynda/G3n8+p8RBOz2yzrwoKW53NZpiXGfSaea7sEjxBrDo
+         59Y7WmVPZe/XpbO19gNwD85jWN/4M9xCfmKBKUxvVDDvGYzjw2kP23ZiCeDK+S+lU2jm
+         bRxC7lq/VEzWE3WiQRIYIHCZXJbPW1u34ijlZrMV0lAN1qbPeuhkii6e2Vrrf2KQFlv7
+         qKDkSFy2b8H2lb5LkrEHHFtVYnaleOTQhLkci91xl0d8FEXT2urzWd7nIvZjs6I7JWjY
+         JayA==
+X-Gm-Message-State: AB4q+uHKNABf4O0a6uJa7gxl2Lkfo828FFXW3wlGf1P/nUivEKtlvU5A
+	jvPxVh7mS/5PajZ/RV5nuyw08IJ3hWsAQ6Wkk6mzJPGnFpejJtvUJ32btFesWNy2lU4=
+X-Gm-Gg: AZFdTZeWg7KBeG2NUJPUDtIRo4K0O9LbmTXjBgfRbA1YGh64zPS3nFdRz9/o5mvb3YP
+	tra9eDjx/lUPFRgT/psuUZXIXb6fIyEAEFEJ0l3ctLdCHKCxupa+KiWRQxq2DtcmZU4VBrZupkG
+	7YvPkhoBj1zG+BoDu1jikb3USYdRcHDV3hIWma7oakhffeAhz79lVW6PPWMDfBadp+Fe3HUhd+i
+	Tc03pfUoOLH6N2VTvZRPJ4Ey1ywdHiYX1rKJPVb3SIporQe+9TPXH5bEbVp8DPmbak+gsjIBTjG
+	iMS56LcFnGUQqvjij6n8i7dr13XUvJdEQeS/BnfVdoZHgzovbvZQVpgFKOd9MGLFvWI7k9spZEp
+	5Rz74g+jMkuNt+zK/UIYJSyPWbquWJ5JM1lExudwRkLi89Q2PwPurlrl4TIbxOTJO8ghBgyUKxF
+	EGfIRLnnZOxH1aXYTJYrvgJj/BpsWQ9xLj1WfK9LL4gJNcEtUVcj6VVtkp0MbnAl+zllnnHWkFj
+	ccicMe4FXbQIpHyJxd9By0euxaP64PjPtLizo1jX65tL+7qASumVVjBYv5NGMI34/ld2X+BLKMn
+	MJZoqF1AsKB1+vMUCBiUqBTAeYwjhZRlKa+DoW8cQbZWBJjPv4jHq3qykw3REzAb4NyfGi5TNM/
+	eO7G7R15oRhD/f2/YwivEhzhW0At4Ix27zKDIv+55FC36kQUnKqPTyrp4nTiJ8VJG4mpigWE9zo
+	dUENV04R/ZLZbQJVL2OrIWtgT7Fq01OFqp/xDkn0yVRBp4ONjpbyLlL9wtYP7wu8P31M8exgsqw
+	kIYjL5vzI3g39u+7GnP32YT69LIvIU=
+X-Received: by 2002:a05:6000:41db:b0:4ef:f822:7f40 with SMTP id ffacd0b85a97d-4eff822800cmr227911f8f.4.1797865255999;
+        Mon, 21 Dec 2026 07:00:55 -0800 (PST)
 Received: from chrisdown.name ([2600:1900:0:4a05::1])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdc3a3fc58sm62805235e9.13.2026.12.21.06.48.41
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa786d8b7sm12111023f8f.12.2026.12.21.07.00.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 06:48:42 -0800 (PST)
-Date: Mon, 21 Dec 2026 14:48:40 +0000
+        Mon, 21 Dec 2026 07:00:54 -0800 (PST)
+Date: Mon, 21 Dec 2026 15:00:51 +0000
 From: Chris Down <chris@chrisdown.name>
-To: sashiko-reviews@lists.linux.dev
-Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>,
-	Eugenio Perez <eperezma@redhat.com>
-Subject: Re: [PATCH] virtiofs: don't allocate with __GFP_NOFAIL when reclaim
- sends a FORGET
-Message-ID: <ayk8SKwOcO-WvZNK@chrisdown.name>
-References: <1a943c2043cb8298f7394e2cec553f994bad8d70.1797414657.git.chris@chrisdown.name>
- <sashiko-outbox-272687@kernel.org>
+To: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: sashiko-reviews@lists.linux.dev, Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Tejun Heo <tj@kernel.org>,
+	Michal =?iso-8859-1?Q?Koutn=FD?= <mkoutny@suse.com>,
+	Muchun Song <muchun.song@linux.dev>, Harry Yoo <harry@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, linux-mm@kvack.org,
+	Joshua Hahn <joshua.hahnjy@gmail.com>,
+	Vlastimil Babka <vbabka@kernel.org>, kernel-team@meta.com
+Subject: Re: [PATCH v2 3/4] memcg: cache whole pages in the per-CPU objcg
+ stock
+Message-ID: <ayk_I4CuZ-MkYWOp@chrisdown.name>
+References: <cover.1796765403.git.chris@chrisdown.name>
+ <070c84d893a085c73515f258fc8db1bad04be3b7.1796765404.git.chris@chrisdown.name>
+ <sashiko-outbox-257840@kernel.org>
+ <axnB4hWDxDTRhhU2@linux.dev>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -100,31 +110,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-272687@kernel.org>
+In-Reply-To: <axnB4hWDxDTRhhU2@linux.dev>
 User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
 
-sashiko-bot@kernel.org writes:
->[Severity: High]
->Can this unbounded GFP_NOFS | __GFP_NOFAIL loop deadlock the guest under
->OOM?
+Hi Shakeel,
 
-This isn't really new, without the patch it's made with the same flags by
-whoever evicts the inode, which may well be kswapd.
+Shakeel Butt writes:
+>If AI can reproduce this using KCSAN then sure, we can add
+>READ_ONCE()/WRITE_ONCE() but I don't see this as a blocking point.
 
-The loop being unbounded is a fair point though, and Li Wang raised that as
-well. In v2 the worker will allocate one request at a time as it sends
-them, so it stops when the virtqueue is full.
+Yeah, this is reproducible. If I read a pipe's pages on one CPU while their
+cgroup goes offline on another, after a few minutes I get:
 
->[Severity: Medium]
->Should deferred_forgets be converted lazily instead of all upfront before
->checking fsvq->connected or draining queued_reqs?
+    BUG: KCSAN: data-race in __refill_obj_stock / percpu_ref_kill_and_confirm
 
-Yes, this is what Li Wang pointed out too. I'll fix that in v2.
+and the same against __percpu_ref_exit().
 
->[Severity: Low]
->Could the forget allocations here and in virtio_fs_hiprio_dispatch_work()
->use scoped memalloc_nofs_save()/memalloc_nofs_restore() with GFP_KERNEL
->instead of passing GFP_NOFS directly?
+So in v3 I'll mark the two reads in memcg with data_race(), since it
+doesn't really matter.
 
-This allocation already passes GFP_NOFS directly, and since the patch is
-meant for stable I'd rather it only took __GFP_NOFAIL away.
+Thanks for the review!
+
+Chris
