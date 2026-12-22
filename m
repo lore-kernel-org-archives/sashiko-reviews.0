@@ -1,94 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797960132;
-	b=vrW7IHtWfOcgU9vyCEe89xsehI7p3qem1az3sY8zbvB9uanpsRxrvtLM0d8u+03nT6y6
-	 EMXFwjvz+nwxyRavq3fUl9TSeuuDLPs1C3zSVU9Xxn6fO+bpqWrFWcrKZCYtANOrd/yRe
-	 Ywl7nAT8/eZDpc9GBZ4zc87wDZInmZ0Rz00fRlv0vtPhut9CmqvPVYk3w5L+tc/37ALZN
-	 D1zA4rTLJU3HFeBhwP9MsRe8riV8aECSM+chZnUPwjnN6nV+pjDPHcL8ENwol6y3AR+8P
-	 BvpHeoK7tgDxsyv7TT6g7eIGiBrJx+T8SEHXlqQA2Dc/6LP/lZLm6gORyTZ1D1L2CsQ==
+	t=1797961459;
+	b=i3yD5NRumLoIBd9LoWqfoZTtGGqXXw/gobB+c44qZq808jbBK3Hj8JXBcmJPKUpoWyQM
+	 YqUZtHUh6fSPuP/3JC8+5s+ml74eSVnE1B/p0PjkakP190F/V/M5j4HSjDxE85R0DEB24
+	 Fafgsv2V5TpcD2RaZIMWSzOTMCrvnJMwjy8UUHsYdnOPYgRLIaRxpvc1O6zc+f4rNTWBD
+	 ecI4iRuYO4b93PXh+F071Ml8wAFBXgk5HCsHmTzMjDkDKTduNMrQcinJEcvUCB16Lx3Yk
+	 2mK/Qgs/nAmfioTx2J9tI5pXt1S2T6fksHzIvBzswkdS+tg2rwMyzENdyKHtt/K6Hjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797960132;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=dhBCAw1BJesZ4vneOOfr1BtJPvIabSOA/RBCENXFyNA=;
-	b=RlJ0xRuEQ9uNb0HRdQdc8OHMEtVPIri9Ivqas14VBuD4bADM+/SxOkYKieIXlJFgldWR
-	 dZBD//OTimmEFdZC23RK6irNjo8+6J3A32RrdWzYxU81e9ezlF6Zv2Ar22Y3uslcoJ7nY
-	 Wxm2nZ/cY3nM3kETskNp4OMiSHw4Rt08GfXKOl1lDJOhzD/pGPw6wM99TPzi5booB52CA
-	 /KPoe4OOJIw3I1rN0b7iHI8Y3gSZGJBAjZBo25CdUzq3BXUfIMqJbeVz1UVwCDvQ2cHnk
-	 75GMFTQR1OitKQRpSa3HENiZnrAe0FIT73/aXJks2BnlDdRBTMleNtkFfbTUEDR2Tzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797961459;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:References:Content-Language:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=joUXscV6ZgWsXCO/Bpd16cOBxPx4DDA52rMIT+oDnp4=;
+	b=pdKvS8zDXwvu8+WIRgw1Pudqggces/J33A9vIbdWt7LMaJ+RauB8Zfya32XAtb+We1NJ
+	 DJZGpWVoO6uCNzljdnV1ojx9D/Hp/35PmafSGq/Bv/PShHrUNN++W9GzdsvKisasVCnk1
+	 6sDM9CcCDjij1kZJ8zNOlcK06WQuGwk94va4tZuW7hbv9OeDcN3FDhhfZKaOl7tA9PMUn
+	 k5OqWhr/ojaR5prz02Mb3/gnOPX6nuzxPeSxm8Q7Jy5NAAsYnQ6g6nro2yoljBiLvXszv
+	 7anxhLPH/ZnturKM5Hcei/hpEqY0O7rsy5tMcS+f3eaymaW2KVYZlGpPPcO/sVpsQeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cf8p4j98;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YFy0hqB4;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 317B0606A68A
-	for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 17:22:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 317B0606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EFA8606A31A
+	for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 17:44:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EFA8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cf8p4j98
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so9955685e9.0
-        for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 09:22:12 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YFy0hqB4
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797960131; x=1798564931; darn=lists.linux.dev;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dhBCAw1BJesZ4vneOOfr1BtJPvIabSOA/RBCENXFyNA=;
-        b=Cf8p4j98N39fHuRctpNJMQQWUk6+qon7iK+K1b5GOEkYPxODzl7MC64L3FsTZtt4Qs
-         dMzB0fkaCNVgdjrHJ+oT+ojM5PbMHuXDg85huZCVsVY2+4Xk1sVmKnvjw1GbXCwfiJV6
-         yJi/WTLk6GYYPNyjbiu5SRxhp0CT3FCKHYzbveCd4wY1Lwha7CxcbINA/vcQTo0ZzbbN
-         WDe5F2d5kyjnTgpnKT8Tg9za8zLMEyDRH6zUyNCmjGLZMRys3I4Aan+iHzh7b3mvs99P
-         KkhbwyfWrfeP75LBndPuhayHHkWx8RgEn3Jbb1I1yOkK/vsirZa9Nv1mApn8AMW5a0rN
-         QlPQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797960131; x=1798564931;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=dhBCAw1BJesZ4vneOOfr1BtJPvIabSOA/RBCENXFyNA=;
-        b=0StzrjYBM6hx+4DGW7XN7CpipfUwEfG86Rddr39xlQudTiLZGIGBIUTXP6BiVhRvVd
-         ULQk+VmMOTnbba4gyKPS+ZN59DVFF/fPPV2r4kxAnXW7ZAX7WJ20N0XWYKRLq7jQ58ax
-         m4aFw42hLN9Ui2npfOk3+3TeWxN/PVGE/NMoI4oXuGHV6oVTfuLSQz2RXplQ/78cRiNJ
-         Fsmm/RJMOQx6l2IB7dY5Zq5twlzbSdBgruFUC2GWtzwoiS/2sdbKo4iElyUMdccGOUyu
-         VUzePidBpyx3B/LpnTne+UM1C92aTqa9CXmNo7HpSMiFlsHmqNymNb72qLMTaLDXErNX
-         8IRQ==
-X-Gm-Message-State: AB4q+uFMeZ9AzQLbNaUyJdT+6C52ZQGoIaYdKXRD4kPjvnENC2imEWBg
-	3DMe1zAgAoebF8M9qMCi6cbootCZRG8tOqqYwVU6jOz6wFDrijy+jd4tTfuZHxKu
-X-Gm-Gg: AZFdTZeQ8JP1iX53Pc164G5SMubQ4tnqz57mWgw5ZhiVzHRLhIMSQZVPT8KlSI9s9oe
-	Yn1/RrFLQ638DjwAf4jFUInqlouF3P0F6dY/ANH0lgWLtITF/MgAvEWDS2PY0M3cBUnjvVPqI8/
-	f8Pn8qf/X8s5LXDiXJtjQGxVe2El53rOoHiPj2jCg0N0dSuwY/gPZf/Prbm7JuETJ9BWx1e+fPA
-	9hDSlg1kNlmGVu0vCVKObv0+L6S5sG5Y5buQBSovN5BBP9/S29gQTi4L8syfWoVZLS46Y4CBUAf
-	Se82zk1mhwjyqzwOGuBvGVgy4zwD/2TdsEY4Yj1Kna4wXX4YsQ1o102B0e7kArKuO/haSvJslci
-	kxegW5kHIhFOZL0pN+x6mBtUOUoyvjpB3r6/RZe+2ugblWrT9hzqnMlkM2tTk+KXV6mQSs+c00G
-	JzRZh2DfmIwr+JEulQ4VEYpEe2I3OpffDaZWBdCfheYipnTB/0fW7bo7KDEe8/GOYmTN3RSJ+kx
-	C8C5NJSbnsSrfNsvPGTfCZWde/oHHiCLopvR4ibgVXkW2MjF3qUmnQ6edX80t3jK0ateZLI8mbg
-	afDn0dyK3ctxHRXcuY1KjzHv75VROwRpMgI87xaAYBywPulCOvFEZITasnBhrMMibXtnkK2lq/s
-	=
-X-Received: by 2002:a05:600c:4e54:b0:4bd:c354:387f with SMTP id 5b1f17b1804b1-4bdcf8be555mr47625955e9.27.1797960130554;
-        Tue, 22 Dec 2026 09:22:10 -0800 (PST)
-Received: from localhost (ip87-106-108-193.pbiaas.com. [87.106.108.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb7f9889fsm197883055e9.1.2026.12.22.09.22.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 09:22:10 -0800 (PST)
-Date: Tue, 22 Dec 2026 18:22:08 +0100
-From: =?iso-8859-1?Q?G=FCnther?= Noack <gnoack3000@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-security-module@vger.kernel.org
-Subject: Re: [PATCH v2 26/27] selftests/landlock: Use EXPECT for closing FDs
- and stopping threads
-Message-ID: <20261222.ff55a343d80e@gnoack.org>
-References: <20261104-selftests-refactor-v2-0-c52f23f7ce33@gmail.com>
- <20261104-selftests-refactor-v2-26-c52f23f7ce33@gmail.com>
- <sashiko-outbox-198097@kernel.org>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797961458; x=1829497458;
+  h=message-id:date:mime-version:subject:to:references:from:
+   in-reply-to:content-transfer-encoding;
+  bh=joUXscV6ZgWsXCO/Bpd16cOBxPx4DDA52rMIT+oDnp4=;
+  b=YFy0hqB4BkhUlHpvYYvOdPNo2/cWZoOxkpkuQmclehkbTSXf0YtxCN1J
+   h/WGvJ4YVcqtQ99984eFEBE0v2dyQaqm8Ew/7vhFkv80gT618KdkRbmyv
+   CUpJZAKoNjlyxZH0Llea0PWyKKCNxPcCNy5j3yAECa0xQdYtefFhzIPPd
+   mZNUgtWbl25QpcE4XqW22DrM7loKznm/HCRmcX4uuZ62Dv/d7f0r0FUa+
+   ICLzI06YsggKjBpZ8TJ7PbvkYpgVBHSBBq8NhAY8hmIGzsaZjF58MHOBY
+   fK6HZMALpX3ihBC4NxGURHEPiV1J7nLliwWHqYj7WROkz0B3PRi2YCq+d
+   A==;
+X-CSE-ConnectionGUID: u3i5Sm/ARHKVz89MHbT60g==
+X-CSE-MsgGUID: eaigJCtqQc2d5wPp/sKZjw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="6977617"
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="6977617"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 09:44:14 -0800
+X-CSE-ConnectionGUID: 9Pb9iLFlTvquGUIfDjxrZA==
+X-CSE-MsgGUID: DHc5h9QURdaIGOkY7NbiFQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="18980628"
+Received: from mszycik-mobl1.ger.corp.intel.com (HELO [10.94.249.113]) ([10.94.249.113])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 09:44:13 -0800
+Message-ID: <71cc8a5d-3599-4a91-8879-548d91067687@linux.intel.com>
+Date: Tue, 22 Dec 2026 18:44:09 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -98,36 +72,505 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-198097@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH iwl-next v7 11/13] ice: add ACL reset recovery and NTUPLE
+ feature toggle
+To: sashiko-reviews@lists.linux.dev, intel-wired-lan@lists.osuosl.org
+References: <20261218140021.20529-1-marcin.szycik@linux.intel.com>
+ <20261218140021.20529-12-marcin.szycik@linux.intel.com>
+ <sashiko-outbox-277925@kernel.org>
+Content-Language: en-US
+From: Marcin Szycik <marcin.szycik@linux.intel.com>
+In-Reply-To: <sashiko-outbox-277925@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Wed, Nov 04, 2026 at 09:19:56PM +0000, sashiko-bot@kernel.org wrote:
-> > diff --git a/tools/testing/selftests/landlock/tsync_test.c b/tools/testing/selftests/landlock/tsync_test.c
-> > index 2b53596c986e0..aff973ba4735b 100644
-> > --- a/tools/testing/selftests/landlock/tsync_test.c
-> > +++ b/tools/testing/selftests/landlock/tsync_test.c
-> > @@ -152,10 +152,10 @@ TEST_F(multi_threaded, restrict)
-> >  	EXPECT_EQ(variant->expected_no_new_privs,
-> >  		  prctl(PR_GET_NO_NEW_PRIVS, 0, 0, 0, 0));
-> >  
-> > -	ASSERT_EQ(0, pthread_cancel(t1));
-> > -	ASSERT_EQ(0, pthread_cancel(t2));
-> > -	ASSERT_EQ(0, pthread_join(t1, NULL));
-> > -	ASSERT_EQ(0, pthread_join(t2, NULL));
-> > +	EXPECT_EQ(0, pthread_cancel(t1));
-> > +	EXPECT_EQ(0, pthread_cancel(t2));
-> > +	EXPECT_EQ(0, pthread_join(t1, NULL));
-> > +	EXPECT_EQ(0, pthread_join(t2, NULL));
-> >  
-> >  	/* Checks the no_new_privs state of the sibling threads. */
-> >  	EXPECT_EQ(variant->expected_no_new_privs, no_new_privs1);
+
+
+On 18.12.2026 15:28, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 9 potential
+> issues to consider:
+> - [Medium] ice: ice_set_channels() misses active ACL filters when FDir
+>   is disabled
+> - [Medium] ice: ACL-to-FDir error path in ice_add_ntuple_ethtool() leaks
+>   FDir profile
+> - [Medium] ice: probe-time ACL profile scan takes write change lock 128
+>   times
+> - [Medium] ice: ethtool rxnfc queries stall rtnl_lock() during ACL init
+>   and rebuild
+> - [Medium] ice: ice_rebuild() unconditionally zeroes ACL table before
+>   netdev attach
+> - [Medium] ice: hw->fdir_fltr_lock destroyed before service task stops
+>   on teardown
+> - [Low] ice: unlocked hw->ntuple_active_fltr_cnt read in ice_get_rxnfc()
+> - [Low] ice: TOCTOU race on table size and acl_max_fltr in
+>   ice_add_ntuple_ethtool()
+> - [Low] ice: ice_acl_del_all_fltrs() does O(N^2) scan and redundant AQ
+>   teardown
+> --
+> 
+> commit 6c10702669706ac9dab053c48c189826c2c419d4
+> Author: Marcin Szycik <marcin.szycik@linux.intel.com>
+> 
+> ice: add ACL reset recovery and NTUPLE feature toggle
+> 
+> This commit adds PF reset recovery for ACL tables, flow profiles, and
+> filters, gates ACL offload on a new ICE_FLAG_ACL_ENA flag tied to
+> NETIF_F_NTUPLE, and wires partial-mask ethtool ntuple filter dispatch to
+> the ACL block.
+> 
+> [ ... ]
+> 
+>> diff --git a/drivers/net/ethernet/intel/ice/ice_ethtool.c b/drivers/net/ethernet/intel/ice/ice_ethtool.c
+>> index eb9e39a4e6829..d9746849c51af 100644
+>> --- a/drivers/net/ethernet/intel/ice/ice_ethtool.c
+>> +++ b/drivers/net/ethernet/intel/ice/ice_ethtool.c
+>> @@ -3131,8 +3131,9 @@ ice_get_rxnfc(struct net_device *netdev, struct ethtool_rxnfc *cmd,
+>>  	switch (cmd->cmd) {
+>>  	case ETHTOOL_GRXCLSRLCNT:
+>>  		cmd->rule_cnt = hw->ntuple_active_fltr_cnt;
+>> -		/* report max rule count */
+>> -		cmd->data = ice_ntuple_get_max_fltr_cnt(hw);
+>> +		mutex_lock(&hw->fdir_fltr_lock);
+>> +		cmd->data = ice_ntuple_get_tbl_size(hw);
+>> +		mutex_unlock(&hw->fdir_fltr_lock);
+>>  		ret = 0;
+>>  		break;
+> 
+> [Severity: Low]
+> Should hw->ntuple_active_fltr_cnt also be read under hw->fdir_fltr_lock
+> here?
+> 
+> ice_get_rxnfc() holds only rtnl_lock, while the service task updates
+> hw->ntuple_active_fltr_cnt under hw->fdir_fltr_lock without rtnl_lock
+> (for example in ice_rebuild() -> ice_acl_del_all_fltrs()).  Reading it
+> before taking the mutex causes a data race and can return a torn snapshot
+> with cmd->rule_cnt > cmd->data if an ACL rebuild failure clears the filters
+> and resets hw->acl_max_fltr in between.
+
+Preexisting, won't change. The unlocked read of ntuple_active_fltr_cnt in
+GRXCLSRLCNT and a reset-path writer that does not hold rtnl
+(ice_prepare_for_reset() -> ice_remove_q_channels() ->
+ice_fdir_del_all_fltrs()) both exist before this series, so the race is
+pre-existing and not made worse. This patch only adds writers of the same kind
+on the same reset path; the one in ice_rebuild() runs while the netdev is
+detached.
+
+The worst case is a stale count in a single GRXCLSRLCNT reply. GRXCLSRLALL
+takes fdir_fltr_lock and bounds-checks against rule_cnt itself, so nothing can
+overflow. Fixing the read side belongs in a separate change.
+
+> [Severity: Medium]
+> Can taking hw->fdir_fltr_lock here stall global rtnl_lock() during ACL init
+> and reset rebuild?
+> 
+> ice_get_rxnfc() runs under rtnl_lock() with no reset check, while
+> ice_init_acl() (after ice_register_netdev()) and ice_rebuild() now hold
+> hw->fdir_fltr_lock across ice_acl_create_hw() and filter replay.  That
+> covers hundreds to thousands of synchronous AdminQ commands and firmware
+> change-lock polling, so a concurrent ethtool -n query blocks unrelated
+> host-wide control-plane operations until ACL setup finishes.
+
+This is a latency issue only, not a deadlock.
+
+fdir_fltr_lock is held across ACL table creation, replay and unwind on purpose:
+it serializes them with the ethtool ACL add path, so the add path never sees a
+half-built or freed table. During a reset the netdev is detached before
+ice_prepare_for_reset() takes the lock and re-attached only after ice_rebuild()
+releases it, so ethtool returns -ENODEV in that window and never waits on the
+rebuild-time ACL init/replay. The probe-time window is one-off (~0.2s per
+PF, mostly the already documented TCAM init). No holder of fdir_fltr_lock takes
+rtnl, so the worst case is bounded latency.
+
+ethtool -n already took this lock under rtnl before this series
+(GRXCLSRLALL/GRXCLSRULE). GRXCLSRLCNT needs it now because the reported table
+size depends on the filter list.
+
+>> diff --git a/drivers/net/ethernet/intel/ice/ice_ethtool_ntuple.c b/drivers/net/ethernet/intel/ice/ice_ethtool_ntuple.c
+>> index efca955a4e5dc..dd2c5f851da75 100644
+>> --- a/drivers/net/ethernet/intel/ice/ice_ethtool_ntuple.c
+>> +++ b/drivers/net/ethernet/intel/ice/ice_ethtool_ntuple.c
+> 
+> [ ... ]
+> 
+>> @@ -1827,6 +1923,28 @@ static int ice_del_acl_ethtool(struct ice_hw *hw, struct ice_ntuple_fltr *fltr)
+>>  					  ICE_FLOW_ENTRY_HANDLE_INVAL);
+>>  }
+>>  
+>> +/**
+>> + * ice_acl_del_all_fltrs - Delete all ACL filters from the filter list
+>> + * @vsi: the VSI being changed
+>> + *
+>> + * This function needs to be called while holding hw->fdir_fltr_lock
+>> + */
+>> +void ice_acl_del_all_fltrs(struct ice_vsi *vsi)
+>> +{
+>> +	struct ice_ntuple_fltr *f_rule, *tmp;
+>> +	struct ice_hw *hw = &vsi->back->hw;
+>> +
+>> +	list_for_each_entry_safe(f_rule, tmp, &hw->fdir_list_head, fltr_node) {
+>> +		if (!f_rule->acl_fltr)
+>> +			continue;
+>> +
+>> +		ice_del_acl_ethtool(hw, f_rule);
+>> +		ice_ntuple_update_cntrs(hw, f_rule, false);
+>> +		list_del(&f_rule->fltr_node);
+>> +		kfree(f_rule);
+>> +	}
+>> +}
+> 
+> [Severity: Low]
+> Does ice_acl_del_all_fltrs() need to remove each ACL entry individually in
+> hardware before ice_acl_rem_flows() and ice_acl_destroy_tbl()?
+> 
+> For every ACL filter, ice_del_acl_ethtool() calls
+> ice_flow_rem_entries_by_id(), which scans all ACL profiles and entries
+> (O(N^2) overall) and issues four synchronous AdminQ commands per entry.
+> In ice_deinit_acl(), ice_acl_destroy_tbl() immediately deallocates the
+> entire table anyway; in recovery-mode ice_remove(), failing AdminQ calls
+> leave entries marked acl_hw_stale on prof->entries so ice_acl_rem_flows()
+> and ice_acl_destroy_tbl() retry them again.  Removing profiles first in
+> ice_vsi_manage_acl() and ice_remove_q_channels() already drains
+> prof->entries linearly in ice_flow_rem_prof_sync().
+
+Not changing. ice_acl_del_all_fltrs() runs only on cold administrative paths:
+unload, devlink reload, NTUPLE off and ADQ teardown. N is bounded by the ACL
+scenario size (<= 256), so the O(N^2) SW lookup is negligible.
+
+Removing the profiles first would not save AQ commands:
+ice_flow_rem_prof_sync() removes the remaining entries through the same
+ice_acl_rem_entry() path. On NTUPLE off and ADQ teardown the table stays
+allocated, so invalidating each entry in HW is required. The commands are
+redundant only on unload, where it is a one-time bounded cost. In recovery
+mode, ice_flow_rem_prof_sync() stops at the first failing entry, so the
+follow-up teardown adds only a few failed commands per profile; the best-effort
+teardown is intentional and all SW state is freed afterwards.
+
+> [ ... ]
+> 
+>> @@ -2253,13 +2455,31 @@ int ice_add_ntuple_ethtool(struct ice_vsi *vsi, struct ethtool_rxnfc *cmd)
+>>  	if (fsp->flow_type & FLOW_MAC_EXT)
+>>  		return -EINVAL;
+>>  
+>> -	max_location = ice_ntuple_get_max_fltr_cnt(hw);
+>> +	mutex_lock(&hw->fdir_fltr_lock);
+>> +	max_location = ice_ntuple_get_tbl_size(hw);
+>> +	mutex_unlock(&hw->fdir_fltr_lock);
+>>  	if (fsp->location >= max_location) {
+>>  		dev_err(dev, "Failed to add filter. The number of ntuple filters or provided location exceed max %d.\n",
+>>  			max_location);
+>>  		return -ENOSPC;
+>>  	}
+>>  
+>> +	/* ACL filter */
+>> +	if (test_bit(ICE_FLAG_ACL_ENA, pf->flags) &&
+>> +	    READ_ONCE(hw->acl_max_fltr) && ice_is_acl_filter(fsp)) {
+>> +		/* The ACL programming path does not honor flex byte
+>> +		 * (user-def) constraints. Routing a flex filter to ACL would
+>> +		 * silently drop the flex match and offload a much broader
+>> +		 * rule than requested, so reject it explicitly instead.
+>> +		 */
+>> +		if (userdata.flex_fltr) {
+>> +			dev_err(dev, "Failed to add filter. Flex byte (user-def) filters cannot be offloaded to ACL.\n");
+>> +			return -EOPNOTSUPP;
+>> +		}
+>> +
+>> +		return ice_acl_add_rule_ethtool(vsi, cmd);
+>> +	}
+> 
+> [Severity: Low]
+> Is there a TOCTOU race after dropping hw->fdir_fltr_lock here before
+> reacquiring it on the FDir or ACL add path?
+> 
+> When the interface is down and not in switchdev mode, ice_dis_vsi() skips
+> rtnl_lock(), so a reset with a failed ACL rebuild can complete between
+> releasing hw->fdir_fltr_lock here and reacquiring it later.  Because
+> neither path rechecks fsp->location against ice_ntuple_get_tbl_size(hw)
+> under the lock, an FDir rule can be accepted past the post-reset table
+> size and inflate future table-size reports.
+> 
+> Also, if a reset starts before the unlocked READ_ONCE(hw->acl_max_fltr)
+> check and ice_prepare_for_reset() zeroes hw->acl_max_fltr, a partial-mask
+> rule falls through to the FDir path and returns -EOPNOTSUPP instead of
+> -EBUSY.
+
+The location bound is only a numeric ID limit: the location is the FDID or the
+ACL flow-entry ID and is never used as an array index. Real capacity (free FDir
+slots, free ACL TCAM entries, table existence) is enforced under fdir_fltr_lock
+after the reset-in-progress recheck.
+
+A stale bound can only be the pre-reset size, so an accepted location was valid
+just before the reset. After a failed ACL rebuild the driver keeps any rule
+placed above the FDir capacity and reports a table size that covers it; that is
+by design (ice_ntuple_get_tbl_size()) and is the same state existing rules are
+in after such a reset.
+
+The unlocked acl_max_fltr read during a reset only selects which error a racing
+request returns: the FDir path returns -EBUSY under the lock while the reset is
+running, or -EOPNOTSUPP for the partial mask afterwards. Nothing is programmed
+and no SW state changes, and a retry after the reset behaves normally.
+Re-validating under the lock would only change the errno in a window that is
+already safe.
+
+So nothing to change IMO.
+
+> [ ... ]
+> 
+>> @@ -2318,6 +2545,23 @@ int ice_add_ntuple_ethtool(struct ice_vsi *vsi, struct ethtool_rxnfc *cmd)
+>>  	input->fdid_prio = ICE_FXD_FLTR_QW1_FDID_PRI_THREE;
+>>  	input->comp_report = ICE_FXD_FLTR_QW0_COMP_REPORT_SW_FAIL;
+>>  
+>> +	/* Program the FDir rule before removing the ACL rule it replaces,
+>> +	 * so that a failure leaves the ACL rule in place.
+>> +	 */
+>> +	if (old_fltr && old_fltr->acl_fltr) {
+>> +		ret = ice_fdir_write_all_fltr(pf, input, true);
+>> +		if (ret) {
+>> +			ice_fdir_write_all_fltr(pf, input, false);
+>> +			goto release_lock;
+>> +		}
+>> +
+>> +		ret = ice_ntuple_update_list_entry(pf, input, fsp->location);
+>> +		if (ret)
+>> +			ice_fdir_write_all_fltr(pf, input, false);
+>> +
+>> +		goto release_lock;
+>> +	}
 > 
 > [Severity: Medium]
-> In TEST_F(multi_threaded, restrict), no_new_privs1 and no_new_privs2 are
-> declared uninitialized on the stack and passed to the idle() threads:
+> Does this error path leak the Flow Director profile configured earlier by
+> ice_cfg_fdir_xtrct_seq()?
+> 
+> When hw->fdir_fltr_cnt[flow] is zero and a non-perfect FDir rule replaces
+> an ACL rule, ice_cfg_fdir_xtrct_seq() removes the default 4-tuple perfect
+> profile, installs the non-perfect profile, and clears the flow type in
+> hw->fdir_perfect_fltr.  If ice_fdir_write_all_fltr() or
+> ice_ntuple_update_list_entry() then fails, jumping straight to
+> release_lock leaves that profile orphaned with zero active FDir filters
+> and leaves aRFS returning -EOPNOTSUPP for that flow type.  Calling
+> ice_fdir_do_rem_flow() when !hw->fdir_fltr_cnt[input->flow_type] would
+> restore the default profile.
 
-(Gets addressed with Mickaël's suggestion on the parallel thread)
+The missing profile rollback is not specific to the ACL-replacement branch:
+every failure after ice_cfg_fdir_xtrct_seq() in ice_add_ntuple_ethtool() lacks
+it before this series too (ice_ntuple_update_list_entry() failure, filter write
+failure -> remove_sw_rule). The new branch uses the same unwind, and it
+deliberately undoes the FDir filter entries and keeps the old ACL rule. The
+locked reset recheck keeps a reset from triggering it here, so what remains are
+transient write/AQ failures.
 
-–Günther
+The state recovers on the next add/delete of that flow type, an ntuple toggle
+or a reset. Restoring the default input set on every failure is a separate
+unwind fix for the whole function, outside this series.
+
+> [ ... ]
+> 
+>> diff --git a/drivers/net/ethernet/intel/ice/ice_flow.c b/drivers/net/ethernet/intel/ice/ice_flow.c
+>> index 42cdeefac934c..715d05c004c23 100644
+>> --- a/drivers/net/ethernet/intel/ice/ice_flow.c
+>> +++ b/drivers/net/ethernet/intel/ice/ice_flow.c
+> 
+> [ ... ]
+> 
+>> +void ice_flow_acl_reset_pf_profs(struct ice_hw *hw)
+>> +{
+>> +	for (u8 prof_id = 0; prof_id < ICE_ACL_MAX_PROF; prof_id++) {
+>> +		if (hw->reset_ongoing)
+>> +			break;
+>> +		ice_flow_acl_reset_prof_id(hw, prof_id);
+>> +	}
+>> +}
+> 
+> [Severity: Medium]
+> Can this loop contend on the device-wide change lock 128 times per PF on
+> every probe and devlink reload, or stall for over two minutes on a
+> persistent timeout?
+> 
+> ice_acl_create_hw() calls ice_flow_acl_reset_pf_profs() unconditionally at
+> probe before ice_acl_create_tbl() while holding devl_lock and
+> hw->fdir_fltr_lock, even on devices without ACL support.  Each iteration
+> takes ICE_CHANGE_LOCK_RES_ID for write in ice_flow_acl_reset_prof_assoc()
+> before querying the profile, and ice_acquire_res() busy-waits with
+> mdelay(10) for up to 1000 ms under contention.  Because
+> ice_flow_acl_reset_prof_id() ignores all errors and the loop only breaks
+> on hw->reset_ongoing, a persistent change-lock or AdminQ timeout repeats
+> that 1-second busy-wait 128 times.
+> 
+> Doing an unlocked ice_aq_query_acl_prof() pre-check to skip clean profiles
+> and aborting the loop on persistent or unsupported-opcode errors would
+> avoid both the cross-PF contention and the stall.
+
+The full scan is needed at probe: there is no record of which ACL profile IDs a
+previous driver instance (possible unclean unload) left associated with this
+PF. The rebuild path already scans only the IDs recorded in acl_hw_prof_assoc.
+
+Measured on hardware, the full scan takes about 66 ms, once per probe or
+reload. Acquisition polls only while FW reports a current owner, and sibling
+PFs hold the lock only for one short per-ID sequence, so 1s per ID is a bound,
+not typical behavior. With a dead AdminQ and no reset signalled, the rest of
+probe stalls on AQ timeouts anyway, and a device-wide reset sets
+hw->reset_ongoing, which stops the scan.
+
+Aborting on any error would be wrong: a contended lock timeout would skip the
+remaining IDs and leave stale slots behind for sibling PFs. Unsupported opcodes
+fail immediately.
+
+> [ ... ]
+> 
+>> diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethernet/intel/ice/ice_main.c
+>> index 2170e4a6bfa2d..00a3420bb3c55 100644
+>> --- a/drivers/net/ethernet/intel/ice/ice_main.c
+> 
+> [ ... ]
+> 
+>> @@ -3973,6 +3995,9 @@ static void ice_set_pf_caps(struct ice_pf *pf)
+>>  				       func_caps->fd_fltr_best_effort);
+>>  	}
+>>  
+>> +	/* ACL is always initially available */
+>> +	set_bit(ICE_FLAG_ACL_ENA, pf->flags);
+>> +
+>>  	clear_bit(ICE_FLAG_PTP_SUPPORTED, pf->flags);
+>>  	if (func_caps->common_cap.ieee_1588)
+>>  		set_bit(ICE_FLAG_PTP_SUPPORTED, pf->flags);
+> 
+> [Severity: Medium]
+> When ICE_FLAG_ACL_ENA is set on a PF where ICE_FLAG_FD_ENA is clear, does
+> ice_set_channels() still block channel shrinking while ACL filters are
+> active?
+> 
+> ice_add_ntuple_ethtool() now allows programming ACL filters when only
+> ICE_FLAG_ACL_ENA is set, but ice_set_channels() still gates its check on
+> ICE_FLAG_FD_ENA:
+> 
+> drivers/net/ethernet/intel/ice/ice_ethtool.c:ice_set_channels() {
+> 	...
+> 	if (test_bit(ICE_FLAG_FD_ENA, pf->flags) &&
+> 	    pf->hw.ntuple_active_fltr_cnt) {
+> 		netdev_err(dev, "Cannot set channels when Flow Director filters are active\n");
+> 		return -EOPNOTSUPP;
+> 	}
+> 	...
+> }
+> 
+> If ethtool -L shrinks vsi->num_rxq below an active ACL rule's
+> orig_q_index, both the live TCAM entry and subsequent ice_acl_replay_fltrs()
+> replays continue steering matching traffic to a disabled or non-existent
+> Rx queue.
+
+Invalid. Before it calls set_channels(), the ethtool core runs
+ethtool_check_max_channel() on both the ioctl and the netlink path. It rejects
+any Rx channel count at or below the highest ring_cookie of the installed
+ntuple rules.
+
+ice reports ACL rules through get_rxnfc with no FD_ENA check. They are on the
+shared ntuple list, counted in ntuple_active_fltr_cnt, and reported with
+ring_cookie = orig_q_index, which is the same index the ACL DST_Q action
+programs and replays. So "ethtool -L" cannot shrink below an ACL rule's target
+queue even with FD disabled. The FD_ENA-gated check in ice_set_channels()
+predates the series and is redundant with the core check. Only ADQ/mqprio
+bypasses the core check, and that path has the explicit
+ice_acl_has_fwd_fltr_beyond() guard.
+
+> [ ... ]
+> 
+>> @@ -8005,6 +8114,46 @@ static void ice_rebuild(struct ice_pf *pf, enum ice_reset_req reset_type)
+>>  		ice_rebuild_arfs(pf);
+>>  	}
+>>  
+>> +	mutex_lock(&hw->fdir_fltr_lock);
+>> +	if (hw->acl_prof) {
+> 
+> [Severity: Medium]
+> Can ice_rebuild() (and ice_prepare_for_reset()) acquire hw->fdir_fltr_lock
+> after ice_deinit_pf() has already destroyed it during teardown?
+> 
+> On PCI remove and devlink driver_reinit, ice_deinit_pf() destroys
+> hw->fdir_fltr_lock before ice_deinit_dev() calls ice_service_task_stop()
+> to cancel an in-flight service task:
+> 
+> CPU0                              CPU1 (ice_service_task)
+> ice_remove() /
+> ice_devlink_reinit_down()
+>   ice_unload()
+>   ice_deinit_pf()
+>     mutex_destroy(&hw->fdir_fltr_lock)
+>                                   ice_reset_subtask()
+>                                     ice_rebuild()
+>                                       mutex_lock(&hw->fdir_fltr_lock)
+>                                         <-- use of destroyed mutex
+>   ice_deinit_dev()
+>     ice_service_task_stop()
+> 
+> Moving hw->fdir_fltr_lock initialization and destruction to
+> ice_init_dev()/ice_deinit_dev() (after ice_service_task_stop()) would
+> keep the mutex valid for the full lifetime of the service task.
+
+The window is pre-existing. The window between ice_deinit_pf() and
+ice_deinit_dev() in ice_remove() and ice_devlink_reinit_down() exists at the
+base: ice_prepare_for_reset() already locks pf->vfs.table_lock unconditionally,
+and ice_deinit_pf() destroys it at the same point. The VSI rebuild path uses
+avail_q_mutex, and ice_deinit() frees the VSIs before that.
+
+The new fdir_fltr_lock acquisitions come later in the same reset sequence.
+Without CONFIG_DEBUG_MUTEXES, mutex_destroy() is a no-op and the memory stays
+valid until the service task is stopped; with it, the earlier vfs.table_lock
+use already trips the check. Before the series, fdir_fltr_lock was destroyed
+even earlier (ice_deinit_fdir() from ice_unload()).
+
+Moving just this lock would not close the window for the other locks and VSIs.
+The proper fix is to stop the service task before teardown, as a separate
+change.
+
+> [ ... ]
+> 
+>> +		if (ice_is_safe_mode(pf)) {
+>> +			err = -EOPNOTSUPP;
+>> +		} else if (!ice_acl_create_hw(pf, false)) {
+>> +			err = ice_acl_replay_flows(hw);
+>> +			if (!err)
+>> +				err = ice_acl_replay_fltrs(pf);
+>> +		} else {
+>> +			err = -EIO;
+>> +		}
+>> +
+>> +		if (err) {
+>> +			dev_err(dev, "Failed to rebuild ACL\n");
+>> +			if (vsi)
+>> +				ice_acl_del_all_fltrs(vsi);
+>> +			ice_acl_rem_flows(hw);
+>> +		}
+>> +	}
+>> +	mutex_unlock(&hw->fdir_fltr_lock);
+>> +
+>>  	if (vsi && vsi->netdev)
+>>  		netif_device_attach(vsi->netdev);
+> 
+> [Severity: Medium]
+> Does ice_rebuild() need to recreate and zero the entire ACL table before
+> netif_device_attach() even when no ACL filters exist or NTUPLE is
+> disabled?
+> 
+> ice_acl_create_hw() -> ice_acl_create_tbl() -> ice_acl_init_tbl()
+> synchronously issues 1,024 to 2,048 AdminQ commands per PF (up to 8,192
+> across a 4-PF or 8-PF NIC on a device-wide reset), each polling in
+> ice_sq_done().  Running this unconditionally before netif_device_attach(),
+> link restoration, RDMA finalization, and LAG rebuild extends reset
+> downtime even when ACL is unused.
+
+Each TCAM/action-pair row has to be invalidated individually: firmware hands
+these device-wide rows out again across PF (re)allocations without zeroing
+them, and there is no bulk AQ opcode. The "ice: initialize ACL table" commit
+message documents the cost, including that it applies to reset.
+
+Rebuilding while ntuple is off is intentional (see the comment in
+ice_rebuild()): enabling NTUPLE does not create a table, so skipping the
+rebuild would leave ACL unusable after re-enabling it. Also, NTUPLE is on by
+default. The table is created eagerly, as at probe, so it is ready for the
+first rule, including the FDir-conflict fallback; creating it on demand would
+move the AQ sweep into ethtool/rtnl context and add a new failure path. The
+replay is placed before netif_device_attach(), as for Flow Director, so traffic
+does not run without the configured rules after a reset. The effect is extra
+reset-path latency only, with no impact on correctness.
+
+Marcin
