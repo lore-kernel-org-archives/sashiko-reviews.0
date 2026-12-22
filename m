@@ -1,95 +1,146 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797930119;
-	b=H1c9XjfpTgq75pytI2VxcqnTyu2hfw80klN+9oVwbbR4PqNhQE0LAQp4qDHMQoKjHSCj
-	 YP3jVbSTTnQ0WItlsTsI99yUXUmYPVEf2gvOOIqgK9Fg1l3xYsSpKlfIk3vbDRJ7HhF3j
-	 +JhqGkExHA48tLGi6nTHbCun2ur4hWFtqB91HL3jhvDkk8yOP2fzZx2NCZ7krbFEwispW
-	 Nz/r2vkpiNApEdkq8xdd/8Qft/ptXfiAcZzszWlRAUq5/uhFxNyCT608gcRa9jcK7Rxir
-	 HcK3LEuPwW9c2fMftpuW1RJPYxssKl6p6BX+6ly5WhF4e2lKprEysBt5Ez/jv8LsQ4w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797930119;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=4UkBMmWSCGjijdrjAPa5UyukYjUpf9GJecgIsKHOTy4=;
-	b=0hz2BErIexRQkdosdN19/u10jR54XEkhSs9WKQ1iv1xCY6lbIn4wrzRazw+6OL6R+/9B
-	 GYstC+24hJmvuOj85kuTkHdV7KT3gIu9U5cNQfWsj+vWxuLo+wWa/AYxIz+4EtDlOtdrN
-	 ZosqvqYUpkWCM3s9TEAlVRNvpwMBOo7q1qtNkynRFRjx5IzI1lqNyLZ9SjmIn3wWKhZJI
-	 h4+g5Idp16DLszDdteRbuatS7Kgy88EMsSXpeiXDXTFZD6QQvOaftrnS+jeGLfOV/oE0g
-	 tUnT6eBx6d+XNCGY7oLMGw55cu+EujeU+pa6SMfug1aCWrbF8671vNjQveBI7Dof6RQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=jMKqjYlO;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.64
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797932993;
+	b=2XGH6NzzZCi3rWxnKq78rTLUMwMtrf9gTQY7Rj5ekgaZZ+beZlbjZcEi9MGOCT74OXFp
+	 lXmMX4UkZhu9sonVOv0Wpwpa3kv3q3s2lcH+crUyz0eXsnJ7eAKACIqZPq0N+S5KJ3gk1
+	 iCIAhNN/pkpFWVJ433Y2pv8h8ml7KdsReNmnbYIr/CRGVglTmwg71O0CP9T0rYlby18WR
+	 x4BqSNCgq3xpyXdS1DYKSbicwQhjxlkI5jzPiQrimN5D434ISqsjVP05m+nnrj/jpDeEY
+	 7XZkdm8uBHma7G1ET6rkBX8OS/it22hwjaoT7P06l4tqWvH02js35ep+24QzIi8grUQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797932993;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
+	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=5QKB5Pv/hgrsEAilKvMQ+7e8q3vpf8AONysjQpmBmbU=;
+	b=v6kpxAewJj65fMZ/XRIY0ibpLFXiShQ9F7gEzv8uhiW5qDN6cm7EaT8+yOqiQeMv/QH0
+	 fzWk6HVz6QOa7W9yXfB0ZrqhxqaqEd6OmHeerTnGiWTxS5+wfwri5K08/vbT0EwGAo1D6
+	 PQ9hB5wtixNG3MIiqazvlXKSbUsvgNfL464WoZexnBIkNeQU2P6nPE1ippI/k0FQEr+z6
+	 krMMEAn7RA9CXsMp3tPkCWwh0sEmLtFpxOABFeDfgdqzzfRR6qqFGndrh+TV5bpYSihGD
+	 1a9m1cpQ7KNPY8UrGA3ioNTJhUCfZzznU0h9w/pHnYjZLn8awUy5HdT4zwfiDaFKY4w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b="DkeU/Yvf";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.64
+Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013064.outbound.protection.outlook.com [52.101.83.64])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11D55606A31A
-	for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 09:01:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11D55606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9208A606A333;
+	Tue, 22 Dec 2026 09:49:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9208A606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=jMKqjYlO
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bd8d604435so4783615e9.3
-        for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 01:01:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797930116; x=1798534916; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=4UkBMmWSCGjijdrjAPa5UyukYjUpf9GJecgIsKHOTy4=;
-        b=jMKqjYlOip0nUKlDJMQq/ruSx2GyiaqdszKGQvxXJmF/AvcupBsNcRx/2RPomGzUqu
-         VVZs1zPVShWxdcnGYk7juiB11huzKDjE78Yar0xZhL1TfhApFUz2p4rWARibfc+OO42L
-         vtrXBUxB6x2y4Yj03m8ber07VEpexoY2tNXCRkLZxGYP52r0gHRrE7yZ2FgudneIxkWs
-         PppLC64TZGQLQn6htDSsHT09hO48hJzsz2vion5dKY8jmJ/NiEbjiDbq8eNblqhV96Z8
-         9gauDxzEKggFjesD8qWbxdNutyXGYPSb2sz1rWJPFve+kOeRpibyjtbAvHsGOSfPtlZ1
-         +ffg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797930116; x=1798534916;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4UkBMmWSCGjijdrjAPa5UyukYjUpf9GJecgIsKHOTy4=;
-        b=badCukmI31xm1PJ68Wc0DVROawZv6rN4ui7U+C9O6JtZdC0Zyy+jiSDXRYbcRR9xBR
-         v6IkMoaw1FDzvfTZVWShE7TbUZBwiZ1XdgVViJIvt27z9GQrA0DzQWMMMgxhtTT7iy33
-         ZRA0ZJ3d6FEV+aIiAm55MNUdO7YsOd5Mi7tgOm5Bsymlj9jstMDBgKx9gk32fnX54E/Q
-         zLEfigdYB1eipStfkxufHamHYUe2SlfyVYowmtxlYvvjNQH0ANZbw2guiFj/+wWb8SBY
-         q5pyI+NDP2HVAP6P1qNOPDu+ahb1QdSPvup5MbhpOllyZjHVpRGqqxgnj79Q28u7mKqo
-         vcgw==
-X-Gm-Message-State: AB4q+uHzz78tp8WoNsZ5aF2MKpvaZxSRbJgnPR2dUb0qrwf2F1uYCm5C
-	63QUaCCm9m1apIDJXRgPZk2ghVSvi08bpLfwEGDwvtbpQ57hDEK3txN58TQRrPDdZyIzxjoDAO7
-	E5KV0Sig=
-X-Gm-Gg: AZFdTZf5FC+hNAgyUqk46FyuLltlXTcYdAPuHB6N/24umt4DAxHcor8v4Xr2uydpNk2
-	H1x0ozz0t+Nf+sBIO6aqRCxHrGJShG4VgTCVGMUi3NGf0THVFem73VxyFqKOp70j1LizIgkDn1N
-	h27WY24QzWH8g0ZtKlGWjuRawr65FnfHmKfImwsgyxj1w137+jbECScuOoRfq81f1Z8VeEsIPI6
-	j3neER88YWQjPI2wD2kab9v4pKTLtSeg2kFeng82PDyMKKL/1uAwBFCvhPDr6BA3wR8hGVdu7Bi
-	PgK3wjHxfGM7Mg5bOxMjlJQ5QZJ8YYDWV4hQtQT7ybvZTkYpM4E2uR8Cyy0OXi2ogfevvyaPs0j
-	eld3rUSpi0OY/uN/acEbwWpSkXnYTFq9mFD4eQu4qc1mdT30x1qFZc6L3vfRksxAaAm25EPGnzu
-	zUko8HkATrF2FC9jYhEd/zXl8cgFXxAuTPFX9fajyhLraI0OCbN4AioThelP/nNuWJYTFdjW5Lo
-	EPNx8627CWrRet/ctkBZ1pX2IFBgvWW8qiCmxRNyo9MdUhiV1WAqgVHTbpshVd8QGoMBSuFJLOR
-	74FSzdLsRM9g8R9hbJRAF3GU3tIUVa3Jdczl05J9Nb+dfKzoM18+NhPPXW31hSIjVgkqSoJNOW/
-	nLAsc5k+Ft4pjRo0IfF4l5h4vj0N+Xm61bEdRwA==
-X-Received: by 2002:a05:600c:8286:b0:4bc:290e:3f46 with SMTP id 5b1f17b1804b1-4bdcf8e6505mr22415185e9.33.1797930116271;
-        Tue, 22 Dec 2026 01:01:56 -0800 (PST)
-Received: from localhost (p200300f65f125a0898dffe84ec564e50.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:98df:fe84:ec56:4e50])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5d788e9sm175480615e9.5.2026.12.22.01.01.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 01:01:55 -0800 (PST)
-Date: Tue, 22 Dec 2026 10:01:52 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-sound@vger.kernel.org
-Subject: Re: [PATCH 1/6] ASoC: pcm179x-spi: Explicitly use PCM1792A instead
- of 0 in device-id array
-Message-ID: <ayo73G9RxrpYxWeJ@monoceros>
-References: <cover.1797875522.git.u.kleine-koenig@baylibre.com>
- <e10d43136d3ce233723117735bcdaf5b42fa6e05.1797875522.git.u.kleine-koenig@baylibre.com>
- <sashiko-outbox-283196@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=DkeU/Yvf
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=olIisQ97sv9mk60JYPw8Oo7vO8TMz79O5LJh+sMqp8XHmbKoeYsrXnPK8PA1WGnYQ1nfxP5aMjeJWYMxCYYnSkf1ujhRvwIDgrGcoQMS8puy+CoXM19QaLgYCdCmX+hkfwqTuynyxH2jT8Q4pZ691PaWNzVedkHtEVarQmE/mR8GapiQMe7xd0mFmRWfqS50DpoDRRuffd8YmiC15bc8q4nMvsT9bnEeNztmY0eEh6dcrKP8kGVZgswdJDGzTDmCS0Brz8qht63OBFVbmm0P6bqQkbmXQaNKAPOzji6yf1OqhwIr2xM0gheKHInYSKyH6zH9rZiASDowhrNqkOxIAw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=5QKB5Pv/hgrsEAilKvMQ+7e8q3vpf8AONysjQpmBmbU=;
+ b=DwdnaY7DoXDEb9ScgZROFj1dIfaZx+NaHiYK2HSPOf39a9VRTGFOo09vpRhYmYVoqC5jsAgd30CC7qYQHK8N3EMl3EdjpFgBbaLKyu91qB0K6a7/a0mlifj+TVmldec6xmPK7q0z98ZNEuQOzt2x40ldYHG2Tl9vY9psX53euFzXdKvfdwNurRei+4B4vgrGQaRNO0fit+S9ViZuebsA/Nrn9K4nmyTic8QasuLoywJwfH31iCApi4pyxWdXIpTXofLW+Ck88r2kM1IvA2BwfsXaQoX2AkzLMAyENFDCmxqxk87gMClGePv5l97oRfteXz6WCA2KuTJ/3bzYTa71Pw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=5QKB5Pv/hgrsEAilKvMQ+7e8q3vpf8AONysjQpmBmbU=;
+ b=DkeU/YvfjumNXmyiYOzmjZu6qXTPKvMy8Z9AxCQikeleV+t7vqxFtHohTLgy7omzetJS5IWZm/mGvyU4W0tQvdoLVEw1yW4qZH1FrB3Hlgbng/bereR07Gi0lecxih4ihJcHOGaOg3X4tZyQSkMFLLQoyxuzYYkIy0WKV9ndcqsSxaHpc8ACX/xtOEPUZQaN1nOl1jC43jhsN7qVDTvstgYj2estIZPd+L8S8FN+Be0M710ZJEPBb34R91Yc9BVDXG/VNbNy1PJXq3x7CZ+o4osNnXMRFp+VwWiuOu5+2kRUdCdvd3bBT2NUUFFcOI8JpuyAWW1Z5HUFZoNEOM6sCQ==
+Received: from AMBPR04MB484752.eurprd04.prod.outlook.com
+ (2603:10a6:20b:7da::11) by GV4PR04MB11356.eurprd04.prod.outlook.com with HTTP
+ via P2P; Tue, 22 Dec 2026 09:49:49 +0000
+Received: from AMBPR04MB484752.eurprd04.prod.outlook.com
+ ([fe80::47e:af5a:c2c:93bb]) by AMBPR04MB484752.eurprd04.prod.outlook.com
+ ([fe80::47e:af5a:c2c:93bb%7]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
+ 09:49:49 +0000
+From: Sherry Sun <sherry.sun@nxp.com>
+To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>,
+	"Sherry Sun (OSS)" <sherry.sun@oss.nxp.com>
+CC: "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+	"imx@lists.linux.dev" <imx@lists.linux.dev>, "robh@kernel.org"
+	<robh@kernel.org>, "conor+dt@kernel.org" <conor+dt@kernel.org>,
+	"Frank.Li@kernel.org" <Frank.Li@kernel.org>
+Subject: RE: [PATCH v2 1/3] arm64: dts: imx8dxl-evk: Describe the PCIe M.2 Key
+ E connector
+Thread-Topic: [PATCH v2 1/3] arm64: dts: imx8dxl-evk: Describe the PCIe M.2
+ Key E connector
+Thread-Index: AQHdkfSoww0k9oSpTEemVtMhUz3NMbdoyWqAgAAExSA=
+Date: Tue, 22 Dec 2026 09:49:49 +0000
+Message-ID:
+ <AMBPR04MB484752716593CE6DC95FEDF5199258A@AMBPR04MB484752.eurprd04.prod.outlook.com>
+References: <20261222-imx8-m2-v2-0-32493e4070a1@nxp.com>
+ <20261222-imx8-m2-v2-1-32493e4070a1@nxp.com>
+ <sashiko-outbox-284072@kernel.org>
+In-Reply-To: <sashiko-outbox-284072@kernel.org>
+Accept-Language: zh-CN, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+x-ms-traffictypediagnostic: AMBPR04MB484752:EE_|GV4PR04MB11356:EE_
+x-ms-publictraffictype: Email
+client-request-id: fa63d3fa-9cfb-42e6-8463-81c9771fcb96
+request-id: 738921c6-ef43-4805-61ea-08df6010eb49
+x-ms-office365-filtering-correlation-id: 738921c6-ef43-4805-61ea-08df6010eb49
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|23010399003|376014|1800799024|19092799006|366016|18002099003|22082099003|10067099003|261021123027099003|261021121427099003|261026140227099003|261009220027099003|261009223027099003|261022105027099003|261022075727099003|261009223327099003|261009221227099003|261028144727099003|261102123227099003|261009221727099003|38070700021|6133799003|56012099006|11063799006|4143699003;
+x-microsoft-antispam-message-info:
+ B9JPQO1EWjRx1+KRFMj5sy6lecLKXK23VwS07snPcVG40VrbnQrBChZBO2dZxzH7Klm7w8jA5xldrE443gL8U+w+c9IL4v3vKY1HndtJ4um8N61saUBYlBEC0Xu10GGLT7CTw99sK4qVCoQqfiFgSyXIeJRFj1ePDyVnqpkEqaD9EIx0JHToimXZ4l0gYXps/9zewXKIlDfemoAMxkjEOaBvK+sMlp9nsoIFiAVoYEoz1kyplTTz0RT2myEbkg6MD5K5AvALuC/7xxarwCgVN+YlSHZ95vxLPBfhs0nVDkygn6PrCMMQ9Btu3nvwpqnY0+WY6fpdsmQVW+cgMD2IOnlueOBZpo4GaZt80puMOW1CdQTgRa2s0w1yqO4UQ7kiICOJIAHL6uMA7OibdroKH7ONuWbEaHHcp/qQXbUoVLsoSefb57voKA8kfHYueMbXXQ1C2nPKccfv4+ts5O7uuzAddcfgkFxfOGOnjPq5AwGwh5D51TfWc3KoyBL3Di5CErl2xpzIoD73FDvrpJUrzHz77OnpHe5ZPsCiPp5BACxeHQLwsemt2YvBMzbxNe/aU5Y4usNo0SD+29BKlTBA1/TR4w+mnMXl29IOgcltWbsBNx2Zpod3+YCKs6L5eCYVUkaiDVyjmb81s6lgtBcajVVtsrg29y8BMC7KGsNyr6QxPs2cQa2NAfcPjpBnsQbUsgDUl/FFDCVVx7MvOtwVlBCQu0Jce06Gny8lKjVjfnA=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(1800799024)(19092799006)(366016)(18002099003)(22082099003)(10067099003)(261021123027099003)(261021121427099003)(261026140227099003)(261009220027099003)(261009223027099003)(261022105027099003)(261022075727099003)(261009223327099003)(261009221227099003)(261028144727099003)(261102123227099003)(261009221727099003)(38070700021)(6133799003)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?nULYtPDqsOtiSdL7Q0EknHAIIekHJ/zA3Gm4/HpsUNhjPHIsOZJIBZKMlfHB?=
+ =?us-ascii?Q?xuQyXqFRMHhQbx7KBo02L/HPkSZuqQH7W6J1Lymm+XtessTdSzndgHcBcMjs?=
+ =?us-ascii?Q?XsC2v9wdcoHeefS4nd0jgmDaeo1m2TdaXhadAI7yS/+8vPVnLHFHTezXb7ps?=
+ =?us-ascii?Q?5zOPEANtMRZ3GcV9hhitb2oEWiCyKH+G+2bsGy2Y/7rZ6y+cJjBua+/92hW6?=
+ =?us-ascii?Q?64pj/V/TqoW1E88qvSMEBsIzCzZajpLrfzUVbov6UaFqv2DfnivXs9f5QN4c?=
+ =?us-ascii?Q?Z5JvuB50m4otVYy7gtTUyEOliG9WcdxWCqWf7qsSuhTe7WA4Vx5KBLXykp4K?=
+ =?us-ascii?Q?Wvy0duEb041G0g3xj3wY5nf1K/hBQn86Y8O74NOFyt+V1yEoLRwijYVK594q?=
+ =?us-ascii?Q?lydlg4M66wxtGXRo2ynHbCzRBWw4TFFy6p9AYxCyPPFR5HyUUglqg/T7fNQN?=
+ =?us-ascii?Q?igFr6U5xjH+3I1PCS6n1AD0c0Gty3iAJyJL0fP0oowkcXy/AI84WqMWrJJtY?=
+ =?us-ascii?Q?QBa/g0EIMxw9iK68U90lGolzBC1sa22wGPIvnEZgRn2dgEdxOPsuVHKhSKjW?=
+ =?us-ascii?Q?SMkEpd+MJ1NNqQyLT4WZtSESmPOQqAnTVygtjFGT1mJEiX3vrsEhxUH4/sB7?=
+ =?us-ascii?Q?Jx/evI+oxRNEdU81TK9mqKE9AAmYjjPsfeVMJJznrZb9rI+XaKZvldGT7eq5?=
+ =?us-ascii?Q?QGLsp9Aay4K01u3+iV2DVXDBIxAdkhxWafw2/NWEIvcjXG6QCnu340H4gjmT?=
+ =?us-ascii?Q?ZAzrukbxgJVTf0829li4pyfNLj1Xk1l9jWx+kjFMU+9aTV/U268RAoyIypkF?=
+ =?us-ascii?Q?jlIbXgk8EQ4ldcO0MOgzfV0kpo8m7PUjPeoLycdR/vnncL2MyVoyJwDPuoSN?=
+ =?us-ascii?Q?iZnFJ8UdtvAtGfao4hflQLJ/2LBbyRdGkwX+WvdeVCt2PdKdIvUqqTYCBLO8?=
+ =?us-ascii?Q?OFC+NbJTzINe6a/s9lzRw0YILjXV+IENkVeJkkVBQblXwciNqmeZ2NwZ9nQP?=
+ =?us-ascii?Q?jAxuM/8wAeOlQ9HiDKvpt01ZuonlCqY1nRNBoM2C+ip/KHtshHcLXq7Lgnej?=
+ =?us-ascii?Q?NHBv4SQNP8R3N0eleA9U1xav4vQGinzNBwMcf3NcRaAhumoyXO7HIrlsS0b5?=
+ =?us-ascii?Q?LK5nMjywM5UlI1EhzNycCr7lOwz/wLGyd5UXzmuGiMgSjHewDo5rNTi7bmCV?=
+ =?us-ascii?Q?X0pp1OvhvN8FggvHgB5xNPK1xWnYhIjG1+XEUC0zqc5uz5D+jh8NA2Zwpsrq?=
+ =?us-ascii?Q?XbX/9/xUjBWAfUI7FmWm0+oeSZCK+0QtDRby2FypD9WIn1iTjZDirRB67xrY?=
+ =?us-ascii?Q?ppSpB8l2Z9DOwwOYrkRKeOPVLf5FCGXHLtf+ZnpkxOG4sxFr+uCfAQ78USdp?=
+ =?us-ascii?Q?CQ4I/Z47MntfG8QC3cislRiu/r3R9HfeZ1UUlOKZqY4sE7h9J5Y2n83+IWkt?=
+ =?us-ascii?Q?BMYGl/M9SA4haIsMBv0Tl6soMAr0ppY/FoXYbsPh6k8k6YAqb+zyIIl68D9c?=
+ =?us-ascii?Q?E4ciMsjQ++JcCZQy9JaW0O/CYD7jN4HI67vWYROyGzmpS/6CHfQ9AQmk3wz6?=
+ =?us-ascii?Q?QZ0xw2i6vRNPrO5QibFtP2SDZ458eEGsXYat9zGDuHclnObftNUtLPdNHROa?=
+ =?us-ascii?Q?etUm7N0QiU0+jDnkNPpYjyfHouVcVplVjgF+hZfWPBLsHkrUekAVSmnvU4Es?=
+ =?us-ascii?Q?DKao4t6PgZg8FcxRomz/a57AQgoLLkMLizDRk4RivWWh8eOu?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -99,68 +150,84 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="n23bvivq2org4sov"
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-283196@kernel.org>
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AMBPR04MB484752.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 738921c6-ef43-4805-61ea-08df6010eb49
+X-MS-Exchange-CrossTenant-originalarrivaltime: 22 Dec 2026 09:49:49.2819
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: aLcLqAfmVWoP9Z6JmTC6jYRkpH+yf7lilnIfMsSfB481BblvScxka/M6juGukOWoBGRaqBRj+6KVxatXKSz7Rg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV4PR04MB11356
 
-
---n23bvivq2org4sov
-Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH 1/6] ASoC: pcm179x-spi: Explicitly use PCM1792A instead
- of 0 in device-id array
-MIME-Version: 1.0
-
-Hello,
-
-On Mon, Dec 21, 2026 at 08:11:17PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] ASoC: pcm179x-spi: commit message falsely claims driver_data is
->   used
+> Subject: Re: [PATCH v2 1/3] arm64: dts: imx8dxl-evk: Describe the PCIe M.=
+2
+> Key E connector
+>=20
+> Thank you for your contribution! Sashiko AI review found 1 potential issu=
+e to
+> consider:
+> - [Medium] arm64: dts: imx8dxl-evk: W_DISABLE1 toggled on cache-only
+>   pca953x in noirq PM
 > --
 >=20
-> commit 31dca3ad021c3e6be1526bb9d11cb57aa96aa1f3
-> Author: Uwe Kleine-K=F6nig <u.kleine-koenig@baylibre.com>
+> commit 80baeba079e53758d518a225771340ac3b70dd92
+> Author: Sherry Sun <sherry.sun@nxp.com>
 >=20
-> ASoC: pcm179x-spi: Explicitly use PCM1792A instead of 0 in device-id array
+> arm64: dts: imx8dxl-evk: Describe the PCIe M.2 Key E connector
 >=20
-> This commit replaces 0 with PCM1792A for the "pcm1792a" and "pcm179x"
-> entries in pcm179x_spi_ids[].
+> This commit adds a pcie-m2-e-connector node for the M.2 Key E slot on
+> i.MX8DXL-EVK, links it to pcieb_port0 and lpuart1 via graph endpoints, an=
+d
+> moves pca6416_1 pin 13 from the reg_pcieb fixed regulator to w-disable1-
+> gpios.
 >=20
-> > The .driver_data values are used in the driver and a zero is interpreted
-> > as PCM1792A.
+> > diff --git a/arch/arm64/boot/dts/freescale/imx8dxl-evk.dts
+> > b/arch/arm64/boot/dts/freescale/imx8dxl-evk.dts
+> > index 71eff3efa6d32..b71988086a08b 100644
+> > --- a/arch/arm64/boot/dts/freescale/imx8dxl-evk.dts
+> > +++ b/arch/arm64/boot/dts/freescale/imx8dxl-evk.dts
+> > @@ -42,6 +42,39 @@ memory@80000000 {
+> >  		reg =3D <0x00000000 0x80000000 0 0x40000000>;
+> >  	};
+> >
+> > +	m2-connector {
+> > +		compatible =3D "pcie-m2-e-connector";
+> > +		vpcie3v3-supply =3D <&reg_3v3>;
+> > +		w-disable1-gpios =3D <&pca6416_1 13 GPIO_ACTIVE_LOW>;
 >=20
-> [Severity: Low]
-> Are the .driver_data values in pcm179x_spi_ids[] actually used?
+> [Severity: Medium]
+> Can toggling w-disable1-gpios on pca6416_1 reach the hardware during PCIe
+> noirq suspend and resume?
 >=20
-> pcm179x_spi_probe() delegates directly to pcm179x_common_init() without
-> calling spi_get_device_match_data() or spi_get_device_id().
-> pcm179x_common_init() only calls device_get_match_data(dev), which reads
-> fwnode match data and never inspects spi_device_id.driver_data.
+> pca6416_1 uses gpio-pca953x, where pca953x_suspend() puts the regmap
+> into cache-only mode in the normal suspend phase before
+> imx_pcie_suspend_noirq() runs, and pca953x_resume() only exits cache-only
+> mode after
+> imx_pcie_resume_noirq() completes.
+>=20
+> When skip_pwrctrl_off is false (for example with wakeup disabled),
+> imx_pcie_suspend_noirq() -> imx_pcie_host_exit() ->
+> pci_pwrctrl_power_off_devices() -> pwrseq_pci_m2_e_pcie_disable() calls
+> gpiod_set_value_cansleep() on w-disable1-gpios.
+>=20
+> _regmap_write() silently absorbs that write into the regcache and returns=
+ 0
+> without an I2C transfer, leaving the M.2 radio enabled during suspend whi=
+le
+> reg_3v3 stays always-on.
+>=20
+> On resume, imx_pcie_resume_noirq() -> pwrseq_pci_m2_e_pcie_enable()
+> likewise writes while cache-only.  If pca6416_1 loses power or resets dur=
+ing
+> suspend, the pin stays asserted through the 50 ms power-up delay and
+> dw_pcie_wait_for_link(), so PCIe link training can fail.
 
-Right, device_get_match_data() only handles of-data, not spi. Looking
-again pcm179x_of_match() also lacks a PCM1792A however. Will respin,
-maybe next year.
+This was already reported by Sashiko in V1.
+That is a PM ordering concern instead of  a regression introduced by this p=
+atch.
 
-Best regards
-Uwe
-
---n23bvivq2org4sov
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsqPHYACgkQj4D7WH0S
-/k4m7wf+NEFGLAQfM6ryEZoXMHMCCgEsOIQA95pcvngOc9E4PgEXPb0BvknWzgb1
-H9CuS8IpP3QV2ojQlp49dLgL3TCAliqR7tFgNmRWkBVC+qejpgUJGI+iD+GqZWhu
-4VPuzoEi7+wkjQCGYNthFkXSOLLciZapsxrNUeY83Z8ct/uxTe0laSSorl+oOD7D
-1Np68qUyOJ+GXkepg3WP3dys5JyYfWFzvLsnmzf6+xV4rPPsyTu936WoBl7mXdo0
-UE70QdDhi5PffUhUTXIC1dANMmf+7mjNY4gPDkX8hGw86hbUPczyBs+P7QrwKxOs
-wkasOGJHdt+S0IyCRSVTwyHh4PLRFg==
-=r7n2
------END PGP SIGNATURE-----
-
---n23bvivq2org4sov--
+Best Regards
+Sherry
