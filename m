@@ -1,69 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797938130;
-	b=AzYnlXA/vsCh0keI2sDuvQ6oOuS5S48dDZ49cOE0osa4cWNs5/3z2SaJldnY0LFg1cad
-	 JXOlD05eZ1k7B9jBFsGLORQQ4XyijZkONXrBLZicSb0wEeQKqw2xNBiNXvQFEmr9iHe5W
-	 fm+4DhTTLT5D+kysn4gNdtmVxwkiChTFvzvWXv/EDrqx/e10npIMrwvjvhxpf8fWyxeBi
-	 5eHRfyRgC0HKSNPcDjN+JEIKrl+0wspUlwAKgKq0K7w0nJNvTY4XwdDlptwTfhQ2Ny0x8
-	 p7t6yKbkjJwahvcMIvhtDfUD/UY2CICasWksoCu+aQhgorcVK/IrUtXGStemficPhCw==
+	t=1797938734;
+	b=N2V2TblCi9ONO1ryUK/wgZoCqUDQ7/PeLafRNiNP4oNfQBtgKFxwHgMwGaJefgVeNnj5
+	 7keWIUPEM/jrq/7BFD1egbg+cAKjk4vljM8ICzQTpA8s9g6m9YULhHleW3xWkWEYV2lQj
+	 CYsdKvIlreI+zVy2lkQReXN6pmzkH/+vRSRVoTW7aYasdDwDKAaV0BlaumJwNALmv+dgF
+	 nNIkih9D9/bBsfqOqxhMall/CPYd5pJXnDClEwfRpx1rAJO93QgxMhpggq/mVHaH27tyP
+	 7TeXDeIDK9tihY7T/akP/HqsxFtY7IQrLR+apo0sI9gSL71/mcdmvQhi8+O6XGNoxyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797938130;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:X-Last-TLS-Session-Version;
-	bh=AXq5n0kwdrbJakIV02Tf4P9TxYW/Kw/ZVv8iuOKZt4E=;
-	b=M2F9e5i7Jbsnvd9E7TTCDC6Dmv42vM56lYhvGz7iUn+gKU2w3qtw/bICTI82u/sGuDhC
-	 wXmNaUa9zrNkowOT9KC4HuOgTxoWGdbM0QXugtQiFUMQ7uPwPnoeW+uS43x/vHFQAtgts
-	 T75+Dy5OXoDPC6mW9cXqN00e47EdfXZdDMCXdMl3DcUFUKPJzzY2iCnPIlZDvBd/y0iEy
-	 VV/V+KVfU1PotxG+wnAwmcKt4faxbQxCjgJeK4zEiZFVBKPr/wiBjYmzNEFq8VbF0bNNb
-	 nQGACFKspuPm6ekt3GHDV0t85Vwxm2cLGPBzueK0rk0zsrIM7lYCukiRNtf122uTeWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797938734;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=boS/kiBagYZQugtdn3OSggtpLAqAl4rbxVZneNb0sic=;
+	b=S6QoZErcH/923fPel5JFn7M1eUjsn5yh3ol5y+N6NvQ/OB98N1HTrueR+0/9gzLudy1O
+	 OYouSqyUGEZahUl0H9JhjEJEtDpVL4Y1RwA9hJniYiC7EiumvO3BenMVjcZm31bKx7p+R
+	 IZ6QnNSoJVOHUSPTddYgW98lhYcHanF3UpLAsX3cUOL9CoMGIFZ+26IEF3IDFOfo9Gisc
+	 e1RcULuIt7/1ronoZ8ZD92QcgsFM9so2K4dhyxhL0FhqXc6Bn9pNW6FGaFxCHlN6NJnnm
+	 rUuhjy1PuNnGX8UCyeCHViUBf8zhBdqt6kN+z+QANHExxxdbFFCMxdC93+ayymy+q6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=H1RdoVn5;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="Y/MwENLu";
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="ALP4wL/F";
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC715606A334
-	for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 11:15:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC715606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E103606A687
+	for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 11:25:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E103606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=H1RdoVn5
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 28347C072BD
-	for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 11:15:26 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id BC161602E5;
-	Tue, 22 Dec 2026 11:15:26 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 8F967103C1255;
-	Tue, 22 Dec 2026 12:15:22 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797938126; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=AXq5n0kwdrbJakIV02Tf4P9TxYW/Kw/ZVv8iuOKZt4E=;
-	b=H1RdoVn5jQiXCEbQ3F4uFdoZ06YmNsChqiB/6nzVanLzn3h3J8Rz/20tsivKQB0G+m9ByM
-	ESBctw5K9cuDuAgppk27saN/4MX5brZ1fNx4bjaOmYFDMIFJShMjZa/6tZsIL/hxFxxuDn
-	1Sfd2Ii6PS71npADji3vF6uDQ7qxi3sjb6j9lVg0tNnC6PLHu0Icl+KlLLuigxDwdC+XUZ
-	ccnK2vCjv5Rf9cJ72FLv7fyenf1jXMgl3oE3Uem0Gb5Mm7XFzJz3QV+C10sjaHfOwZG9Fa
-	ofcqCyoNaS2QdCZ6DzlUSkCXiY7FUNZcIbek3oKq8fACJkZ4KfL5/pUPZt8KxQ==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: sashiko-bot@kernel.org
-Cc: "Fang Xieyan" <fangxy@xiaopeng.com>,  "Richard Weinberger"
- <richard@nod.at>,  "Vignesh Raghavendra" <vigneshr@ti.com>,
-  sashiko-reviews@lists.linux.dev,  linux-mtd@lists.infradead.org,  "Lin
- Qiaojie" <linqj@xiaopeng.com>
-Subject: Re: [PATCH v2] mtd: rawnand: nuvoton: only check BCH status of
- configured ECC steps
-In-Reply-To: <sashiko-outbox-284172@kernel.org> (sashiko-bot@kernel.org's
-	message of "Tue, 22 Dec 2026 10:54:33 +0000")
-References: <20261222104338.96842-1-fangxy@xiaopeng.com>
-	<sashiko-outbox-284172@kernel.org>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Tue, 22 Dec 2026 12:15:21 +0100
-Message-ID: <87v74l7eie.fsf@bootlin.com>
+	dkim=pass (2048-bit key, unprotected) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Y/MwENLu;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ALP4wL/F
+Date: Tue, 22 Dec 2026 12:25:20 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797938724;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=boS/kiBagYZQugtdn3OSggtpLAqAl4rbxVZneNb0sic=;
+	b=Y/MwENLu5wuBqU8JQYpxrY8Vsmyf5YYGvkEHP3hYNNmZMdSMtdQ/jiFfEUFDjJJJt7NUIY
+	fXaOt1QyMHXXZqR/7m6CUYiEgsqGKPUUR5GR4qgJgrpNd3jqHtwQyWwjUE9nKcE9FhTtN0
+	pIjl8NqgKOAa/Lk9thb4GmzOERGqKwsQ8DxUqMfZ2hpK2s7wW1NvcSepVdOYJjw1baK53T
+	LVO4+H01gPwwYGySHWRIQtSZG8Af4j0/VVe2/QLuHyX+6O+hSJIq42Fro8UR4Kr+iYZFWN
+	hGLBtAcYvc1a8WZGi5C6KdzmKA+D0fvxe0WMSIj6cdO6LpdXs4AGuMBsgY2rSw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797938724;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=boS/kiBagYZQugtdn3OSggtpLAqAl4rbxVZneNb0sic=;
+	b=ALP4wL/FdkPwSAFdSjzGw7v+/k1zv6cgRRn7WZrtp/G+b0RHwZ8iC2zFFs93VP3sNufxnz
+	GD5rZYnCicdqmmDA==
+From: Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
+To: Stian Halseth <stian@itx.no>
+Cc: sashiko-reviews@lists.linux.dev, sparclinux@vger.kernel.org
+Subject: Re: [PATCH v3] sparc64: vdso: Flush the D-cache after updating the
+ time data
+Message-ID: <20261222112734-3cb0af0b-fbd1-4291-9f92-3aef0efdde66@linutronix.de>
+References: <20261221200901.515739-1-stian@itx.no>
+ <sashiko-outbox-283259@kernel.org>
+ <d30abd2bb3d572931de9e83b29a49df2db7b9f85.camel@itx.no>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -73,35 +73,56 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <d30abd2bb3d572931de9e83b29a49df2db7b9f85.camel@itx.no>
+
+On Mon, Dec 21, 2026 at 10:07:39PM +0100, Stian Halseth wrote:
+> On Mon, 2026-12-21 at 20:31 +0000, sashiko-bot@kernel.org wrote:
+(...)
+
+> > [Severity: Low]
+> > Can preemption in update_vsyscall_tz() migrate the task away from the
+> > writing CPU before flush_dcache_page() runs?
+> 
+> Yes, I think that can happen. flush_dcache_page() only flushes the
+> local CPU for this page. The other callers run with interrupts off.
+> update_vsyscall_tz() does not.
+> 
+> It only affects the two timezone fields. I'd rather skip this one,
+
+> but I could make a patch that disables preemption around the stores
+> and the sync in update_vsyscall_tz().
+
+I disagree to do it with a simple preemption disable.
+
+The whole timezone handling is currently completely unsynchronized.
+
+1. settimeofday():
+   1. Updates of the timestamp and timezone are not synchronized.
+   2. Writes to sys_tz may be split.
+   3. Concurrent calls to settimeofday(NULL, tz) may both warp the clock.
+2. gettimeofday(): 1.1 and 1.2 in reverse.
+3. update_vsyscall_tz():
+   1. Writes to sys_tz may be split.
+   2. Preemption may break __arch_sync_vdso_time_data().
+     (See issue reported by Sashiko)
+4. __cvdso_gettimeofday_data():
+   1. Reads of vd->tz may be split.
+
+(plus all the sys_tz accesses from architecture code and random drivers)
 
 
->> Stop the inner loop once j * 4 + i reaches chip->ecc.steps.  This
->> skips the unused status fields and is a small performance improvement
->> for this uncommon configuration.
->
-> [Severity: Medium]
-> Is this commit message accurate in describing the change as a small
-> performance improvement rather than a bug fix?
->
-> On clean reads (status == 0), ma35_nfi_ecc_check() already skips the
-> inner loop via "if (!status) continue;", so the added break is never
-> reached on the error-free path.
->
-> When chip->ecc.steps is 2 and both configured steps have correctable
-> errors, the previous loop continued to i = 2 where an unused 0x00 status
-> field entered the else branch and falsely returned -EBADMSG.  Describing
-> this as a bug fix would also make its stable-backport relevance clear.
+If we care about the consistency of the timezone data, all of them need
+to be fixed. The fix for 1.1 would mean calling update_vsyscall_tz()
+under the tk_core lock, which would take care of 3.2 automatically.
 
-Ah, that's right, previously this configuration was not working at
-all. But actually I am wondering if that logic ever worked. Any time
-where there would be error-free (0x00) bytes in the status register and
-at least one step with bitflips, we would report -EBADMSG. So this is
-very wrong.
+The whole in-kernel timezone machinery is somewhat deprecated anyways
+and maybe we can get rid of it at some point.
 
-Sashiko is wrong on one aspect: it requires one of the two steps to be
-error free and the other to contain correctable bitflips, but it does
-not matter, the logic leads to a failure.
+> Leaving that for the maintainers to decide.
 
-I believe the fix should be slightly bigger than your current proposal?
+Those are not Cc-ed on this mail.
+
+
+Thomas
