@@ -1,49 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797924194;
-	b=I4zkRsCSaKbJWK1gOh6MS4ZyUggodSJbjI7yJXt9m55lMyxCghispkTtqDbW+BMgvwDP
-	 ENR8BJLx938r2XDvQ9Y+ndzPLU7/qOMkx3yf6wHIEBg+5QCXVIQLeDeV4kisKFNjxmo1X
-	 LUkAH0XhWzECEjXPquKil3D+pT4Me7celLUc7Uk+gJN4NcebxcSVtcYUBbCXnEnTfjnUP
-	 gYV5MmVt6bq1WL4ArPDM/LQ8LMKdvNrFkSWvCfHYMPgvl9UlszvgfJMl0ANry8Z63PFzt
-	 DtZXDa8Ll8l38dJfEUoV8VngamGWN/8/ZaEmZ0DdfuTaNavxqcJibREuuUAqkT9np9A==
+	t=1797927136;
+	b=j+kf3rkPF9+lzJTjwyZ4zlx4BEgnDuoft7Af20nvWD0EeerycyGa176qczLBJfZ6NNn2
+	 gSHoVr/wy3enhHGN9b91aQmZuNV1YtXjCGuJIOZ5EZccMRe2pOGOW31n9j218Idgk9Rod
+	 WCvOBD1yf9qlru17NnJHQ+an7k+4cahmK1M6lcXJMdKFmlA27fSeMTnuNN+PNeA6BnTHK
+	 GxhTnfeAPBrw2GEVWVFCjjFyCN7CI7VJg0x7MpniOBEl2QaCtP4zbYOArgGGc8VFjwKJs
+	 TV5UOlX673ZWfxfpjiqkNMpMIndDy+o+MxUJ/sqsJqiVri+zSyM3O9+PxievXqGYp4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797924194;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=v3tMPjnXifMK2uWNGOTdpzEJVDpWtyJVoIM3D2nQAHE=;
-	b=VjFlETmijJiDRenadsQDHA6ksKJKDJRchKi+5/jmWPbqG2z39IiNj5nPSJiM1Od6CNIa
-	 r2hVEwM6YD2P3PZ9zBIAgLOysbS8imD0UZBCvFeCBDMA5Lt4gXxSZ4P6Zp4xTcqsBaaO0
-	 UeU325wqab7T6sTg7/RFpcHrVv0a3OZFDTipz44f0WOHVu/htjbqJvOjgIPtCxMfvxKdQ
-	 MoUZ3WzbnZCvOlQDkJwI6Xq5lP1vMnUX2+Zd1qaN861MdwWNV6dQh6DZgQd0JopLDJjzx
-	 EcZ/XEVvMZbizfP7MXmJZ31Ip4lY8pXoF+wViGqe5KCxy6vKkbuM/laA7Oz8kC+cR0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797927136;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=0gDHsR8HIsudIZXYF2Oynj1VzO81ghX6VARxlWeD/B0=;
+	b=KunkoWvEFrjdvLhuSVol1PBs03pMdeiebKddxsezbV8EtWAI1/uCVkJkiYIXyWOQbsMl
+	 oVzPYxLcNPrYi2JlpOZJwHqe46JkQJwdT3ML/vXtZ/YFNsciCNyRAgsk0rRPvUh0qso2Q
+	 FM0nqmMUPNRNSTqH7QThQAnjx7XC1QRG60K+qMKUBOw7kBOsNv8aH0gca6Lh5dClAV/sC
+	 ikVRlvuV5Dx/Z1uAfGB1euCm1xA6IpIt/YpjuMFjEjo4FTNbIISlnUdNrUmFnqoKJpS6w
+	 7stu7STYjFjDT3C4C8SajlNslnGmwcgwi838FjAu+YSGp6dacsf8uXS7bOy899kK5jQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="t7E1Mfh/";
-	arc=none smtp.remote-ip=115.124.30.124
-Received: from out30-124.freemail.mail.aliyun.com (out30-124.freemail.mail.aliyun.com [115.124.30.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="MO/pcraA";
+	arc=none smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35C96606A687
-	for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 07:23:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35C96606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7CE7606A336
+	for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 08:12:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7CE7606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=t7E1Mfh/
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797924189; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=v3tMPjnXifMK2uWNGOTdpzEJVDpWtyJVoIM3D2nQAHE=;
-	b=t7E1Mfh/gVX7glv8Ib7cxrbLE3S6ukPsHNBBUS8VVolrMgN+JMNgSLmmL8ET2FAuC3qeKZubKy6y2XwJIJzWiMYCfyag67SzHeCD4dtacYQUTKU/iPOLI+14JqGrMY+kfTCVbR+lB8EglJsWR+oqvlmqp2IvokVg1CrDKo4GecI=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R611e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037045043;MF=kanie@linux.alibaba.com;NM=1;PH=DS;RN=2;SR=0;TI=SMTPD_---0XI2t.8y_1797924186;
-Received: from 30.178.69.119(mailfrom:kanie@linux.alibaba.com fp:SMTPD_---0XI2t.8y_1797924186 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Tue, 22 Dec 2026 15:23:07 +0800
-Message-ID: <b124285f-6bc7-4dbd-b9f1-fc970d8f5668@linux.alibaba.com>
-Date: Tue, 22 Dec 2026 15:23:04 +0800
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MO/pcraA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797927136; x=1829463136;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=zhFiY+7LIZDi0c/JHMHS0Eo+ueSEegNv9sMalQINIg8=;
+  b=MO/pcraA+KdsYD/weftKpuDQcRz78S0G2uwSahxOkAa6SiP7nxyEuXgD
+   a5yqalt8UWsNEElP6w7W5R5dVjXVn3lxpHi2/qMPGQ/6lv97UCyOeHpev
+   voHVoRcsZQtpYx/j8Y6b3hNdeqvEB0lrNoFpY/jHlRm0QYzn3qlRJB8k1
+   MdZZZ7qPnRZDmk1Saqa2xAJzFkb1tA5+YhNhFVYhJQtWEIfkWUsac/yct
+   mFatrwDl93DV6ImpP6ky771SOJyPnAbMLhclvrERSULqvui7ZzWACpzRc
+   bCs1b7+xBV2svX5luAUP4aueRCu1UJm7UKT7lFNTyw22/+N8dKRr5TeDW
+   Q==;
+X-CSE-ConnectionGUID: o4HPS/aTRpC+lALVheqK8w==
+X-CSE-MsgGUID: dmH44nOKRCuyWV8YJCOxhQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="1003236"
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
+   d="scan'208";a="1003236"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 00:12:15 -0800
+X-CSE-ConnectionGUID: CodxOMeQTgq7EhbN1HLUpg==
+X-CSE-MsgGUID: G9RZHCmnRLG09m3C56Gyrw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
+   d="scan'208";a="16111049"
+Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
+  by fmviesa001.fm.intel.com with ESMTP; 22 Dec 2026 00:12:14 -0800
+Date: Tue, 22 Dec 2026 15:58:32 +0800
+From: Xu Yilun <yilun.xu@linux.intel.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: kvm@vger.kernel.org
+Subject: Re: [PATCH v7 6/7] x86/virt/tdx: Re-initialize the extensions on
+ runtime TDX module update
+Message-ID: <ayotqA8wBNRzhCA7@yilunxu-OptiPlex-7050>
+References: <20261222-tdx-module-ext-v7-0-712075981c3c@linux.intel.com>
+ <20261222-tdx-module-ext-v7-6-712075981c3c@linux.intel.com>
+ <sashiko-outbox-281968@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -53,130 +80,89 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] nvme: multipath: serialize the ANA state update of a
- namespace path
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-nvme@lists.infradead.org
-References: <20261222055026.2888214-1-kanie@linux.alibaba.com>
- <sashiko-outbox-283824@kernel.org>
-From: Guixin Liu <kanie@linux.alibaba.com>
-In-Reply-To: <sashiko-outbox-283824@kernel.org>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-281968@kernel.org>
 
-
-
-在 2026/12/22 14:05, sashiko-bot@kernel.org 写道:
+On Mon, Dec 21, 2026 at 04:54:58PM +0000, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 2 potential
 > issues to consider:
-> - [Medium] nvme: nvme_mpath_add_disk() skips non-ANA fallback when
->   ana_state is set
-> - [Medium] nvme: nvme_mpath_add_disk() skips nvme_mpath_set_live() on
->   -ENOENT fallback
-Fixed in v3...
+> - [Medium] x86/virt/tdx: partial update state if
+>   reinit_tdx_module_extensions() fails
+> - [Medium] x86/virt/tdx: all-CPU IRQ-off stall from tdx_ext_init() in
+>   stop_machine()
 > --
->
-> commit ed2e279c876c11fb02b6177f56f3fd2366be7dbb
-> Author: Guixin Liu <kanie@linux.alibaba.com>
->
-> nvme: multipath: serialize the ANA state update of a namespace path
->
-> This commit splits nvme_update_ns_ana_state() so that nvme_mpath_add_disk()
-> stores the path's ANA state under ctrl->ana_lock only when no state has been
-> assigned yet, while keeping nvme_mpath_set_live() outside the lock.
->
->> diff --git a/drivers/nvme/host/multipath.c b/drivers/nvme/host/multipath.c
->> index e2ded689323e4..db57ba35b586a 100644
->> --- a/drivers/nvme/host/multipath.c
->> +++ b/drivers/nvme/host/multipath.c
+> 
+> commit d05989279d58d2c3a0eb171ed6fa97ea7c468383
+> Author: Xu Yilun <yilun.xu@linux.intel.com>
+> 
+> x86/virt/tdx: Re-initialize the extensions on runtime TDX module update
+> 
+> This commit drops __init from tdx_ext_init() and adds
+> reinit_tdx_module_extensions() to re-initialize TDX module extensions via
+> TDH.EXT.INIT during runtime updates in tdx_module_run_update().
+> 
+> > diff --git a/arch/x86/virt/vmx/tdx/tdx.c b/arch/x86/virt/vmx/tdx/tdx.c
+> > index 5e00a6f8d013a..c560dfb1d38d2 100644
+> > --- a/arch/x86/virt/vmx/tdx/tdx.c
+> > +++ b/arch/x86/virt/vmx/tdx/tdx.c
+> 
 > [ ... ]
->> @@ -1517,24 +1532,38 @@ void nvme_mpath_add_disk(struct nvme_ns *ns, __le32 anagrpid)
->>  			.grpid = anagrpid,
->>  			.state = 0,
->>  		};
->> -		int ret;
->> +		int ret = 0;
->> +		bool assigned;
->>  
->>  		mutex_lock(&ns->ctrl->ana_lock);
->> -		ns->ana_grpid = le32_to_cpu(anagrpid);
->> -		ret = nvme_parse_ana_log(ns->ctrl, &desc,
->> -					 nvme_lookup_ana_group_desc);
->> -		mutex_unlock(&ns->ctrl->ana_lock);
->> +		/*
->> +		 * The path is linked into the controller before we get here,
->> +		 * so an ANA log update may have assigned its state already,
->> +		 * from a log newer than anagrpid.  Keep that state and the
->> +		 * NVME_NS_ANA_PENDING flag; only the log update clears it.
->> +		 */
->> +		if (!ns->ana_state) {
->> +			ns->ana_grpid = le32_to_cpu(anagrpid);
->> +			ret = nvme_parse_ana_log(ns->ctrl, &desc,
->> +						 nvme_lookup_ana_group_desc);
->> +			if (desc.state)
->> +				nvme_set_ns_ana_state(ns->ctrl, &desc, ns);
->> +		}
->>  		if (ret == -ENOENT) {
->>  			/* ANA log buffer gone: fall back to non-ANA */
->>  			clear_bit(NVME_NS_ANA_PENDING, &ns->flags);
->>  			ns->ana_state = NVME_ANA_OPTIMIZED;
->> -			nvme_mpath_set_live(ns);
->> -		} else if (desc.state) {
->> -			/* found the group desc: update */
->> -			nvme_update_ns_ana_state(&desc, ns);
->> -		} else {
->> +		}
+> 
+> > @@ -1558,6 +1571,10 @@ int tdx_module_run_update(void)
+> >  	if (ret)
+> >  		return ret;
+> >  
+> > +	ret = reinit_tdx_module_extensions();
+> > +	if (ret)
+> > +		return ret;
+> > +
+> >  	ret = get_tdx_sys_info_version(&tdx_sysinfo.version);
+> >  	/*
+> >  	 * Only fails if there is something unexpected
+> 
 > [Severity: Medium]
-> Can this skip the non-ANA fallback when ctrl->ana_log_buf is cleared while
-> ns->ana_state is already non-zero?
->
-> Because nvme_parse_ana_log() is only called when !ns->ana_state, ret stays 0
-> if an earlier ANA log update already assigned a non-live state before a
-> concurrent reset disables ANA in nvme_mpath_init_identify() (when
-> ana_log_size exceeds max_transfer_size):
->
-> CPU0 (scan_work)                  CPU1 (reset)
-> nvme_mpath_add_disk()
->   nvme_ctrl_use_ana() -> true
->   [earlier ANA update set
->    ns->ana_state = NVME_ANA_INACCESSIBLE]
->                                   nvme_mpath_init_identify()
->                                     nvme_mpath_uninit()
->                                       ctrl->ana_log_buf = NULL
->   mutex_lock(&ctrl->ana_lock)
->   if (!ns->ana_state)  <-- skipped, ret stays 0
->   if (ret == -ENOENT)  <-- fallback bypassed
->
-> Once ctrl->ana_log_buf is NULL, nvme_mpath_update() and nvme_read_ana_log()
-> return immediately, leaving the path permanently unusable.  Checking
-> !ns->ctrl->ana_log_buf under ctrl->ana_lock before checking !ns->ana_state
-> avoids bypassing the fallback.
->
->> +		assigned = ns->ana_state != 0;
->> +		if (!assigned) {
->>  			/* group desc not found: trigger a re-read */
->>  			set_bit(NVME_NS_ANA_PENDING, &ns->flags);
->> +		}
->> +		mutex_unlock(&ns->ctrl->ana_lock);
->> +		if (assigned) {
->> +			/* state assigned: finish setting up the path */
->> +			nvme_finish_ns_ana_state(ns);
-> [Severity: Medium]
-> Does routing the -ENOENT fallback through nvme_finish_ns_ana_state() skip
-> nvme_mpath_set_live() during controller reconnect?
->
-> The -ENOENT fallback is hit when nvme_mpath_init_identify() disables ANA
-> during reset/reconnect while ctrl->state is NVME_CTRL_CONNECTING.  Unlike
-> the non-ANA else branch, nvme_finish_ns_ana_state() skips
-> nvme_mpath_set_live() unless ctrl->state is NVME_CTRL_LIVE.
->
-> When the controller later reaches NVME_CTRL_LIVE in nvme_start_ctrl(),
-> nvme_mpath_update() returns immediately because ctrl->ana_log_buf is NULL,
-> and nvme_queue_scan() only validates the already-linked ns.  A new namespace
-> head is never registered and stays invisible.
->
-> Calling nvme_mpath_set_live() directly after releasing ctrl->ana_lock on the
-> -ENOENT fallback avoids this regression.
->
+> Does returning early here leave the host and the TDX module in a diverged
+> state when reinit_tdx_module_extensions() fails?
+> 
+> By this point TDH_SYS_UPDATE has already succeeded, tdx_module_shutdown()
+> has cleared tdx_module_state.initialized, and tdx_fw_write() does no
+> rollback.  If an incompatible update image makes TDH.EXT.INIT fail,
+> tdx_sysinfo.version stays stale and tdx_module_state.initialized stays false.
+> 
+> KVM caches the tdx_sysinfo pointer once in tdx_hardware_setup() and keeps
+> issuing SEAMCALLs against the new module with uninitialized extensions,
+> while tdx_get_sysinfo() returns NULL and /sys/devices/faux/tdx_host/version
+> fails with -ENXIO, blocking userspace from checking the active version.
 
+I believe the user must keep in mind that TDX runtime update is not
+all-or-nothing. If failed, no guarantee the TDX can still work as
+expected. A potential improvement would be to find some ways to ensure
+the host sees deterministic failure behavior when something goes wrong.
+That could be a separate series.
+
+> 
+> [Severity: Medium]
+> Can running TDH.EXT.INIT inside stop_machine_cpuslocked() stall all online
+> CPUs with hard IRQs disabled for hundreds of milliseconds?
+> 
+> Commit "x86/virt/tdx: Make TDX module initialize the extensions" notes that
+> TDH.EXT.INIT takes on the order of 100s of milliseconds, and
+
+When an extension is on, the current available measurement is 100ms
+blackout time. Not soft lockup is seen for now.
+
+> reinit_tdx_module_extensions() runs it on every runtime update whenever
+> TDX_FEATURES0_EXT is set.
+> 
+> While CPU 0 loops on TDX_INTERRUPTED_RESUMABLE in tdx_ext_init(), all other
+> online CPUs busy-spin in do_seamldr_install_module() with hard IRQs disabled
+> and without touch_nmi_watchdog() or rcu_momentary_eqs().
+> 
+> This freezes running TDs and host interrupt handling, conflicting with the
+> no-visible-impact requirement in Documentation/arch/x86/tdx.rst, and risks
+> NMI hardlockup or RCU stall warnings when those thresholds are tight.
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261222-tdx-module-ext-v7-0-712075981c3c@linux.intel.com?part=6
