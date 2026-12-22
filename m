@@ -1,68 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797960106;
-	b=oegbMeMbZmSrGBuuzX41b5Fpavpivc2/vmHdhZB8cTueqDD3aoQ76VJXaF0+0oLPAe4a
-	 VleulKHjDv3ahKHap/LBIMRJ0hxy99dXZrIQFxneoPqL3YUD8rd0xnefDFJrFsPl6xvPR
-	 ApDLNiY+RuM7+yCMnVk9yq+yDt2PKVewZAR/Oo0tKlorqC3x2yw7DPkxd97UdsR04HZ0d
-	 9cFKDY8UDuTL0804mPJiH8xtpVaNgoRZS0QY0U+OABsO3iO1EYWb//myy9IN1RwRGAMB3
-	 WGPZTt9GllSNwo5Yi9+kny8vhuKsmoHY6BF2nGJEwYAL+7AGmyOIpKgEP9Kd6hbHiOw==
+	t=1797960132;
+	b=vrW7IHtWfOcgU9vyCEe89xsehI7p3qem1az3sY8zbvB9uanpsRxrvtLM0d8u+03nT6y6
+	 EMXFwjvz+nwxyRavq3fUl9TSeuuDLPs1C3zSVU9Xxn6fO+bpqWrFWcrKZCYtANOrd/yRe
+	 Ywl7nAT8/eZDpc9GBZ4zc87wDZInmZ0Rz00fRlv0vtPhut9CmqvPVYk3w5L+tc/37ALZN
+	 D1zA4rTLJU3HFeBhwP9MsRe8riV8aECSM+chZnUPwjnN6nV+pjDPHcL8ENwol6y3AR+8P
+	 BvpHeoK7tgDxsyv7TT6g7eIGiBrJx+T8SEHXlqQA2Dc/6LP/lZLm6gORyTZ1D1L2CsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797960106;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:References:Content-Language:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=k2euvi7HH2+Zc98rdaNxL+ZV2DGJykVEakgQ8Yf8mRs=;
-	b=0EmzaLQCE8FzGYeqcR/nziYxZVbDbinMtOu23Mw/kWv4S7msrc4qKQL0t+/UforZahbQ
-	 iQVvz7OdeZKx3llm/Bb/BvSHHX/J6rKieDw9xYYY1uDb0L4yH/AHiVJUaAQvwgVsRMVX7
-	 xhTWmgy13Euq7xRAFyO+hSDxVDeBYMvp4zFAlj/zdoGG3oq7ChVg4kVbAodXooWxZbojJ
-	 fZXZhHeRJ1PFFsqBkr+dWoLNTojuxspBOGe+EMKnqjFejwwFlT+3eVI6P2Gagn0Q0nCrm
-	 QDnktC41gfLO/YPUU0S3LrF3CI5JrP6VyvMJ/VESO4mFvlYoqhmfCezJ+fWKr1Jn3Fg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797960132;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=dhBCAw1BJesZ4vneOOfr1BtJPvIabSOA/RBCENXFyNA=;
+	b=RlJ0xRuEQ9uNb0HRdQdc8OHMEtVPIri9Ivqas14VBuD4bADM+/SxOkYKieIXlJFgldWR
+	 dZBD//OTimmEFdZC23RK6irNjo8+6J3A32RrdWzYxU81e9ezlF6Zv2Ar22Y3uslcoJ7nY
+	 Wxm2nZ/cY3nM3kETskNp4OMiSHw4Rt08GfXKOl1lDJOhzD/pGPw6wM99TPzi5booB52CA
+	 /KPoe4OOJIw3I1rN0b7iHI8Y3gSZGJBAjZBo25CdUzq3BXUfIMqJbeVz1UVwCDvQ2cHnk
+	 75GMFTQR1OitKQRpSa3HENiZnrAe0FIT73/aXJks2BnlDdRBTMleNtkFfbTUEDR2Tzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=i5VpUora;
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cf8p4j98;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5778A606A31A
-	for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 17:21:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5778A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 317B0606A68A
+	for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 17:22:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 317B0606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=i5VpUora
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cf8p4j98
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so9955685e9.0
+        for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 09:22:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797960107; x=1829496107;
-  h=message-id:date:mime-version:subject:to:references:from:
-   in-reply-to:content-transfer-encoding;
-  bh=k2euvi7HH2+Zc98rdaNxL+ZV2DGJykVEakgQ8Yf8mRs=;
-  b=i5VpUorarcGhq+flQwZGi6vAEcKS9eOBWFlYmY7W/xtJuvF965sjULlC
-   9t/kK+MK/YCBsgkl1zeL2WVzPLJPpO7CxMPyzUWIwohJCdJrWlqbNSjud
-   OYW5wCwQaYVCyp7HzRGH7jtTBmfX48tPbn7fpryRkGPoVPaD77iMiqHsT
-   hVB4NIcmXkBxsknSFLhPVdmeRQBMJHq0JVSixWu9JJxzN+Z1fgXuk6KWl
-   kkv3BQHP20JCWDqr807Xpz0zJIkkhiTAZe0Wx04n4FMN9rshPXBoojWpS
-   f4gcEMwuZHmgjIcdQn/dpIt3aBu/dSFLH0m1CTNBHIeS2dAvvfD0/Jc6P
-   Q==;
-X-CSE-ConnectionGUID: wgYN+kZ/RyOynKX24uJXNQ==
-X-CSE-MsgGUID: cYWfkk5cS9mP9x5EgiyTKw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7093233"
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="7093233"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 09:21:46 -0800
-X-CSE-ConnectionGUID: W4R1un2GQ/au9G/cWRQ06A==
-X-CSE-MsgGUID: 9o318B2oT967I/BJlFtG5g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="19805684"
-Received: from mszycik-mobl1.ger.corp.intel.com (HELO [10.94.249.113]) ([10.94.249.113])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 09:21:45 -0800
-Message-ID: <ceba92ce-c9b7-4153-9d6b-16f0aadc0c55@linux.intel.com>
-Date: Tue, 22 Dec 2026 18:21:44 +0100
+        d=gmail.com; s=20260707; t=1797960131; x=1798564931; darn=lists.linux.dev;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=dhBCAw1BJesZ4vneOOfr1BtJPvIabSOA/RBCENXFyNA=;
+        b=Cf8p4j98N39fHuRctpNJMQQWUk6+qon7iK+K1b5GOEkYPxODzl7MC64L3FsTZtt4Qs
+         dMzB0fkaCNVgdjrHJ+oT+ojM5PbMHuXDg85huZCVsVY2+4Xk1sVmKnvjw1GbXCwfiJV6
+         yJi/WTLk6GYYPNyjbiu5SRxhp0CT3FCKHYzbveCd4wY1Lwha7CxcbINA/vcQTo0ZzbbN
+         WDe5F2d5kyjnTgpnKT8Tg9za8zLMEyDRH6zUyNCmjGLZMRys3I4Aan+iHzh7b3mvs99P
+         KkhbwyfWrfeP75LBndPuhayHHkWx8RgEn3Jbb1I1yOkK/vsirZa9Nv1mApn8AMW5a0rN
+         QlPQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797960131; x=1798564931;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=dhBCAw1BJesZ4vneOOfr1BtJPvIabSOA/RBCENXFyNA=;
+        b=0StzrjYBM6hx+4DGW7XN7CpipfUwEfG86Rddr39xlQudTiLZGIGBIUTXP6BiVhRvVd
+         ULQk+VmMOTnbba4gyKPS+ZN59DVFF/fPPV2r4kxAnXW7ZAX7WJ20N0XWYKRLq7jQ58ax
+         m4aFw42hLN9Ui2npfOk3+3TeWxN/PVGE/NMoI4oXuGHV6oVTfuLSQz2RXplQ/78cRiNJ
+         Fsmm/RJMOQx6l2IB7dY5Zq5twlzbSdBgruFUC2GWtzwoiS/2sdbKo4iElyUMdccGOUyu
+         VUzePidBpyx3B/LpnTne+UM1C92aTqa9CXmNo7HpSMiFlsHmqNymNb72qLMTaLDXErNX
+         8IRQ==
+X-Gm-Message-State: AB4q+uFMeZ9AzQLbNaUyJdT+6C52ZQGoIaYdKXRD4kPjvnENC2imEWBg
+	3DMe1zAgAoebF8M9qMCi6cbootCZRG8tOqqYwVU6jOz6wFDrijy+jd4tTfuZHxKu
+X-Gm-Gg: AZFdTZeQ8JP1iX53Pc164G5SMubQ4tnqz57mWgw5ZhiVzHRLhIMSQZVPT8KlSI9s9oe
+	Yn1/RrFLQ638DjwAf4jFUInqlouF3P0F6dY/ANH0lgWLtITF/MgAvEWDS2PY0M3cBUnjvVPqI8/
+	f8Pn8qf/X8s5LXDiXJtjQGxVe2El53rOoHiPj2jCg0N0dSuwY/gPZf/Prbm7JuETJ9BWx1e+fPA
+	9hDSlg1kNlmGVu0vCVKObv0+L6S5sG5Y5buQBSovN5BBP9/S29gQTi4L8syfWoVZLS46Y4CBUAf
+	Se82zk1mhwjyqzwOGuBvGVgy4zwD/2TdsEY4Yj1Kna4wXX4YsQ1o102B0e7kArKuO/haSvJslci
+	kxegW5kHIhFOZL0pN+x6mBtUOUoyvjpB3r6/RZe+2ugblWrT9hzqnMlkM2tTk+KXV6mQSs+c00G
+	JzRZh2DfmIwr+JEulQ4VEYpEe2I3OpffDaZWBdCfheYipnTB/0fW7bo7KDEe8/GOYmTN3RSJ+kx
+	C8C5NJSbnsSrfNsvPGTfCZWde/oHHiCLopvR4ibgVXkW2MjF3qUmnQ6edX80t3jK0ateZLI8mbg
+	afDn0dyK3ctxHRXcuY1KjzHv75VROwRpMgI87xaAYBywPulCOvFEZITasnBhrMMibXtnkK2lq/s
+	=
+X-Received: by 2002:a05:600c:4e54:b0:4bd:c354:387f with SMTP id 5b1f17b1804b1-4bdcf8be555mr47625955e9.27.1797960130554;
+        Tue, 22 Dec 2026 09:22:10 -0800 (PST)
+Received: from localhost (ip87-106-108-193.pbiaas.com. [87.106.108.193])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb7f9889fsm197883055e9.1.2026.12.22.09.22.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 09:22:10 -0800 (PST)
+Date: Tue, 22 Dec 2026 18:22:08 +0100
+From: =?iso-8859-1?Q?G=FCnther?= Noack <gnoack3000@gmail.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-security-module@vger.kernel.org
+Subject: Re: [PATCH v2 26/27] selftests/landlock: Use EXPECT for closing FDs
+ and stopping threads
+Message-ID: <20261222.ff55a343d80e@gnoack.org>
+References: <20261104-selftests-refactor-v2-0-c52f23f7ce33@gmail.com>
+ <20261104-selftests-refactor-v2-26-c52f23f7ce33@gmail.com>
+ <sashiko-outbox-198097@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -72,176 +98,36 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH iwl-next v7 10/13] ice: program ACL entry
-To: sashiko-reviews@lists.linux.dev, intel-wired-lan@lists.osuosl.org
-References: <20261218140021.20529-1-marcin.szycik@linux.intel.com>
- <20261218140021.20529-11-marcin.szycik@linux.intel.com>
- <sashiko-outbox-277909@kernel.org>
-Content-Language: en-US
-From: Marcin Szycik <marcin.szycik@linux.intel.com>
-In-Reply-To: <sashiko-outbox-277909@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-198097@kernel.org>
 
+On Wed, Nov 04, 2026 at 09:19:56PM +0000, sashiko-bot@kernel.org wrote:
+> > diff --git a/tools/testing/selftests/landlock/tsync_test.c b/tools/testing/selftests/landlock/tsync_test.c
+> > index 2b53596c986e0..aff973ba4735b 100644
+> > --- a/tools/testing/selftests/landlock/tsync_test.c
+> > +++ b/tools/testing/selftests/landlock/tsync_test.c
+> > @@ -152,10 +152,10 @@ TEST_F(multi_threaded, restrict)
+> >  	EXPECT_EQ(variant->expected_no_new_privs,
+> >  		  prctl(PR_GET_NO_NEW_PRIVS, 0, 0, 0, 0));
+> >  
+> > -	ASSERT_EQ(0, pthread_cancel(t1));
+> > -	ASSERT_EQ(0, pthread_cancel(t2));
+> > -	ASSERT_EQ(0, pthread_join(t1, NULL));
+> > -	ASSERT_EQ(0, pthread_join(t2, NULL));
+> > +	EXPECT_EQ(0, pthread_cancel(t1));
+> > +	EXPECT_EQ(0, pthread_cancel(t2));
+> > +	EXPECT_EQ(0, pthread_join(t1, NULL));
+> > +	EXPECT_EQ(0, pthread_join(t2, NULL));
+> >  
+> >  	/* Checks the no_new_privs state of the sibling threads. */
+> >  	EXPECT_EQ(variant->expected_no_new_privs, no_new_privs1);
+> 
+> [Severity: Medium]
+> In TEST_F(multi_threaded, restrict), no_new_privs1 and no_new_privs2 are
+> declared uninitialized on the stack and passed to the idle() threads:
 
+(Gets addressed with Mickaël's suggestion on the parallel thread)
 
-On 18.12.2026 15:24, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [Low] ice: stacked TCAM slice misaddressing in ice_acl_add_entry() and
->   helpers
-> - [Low] ice: stale act_buf reuse and unzeroed trailing banks in
->   ice_acl_prog_act()
-> - [Low] ice: ice_acl_fltr_overlaps_acl() scans fdir_list_head with zero
->   ACL rules
-> --
-> 
-> commit f400d128572883689cf9e372ace8bebdd3908b9c
-> Author: Real Valiquette <real.valiquette@intel.com>
-> 
-> ice: program ACL entry
-> 
-> This patch implements ACL entry programming, action updates, and removal,
-> along with overlap checks against Flow Director rules and teardown on reset
-> or unload.
-> 
->> diff --git a/drivers/net/ethernet/intel/ice/ice_acl_ctrl.c b/drivers/net/ethernet/intel/ice/ice_acl_ctrl.c
->> index a8c1fd1e30561..5acd262a96d24 100644
->> --- a/drivers/net/ethernet/intel/ice/ice_acl_ctrl.c
->> +++ b/drivers/net/ethernet/intel/ice/ice_acl_ctrl.c
-> 
-> [ ... ]
-> 
->> +	/* Determine number of cascaded TCAMs */
->> +	num_cscd = DIV_ROUND_UP(scen->width, ICE_AQC_ACL_KEY_WIDTH_BYTES);
->> +
->> +	entry_tcam = ICE_ACL_TBL_TCAM_IDX(scen->start);
->> +	idx = ICE_ACL_TBL_TCAM_ENTRY_IDX(scen->start + *entry_idx);
-> 
-> [Severity: Low]
-> Does this misaddress stacked TCAM slices when scen->start + *entry_idx
-> crosses ICE_AQC_ACL_TCAM_DEPTH?
-> 
-> ice_acl_set_scen_chnk_msk() advances tcam_idx by num_cscd whenever a
-> scenario wraps past ICE_AQC_ACL_TCAM_DEPTH entries, whereas
-> ice_acl_add_entry(), ice_acl_prog_act(), and ice_acl_rem_entry() all pin
-> entry_tcam to ICE_ACL_TBL_TCAM_IDX(scen->start) while wrapping idx modulo
-> ICE_AQC_ACL_TCAM_DEPTH.  For a stacked scenario, this would overwrite or
-> invalidate rows in stack level 0 instead of programming the higher stack
-> level and its action memory banks.
-> 
-> Advancing entry_tcam by ((ICE_ACL_TBL_TCAM_ENTRY_IDX(scen->start) +
-> entry_idx) / ICE_AQC_ACL_TCAM_DEPTH) * num_cscd in all three helpers would
-> match the stacked layout.
-
-This cannot happen with the table this series creates.
-
-The only ACL table and scenario are created by ice_acl_create_hw(): 3 TCAMs
-wide, depth 512 or 256, one scenario per table. ice_acl_create_tbl() rejects
-any FW allocation that is not exactly num_slices (3) TCAMs with last_entry <
-512, so the table is one cascade row and no stacked level exists to misaddress.
-The scenario window then satisfies start % 512 + num_entry <= 512, and with
-entry_idx < num_entry enforced, entry_tcam = start / 512 and the in-row index
-are correct for every valid entry.
-
-Multi-level addressing can be added together with a future user that needs
-scenarios deeper than one TCAM.
-
-> [ ... ]
-> 
->> +int ice_acl_prog_act(struct ice_hw *hw, struct ice_acl_scen *scen,
->> +		     struct ice_acl_act_entry *acts, u8 acts_cnt, u16 entry_idx)
->> +{
->> +	u8 entry_tcam, num_cscd, i, actx_idx = 0;
->> +	struct ice_aqc_actpair act_buf = {};
->> +	int err = 0;
->> +	u16 idx;
-> 
-> [ ... ]
-> 
->> +	for_each_set_bit(i, scen->act_mem_bitmap, ICE_AQC_MAX_ACTION_MEMORIES) {
->> +		struct ice_acl_act_mem *mem = &hw->acl_tbl->act_mems[i];
->> +
->> +		if (actx_idx >= acts_cnt)
->> +			break;
->> +		if (mem->member_of_tcam >= entry_tcam &&
->> +		    mem->member_of_tcam < entry_tcam + num_cscd) {
->> +			memcpy(&act_buf.act[0], &acts[actx_idx],
->> +			       sizeof(struct ice_acl_act_entry));
->> +
->> +			if (++actx_idx < acts_cnt) {
->> +				memcpy(&act_buf.act[1], &acts[actx_idx],
->> +				       sizeof(struct ice_acl_act_entry));
->> +			}
->> +
->> +			err = ice_aq_program_actpair(hw, i, idx, &act_buf,
->> +						     NULL);
-> 
-> [Severity: Low]
-> Can act_buf.act[1] leak a stale action from the previous bank into hardware
-> when programming multiple action memory banks?
-> 
-> act_buf is zero-initialized only once before the loop.  If acts_cnt is an
-> odd number greater than 2, the last bank overwrites act_buf.act[0] and
-> leaves the prior iteration's act_buf.act[1] intact instead of writing a
-> zeroed NOP action.
-
-The multi-bank case is unreachable. ice_flow_acl_check_actions()
-rejects acts_cnt > ICE_FLOW_ACL_MAX_NUM_ACT (2), and the only caller uses a
-single action, so one call to ice_acl_prog_act() always fits in one action
-pair. With acts_cnt <= 2 the loop programs the first matching bank and then
-exits through actx_idx >= acts_cnt, so act_buf is never reused for a second
-bank.
-
-> Separately, on an in-place action update where acts_cnt shrinks to fewer
-> action memory banks, breaking out of the loop at actx_idx >= acts_cnt
-> leaves the trailing action memory banks holding their old actions in
-> hardware instead of zeroing them.
-
-act_buf is a zero-initialized local per call, so shrinking from 2 to 1 action
-writes a NOP into act[1] of that bank. Other banks were never written for that
-entry and were cleared at init or by ice_acl_rem_entry(), so no trailing bank
-keeps an old action.
-
-Multi-action-pair support is out of scope for this series; eventual patch(es)
-that need to raise the limit will have to rework this loop anyway.
-
->> diff --git a/drivers/net/ethernet/intel/ice/ice_acl_main.c b/drivers/net/ethernet/intel/ice/ice_acl_main.c
->> index 7cf9723297c6a..005586c8dbf7f 100644
->> --- a/drivers/net/ethernet/intel/ice/ice_acl_main.c
->> +++ b/drivers/net/ethernet/intel/ice/ice_acl_main.c
-> 
-> [ ... ]
-> 
->> +bool ice_acl_fltr_overlaps_acl(struct ice_hw *hw, struct ice_ntuple_fltr *input)
->> +{
->> +	struct ice_ntuple_fltr *rule;
->> +
->> +	list_for_each_entry(rule, &hw->fdir_list_head, fltr_node) {
->> +		if (!rule->acl_fltr || rule->fltr_id == input->fltr_id)
->> +			continue;
->> +
->> +		if (ice_acl_rules_overlap(rule, input))
->> +			return true;
->> +	}
->> +
->> +	return false;
->> +}
-> 
-> [Severity: Low]
-> Can ice_acl_fltr_overlaps_acl() return early when
-> !hw->acl_fltr_cnt[input->flow_type]?
-> 
-> ice_add_ntuple_ethtool() calls this on every Flow Director rule insertion
-> while holding rtnl_lock and hw->fdir_fltr_lock.  Without an early check on
-> hw->acl_fltr_cnt[input->flow_type], it walks the entire hw->fdir_list_head
-> even when no ACL rules exist for that flow type (including all IPv6 and
-> Ether flows), adding an extra full-list scan per rule during bulk loads.
-
-Valid, it's a minor issue though: this is a privileged control path that
-already does several O(N) walks per add, so I don't think it justifies a respin
-on its own. I will include the early return if the series will have more
-versions.
-
-Marcin
+–Günther
