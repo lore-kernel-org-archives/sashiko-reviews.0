@@ -1,106 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797952365;
-	b=bMyiz7ZvYoX4AncDNmKyOkdcwWPqGYQlgaznevWBS7sz+I+pyOsVkJdmj5yYN91xWzOM
-	 QVSmXY/WKhXgGjOM7JUB4bPzbu6iXKtrSgoT3I4wqJ5Zn6UD3/sqZgTFeM9psFYdLJQd7
-	 gRA1zqlnu8nZS91K+zSEngtHNcoUnSFT28U4WntXkHvlojNCEAxD2/zKPUt7Z8BuDVsB1
-	 UZbK2JY/NiqLqGf2Helr5g768HHAZMPjffVFp+qr7BOB1z5y07241xQsCFXvsaVfi5Qgn
-	 l1rl+m2Nd7/ibNcUR8wXMLgtq3ChvcH5r7iQBZ6Krtk2xu7JOorp2+sqyjASpJB/1sg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797952365;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797952710;
+	b=bPcCBxRzRdV44Buh/FAeSxn/MDrknKhR6Mp4UUTAgJ1tavT26c/CBNTnNCqCbCqAk4ik
+	 JiRGZZT3b4GIKTNKrd3Uysnm0H3D+eIGBkneJUniD7RvL/XlWANvgQIiY13FzFg2ohOoJ
+	 Gf4GTyQI0Va/fakt4ypfAX0xl2v9Y9+mMwdwpu3yO+YO98Lq59p5qada3q0OzoXfp5oUd
+	 Srp/U8OXWm38lBfyWXUhzjG4K0BH0kfGOOgI6G+UVfp7+1Hpo6P7iIXKwhRXt0hUlbO3o
+	 fzgp5WLxgZbNsyLNApQStOHupwLOwC6wWAsvoSUWTV7uZE8ItncBAhTDaJL8pF6VuZw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797952710;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=oUjPUL9jUMOpnfB6tPa8ILlaEVFvE+cFA/U/yGOU/P8=;
-	b=GBpJJ0k3s8bTvmAts3Uc770ib2S0dfHbPqRwJk3Z/UPlhtgurdDuikMs556qtvOpN9as
-	 1CjjW3C2Z4w/PZiriaKnU72qVR/cmUeroX1jpZwtn9mEdk3caDOmk+/lBUvYOrJXtrAvN
-	 TjD50cXZMEG/4uJPQCItn9PlrUOpAQMJnwNd81b55fq27dRqA9SBWSjdBbU3VV2zTBwHp
-	 cL3E91RHU7lbksXA9+7Lc9icHWfL50PrmcGCC9RPEOF0G+MbVbEKK9is8t1pZtau+pmyY
-	 p8u8rEzXT6d6GfE/PqIDTD4JtPpCOiBK1loCJ0Wqe1MNpKNN9QrC03vsKuzHej7Zk4g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=gWqTW+E3;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=4A4svoqe7FvDapv45KPZJMZOIqoL1w5EBz97ZAHhn2w=;
+	b=M8JIgilHZMmYcR46mueaoEGXrNr166xYYcsMrXP22ye+jr3yfJfmFALvpYXHJA3C7xMs
+	 jNN7dcU9yloaYhzCXlYOibCVxJRaWUv72d18rjfl6H6CwNqx/wZBi97JoWwNduBHNtgkx
+	 xTRxxFSTn8x3AwcGiYDghpavpehXNo+QIUTvbsoiz60zmOzCnutwon8QnLsQ1tqNHK7Uz
+	 eGGhHzH93hPjLQZtwKhv1dxz86LdzCT4bTQ40Fa34rDQKNFU/ZO73Aus7my8IBUwISwfU
+	 2W0M3iFA1drzdDoR/FJG8FTOwjMHwJHtQ8khfKVQypmSYOtXpoI5BwsGKVH0ivjjisA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qr+WuKlh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DFF2606A333
-	for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 15:12:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DFF2606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1CD3606A33B
+	for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 15:18:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1CD3606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=gWqTW+E3
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4efb90d8790so572700f8f.0
-        for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 07:12:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qr+WuKlh
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c4d28f75d62so145690466b.0
+        for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 07:18:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797952708; cv=none;
+        d=google.com; s=arc-20260327;
+        b=AIsYdhGKMsrHcMiuyvB3A2zZGC+AmrmBNB9AmCagVgsnQgHe5/RXzhLvw9wnzTxoJG
+         x0TGdNQ17Dkao/1lCNUtvhBe1XF4lU02Nks00H+Vb0bqCcNJ8zlJUHnNhakqLJ0t4x44
+         hVD3YOt1ED6ZOQp6Lx0ZOOPcA2mQEY5yMRGqfKQUSrNwH777PeOJznSXVT+wGSDQjvuY
+         3BcxR6ETJaboVcNB5BzS47+NEVQ+LXiUzb/nkMR1sua72i+Yb7MmyQt+22Px/E7k91P7
+         LUCCBeotN8+vKjS4DwlpRhNH07MimXJ/wFmoOwRkIBMu5jEwRib9m4WftMovT6nAxEU2
+         DrXg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=4A4svoqe7FvDapv45KPZJMZOIqoL1w5EBz97ZAHhn2w=;
+        fh=PC73ScoTiSaT7os+LQvtGkl2tgKoj6RiJxiwJ3UXa30=;
+        b=KX3USG8ZV3y+NWBckUSTX5e37Sf1gMzFfOhcQD/Hcp/HcIfoK//9KEOISN784GUMoY
+         kpd0x1Zh3e3oyf47wo8Rn90rdeEf48QkVRH46P6gTRRwBQMFGrijMNnM5ajFJE2C5wRH
+         E5RMh71y3sChXT4xMH8Y5x+GHe9OxVr1QPFp3b85ubnZ+SfcSwFWdVFD64cNhMeiVq+3
+         iGPw9brBlhqHaVxqcFv3y6D6ND7XdbyZBIJZNb7LF+67kyFCYtjlx6RD3ATk3lmUrfpC
+         IC1A2o8otVEbpAcc3cqJEMieIV326AU4qDg8N8XRCa3OtM3ia2Zcki2OmmV15MK/9+0H
+         vn6Q==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1797952364; x=1798557164; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=oUjPUL9jUMOpnfB6tPa8ILlaEVFvE+cFA/U/yGOU/P8=;
-        b=gWqTW+E3uwtAzmkaoGdI7XtGOW6GkSUiD6IVQGcW1VlqAyTURUHSDQdmZGAySR3f1o
-         A7y8kpsaSP2seZyP/0bofYBtXcFYS7Df1H6m/+0CgX2EM2ZXnECrV82m4A4Tj+D0uS3r
-         ejtuc5/f2dE17PSHCOFYLUnCCL0QUBivhDKAbbFjbtbyvOrj+lkluQoD8XTiLJ5LymrO
-         jOJoTnoO5wbZQ183jBfqxr1jjNNjWE0dsJSM+RprTdFLjr4Fb3XMtGpvlsjZZq17AZXa
-         bNVzYmsrHqiqBf3F3wYwgzljMFEI7YVgRWIc0FAXYOGDqOPPBdRRYfa60nGl4A+fxG++
-         rYZA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797952364; x=1798557164;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797952708; x=1798557508; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=oUjPUL9jUMOpnfB6tPa8ILlaEVFvE+cFA/U/yGOU/P8=;
-        b=2czcQ1NNRDm0cFREbNmYTYnERkecPScj8+Di7hTMz9Hp26aiGK1SgKyyMY6KD34byF
-         YYAS/wxGPu61/UYSrrozETqXAZxZsfXb80F+V34rwr2tU0TVOCQxIP5smUoD05uppRV7
-         kmOc/jUa/OyjF7EtnnmZ9Gbr2LqWXTrE25P5ISNYerHRA9We0aHEV3Chamw8jUeRWk5a
-         saz2/nrHlnhkYYLnLXfg+6vTImwWGavQyJCeEPfzClw5PRWVOFfTzUs0jx7u5f2muOd/
-         4/sIGphOzeWJ2kbNdrQth8oW9GDA/KXBsdAoOxG+nHI5y8RZTP9XPd1sValOrdFJ55Tp
-         HrCg==
-X-Gm-Message-State: AB4q+uF4YWPge8LjvH2bsYnWR4fajhLfONGRJsubStLeshhTEWjfrPDx
-	jkZmg01b1MXUYr92E/XU9LTV/TgcR0xI1NiTnY31u1yNnZjwWYkvs+tt7AH9PUQEbPc=
-X-Gm-Gg: AZFdTZexU2tf3JcYI9TCl80fd2OmZ5nTr5PBkMHHhJXgoCu9iULg7VfHzZJ/HszvUJ7
-	UgatYsJ0DTMEeuiupAs24BDCsGaxi3q18kZenq7RptI/a1tWebeQFbVXfjfjlK0ww1+RWxLCyol
-	lIdtKIcbC1mvInsZEgLotLbaDYVxAtA79UapKhvXA6dWOJxJlXrhxgBpQmocXuTgpTw30DyyZWH
-	9y+bR9hM/BYIsWSQa9A6UdskZcOD0utnonoigZtdV0oTooUiAhe+6/aplI6qQz+KhE4WRloDx2H
-	oL/PssipuJyT2KNfnv2gauSlN6aS0IJnjBe/2LfgxjZxf5mj6YEae9oZF/Sdg936bKP0om70AM1
-	KyREj90eH95Lpm4x4KZrpMRCQOO49M+OETcUnQO2v2l/syoRq315vJOQ06u3Zc5IXp/3V2ZxsGD
-	qlRLah9S/dVHE5905qCeLnKar9SMggbeAs1ZHvY2nY2KVOzqphEaSEYJFCzMs8nVqciUAaGSkn+
-	+H8dB3YPWZENk2J6HlZgxV4P+pCEb/4ssiWaTQii7YcjwnF+qMFIc+dqupEd5rPXp3lO3VZV8BY
-	5k11UFyY78dzJ9+GpkViMYL+7X+F9QIE7Xivtie2zYEp6QgoNmO2+rrhJBslLrPRwCCxgeldow=
-	=
-X-Received: by 2002:a05:6000:178a:b0:4f1:3630:f725 with SMTP id ffacd0b85a97d-4f13630f810mr3667688f8f.47.1797952363713;
-        Tue, 22 Dec 2026 07:12:43 -0800 (PST)
-Received: from pathway.suse.cz ([176.114.240.130])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff9af26cfsm6588286f8f.14.2026.12.22.07.12.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 07:12:43 -0800 (PST)
-Date: Tue, 22 Dec 2026 16:12:41 +0100
-From: Petr Mladek <pmladek@suse.com>
-To: Chris Down <chris@chrisdown.name>
-Cc: sashiko-reviews@lists.linux.dev,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	John Ogness <john.ogness@linutronix.de>,
-	Geert Uytterhoeven <geert@linux-m68k.org>,
-	Tony Lindgren <tony.lindgren@linux.intel.com>, kernel-team@fb.com,
-	Joel Granados <joel.granados@kernel.org>, printk@lists.linux.dev,
-	Breno Leitao <leitao@debian.org>,
-	Xuanqiang Luo <xuanqiang.luo@linux.dev>, kernel-team@meta.com
-Subject: Re: [PATCH v9 10/18] printk: Don't filter sysrq output below the
- global loglevel
-Message-ID: <ayqTaZGb7-2PDnak@pathway.suse.cz>
-References: <cover.1796617059.git.chris@chrisdown.name>
- <2a96c255bb6d8f7faf326e03f4c258dc829bde45.1796617059.git.chris@chrisdown.name>
- <sashiko-outbox-253289@kernel.org>
- <axtvtO-0BtVRlwSM@chrisdown.name>
- <ayFl_q1Qxtd0Kpni@pathway.suse.cz>
- <aylCxmcIEoGDbpRw@chrisdown.name>
+        bh=4A4svoqe7FvDapv45KPZJMZOIqoL1w5EBz97ZAHhn2w=;
+        b=Qr+WuKlh89M7Zr+QM8RuqGW9PVqGx1lHX8F0q659XXJQiuS5Gx5mqWe4Bw9urqbxfP
+         0VXt/0KEtAcHCTffLUISmyup5q6EKrLEI5rcMXVTpM+eTDT5EA2ChDuv36YMXCe1+6BF
+         fyEZr1EJijp7e6AHP8AsGfREhzZu3dks1/WMhKi1Ns0jlASl7utbu9hvr+CEoLul6G5h
+         YJEw+O1xsShZCAi7JdGafnHmkM2kg2FU4Z22KTjuYWnAvYp3gtoLcdPmGmNuH4Rs2Fo/
+         5Lwpg3u17P4kxe+Jhez8x+4O/cS7HYANS2URbeoT1WHwh+14fXeVEFkhlO2ojc+bqGiV
+         6T9g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797952708; x=1798557508;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=4A4svoqe7FvDapv45KPZJMZOIqoL1w5EBz97ZAHhn2w=;
+        b=Kot+DTB/c9coQgnXmsxhcfH2CuzHSiRG6XjB3MNeUxPJeKvEH0SAWd54BJJGyibANN
+         18m3qx93J5YUp3xMnhb7g1odv5BvdqycLLPec+F4yMTaDCJ/evJNVCAz4gMEJdqGVIwm
+         F01A5WdqcGtGZCwU4WNBE2OLo/lc1qZ1kZytGsX37auaKf6pMXBr8sYUE4Uu2PjM5NOp
+         kb0aVHxNVWY3fMQ8jzHaK1r4yMENFP4i6bsvi4jQMa/qTbFNX32vqvmC3CjbE+WI2V+S
+         8lGbQh9/crQDz4+Q1idcNcA3PIcJsnWvH3JDbFxOVCHq6vKHpvWJeslCyESTHc6cp6xu
+         1ddg==
+X-Gm-Message-State: AB4q+uEOQCFxzbs6q5QT0NuEo1FAjospNHXalNFlFmbSnjMfcPNGI69f
+	eXEhr7bbid8XMlPJt1pBw1Xg74igNpD5Lckt13SpPiS+ucg2Fg8lIX2KHA9fprdHS7jAmjJBooI
+	04FOz3dVvwCHXoO+yZMuSPD7Rg1XyswwCYStzWGXpMFEH
+X-Gm-Gg: AZFdTZdwpogyGVzzetvB1Ep9VPiWKW9r5ZTvHGEjAO1c9EfL8guVd4WHiFBs2o+YFeU
+	0Ajh1fkhM7uKAlwMYS8goi4Cq2GfrWMeWW4KGIVgLnbx8mQQbRh0NCC5iN6VDVSUQgi0aiBX6uE
+	sFoMyntdJNOLuQYLdemSO2FHLIytgG9jQC7vNQrYP98dRFJbBfLLt5w0m9s9DBymapVRKAepzcm
+	u7STpL+br6tXTeLKIPCCMEhOhIW/AcGYwYpNmtZkj0pQX4BSN++sqe6uCeIkRg+BLbYX6iPZtaX
+	ej006r0KO0BO+2Yw58Q8pZltctbnsyEYLhn9A+2hdgkqLInQzBHlY1YWbla1C7GXgfudNYVR/pb
+	C5yY51wD9OtWmzwq/7jLmraz7jPmGcyqfJ+5xlfDKUF5qQSoda4HXPbmMfB8tk/okhtWKa2A8Qb
+	flzO6lyp9hXoYU6rKG5g==
+X-Received: by 2002:a17:906:c150:b0:c52:5d33:2dc2 with SMTP id
+ a640c23a62f3a-c59ea5e33d9mr151512466b.5.1797952707579; Tue, 22 Dec 2026
+ 07:18:27 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -110,37 +103,37 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aylCxmcIEoGDbpRw@chrisdown.name>
+References: <20261222132506.337248-1-jerrysteve1101@gmail.com>
+ <20261222132506.337248-2-jerrysteve1101@gmail.com> <sashiko-outbox-284400@kernel.org>
+In-Reply-To: <sashiko-outbox-284400@kernel.org>
+From: Jun Yan <jerrysteve1101@gmail.com>
+Date: Tue, 22 Dec 2026 23:18:16 +0800
+X-Gm-Features: Aa3M54pbKrbHr6diCRp5A8F6nhFa8W3cFTJftNtGrpKlE0YmHEe5-lSimg-qx8w
+Message-ID: <CADOC9A_y54JCj7PyfHyxZ9Tzo8LwHoOBuN0JR51cbFB+D12WbA@mail.gmail.com>
+Subject: Re: [PATCH v2 1/2] dt-bindings: leds: issi,is31fl32xx: convert to DT schema
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, 
+	conor+dt@kernel.org, lee@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon 2026-12-21 15:16:22, Chris Down wrote:
-> Hi Petr,
-> 
-> Petr Mladek writes:
-> >Feel free to ignore this for now. It is an existing problem and we
-> >could handle it separately.
-> 
-> Ok, I'll leave that out of v10 and send it separately.
-> 
-> >It would be nice to do have one function which will give the answer
-> >whether the message will be emitted or not so that we could all it
-> >in both printk_get_next_message() and printk_delay().
-> >
-> >suppress_message_printing() is a good candidate
-> 
-> Sounds good, and passing the console for patch 4 gets us most of the way
-> there.
-> 
-> >By other words, I do not resist on this. Feel free to ignore
-> >r.info->flags in printk_delay() in this patchset. printk_delay()
-> >is rarely used. We could fix it later.
-> 
-> With the above it's only a few lines for printk_delay() to pass
-> LOG_IGNORE_PER_CON while a sysrq handler runs, so I'll keep that much if
-> that sounds ok with you.
+Hi Sashiko,
 
-Yup, it sounds ok to me :-)
+> [Severity: Low]
+> Should this schema declare the issi,22khz-pwm property for issi,is31fl3206?
+>
+> In drivers/leds/leds-is31fl32xx.c, is31fl3206_cdef sets
+> output_frequency_setting_reg to 0x27 and is31fl32xx_parse_dt() reads
+> issi,22khz-pwm when that register is defined.  With additionalProperties:
+> false, dtbs_check rejects valid issi,is31fl3206 nodes using this property.
+>
+> Note that commit "dt-bindings: leds: issi,is31fl32xx: add support for
+> is31fl3236a" later in this series adds issi,22khz-pwm but still forbids it
+> for all compatibles other than issi,is31fl3236a.
 
-Best Regards,
-Petr
+This was already addressed in my v1 reply [1]: the IS31FL3206 does not
+support `issi,22khz-pwm`.
+
+[1] https://lore.kernel.org/linux-leds/20261219095622.112833-1-jerrysteve1101@gmail.com/T/#mfd1e525fb2d678e6b6663fcd605997f19bad210a
+
+Regards,
+Jun
