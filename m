@@ -1,95 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797972322;
-	b=IU5UHRCsDc+XpVHecJWsKObYw0kJu1nJEZUjyXPdCXcwlggk55/Liplkc6DlkdMF/P0b
-	 I3LKC5UMJs42Vpuo/7oL8l5f/6aP5v2q/ZlZp7b5CO1qaH25HgPBjgBM9olki3RylAmWX
-	 ZwZRVWSAv9T2ByyAeVZ5DpoC4N9mAURocTBEAXnpNvLcgiz27aJm0/xnwW3MiSQaic11j
-	 p+YXrOMJJxrvn8HZ19I9uFAh1h2WpmKGOUN0WilakkmPqfw8FQS0HnTUg540h+EdNfa9+
-	 9M91P/nIbXS8lMlwyu8f7o9wjDZzS8blt9EzMMIw1fj57jN0BHkdb+MvehJw0/Fiq0g==
+	t=1797972323;
+	b=HOgsFMgmAClx83goAsyDqOVZI6qtEJiP6Uf8jOSJGnEntZMBXUQ2C31VJu9lno6tmq+t
+	 AoV9Spgu8tUwSeryY9R97RplBVu/t0vHS5AVEhdMgm5WbEqhhX3s0rjRLIfzszK0mWM6o
+	 VfpF2twKQSHxg9JS5ZFP5F9YJpnNh3u60Xs/VuUCYeViWsmq3j8y3ek2Po956PlJB4yfO
+	 1lOi0zy6I2TMj4Cu67DdcM9gPAn59XK2Hha9RbqC6I6yoEgcne/VZoB44u2usjJmhp0k8
+	 53Y8AnQU267rjOAJNEUG/eVXHViKg+u6azte2NTG53QWS5g3VD7vEj4mlL4VNqNKYQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797972322;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797972323;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=zg02yo+O/PsSHqKtw7wIkX3//9Ce0PDdw4av2Vz+iH0=;
-	b=hLmomQP/fsnnL/9OCBfqmlKqgrjDaieEjo1p9pdwHV8h40Da2y3ZYx4Lmygb19LYurBW
-	 EkvqqaAR5nqd1BLV7Ni5qHksgF4oXIsMIFyHA7GsicTkEsrjubClfzR9emrhKopbjWBX8
-	 EDKbzsrI+GjChe4Jfi+U2Aw4MQT3FZyQq4FAK7e0QaMiJKD65TE7P3NODnBPpIevPobo2
-	 KH0uUQGyYKl3L2Btpp/am4LD5hokLZyChHHOrjRR8QkIhT5BQZb35rUbaSc7jin51Misn
-	 6n0ogIxNmuz5D/5ki0bAY5Ii+b0fpNyy4PcUHTBCYeSz2zVKRPRRKyD4cEdy/7FXeqw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=URY4Fd5uAwoWq/+fam/E4qYNXkxqAtOktQZU0a9oZF8=;
+	b=NiSczjbPXK4szfdXR1dB2FchHLiKjXX7xOheU1gZ0ymYQVvqD9Ue3zXMj0Chrtp+fQ4f
+	 wD8fZcwFBV3cYmtRndpx2pM2Vh4LjlYSjmo6bYSM7wWLtbqhcvPTycz0xUphzdIynE+t3
+	 73e9yzXFWASXUIMq/wLUCr3sY69bn7aoFyI+P27ANWZjCFPNWi95tlvAY4GmDulqslOJt
+	 V1Z1eHh4InPuHUw2L/ZRrIFypdy9w6NNPlabDwuolDkcrZYhfITokNYmNQei3QfOkBQWT
+	 2dinURpTgiNOgDDXmofDvmkJTl2N37dVjtpA4EcycJ7gWo9a4uWAUhNT6POcGOX/0ZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=purestorage.com;
-	spf=pass smtp.mailfrom=purestorage.com;
-	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=KKOAe0Jh;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fnz16bMk;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5522606A336
-	for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 20:45:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5522606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACCA3606A681
+	for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 20:45:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACCA3606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=KKOAe0Jh
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38adbe81e8dso1438417eec.1
-        for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 12:45:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fnz16bMk
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4a5348aaba5so1778315e9.0
+        for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 12:45:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=purestorage.com; s=google2022; t=1797972321; x=1798577121; darn=lists.linux.dev;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zg02yo+O/PsSHqKtw7wIkX3//9Ce0PDdw4av2Vz+iH0=;
-        b=KKOAe0JhGf0+69ZlZOh72vLCv1tCu/sOx0osYKakx8MIp54h6UNsayhZM21XajFrc0
-         Hv/6ZBSIfFhQd2D9dgSQGR9Gyud4GtRWkzb9qduzqTvnv2KcsyCwrwMtIWNZfkWLEk0o
-         yIT7PZMEF1laW6uecfZTzVN93BHhFWD4QSbqQ3VzVZoUkUWi3C6r1eoozoryAaKcHH1j
-         NZZWdbAuqJYbNYaLKNQk5vs9usgA79ehyYYafbb2FwZtX7Xiz1IO1vD0Ggkp5rLOLiqO
-         YkYdqkbdW9tosKreQ7bBYcTNDYMnx4zsO8bD/toN3nS9hlCrXcKDJCYr1knHdnWfO66X
-         doJA==
+        d=gmail.com; s=20260707; t=1797972321; x=1798577121; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=URY4Fd5uAwoWq/+fam/E4qYNXkxqAtOktQZU0a9oZF8=;
+        b=fnz16bMktnsdfOfXgRVm6VHs4r0lIpdOQbauif/cq+mgvZHQRhrdRINNYyGani3pC6
+         kXllZX45xp0nGRjMjp2Bc/OklMd5oeMo/PYWBZWRndJQVk1jOiHY3wo55NajPduimd8r
+         bcwj74qrV/v4oq7mt9Yb3PBK9HLvnvt7hzuuON17RYmGrKmmwx22J69Xwb2urwpokl/D
+         SfMS2zCfW5TodbJ/7N9AyKGtWvjz8KSN9JkFoJcISByQVCJkVtZl3VqdO4J+H4D6DAJV
+         eCxXCRtpbZwer/EOBlFbAZwZuzCtBFeBgl2NyaYtuNaqRwyBEsJ4bjsDtBCgByS5dboJ
+         M8RA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797972321; x=1798577121;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=zg02yo+O/PsSHqKtw7wIkX3//9Ce0PDdw4av2Vz+iH0=;
-        b=zQVWfRW8H34EuAQCcT6Ua3KtkjbURQgW+0w4QUUDWImvJlubvr056mywdZeywuS5F4
-         gMc5TNFTU4tIDP9SFGykQVpOHT8PC/Ukuol9rpVimqLk9FraY5GPX0zcYk/80ph6bvWL
-         vJHJCjfA7Mp7N/elzVqRWJArLhi4EKZzz4idR05lC2KWBV2xOY1Qpe69xrmYd591uAA5
-         +JLMZasmt1C1GCoXp3ImH0JOEGtsHI8Z4kLmWwkY2JNNbeS6TsCQ/sYcuAUycy8Zp476
-         bBZuid55xsTJxJP9wi0tS6r1wauU9qQUy59Sp5CwvX4pu8iSqXhzM6PQr5K2aVcXdxr+
-         qYjA==
-X-Gm-Message-State: AB4q+uE8c0RdfJ7dLE/pTgNiHEY83WOkrG3Ur85QqqxFN49HvJNSCnin
-	D0w0l41JL+6oBynV0UmslZlCEGE45BcIgMCYJycWf17O63qb0/bt1ELstfVLkVkY4fY866da0mK
-	PhZJJ56AqHfhUTET3Q5B06saOjE8AW9PdoW4sCPx1kPtVtjmD5fC9S5Q6Ge0TwX2q8I269j2yqZ
-	nsd3jJO/UybS7j25UsXd+LthlYNrXITTxz6KVhWxzp8I06jtn7QAMIaiMwHiQx
-X-Gm-Gg: AZFdTZcfjSrbP0idZSejyquCORqDd2tzicNIt/xmA2+EgU04/APnLrKcZnQtYwDroVT
-	MxLrlHSc60w4sQNR8y392789/mrlZQG7HIqXxN4kEfhzyqWXbOjuxAAWCBO280+G71QrnIpRm/B
-	tlntzICaPgxamqCRMqS61iblkAFdWaT8GqxyOzc5/ehnVgfIWUhwcrBSGzMk8FymGTL2EnISnie
-	C2JxPz1gXa+WXooNaYv7I1ltB744Gud1eV58KXmGWjfZdDg9U2GnOUQ/HBQdAY8lryNvnVtkmdt
-	47/DWuxUx+CiW6RKmgdVi2PLn0F8rXWfojDs8bRg08WQ5YlgAEPfwfcV5GD7QF7SneEwzlWe0ov
-	bTQSqg18PatjGHjf2T12vJOsRISsiHqCNZbi+xqDvwdsRZM4VOgM1qLPO/2PUvCWcEo7wzfOW3c
-	VqzJpJ/A+B8vnILWjrkxym6hw/4xrSE7KLvOJXFEuh/+NImoUf1OIN4qETcywTzoUlG3tEdm/lv
-	IHQvqxh0f2DzKV5quhhki9GiMVi8VFaQzSVPDigmwOQGBaL7P3V8eAM+Gv/Va4Ih1uvWtUA33PV
-	Dq0DmXkMF7ZDZCWmyPPOCVCNUQwghtugOAnx/OJappZTFZAbEWLeUe1zyfgxrdRRNY014l4=
-X-Received: by 2002:a05:7300:6c84:b0:38d:5c0:9b0c with SMTP id 5a478bee46e88-38d05c09ba3mr1702095eec.16.1797972320275;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=URY4Fd5uAwoWq/+fam/E4qYNXkxqAtOktQZU0a9oZF8=;
+        b=CI697Tz98a3CcV5b+UNkIQNQYNNH3XY4M1p9/ejQ88vJ2hPqi2K2qTRtp8EPCsgD7s
+         CpdTkKtCpyOIa4cq1Wlz1qy+Tes0p0p5rYGG/A8gfXD1Vkmy9qq9cgn3tvU6v5J21vis
+         082lbUckLfIbxEf0JS5r8iL4WjqQuImNQ3BXSlQqfgpl9dVcJYsanLR5pwxlLCo7SQ9E
+         QXe6vmMXl5Uk6vQjmJnHswbEY+RZJXlRW4flRVG66QurcGTWcpY/PF8OdvA54/UuvLPw
+         FMADdeFoVXNSbzJDMeMm+jSl6AqNNeyPD5lVw4/D1N0AxKqGxBMafuxN9UE8QVz5O4we
+         sn3A==
+X-Gm-Message-State: AB4q+uHWFGYZe+hdnu6bvSBQ769HVok94n/XbmLaZNLD9Gf10exavnk+
+	51DqVi0FHXWqM0VmH39/2NlePK4IrDG7gVQNdGJCG5A2/8RU33nNQ0OrDDf5cg==
+X-Gm-Gg: AZFdTZdv0i2BT+3GpMAJZeg+SUbnL4e2CJgKvt6a7f+y3L8JsMEvoy+paOpwUtI7i1c
+	wjjwFpklD96zYNjwUk8w8qEWgAQihiQCzvXpIawgKJgMoE4tal0XSHw95AmLRVltYewYg0sGQH2
+	WGzmFsV0yzNRQQ77SMfUDLnPgc/qpyyOO/OoxUWpeZZH1dD3yKoBdFT/Z++f/NLFcF0NGy140b9
+	oKu0g3/n7oyfbd7ydiOinD5JBHXXnttUr57UhVEDi1eGXg4Cf5QzZiTlYYxEljHVUAGPzV8M6m+
+	FEbuwuhjefMV6uPSzRcRHf9q6AMuL9mhEdVdZw52G8/l5TNowlBiSaXG3Qs1ulegr68qiATLrg3
+	cwFLJsFq/gjmj7vlS9y6vnx67h6Hda5KlxF4pvHmU8gJV88h9saa/qke3JoDQyKvyWRIpqZPsdQ
+	NZvp20kp7AhFy8jiBMfS55B3JOlZGihEbe4ew0cjTDQ3wWU/6XIsWz0Fz4rOnYZnRzQGvFDP0vh
+	xIxOTr/yQAyOP1nNGxQm8bNV5brRA9IfkhvrJ0NQvVTLDe8cQzAFUUXQ4rExvF6Mq1rB2DULCDr
+	2CnB5qCWEMtNjpMI7cqxnjmlJie7m2Qz0Nl1UeU+hquDofSRUKositXN6QO7o+9CPF3zCcztToA
+	CgKF/M3UxB+i4goaMHKZAU7UosxALBFvaHg8CUWLQTEwqAmq9uCUSLib5
+X-Received: by 2002:a05:6000:22c1:b0:4e9:bad8:ace2 with SMTP id ffacd0b85a97d-4effe6c2643mr6224135f8f.4.1797972320766;
         Tue, 22 Dec 2026 12:45:20 -0800 (PST)
-Received: from medusa.lab.kspace.sh ([208.88.152.253])
-        by smtp.googlemail.com with ESMTPSA id 5a478bee46e88-38d032063cdsm4056673eec.29.2026.12.22.12.45.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 12:45:19 -0800 (PST)
-Date: Tue, 22 Dec 2026 12:45:19 -0800
-From: Mohamed Khalfella <mkhalfella@purestorage.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-nvme@lists.infradead.org
-Subject: Re: [PATCH v7 14/17] nvme-fc: Use CCR to recover controller that
- hits an error
-Message-ID: <20261222204519.GE724369-mkhalfella@purestorage.com>
-References: <20261114030454.2836543-1-mkhalfella@purestorage.com>
- <20261114030454.2836543-15-mkhalfella@purestorage.com>
- <sashiko-outbox-214121@kernel.org>
+Received: from ?IPV6:2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3? ([2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef9d2c7288sm21325068f8f.58.2026.12.22.12.45.19
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 12:45:20 -0800 (PST)
+Message-ID: <b15eed8f-b386-44d0-814d-7b0083da7b18@gmail.com>
+Date: Tue, 22 Dec 2026 22:45:19 +0200
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -99,107 +91,46 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-214121@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC] tee: qcomtee: Allow shared memory above
+ MAX_PAGE_ORDER
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-arm-msm@vger.kernel.org
+References: <20261222-fix-qcomtee-contig-v1-1-9714b986324d@gmail.com>
+ <sashiko-outbox-284644@kernel.org>
+Content-Language: en-US
+From: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
+In-Reply-To: <sashiko-outbox-284644@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Sat 2026-11-14 03:38:34 +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] nvme-fc: race between nvme_fc_start_ioerr_recovery() and
->   controller delete
-> --
-> 
-> commit f16da5f8edc4e397a5fc84e9cd9ede4c82bfa5d8
-> Author: Mohamed Khalfella <mkhalfella@purestorage.com>
-> 
-> nvme-fc: Use CCR to recover controller that hits an error
-> 
-> This commit transitions LIVE NVMe/FC controllers to FENCING on I/O errors
-> and runs Cross-Controller Reset (CCR) via fencing_work before proceeding to
-> RESETTING.
-> 
-> > diff --git a/drivers/nvme/host/fc.c b/drivers/nvme/host/fc.c
-> > index 0ba621649afed..095adc9011ccd 100644
-> > --- a/drivers/nvme/host/fc.c
-> > +++ b/drivers/nvme/host/fc.c
-> [ ... ]
-> > @@ -1921,11 +1949,20 @@ char *nvme_fc_io_getuuid(struct nvmefc_fcp_req *req)
-> >  EXPORT_SYMBOL_GPL(nvme_fc_io_getuuid);
-> >  
-> >  /*
-> > - * Start recovery only if this caller can claim it with a state change.
-> > + * Start recovery only if this caller can claim it with a state change:
-> > + * FENCING from LIVE, or RESETTING otherwise.
-> >   */
-> >  static void
-> >  nvme_fc_start_ioerr_recovery(struct nvme_fc_ctrl *ctrl, char *errmsg)
-> >  {
-> > +	if (nvme_change_ctrl_state(&ctrl->ctrl, NVME_CTRL_FENCING)) {
-> > +		dev_warn(ctrl->ctrl.device,
-> > +			 "NVME-FC{%d}: starting controller fencing %s\n",
-> > +			 ctrl->cnum, errmsg);
-> > +		queue_work(nvme_wq, &ctrl->fencing_work);
-> > +		return;
-> > +	}
-> > +
-> >  	if (nvme_change_ctrl_state(&ctrl->ctrl, NVME_CTRL_RESETTING)) {
-> >  		dev_warn(ctrl->ctrl.device, "NVME-FC{%d}: starting error recovery %s\n",
-> >  			 ctrl->cnum, errmsg);
-> > @@ -2439,6 +2476,12 @@ nvme_fc_ctrl_get(struct nvme_fc_ctrl *ctrl)
-> >  	return kref_get_unless_zero(&ctrl->ref);
-> >  }
-> >  
-> > +static void
-> > +nvme_fc_stop_ctrl(struct nvme_ctrl *nctrl)
-> > +{
-> > +	flush_work(&to_fc_ctrl(nctrl)->fencing_work);
-> > +}
-> 
-> [Severity: Medium]
-> Can ctrl->fencing_work be queued after nvme_fc_stop_ctrl() has already
-> flushed it if controller deletion races with nvme_fc_start_ioerr_recovery()?
-> 
-> nvme_change_ctrl_state() allows transitioning from NVME_CTRL_FENCING to
-> NVME_CTRL_DELETING, and nvme_fc_start_ioerr_recovery() drops ctrl->ctrl.lock
-> before calling dev_warn() and queue_work():
-> 
-> CPU0                                  CPU1
-> nvme_fc_start_ioerr_recovery()
->   nvme_change_ctrl_state(...,
->     NVME_CTRL_FENCING)
->                                       nvme_delete_ctrl()
->                                         nvme_change_ctrl_state(...,
->                                           NVME_CTRL_DELETING)
->                                       nvme_do_delete_ctrl()
->                                         nvme_stop_ctrl()
->                                           nvme_fc_stop_ctrl()
->                                             flush_work(&ctrl->fencing_work)
->   dev_warn(...)
->   queue_work(nvme_wq,
->     &ctrl->fencing_work)
->                                         ...
->                                         nvme_uninit_ctrl()
->                                           nvme_put_ctrl() -> frees ctrl
->                                       nvme_fc_fencing_work() <-- use-after-free
-> 
-> Because flush_work() returns immediately when fencing_work has not been
-> queued yet, nothing in the remainder of nvme_do_delete_ctrl() stops
-> nvme_fc_fencing_work() from running concurrently with nvme_fc_delete_ctrl()
-> or after struct nvme_fc_ctrl is freed.
+> Can a non-privileged TEE client use this to pin unbounded, unaccounted RAM
+> and trigger system-wide compaction storms?
 
-I hate to push back against this one because it is a real issue. It is
-prevalent in the codebase though. The is the same pattern as in
-nvme_reset_ctrl(), which changes the state to RESETTING, queues
-reset_work outside ctrl->lock while nvme_do_delete_ctrl() relies on
-flush_work(&ctrl->reset_work). Another example is the existing nvme-tcp
-and nvme-rdma error recovery which queues ctrl->err_work and the same
-way flushes the work on .stop_ctrl(). The window is the gap between the
-state change and queue_work() as shown above. Closing this properly
-needs a core change that covers all these works. I prefer to keep such
-work outside the scope of this change.
+The existing path is not accounted either and can be called repeatedly,
+but the per-call size and the cost of alloc_contig_pages() are new with
+this patch, so the point stands. This is the first question of the RFC:
+whether alloc_contig_pages() is acceptable here at all, or whether the
+buffer should come from a reserved region. I will wait for the
+maintainers on that. If the approach stays, I will add a size limit.
 
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261114030454.2836543-1-mkhalfella@purestorage.com?part=14
+The comment is wrong to call it the contiguous memory allocator, fixed
+locally.
+
+> Will memset(shm->kaddr, 0, shm->size) trigger a KASAN or arm64 MTE tag check
+> fault when crossing past the first buddy block?
+
+I did not test with KASAN tags, but cma_alloc() resets the tags for the
+same reason, so I will do the same with page_kasan_tag_reset() in the
+next version.
+
+> Does checking get_order(size) before validating size change the UAPI error
+> code for size == 0 and wrapping sizes from -EINVAL to -ENOMEM?
+
+Yes. On the phone a TEE_IOC_SHM_ALLOC of size 0 returns -ENOMEM with
+this patch. With the check changed to
+
+	if (PFN_UP(size) && get_order(size) > MAX_PAGE_ORDER)
+
+it returns -EINVAL again, and 1 to 64 MiB still allocate. Will be in
+the next version.
