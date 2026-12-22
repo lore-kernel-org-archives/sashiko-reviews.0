@@ -1,86 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.3.219.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797958209;
-	b=SOfpia2NorNKE0FwxFtXniBHQEKce0rJb5l94IyUY/i7QbAfLKITRCpQVDX0X+LOGHrR
-	 kVYJ1iChtpAHFy2jgfd6AShwBBqWcLDEABywpmSIQ3ZfX9/AcxX4IkNkT3+X3rzyFXa9s
-	 gxlXGqf0ljMUKryag0F3kIeXi+bhpCxXEsLSgz8nuRoy154yZmzQUufNMsrpLyNfmwiQY
-	 oxSpRxA1vx3kMdSugRgsS7Gsr9KWJw5mFKx0OA1W7rY3N3CC3MHDN4MqXN9IjCV7ny3Vy
-	 xREzmZwDegumddLc7rEMdiOTdS9/bXrJDIF7h/k4uwOO1qHsCd/Uw4BmDSkveZZgCTQ==
+	t=1797960089;
+	b=MDXbGzVTa3ZXHTAh4gabzlDvI1bn0iVximGFB8XIo2pHjnZLcqiGpjdgxXqNb+TXddz2
+	 FwUJZQf8KbbR0HAB0rKlEoYpsj7zpP8FdSiOszOfwer8cmZUzxRgQtOatPk1KmNqJZ6BY
+	 wAMtXji1K99aBLwypCXZd5AZX0OmTjvG2I9CAjrZOeWA3YtN4Y+yZhRZ6f2qzIJAWCi91
+	 hdFpKFFfmNrCW8Z2bw8e7+NTIi9MDzqk/lIsPGTK4ruQ3DHY8q2352bl1E2P/3SepnJf+
+	 rPynEG3wjauNdlxaimJBT/+7qvvabJMI2gHwkB1T5fpVajC/fNzXOQHPGrGJkevo5/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797958209;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:DKIM-Signature:
-	 Received:Received:Date:From:To:CC:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Originating-IP:X-ClientProxiedBy:X-KSMG-AntiPhishing:
-	 X-KSMG-AntiSpam-Interceptor-Info:X-KSMG-AntiSpam-Status:
-	 X-KSMG-AntiVirus:X-KSMG-AntiVirus-Status:X-KSMG-KATA-Status:
-	 X-KSMG-LinksScanning:X-KSMG-Message-Action:X-KSMG-Rule-ID;
-	bh=s5dC+3zQPhgaGZVGD6E0sqr36SMuWNaan6r+dDNTqto=;
-	b=3gHUWx/fiI//nWP7OSJXFiaT5x4mPQ3dqgEkzxaNik+X3qWFJnHvrj1QjFH3RV8wh48N
-	 aIoVgaO1U9KphIZbp5blr4yhBpsGe7PSjwlF5ZOBIQnzdpLysE1yAxdwKewapwiq5XENr
-	 5bRonMwM2pnUD+umwR0tZQJ8vWQeWFNr7VjBOImbPdOtdUVvaW5+qB5y/gNzzKwRk7I3S
-	 rVRExEIJqaMugzyKBywEQWUkO3RAha/ucAcuoFqbzRHwciPZywULHoABuJtd+UdGjtLCA
-	 0Uy8JjgtujABLdQb7JFNG5+S1wMtwNF7B7W7dM+4h9TJTEft/dVtoNUDYrmXCXMimOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797960089;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:References:Content-Language:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=1s70dHEnAcgQ6wNWEPo8wI3hr1hYZLAQ3/LyB5XVTPQ=;
+	b=wNMPmbIpUcGw8aJ5wy00de1cmuwTW2xyUsjj2XEazF9re1R6KcOLhCnJGdbz83nicR8z
+	 pLFw3ned2RL5KMMDnBHHmG9mOU5r7VgOAb2xLknxPPycz4DH2g9vLJp424rDvHzkfjUs9
+	 W1NHS27vnnYdEDs3v7CkduUafsQLYi2Q10/U4uAZ7Ra2LiLn8v+eyycYe7MQFbLKDN0FH
+	 fx67YQiORTS3xAjA2loqlkG8V55qxs+JPN4Tpjcy/j8Vj72Qg9OcuYbGdZY/B4iP8o4aN
+	 DJ6smgXgkoEqF7Cxh8nrungh+jc0PXRFnO3TpYy+IQnLv+MU66ipm+aiExKM1A8QHfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yadro.com;
-	spf=pass smtp.mailfrom=yadro.com;
-	dkim=pass header.d=yadro.com header.i=@yadro.com header.a=rsa-sha256 header.s=mta-02 header.b=zAWJ790B;
-	dkim=pass header.d=yadro.com header.i=@yadro.com header.a=rsa-sha256 header.s=mta-03 header.b=uczGIjpI;
-	arc=none smtp.remote-ip=195.3.219.148
-Received: from mta-01.yadro.com (mta-01.yadro.com [195.3.219.148])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iejkXCKz;
+	arc=none smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3777606A31A
-	for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 16:50:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3777606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yadro.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yadro.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 982B1606A33B
+	for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 17:21:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 982B1606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=yadro.com header.i=@yadro.com header.a=rsa-sha256 header.s=mta-02 header.b=zAWJ790B;
-	dkim=pass (2048-bit key, unprotected) header.d=yadro.com header.i=@yadro.com header.a=rsa-sha256 header.s=mta-03 header.b=uczGIjpI
-Received: from mta-01.yadro.com (localhost [127.0.0.1])
-	by mta-01.yadro.com (Postfix) with ESMTP id 2ADA12002B;
-	Tue, 22 Dec 2026 19:49:57 +0300 (MSK)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mta-01.yadro.com 2ADA12002B
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yadro.com; s=mta-02;
-	t=1797958197; bh=s5dC+3zQPhgaGZVGD6E0sqr36SMuWNaan6r+dDNTqto=;
-	h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type:From;
-	b=zAWJ790B1k9fddaTecFmhtqcsYp4HMmh9T99Ew32lXW6Qom9CDn1RyBHCxCh2esTh
-	 MZNAmoLgvEDGejvxSI2rx1F3EVYrATX6fYXjA0JlWwdugT0JhZYGEqkZjYyi/xg6TS
-	 QiQPSLdVXWWzMtVJnjF5o3nYT2KGOtypDN/vlv13Cx31Zc6G9WI5nVXqEfCvtNxe5Q
-	 ympt2fFUkvejg4p3vsC+oIsDGe4jC+qDr7EYSybY3LcZOV1oEWqCVnZemPV0DKefDw
-	 j2+rYvt0eH1ryvzGZkW2w6bvIB4nrGykIgGSTSOHx+ZxlcPCr7G5jHVgBjg9zJjH0a
-	 UaKNlDUiVyG2Q==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yadro.com; s=mta-03;
-	t=1797958197; bh=s5dC+3zQPhgaGZVGD6E0sqr36SMuWNaan6r+dDNTqto=;
-	h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type:From;
-	b=uczGIjpIuAG1Bh/nFa5b7GLhhakBqNgDnu341N7uscmtravEzZe9BpDFevnJ68jGj
-	 JyyoUthJyoYyOeWr2+WG/FovT2M2DQB7vZim/iDHuUh2ZLRg8IVWmGplMM/JLALpDa
-	 jtcHhw0bCqN/mUXkxj1gr4fAjgP1h62aJOO8nm2eMqPSqP+hxPLMTDX1DoUAc9TRGb
-	 TF+vYxm051a6FqXuNK4BfDZHUpHdkoDIopBHrORsKC3ARea56iwI++6pk3AWLl/TaB
-	 JRT9LuhBcqKJ840fQgAo8wGHKVEV/VF5drXWe08L54FFtpM/3T5NRnpkxEVXN8sPVp
-	 mBR764m4VnsNg==
-Received: from RTM-EXCH-06.corp.yadro.com (unknown [10.34.9.206])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by mta-01.yadro.com (Postfix) with ESMTPS;
-	Tue, 22 Dec 2026 19:49:56 +0300 (MSK)
-Received: from yadro.com (10.34.9.246) by RTM-EXCH-06.corp.yadro.com
- (10.34.9.206) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 22 Dec
- 2026 19:49:58 +0300
-Date: Tue, 22 Dec 2026 19:49:51 +0300
-From: Dmitry Bogdanov <d.bogdanov@yadro.com>
-To: <sashiko-reviews@lists.linux.dev>, Sasha Levin <sashal@kernel.org>
-CC: Sasha Levin <sashal@kernel.org>, <linux-scsi@vger.kernel.org>,
-	<target-devel@vger.kernel.org>
-Subject: Re: [PATCH AUTOSEL 7.3-6.1] scsi: Revert "scsi: target: iscsi: Fix
- hang for aborted WRITE_PENDING commands"
-Message-ID: <20261222164951.GB19520@yadro.com>
-References: <20261221171316.1184659-1-sashal@kernel.org>
- <20261221171316.1184659-121-sashal@kernel.org>
- <sashiko-outbox-282176@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iejkXCKz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797960089; x=1829496089;
+  h=message-id:date:mime-version:subject:to:references:from:
+   in-reply-to:content-transfer-encoding;
+  bh=1s70dHEnAcgQ6wNWEPo8wI3hr1hYZLAQ3/LyB5XVTPQ=;
+  b=iejkXCKzBn9XiJPqf6OlS27pUd+eToMwy1AfHaK2WfRmSpyWIs3sazYK
+   uDq3jNXLxHlWCEzEvuOqQxb22jeT9KilRhbkASGe/84nAul2+Z199u4M2
+   mo+jaxMp6TfWeBup8oCEAVjDwbScblwYiONf1mss7fPmqAZ5RdnoJZTXR
+   qjYZAS/4IKJd3xuTWPnwf6t2W/lyOgDyKbWXIPTKACC3ks6vrZ0s7qNER
+   JV/aewVCcwXLJa7+639T7E+l9FLd5pHuWrybDjN3NGjHYH1ydK607NTFf
+   HmF9HSrDmsY1hj+lsZnAkNF6qWvXGqi4wmus9nMcT16vT7SYJ5hig8nhn
+   A==;
+X-CSE-ConnectionGUID: JZNdcCx2Ra+JLAZu/dZV0g==
+X-CSE-MsgGUID: 9MhhSp1XTbiO/Ngnwh6rjQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7093197"
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="7093197"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 09:21:24 -0800
+X-CSE-ConnectionGUID: MPZ4jyrFQAqpUukeolJc3w==
+X-CSE-MsgGUID: x4lOkdSqQquJF14vYXNqjw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="19805643"
+Received: from mszycik-mobl1.ger.corp.intel.com (HELO [10.94.249.113]) ([10.94.249.113])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 09:21:23 -0800
+Message-ID: <aa49a120-b908-4818-8df7-8c852f59a1d9@linux.intel.com>
+Date: Tue, 22 Dec 2026 18:21:16 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -90,85 +72,95 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-282176@kernel.org>
-X-ClientProxiedBy: RTM-EXCH-04.corp.yadro.com (10.34.9.204) To
- RTM-EXCH-06.corp.yadro.com (10.34.9.206)
-X-KSMG-AntiPhishing: NotDetected, bases: 2026/12/22 16:32:00
-X-KSMG-AntiSpam-Interceptor-Info: not scanned
-X-KSMG-AntiSpam-Status: not scanned, disabled by settings
-X-KSMG-AntiVirus: Kaspersky Secure Mail Gateway, version 2.1.1.8310, bases: 2026/12/22 14:57:00 #29032297
-X-KSMG-AntiVirus-Status: NotDetected, skipped
-X-KSMG-KATA-Status: Not Scanned
-X-KSMG-LinksScanning: NotDetected, bases: 2026/12/22 16:32:00
-X-KSMG-Message-Action: skipped
-X-KSMG-Rule-ID: 5
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH iwl-next v7 01/13] ice: fix aRFS being disabled by a
+ rejected ntuple rule
+To: sashiko-reviews@lists.linux.dev, intel-wired-lan@lists.osuosl.org
+References: <20261218140021.20529-1-marcin.szycik@linux.intel.com>
+ <20261218140021.20529-2-marcin.szycik@linux.intel.com>
+ <sashiko-outbox-277875@kernel.org>
+Content-Language: en-US
+From: Marcin Szycik <marcin.szycik@linux.intel.com>
+In-Reply-To: <sashiko-outbox-277875@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 21, 2026 at 05:42:04PM +0000, sashiko-bot@kernel.org wrote:
-> 
+On 18.12.2026 15:12, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [High] scsi: target: iscsi: standalone revert hangs
->   target_put_cmd_and_wait()
+> - [Medium] ice: delayed fdir_perfect_fltr clear widens aRFS race in
+>   ice_fdir_rem_flow()
 > --
 > 
-> commit edfc75ae91297ba261546e930fc80b1655da3402
-> Author: Dmitry Bogdanov <d.bogdanov@yadro.com>
+> commit 6060720aafdbaa3cd19f4ffa0fe9a118bab8caf1
+> Author: Marcin Szycik <marcin.szycik@linux.intel.com>
 > 
-> scsi: Revert "scsi: target: iscsi: Fix hang for aborted WRITE_PENDING commands"
+> ice: fix aRFS being disabled by a rejected ntuple rule
 > 
-> This commit removes the target_complete_cmd() call from the aborted
-> solicited Data-Out path in __iscsit_check_dataout_hdr(), reverting commit
-> d5869dae5080 ("scsi: target: iscsi: Fix hang for aborted WRITE_PENDING
-> commands").
+> This commit moves ice_cfg_fdir_xtrct_seq() in ice_add_ntuple_ethtool()
+> under fdir_fltr_lock after the location, capacity, and duplicate checks.
+> It also defers updating hw->fdir_perfect_fltr until after
+> ice_fdir_set_hw_fltr_rule() succeeds or returns -EEXIST, and clears the
+> bit in ice_fdir_rem_flow().
 > 
-> Link: https://patch.msgid.link/20261027180123.13163-2-d.bogdanov@yadro.com
+>> diff --git a/drivers/net/ethernet/intel/ice/ice_ethtool_ntuple.c b/drivers/net/ethernet/intel/ice/ice_ethtool_ntuple.c
+>> index 8805f0efe9773..4ed1889a877d8 100644
+>> --- a/drivers/net/ethernet/intel/ice/ice_ethtool_ntuple.c
+>> +++ b/drivers/net/ethernet/intel/ice/ice_ethtool_ntuple.c
+>> @@ -400,6 +400,7 @@ ice_fdir_rem_flow(struct ice_hw *hw, enum ice_block blk,
+>>  		prof->fdir_seg[tun] = NULL;
+>>  	}
+>>  	prof->cnt = 0;
+>> +	clear_bit(flow, hw->fdir_perfect_fltr);
+>>  }
 > 
-> > diff --git a/drivers/target/iscsi/iscsi_target.c b/drivers/target/iscsi/iscsi_target.c
-> > index 124ff269b8e75..62ada3a52210e 100644
-> > --- a/drivers/target/iscsi/iscsi_target.c
-> > +++ b/drivers/target/iscsi/iscsi_target.c
-> > @@ -1533,10 +1533,8 @@ __iscsit_check_dataout_hdr(struct iscsit_conn *conn, void *buf,
-> >                */
-> >               if (se_cmd->transport_state & CMD_T_ABORTED) {
-> >                       if (hdr->flags & ISCSI_FLAG_CMD_FINAL &&
-> > -                         --cmd->outstanding_r2ts < 1) {
-> > +                         --cmd->outstanding_r2ts < 1)
-> >                               iscsit_stop_dataout_timer(cmd);
-> > -                             target_complete_cmd(se_cmd, SAM_STAT_TASK_ABORTED);
-> > -                     }
-> >
-> >                       return iscsit_dump_data_payload(conn, payload_length, 1);
-> >               }
+> [Severity: Medium]
+> Can clearing hw->fdir_perfect_fltr at the end of ice_fdir_rem_flow()
+> widen a race with softirq aRFS steering?
 > 
-> [Severity: High]
-> Does backporting this revert without its companion upstream fix leave
-> aborted write commands stuck in target_put_cmd_and_wait()?
+> Because ice_cfg_fdir_xtrct_seq() now defers assign_bit() until after
+> ice_fdir_set_hw_fltr_rule(), replacing a default 4-tuple input set with a
+> non-perfect rule leaves hw->fdir_perfect_fltr set while
+> ice_fdir_erase_flow_from_hw() sleeps on AdminQ calls:
 > 
-> When a LUN reset aborts a solicited write in TRANSPORT_WRITE_PENDING state,
-> core_tmr_lun_reset() holds dev->lun_reset_mutex and blocks in
-> core_tmr_drain_state_list() -> target_put_cmd_and_wait() until
-> se_cmd->cmd_kref drops to zero.
+> CPU0 (ethtool -N)               CPU1 (<softirq> / kworker)
+> ice_cfg_fdir_xtrct_seq()
+>   ice_fdir_set_hw_fltr_rule()
+>     ice_fdir_rem_flow()
+>       ice_fdir_erase_flow_from_hw()
+>         [sleeps in AdminQ]
+>                                 ice_rx_flow_steer()
+>                                   ice_arfs_is_perfect_flow_set() == true
+>                                   queue 4-tuple aRFS entry
+>       clear_bit(flow, ...)
+>     install non-perfect profile
+>                                 ice_sync_arfs_fltrs()
+>                                   ice_arfs_add_flow_rules()
+>                                     ice_fdir_write_fltr() <-- wrong profile
 > 
-> When the initiator sends the final Data-Out PDU, __iscsit_check_dataout_hdr()
-> stops cmd->dataout_timer, dumps the payload, and returns without setting
-> *success.  Because *success stays false, iscsit_handle_data_out() returns
-> early without calling target_execute_cmd().
+> ice_sync_arfs_fltrs() neither holds hw->fdir_fltr_lock nor re-checks
+> hw->fdir_perfect_fltr, so it programs the queued 4-tuple aRFS rule against
+> the newly installed non-perfect profile.  Traffic matching the reduced key
+> is then mis-steered to the aRFS queue and the active aRFS filter count
+> remains non-zero after hw->fdir_perfect_fltr is cleared.
 > 
-> With target_complete_cmd() removed and cmd->dataout_timer stopped so timeout
-> recovery cannot close the connection, se_cmd->cmd_kref is never released
-> while the connection remains open.  The reset worker hangs indefinitely while
-> holding dev->lun_reset_mutex, blocking subsequent LUN resets on the device.
-> 
-> Backport the companion patch from the same upstream series (removing the
-> CMD_T_ABORTED early returns in __iscsit_check_dataout_hdr() and
-> iscsit_execute_cmd()) together with this revert.
+> Moving clear_bit(flow, hw->fdir_perfect_fltr) before
+> ice_fdir_erase_flow_from_hw() would stop ice_rx_flow_steer() from
+> observing the flow as perfect during profile teardown.
 
-Completely agree. That revert has no sense without my second patch from
-my series. Precesely the second my patch is a subject to inlcude to stable
-branches, the first(revert) patch is only for the branches where it 
-(d5869dae5080) already exists.
+Valid. with assign_bit() deferred until after ice_fdir_set_hw_fltr_rule(), the
+bit stays set across the sleeping teardown in ice_fdir_erase_flow_from_hw(),
+whereas before this patch it was already clear at that point. Nothing in the
+teardown path reads the bit, so moving the clear_bit() to the top of
+ice_fdir_rem_flow() (after the !prof early return) is safe and keeps the intent
+of the current change.
 
-BR,
- Dmitry
+However, I don't think the issue is significant enough to respin the whole
+series. Will fix if there are more versions.
+
+The remaining part of the race (entries queued before the clear, and re-queued
+entries written later by ice_sync_arfs_fltrs() without a re-check) is
+independent of where the bit is cleared and predates this series. Closing it
+needs aRFS/FDir serialization and is out of scope here.
+
+Marcin
