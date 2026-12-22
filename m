@@ -1,69 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797938734;
-	b=N2V2TblCi9ONO1ryUK/wgZoCqUDQ7/PeLafRNiNP4oNfQBtgKFxwHgMwGaJefgVeNnj5
-	 7keWIUPEM/jrq/7BFD1egbg+cAKjk4vljM8ICzQTpA8s9g6m9YULhHleW3xWkWEYV2lQj
-	 CYsdKvIlreI+zVy2lkQReXN6pmzkH/+vRSRVoTW7aYasdDwDKAaV0BlaumJwNALmv+dgF
-	 nNIkih9D9/bBsfqOqxhMall/CPYd5pJXnDClEwfRpx1rAJO93QgxMhpggq/mVHaH27tyP
-	 7TeXDeIDK9tihY7T/akP/HqsxFtY7IQrLR+apo0sI9gSL71/mcdmvQhi8+O6XGNoxyQ==
+	t=1797939444;
+	b=dlDmCDaIoSeVMYrrAfFYvEI93Bjsgqy2tsoHeZ1+F42obNS93ExAWqSk/lsBNwPwXK4x
+	 G8kHBiN4GB98bchSErSNzxxAcJNIjyzFo47yHCDV784wVGmhlQIlkNc+0ZGJXCMnCUNsS
+	 8XvmI5nIci9ydZyoTiIw1gHFgKxfelneY6CUMyFU1VX8KGXdH+zWuY1ifJSLHABN9Ewdi
+	 5xIbK/IMe5yakiuF/ePgZ4OVBiakrHQVwmGbckG+Hdr5H3WyLDZDTzrPUi1rJkWrrxr6O
+	 HzBd9O3h4mX5bwr+KxrZ7oEm+6W3SEC1+7AiRwnkLy48/Haomm0KxXIc+i9RVufHawQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797938734;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=boS/kiBagYZQugtdn3OSggtpLAqAl4rbxVZneNb0sic=;
-	b=S6QoZErcH/923fPel5JFn7M1eUjsn5yh3ol5y+N6NvQ/OB98N1HTrueR+0/9gzLudy1O
-	 OYouSqyUGEZahUl0H9JhjEJEtDpVL4Y1RwA9hJniYiC7EiumvO3BenMVjcZm31bKx7p+R
-	 IZ6QnNSoJVOHUSPTddYgW98lhYcHanF3UpLAsX3cUOL9CoMGIFZ+26IEF3IDFOfo9Gisc
-	 e1RcULuIt7/1ronoZ8ZD92QcgsFM9so2K4dhyxhL0FhqXc6Bn9pNW6FGaFxCHlN6NJnnm
-	 rUuhjy1PuNnGX8UCyeCHViUBf8zhBdqt6kN+z+QANHExxxdbFFCMxdC93+ayymy+q6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797939444;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=EK3rCqNd0izGvPic8+bGT7faL7eLF6CdZaYwrbyjyK4=;
+	b=zoaOYhbZSlea9jqzcvG1cS8+dzbJt1ZvuxZWKqdkiUnc6dFwFAtxgNcHRRhuavb+8rM9
+	 L11E5FDIHtnIGbfjlwWxSWV4DyDhLCY2Gk1mnaHrxBcfAvih4sGUBzaCX2fc6O0JpeWsz
+	 iYuMIsSuVcpOMttRYGUdzLMKcHKlKGTDwPlx0+10jmWcguPRNL41Ly6mi1iRyWmdOnJaJ
+	 bgzZ1L2uplQgdR4r7GvLx6sGVCri58bPMPKfdTratwD0QCE0llwgNCj2FVe69T0laGTy1
+	 TpBzovU/eFs+OjeBafqrbCJW9Av/8DnZp2N4qFYm8hTApZBcF1F7Vd5XO2jCkZF5tiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="Y/MwENLu";
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="ALP4wL/F";
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=msMEIyYl;
+	arc=none smtp.remote-ip=115.124.30.130
+Received: from out30-130.freemail.mail.aliyun.com (out30-130.freemail.mail.aliyun.com [115.124.30.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E103606A687
-	for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 11:25:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E103606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0254606A6AD;
+	Tue, 22 Dec 2026 11:37:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0254606A6AD
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Y/MwENLu;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ALP4wL/F
-Date: Tue, 22 Dec 2026 12:25:20 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797938724;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=boS/kiBagYZQugtdn3OSggtpLAqAl4rbxVZneNb0sic=;
-	b=Y/MwENLu5wuBqU8JQYpxrY8Vsmyf5YYGvkEHP3hYNNmZMdSMtdQ/jiFfEUFDjJJJt7NUIY
-	fXaOt1QyMHXXZqR/7m6CUYiEgsqGKPUUR5GR4qgJgrpNd3jqHtwQyWwjUE9nKcE9FhTtN0
-	pIjl8NqgKOAa/Lk9thb4GmzOERGqKwsQ8DxUqMfZ2hpK2s7wW1NvcSepVdOYJjw1baK53T
-	LVO4+H01gPwwYGySHWRIQtSZG8Af4j0/VVe2/QLuHyX+6O+hSJIq42Fro8UR4Kr+iYZFWN
-	hGLBtAcYvc1a8WZGi5C6KdzmKA+D0fvxe0WMSIj6cdO6LpdXs4AGuMBsgY2rSw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797938724;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=boS/kiBagYZQugtdn3OSggtpLAqAl4rbxVZneNb0sic=;
-	b=ALP4wL/FdkPwSAFdSjzGw7v+/k1zv6cgRRn7WZrtp/G+b0RHwZ8iC2zFFs93VP3sNufxnz
-	GD5rZYnCicdqmmDA==
-From: Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-To: Stian Halseth <stian@itx.no>
-Cc: sashiko-reviews@lists.linux.dev, sparclinux@vger.kernel.org
-Subject: Re: [PATCH v3] sparc64: vdso: Flush the D-cache after updating the
- time data
-Message-ID: <20261222112734-3cb0af0b-fbd1-4291-9f92-3aef0efdde66@linutronix.de>
-References: <20261221200901.515739-1-stian@itx.no>
- <sashiko-outbox-283259@kernel.org>
- <d30abd2bb3d572931de9e83b29a49df2db7b9f85.camel@itx.no>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=msMEIyYl
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797939427; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=EK3rCqNd0izGvPic8+bGT7faL7eLF6CdZaYwrbyjyK4=;
+	b=msMEIyYlD12GaqkyIitmivMX578ykLBK2JuAd0uilNqZ0GrVuAv8IF0h5smj3QxVhB+lM8BPnDnlE7ULmeIbj8atZ3ikvRvd+lkysETyJw3zJX2Q1rGsKWzqMdwUDSiiQwNOeR/O9FTlD8uzVEFnMja9WgFNnELOBINjz0E+oz0=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R161e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037045043;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=5;SR=0;TI=SMTPD_---0XI4rdoA_1797939425;
+Received: from 30.221.151.54(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XI4rdoA_1797939425 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Tue, 22 Dec 2026 19:37:05 +0800
+Message-ID: <d984c71c-4edd-4005-8c5e-eae1b90dfd25@linux.alibaba.com>
+Date: Tue, 22 Dec 2026 19:37:03 +0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -73,56 +53,88 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <d30abd2bb3d572931de9e83b29a49df2db7b9f85.camel@itx.no>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] ocfs2/dlm: do not leave a BLOCK MLE hashed without
+ its reference
+To: sashiko-reviews@lists.linux.dev, Sasha Levin <sashal@kernel.org>
+Cc: ocfs2-devel@lists.linux.dev, Mark Fasheh <mark@fasheh.com>,
+ Joel Becker <jlbec@evilplan.org>
+References: <20261221132041.1884170-1-sashal@kernel.org>
+ <sashiko-outbox-281726@kernel.org>
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+In-Reply-To: <sashiko-outbox-281726@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 21, 2026 at 10:07:39PM +0100, Stian Halseth wrote:
-> On Mon, 2026-12-21 at 20:31 +0000, sashiko-bot@kernel.org wrote:
-(...)
 
-> > [Severity: Low]
-> > Can preemption in update_vsyscall_tz() migrate the task away from the
-> > writing CPU before flush_dcache_page() runs?
+
+On 12/21/26 9:40 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] ocfs2/dlm: stale mle_cur_count when dlm_clean_block_mle()
+>   mutates mle->type
+> --
 > 
-> Yes, I think that can happen. flush_dcache_page() only flushes the
-> local CPU for this page. The other callers run with interrupts off.
-> update_vsyscall_tz() does not.
+> commit e0f29e04a8a59e48b5b25913da9420e27be020cd
+> Author: Sasha Levin <sashal@kernel.org>
 > 
-> It only affects the two timezone fields. I'd rather skip this one,
+> ocfs2/dlm: do not leave a BLOCK MLE hashed without its reference
+> 
+> When the expected master of a DLM_MLE_BLOCK entry dies,
+> dlm_clean_block_mle() now unhashes and detaches the entry only when
+> nobody is waiting on it, and otherwise converts it to DLM_MLE_MASTER
+> while keeping heartbeat events attached.
+> 
+>> diff --git a/fs/ocfs2/dlm/dlmmaster.c b/fs/ocfs2/dlm/dlmmaster.c
+>> index ea48c013f7fbb..b8ab8613c0a08 100644
+>> --- a/fs/ocfs2/dlm/dlmmaster.c
+>> +++ b/fs/ocfs2/dlm/dlmmaster.c
+>> @@ -3354,17 +3354,24 @@ static void dlm_clean_block_mle(struct dlm_ctxt *dlm,
+>>  		     "master\n", dead_node);
+>>  		spin_unlock(&mle->spinlock);
+>>  	} else {
+>> -		/* Must drop the refcount by one since the assert_master will
+>> -		 * never arrive. This may result in the mle being unlinked and
+>> -		 * freed, but there may still be a process waiting in the
+>> -		 * dlmlock path which is fine. */
+>> +		/*
+>> +		 * The base ref of a BLOCK mle belongs to the assert_master
+>> +		 * of the expected master, which will never arrive. Drop it
+>> +		 * together with the BLOCK entry. A local waiter keeps the
+>> +		 * mle as a MASTER mle, still attached to heartbeat events so
+>> +		 * that it sees the node down and restarts mastery.
+>> +		 */
+>>  		mlog(0, "node %u was expected master\n", dead_node);
+>> +		if (mle->inuse)
+>> +			mle->type = DLM_MLE_MASTER;
+> 
+> [Severity: Low]
+> Does changing mle->type to DLM_MLE_MASTER here leave
+> dlm->mle_cur_count[] out of sync?
+> 
+> dlm_init_mle() increments dlm->mle_cur_count[DLM_MLE_BLOCK], while
+> dlm_mle_release() decrements dlm->mle_cur_count[mle->type].  Each
+> conversion therefore leaves the Blocking count inflated by one and
+> drives the Mastery count negative in debugfs dlm_state.
+> 
+> Decrementing dlm->mle_cur_count[DLM_MLE_BLOCK] and incrementing
+> dlm->mle_cur_count[DLM_MLE_MASTER] here would keep the counters
+> balanced.
+> 
 
-> but I could make a patch that disables preemption around the stores
-> and the sync in update_vsyscall_tz().
+It looks real, though purely a debugfs-stat imbalance and no functional
+impact.
 
-I disagree to do it with a simple preemption disable.
+It seems we'd do it something like:
 
-The whole timezone handling is currently completely unsynchronized.
+if (mle->inuse) {
+	mle->type = DLM_MLE_MASTER;
+	atomic_dec(&dlm->mle_cur_count[DLM_MLE_BLOCK]);
+	atomic_inc(&dlm->mle_cur_count[DLM_MLE_MASTER]);
+}
 
-1. settimeofday():
-   1. Updates of the timestamp and timezone are not synchronized.
-   2. Writes to sys_tz may be split.
-   3. Concurrent calls to settimeofday(NULL, tz) may both warp the clock.
-2. gettimeofday(): 1.1 and 1.2 in reverse.
-3. update_vsyscall_tz():
-   1. Writes to sys_tz may be split.
-   2. Preemption may break __arch_sync_vdso_time_data().
-     (See issue reported by Sashiko)
-4. __cvdso_gettimeofday_data():
-   1. Reads of vd->tz may be split.
+And dlm_restart_lock_mastery() also does this without adjusting the
+counters. I'll address it later in a separate fix.
 
-(plus all the sys_tz accesses from architecture code and random drivers)
-
-
-If we care about the consistency of the timezone data, all of them need
-to be fixed. The fix for 1.1 would mean calling update_vsyscall_tz()
-under the tk_core lock, which would take care of 3.2 automatically.
-
-The whole in-kernel timezone machinery is somewhat deprecated anyways
-and maybe we can get rid of it at some point.
-
-> Leaving that for the maintainers to decide.
-
-Those are not Cc-ed on this mail.
-
-
-Thomas
+Thanks,
+Joseph
