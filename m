@@ -1,68 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797960089;
-	b=MDXbGzVTa3ZXHTAh4gabzlDvI1bn0iVximGFB8XIo2pHjnZLcqiGpjdgxXqNb+TXddz2
-	 FwUJZQf8KbbR0HAB0rKlEoYpsj7zpP8FdSiOszOfwer8cmZUzxRgQtOatPk1KmNqJZ6BY
-	 wAMtXji1K99aBLwypCXZd5AZX0OmTjvG2I9CAjrZOeWA3YtN4Y+yZhRZ6f2qzIJAWCi91
-	 hdFpKFFfmNrCW8Z2bw8e7+NTIi9MDzqk/lIsPGTK4ruQ3DHY8q2352bl1E2P/3SepnJf+
-	 rPynEG3wjauNdlxaimJBT/+7qvvabJMI2gHwkB1T5fpVajC/fNzXOQHPGrGJkevo5/g==
+	t=1797960096;
+	b=h05scUXhQoulXCXA5gBbttQS6BHzoXN3lifPw0qNY7srAuIk0zfN4enV+hpc4UeArD/P
+	 P75P2U2avRndO5ZCvktOGFqk0U0p7SATEFaMWd/j7HwM4AefzvTZECxl7/aqOwnpGeq/D
+	 ji5l/DzfOhReVRtWv0zUygzsm44Diwu/IF7Uz/ufh+GTu6zQEWpnLj8SyCPNWc8B8yw2Z
+	 XoPHd2gG25iYjmrjjbghC8ZK8miX/vgX8tOfzuML1ZxT0KaI26JySCuNeyxaDf86lp7Pe
+	 cNlFbvAO7dHdVJmm9zwlyxPZZvMbrMwKsPa7is2u47jzwjeN7RfuCa1zP6crc5+6KnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797960089;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797960096;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:References:Content-Language:From:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=1s70dHEnAcgQ6wNWEPo8wI3hr1hYZLAQ3/LyB5XVTPQ=;
-	b=wNMPmbIpUcGw8aJ5wy00de1cmuwTW2xyUsjj2XEazF9re1R6KcOLhCnJGdbz83nicR8z
-	 pLFw3ned2RL5KMMDnBHHmG9mOU5r7VgOAb2xLknxPPycz4DH2g9vLJp424rDvHzkfjUs9
-	 W1NHS27vnnYdEDs3v7CkduUafsQLYi2Q10/U4uAZ7Ra2LiLn8v+eyycYe7MQFbLKDN0FH
-	 fx67YQiORTS3xAjA2loqlkG8V55qxs+JPN4Tpjcy/j8Vj72Qg9OcuYbGdZY/B4iP8o4aN
-	 DJ6smgXgkoEqF7Cxh8nrungh+jc0PXRFnO3TpYy+IQnLv+MU66ipm+aiExKM1A8QHfg==
+	bh=UqpFZ8cR4FdjRBTwXijykIzXFIT2YqvGCKuqoXPixXw=;
+	b=PTGSCUGCXfdKObnIliHp6gN7n+ANuKYUfQIz9Oko5lncjJVQbc2Eg+QmBjP/6H2dWGIh
+	 0ZlKIu8fvunpT/36dRa/ENUo9p822Qc+E9DF/1QI4ihvVvow72POnfBlCzlmnoDswbUiB
+	 Qsq6Pmoe0pEiEWWqqlZHgNT09TxNpg0bkU6VtF++1Hrm63CWNa1NkqhLmA6Am6ptbFgwh
+	 ZC4vmR7M6L1gufAD+PwrmlpoQxFyVbRHSooUtxfa05URoLNqBr10ivgAcg96qUUy6B99Z
+	 C7+me2mFMP6UL4KoDnBv8XYMoco9ffWr0DHPGL/TA8lYssAelfx/+h/EISHFmbgeHLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iejkXCKz;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=g2Njm11w;
 	arc=none smtp.remote-ip=192.198.163.19
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 982B1606A33B
-	for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 17:21:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 982B1606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF0D0606A338
+	for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 17:21:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF0D0606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iejkXCKz
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=g2Njm11w
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797960089; x=1829496089;
+  t=1797960096; x=1829496096;
   h=message-id:date:mime-version:subject:to:references:from:
    in-reply-to:content-transfer-encoding;
-  bh=1s70dHEnAcgQ6wNWEPo8wI3hr1hYZLAQ3/LyB5XVTPQ=;
-  b=iejkXCKzBn9XiJPqf6OlS27pUd+eToMwy1AfHaK2WfRmSpyWIs3sazYK
-   uDq3jNXLxHlWCEzEvuOqQxb22jeT9KilRhbkASGe/84nAul2+Z199u4M2
-   mo+jaxMp6TfWeBup8oCEAVjDwbScblwYiONf1mss7fPmqAZ5RdnoJZTXR
-   qjYZAS/4IKJd3xuTWPnwf6t2W/lyOgDyKbWXIPTKACC3ks6vrZ0s7qNER
-   JV/aewVCcwXLJa7+639T7E+l9FLd5pHuWrybDjN3NGjHYH1ydK607NTFf
-   HmF9HSrDmsY1hj+lsZnAkNF6qWvXGqi4wmus9nMcT16vT7SYJ5hig8nhn
-   A==;
-X-CSE-ConnectionGUID: JZNdcCx2Ra+JLAZu/dZV0g==
-X-CSE-MsgGUID: 9MhhSp1XTbiO/Ngnwh6rjQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7093197"
+  bh=UqpFZ8cR4FdjRBTwXijykIzXFIT2YqvGCKuqoXPixXw=;
+  b=g2Njm11w/jHGVRb47cHqANTS3t+HwlzVZGiZvDmH3v9ClhIc9uiJ1qaQ
+   tHE0J1tQ8oNlhd+vvWayhPd4uZ+1C2PvF2F8TxlOaH+EPvOybPueoecYb
+   jGmWw0LD+9rvOvhcsvxKhIdvCbHAa7nUZvErNUFiekObzLArERY+NU13g
+   hdqjq+TZXRT0LCARMi0cjcncXg5CeMMSLdtTPbUArUCVoturLW4zz0Zdf
+   aqYKfw4W9wOMbUDPp2o+tScphteSHfROvGOsS9BHbqh1cBWgXW+p2vFww
+   dP0AG9M05YX/IsXPIHA+c8EjX5ermFvi/bE3bg3f2OFdOQCOLmRY2oflB
+   g==;
+X-CSE-ConnectionGUID: whgljfs9TJCU3+KuWBqx8g==
+X-CSE-MsgGUID: w6s2TEKEQGi6+5eTUvcDoQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7093216"
 X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="7093197"
+   d="scan'208";a="7093216"
 Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 09:21:24 -0800
-X-CSE-ConnectionGUID: MPZ4jyrFQAqpUukeolJc3w==
-X-CSE-MsgGUID: x4lOkdSqQquJF14vYXNqjw==
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 09:21:36 -0800
+X-CSE-ConnectionGUID: LDqfoS59QBaSvP+OkPxZbw==
+X-CSE-MsgGUID: iHT7rIP1SjiZp3FpPVaYEQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="19805643"
+   d="scan'208";a="19805669"
 Received: from mszycik-mobl1.ger.corp.intel.com (HELO [10.94.249.113]) ([10.94.249.113])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 09:21:23 -0800
-Message-ID: <aa49a120-b908-4818-8df7-8c852f59a1d9@linux.intel.com>
-Date: Tue, 22 Dec 2026 18:21:16 +0100
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 09:21:34 -0800
+Message-ID: <aca55309-59aa-4b8a-8a5f-ec9e45326dc8@linux.intel.com>
+Date: Tue, 22 Dec 2026 18:21:31 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -73,94 +73,204 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH iwl-next v7 01/13] ice: fix aRFS being disabled by a
- rejected ntuple rule
+Subject: Re: [PATCH iwl-next v7 08/13] ice: use plain alloc/dealloc for
+ ice_ntuple_fltr
 To: sashiko-reviews@lists.linux.dev, intel-wired-lan@lists.osuosl.org
 References: <20261218140021.20529-1-marcin.szycik@linux.intel.com>
- <20261218140021.20529-2-marcin.szycik@linux.intel.com>
- <sashiko-outbox-277875@kernel.org>
+ <20261218140021.20529-9-marcin.szycik@linux.intel.com>
+ <sashiko-outbox-277892@kernel.org>
 Content-Language: en-US
 From: Marcin Szycik <marcin.szycik@linux.intel.com>
-In-Reply-To: <sashiko-outbox-277875@kernel.org>
+In-Reply-To: <sashiko-outbox-277892@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 18.12.2026 15:12, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] ice: delayed fdir_perfect_fltr clear widens aRFS race in
->   ice_fdir_rem_flow()
+On 18.12.2026 15:20, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [Medium] ice: unfenced ntuple and ACL teardown in ice_remove()
+>   recovery path
+> - [Medium] ice: ice_deinit_acl() sends ACL AdminQ commands in
+>   recovery-mode ice_remove()
+> - [Low] ice: unnecessary ICE_FLAG_FDIR_LOCK_INITED flag for
+>   hw->fdir_fltr_lock
 > --
 > 
-> commit 6060720aafdbaa3cd19f4ffa0fe9a118bab8caf1
+> commit 2e309ba79fb146791b1eac6791dc2c23f9bb2f4f
 > Author: Marcin Szycik <marcin.szycik@linux.intel.com>
 > 
-> ice: fix aRFS being disabled by a rejected ntuple rule
+> ice: use plain alloc/dealloc for ice_ntuple_fltr
 > 
-> This commit moves ice_cfg_fdir_xtrct_seq() in ice_add_ntuple_ethtool()
-> under fdir_fltr_lock after the location, capacity, and duplicate checks.
-> It also defers updating hw->fdir_perfect_fltr until after
-> ice_fdir_set_hw_fltr_rule() succeeds or returns -EEXIST, and clears the
-> bit in ice_fdir_rem_flow().
+> This commit converts struct ice_ntuple_fltr from devm_kzalloc_obj() to
+> kzalloc_obj(), adds ice_fdir_free_sw_fltrs() to free the software filter
+> list on teardown paths that skip regular FDir deinit, and moves
+> hw->fdir_fltr_lock init/destroy to ice_init_pf()/ice_deinit_pf() tracked
+> by ICE_FLAG_FDIR_LOCK_INITED.
 > 
->> diff --git a/drivers/net/ethernet/intel/ice/ice_ethtool_ntuple.c b/drivers/net/ethernet/intel/ice/ice_ethtool_ntuple.c
->> index 8805f0efe9773..4ed1889a877d8 100644
->> --- a/drivers/net/ethernet/intel/ice/ice_ethtool_ntuple.c
->> +++ b/drivers/net/ethernet/intel/ice/ice_ethtool_ntuple.c
->> @@ -400,6 +400,7 @@ ice_fdir_rem_flow(struct ice_hw *hw, enum ice_block blk,
->>  		prof->fdir_seg[tun] = NULL;
->>  	}
->>  	prof->cnt = 0;
->> +	clear_bit(flow, hw->fdir_perfect_fltr);
->>  }
+>> diff --git a/drivers/net/ethernet/intel/ice/ice.h b/drivers/net/ethernet/intel/ice/ice.h
+>> index 4f35defed347e..72ff6bba2a332 100644
+>> --- a/drivers/net/ethernet/intel/ice/ice.h
+>> +++ b/drivers/net/ethernet/intel/ice/ice.h
+>> @@ -529,6 +529,7 @@ enum ice_pf_flags {
+>>  	ICE_FLAG_GNSS,			/* GNSS successfully initialized */
+>>  	ICE_FLAG_DPLL,			/* SyncE/PTP dplls initialized */
+>>  	ICE_FLAG_LLDP_AQ_FLTR,
+>> +	ICE_FLAG_FDIR_LOCK_INITED,	/* hw->fdir_fltr_lock is initialized */
+>>  	ICE_PF_FLAGS_NBITS		/* must be last */
+>>  };
+> 
+> [Severity: Low]
+> Is ICE_FLAG_FDIR_LOCK_INITED needed if hw->fdir_fltr_lock and
+> hw->fdir_list_head are initialized in ice_allocate_pf() instead of
+> ice_init_pf()?
+> 
+> struct ice_hw is embedded in struct ice_pf, which is allocated once in
+> ice_allocate_pf() before the recovery-mode branch in ice_probe() and freed
+> in ice_devlink_free() after ice_remove() returns.  Initializing
+> hw->fdir_fltr_lock and hw->fdir_list_head in ice_allocate_pf() and calling
+> mutex_destroy() in ice_devlink_free() keeps the lock valid for the full PF
+> lifetime, eliminates the flag and its teardown guards in ice_unload() and
+> ice_remove(), and avoids calling mutex_destroy() twice when ice_remove()
+> runs ice_deinit_pf() after a failed devlink reinit.
+
+The flag is deliberate. It tracks the real lifetime of the lock (set next to
+mutex_init(), cleared next to mutex_destroy()), and it replaced a hw->port_info
+proxy that was wrong after a failed devlink reinit. ICE_FLAG_GNSS/ICE_FLAG_DPLL
+do the same for their features.
+
+Moving the init to ice_allocate_pf() would not remove the need for a "PF went
+through normal init" guard in the recovery-mode branch of ice_remove(). The
+same guard also protects ice_free_flow_profs(ICE_BLK_ACL), whose fl_profs[]
+lists are initialized only by ice_init_hw(), which a recovery-mode probe skips.
+The flag is also used in ice_unload(), ice_deinit_acl() and ice_remove_arfs().
+
+The second mutex_destroy() after a failed reinit is harmless (no-op on an
+unlocked mutex, also with DEBUG_MUTEXES), and the same already happens upstream
+to sw_mutex, avail_q_mutex, vfs.table_lock and others in ice_deinit_pf(). This
+is not a functional defect, and the rework would be a lifetime redesign of
+similar size, so I'd rather keep the current form.
+
+> [ ... ]
+> 
+>> diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethernet/intel/ice/ice_main.c
+>> index 6fd30208e0d52..a6c4d86365610 100644
+>> --- a/drivers/net/ethernet/intel/ice/ice_main.c
+>> +++ b/drivers/net/ethernet/intel/ice/ice_main.c
+> 
+> [ ... ]
+> 
+>> @@ -5543,6 +5559,16 @@ static void ice_remove(struct pci_dev *pdev)
+>>  
+>>  	if (ice_is_recovery_mode(&pf->hw)) {
+>>  		ice_service_task_stop(pf);
+>> +		/* A PF that loaded normally may have entered recovery mode
+>> +		 * since; free its plainly-allocated ACL state and SW ntuple
+>> +		 * filter list. Only if ice_init_pf() ran and initialized
+>> +		 * hw->fdir_fltr_lock; a PF that probed directly in recovery
+>> +		 * mode skipped it and has neither.
+>> +		 */
+>> +		if (test_bit(ICE_FLAG_FDIR_LOCK_INITED, pf->flags)) {
+>> +			ice_deinit_acl(pf);
+>> +			ice_fdir_free_sw_fltrs(pf);
+>> +		}
+>>  		scoped_guard(devl, priv_to_devlink(pf)) {
+>>  			ice_deinit_devlink(pf);
+>>  		}
 > 
 > [Severity: Medium]
-> Can clearing hw->fdir_perfect_fltr at the end of ice_fdir_rem_flow()
-> widen a race with softirq aRFS steering?
+> Can this leak plainly allocated struct ice_ntuple_fltr entries and race on
+> hw->acl_tbl because vsi->netdev is still registered?
 > 
-> Because ice_cfg_fdir_xtrct_seq() now defers assign_bit() until after
-> ice_fdir_set_hw_fltr_rule(), replacing a default 4-tuple input set with a
-> non-perfect rule leaves hw->fdir_perfect_fltr set while
-> ice_fdir_erase_flow_from_hw() sleeps on AdminQ calls:
+> Unlike ice_unload(), the recovery-mode branch of ice_remove() does not
+> call ice_unregister_netdev() or hold rtnl_lock() before tearing down ACL
+> and FDir state.  When a normally probed PF enters recovery mode at runtime
+> (or suffers PCIe surprise removal, where rd32(hw, GL_MNG_FWSM) returns
+> 0xFFFFFFFF), concurrent ethtool calls can still run:
 > 
-> CPU0 (ethtool -N)               CPU1 (<softirq> / kworker)
-> ice_cfg_fdir_xtrct_seq()
->   ice_fdir_set_hw_fltr_rule()
->     ice_fdir_rem_flow()
->       ice_fdir_erase_flow_from_hw()
->         [sleeps in AdminQ]
->                                 ice_rx_flow_steer()
->                                   ice_arfs_is_perfect_flow_set() == true
->                                   queue 4-tuple aRFS entry
->       clear_bit(flow, ...)
->     install non-perfect profile
->                                 ice_sync_arfs_fltrs()
->                                   ice_arfs_add_flow_rules()
->                                     ice_fdir_write_fltr() <-- wrong profile
+> CPU0                              CPU1
+> ice_remove()
+>   ice_fdir_free_sw_fltrs()
+>     mutex_lock(&hw->fdir_fltr_lock)
+>     clear_bit(ICE_FLAG_FD_ENA, ...)
+>     /* frees hw->fdir_list_head */
+>     mutex_unlock(&hw->fdir_fltr_lock)
+>                                   ice_set_features()  /* rtnl */
+>                                     ice_vsi_manage_fdir(vsi, true)
+>                                       set_bit(ICE_FLAG_FD_ENA, ...)
+>                                   ice_add_ntuple_ethtool()  /* rtnl */
+>                                     input = kzalloc_obj(*input)
+>                                     mutex_lock(&hw->fdir_fltr_lock)
+>                                     /* inserts into hw->fdir_list_head */
+>                                     mutex_unlock(&hw->fdir_fltr_lock)
+>   ice_deinit_devlink()
+>   return  <-- input leaked
 > 
-> ice_sync_arfs_fltrs() neither holds hw->fdir_fltr_lock nor re-checks
-> hw->fdir_perfect_fltr, so it programs the queued 4-tuple aRFS rule against
-> the newly installed non-perfect profile.  Traffic matching the reduced key
-> is then mis-steered to the aRFS queue and the active aRFS filter count
-> remains non-zero after hw->fdir_perfect_fltr is cleared.
+> Because struct ice_ntuple_fltr is now allocated with kzalloc_obj() rather
+> than devm_kzalloc_obj(), any filter inserted after ice_fdir_free_sw_fltrs()
+> is permanently leaked when ice_remove() returns.  In addition, calling
+> ice_deinit_acl() without rtnl_lock() or hw->fdir_fltr_lock races with
+> concurrent ethtool readers of hw->acl_tbl in ice_add_ntuple_ethtool() and
+> ice_del_ntuple_ethtool(), causing a use-after-free while
+> ice_acl_destroy_tbl() frees hw->acl_tbl.
 > 
-> Moving clear_bit(flow, hw->fdir_perfect_fltr) before
-> ice_fdir_erase_flow_from_hw() would stop ice_rx_flow_steer() from
-> observing the flow as perfect during profile teardown.
+> Commit "ice: add ACL reset recovery and NTUPLE feature toggle" later in
+> this series adds locking around ACL teardown, but this recovery-mode
+> branch still leaves vsi->netdev registered and the struct ice_ntuple_fltr
+> leak unfixed.
 
-Valid. with assign_bit() deferred until after ice_fdir_set_hw_fltr_rule(), the
-bit stays set across the sleeping teardown in ice_fdir_erase_flow_from_hw(),
-whereas before this patch it was already clear at that point. Nothing in the
-teardown path reads the bit, so moving the clear_bit() to the top of
-ice_fdir_rem_flow() (after the !prof early return) is safe and keeps the intent
-of the current change.
+This is a pre-existing gap and the series does not widen it.
 
-However, I don't think the issue is significant enough to respin the whole
-series. Will fix if there are more versions.
+The recovery-mode early return in ice_remove() comes from upstream 1de25c6b984d
+("ice: support FW Recovery Mode"). It never unregisters the netdev of a PF that
+probed normally, so the netdev outlives the devres-freed pf and any ethtool/ndo
+call after remove is already a use-after-free at the base.
 
-The remaining part of the race (entries queued before the clear, and re-queued
-entries written later by ice_sync_arfs_fltrs() without a re-check) is
-independent of where the bit is cleared and predates this series. Closing it
-needs aRFS/FDir serialization and is out of scope here.
+This patch only adds SW frees of the ACL state and the ntuple list inside that
+existing branch, to keep the cleanup devres used to do. It neither adds nor
+removes netdev handling, so it makes the branch strictly better. The leak needs
+an ethtool add during the few instructions of ice_deinit_devlink(); the same
+add a moment later is the pre-existing use-after-free.
+
+The hw->acl_tbl race does not exist at this patch: the only ethtool users are
+NULL tests (ice_add_ntuple_ethtool(), ice_del_ntuple_ethtool()) that don't
+dereference it, and ACL entries are not added until later patches. From patch
+11 on, ice_deinit_acl() runs under hw->fdir_fltr_lock.
+
+The real fix is a separate net patch: take the early return only for a PF that
+probed in recovery mode, and send a normally probed PF through ice_unload(), so
+unregister_netdev() runs first.
+
+> [Severity: Medium]
+> Does calling ice_deinit_acl() here send ACL AdminQ commands to firmware
+> that is in recovery mode?
+> 
+> Unlike ice_fdir_free_sw_fltrs(), ice_deinit_acl() unconditionally calls
+> ice_acl_rem_flows() and ice_acl_destroy_tbl(), which issue AdminQ commands
+> (ice_flow_rem_prof(), ice_aq_query_acl_scen(), ice_acl_destroy_scen(), and
+> ice_aq_dealloc_acl_tbl()) even if no ACL rules were ever configured, since
+> ice_init_acl() creates a scenario in hw->acl_tbl->scens.
+> 
+> When a PF enters recovery mode at runtime without ice_prepare_for_reset()
+> having torn down hw->adminq, those commands fail with spurious dev_err()
+> logs, leave stale ice_flow_prof entries on hw->fl_profs[ICE_BLK_ACL], and
+> each unresponsive AdminQ command polls ice_sq_done() for
+> ICE_CTL_Q_SQ_CMD_TIMEOUT (1 second), stalling ice_remove() for several
+> seconds under the PCI device lock.  A software-only ACL cleanup helper
+> would avoid touching the AdminQ in recovery mode.
+
+The call is intentional and the worst case is a bounded delay.
+
+It keeps the ACL table/scenario state of a PF that entered recovery after a
+normal load from leaking now that it is no longer devres managed. The commands
+are best-effort. A later patch (patch 10) adds ice_free_flow_profs(ICE_BLK_ACL)
+in this branch as a SW-only backstop. At this point in the series, no ACL flow
+profiles can exist yet, because the ethtool ACL path is not wired up, so the
+claimed stale fl_profs[ACL] entries do not exist here; only the scenario/table
+deallocation commands are sent.
+
+The delay is bounded: at most 1s per command, and once the AQ send queue (ATQ)
+is full, every further command fails at once with -ENOSPC. On the common way
+into recovery (through a reset), the ACL table has already been torn down in
+ice_prepare_for_reset(), so removal sends no ACL commands.
 
 Marcin
