@@ -1,100 +1,100 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.176
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797904945;
-	b=ZyFCR29Tc3dDlfRNHqSa0yBMjcDbYh8Dlpy7bpEZF8nvJnadcx8avUt2O8MBI9fhej+d
-	 WtXy3UXR9ar3yGnImm3hIcAUJpEpH+1zvNuVq5oWBHuqKMqCXi/5UHysldmHZZ0mil93b
-	 b+ADVFUtGyVqWqrAbOVJTIOzLDu1H/WIAf8w4COOMcXmWWJFJUM31uexhlaRIET4kKWDv
-	 qMWaY7al1mvO7nLFUT0C3MxsGBDfD+tb+R5jMM6Ms5/m0AU7rceXSncY2gBXd0SGstYlv
-	 XjduuL37ss5YxKiELKkZ5EzXIbmS45EFM3g+bs1sM5OM10HVD+Ra2CPPzEtl9C9bXMQ==
+	t=1797907506;
+	b=SHpcxOl4OtOH1HdiKGvbL8jhuBjagu3JVL6oAebhz/uss0N56Bb9oeajRU+NkHHmwSs8
+	 hC18nNT6j2A2avdB/BoZ68tH4USD2akuBX785ISkpDVn3w2fbfaLu1OxebevL6iUEYLnu
+	 az8r7axzZ+mggpk9eAWfj0aDHmZEGNNbzWkcedNgPopkEKjHvwXvnsuvlM0r5oc67fZI7
+	 5LjbcshjXBRNCXZI0MODCrKKibK4lOoOG3m+mXaeLg0g0c6z+7J+K+vpl9x0bMgnFY/IE
+	 9Bc908LeQ5UhtckATcEY9BXimLBr/3/nm9bJe0CorxYi3Doaz8U4h28+BFXcwlme/SQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797904945;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797907506;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
 	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=mTGVQ4acTUEc4OeIoiYaNCjY/DS0LCGi2R+7l5tSLIc=;
-	b=veRzVjcBoEFYOYWCJyFxQxC/ErqcRXiCen4OoZ0E7epw3S7BsShDVTrSUVmf3fl/wMl/
-	 XRIygw8rsrKBJx9htWU75qWyclXBIGWms4pY/8ehiGA8LKX4pgpcT/uEQ95JGgkk+u9t+
-	 V6XpAWqMIIUyX2IL+57pZ/3aQWxcsllCOgqP0pYUNQER9VzqIVmuaB9wKqewEbTcmLGVr
-	 BtwS3xukvJt1y/BR132iy0MGkmAn7SiSE6UIbx4PnWbO25eTYbsYw0+IkioXymID/4J4T
-	 BWGIAfKCS0Hil5iavEy0pGb+jL1q/n6RexnsFK3kzcbm0uSrgOylyKK4XBzyXkoyJFA==
+	bh=vShOmroL+IVFg5O2uaStzrQb0QmZuFGjGvaS0v9CdoQ=;
+	b=TmlzR9jv/O8S4SGX7n8k5k1SafoR3+GUuXu2KAhaH1V5yF19GCQJgz7QHBYNMO9a2LBs
+	 WKYa/oHQq8oW3c9/h8/j4UEX+7DIhOc/lS4AV5NBzTI7xMvj+ydrFG3f3Imer+xYG1Z44
+	 ZBLQG/jduiobToQFSiA3tIhn2ZCKs/sGargscs84nscmIi9VwuZmAkayeuy79QLe8eImV
+	 zJz+RdOj1TtRp+dBy+xFF7XCdrVSnVDeQZtjS3LFZuJjMNgYpeiw/w2AO9JjefZTqdWRq
+	 dTmnWeLYkhE4C1aB4S+AG8g8GnlEfOr+yunJm/XOhkNd6y0oyabc6owvR5EMP8AZ1hQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K9WXcTgN;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fHK++SeU;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.176
 Received: from mail-oi1-f176.google.com (mail-oi1-f176.google.com [209.85.167.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3029606A333
-	for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 02:02:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3029606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EF1E606A31A
+	for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 02:45:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EF1E606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K9WXcTgN
-Received: by mail-oi1-f176.google.com with SMTP id 5614622812f47-5864cc3a8beso176693b6e.1
-        for <sashiko-reviews@lists.linux.dev>; Mon, 21 Dec 2026 18:02:24 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797904944; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fHK++SeU
+Received: by mail-oi1-f176.google.com with SMTP id 5614622812f47-58640fc199eso145386b6e.0
+        for <sashiko-reviews@lists.linux.dev>; Mon, 21 Dec 2026 18:45:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797907505; cv=none;
         d=google.com; s=arc-20260327;
-        b=CUkF+YS7IaYAU67uQT/WQgg0Vq6eoCPdTm180LEHSkqQyNKa0EoGRsvF76gqw2NjoA
-         qs9ktTpn9tmG5v8Of22fNhT0Tc2FwiO/m4VDmGNBYUhlEas6m85sygO391nkDTONq01Q
-         WwIm/UjJN3v4K2bZzB6KouGSDXnvdQWWoiIx4LxzaK/fZekY6To1suHuDnwekAPbZkp7
-         Lcdm1xUkocAEQPK8qvFmZX+vRfCHp3nZ/uxzsLIadvEWj+SxV86lDMivsN5zjYfeJwE4
-         Vjlum4NlOhwSf9tTnRv1l+isA3UJ7C4yp99FLOrFnd5VovwID2TSYewkRQI6EHutAPOg
-         agVQ==
+        b=TP4TMSj0L3HEuJ12hAx3je0ZGVRalFyOq3yL9xb5U62TkoB5NN6+eIP+ipxjcBqOK7
+         6IYsTQ3cVCJqBlUdR3QdoBzckp2pFxYtqMDGgthYRwN2J5a9zXDMHU9dGcwzglk3OdKS
+         mpIQJSeUwI9GFFmUFHek5IqpG1romZ1sy7hUZCJEv+obvC7Tw/NKcyoVdQ/RtjSwaABv
+         kZGuee57L36XikRLnKcY8aeLJhqba2HIJhw30qbb7LgPuWpyGMBZKLQ2u1AI1+TzBax5
+         kva6Xcmv5DbBTed26Gmxp3pBOeAENrnk/9SheQqvMt81RjWmJmR4F+VHSNgigqLsSmQW
+         n3Pg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=mTGVQ4acTUEc4OeIoiYaNCjY/DS0LCGi2R+7l5tSLIc=;
-        fh=LJoLPs4HHkLLkd2o41KA3mKN+hXT5YoHUQ+W8rAf6o0=;
-        b=lxT53Ui3I8AIWtpNwT1W5b+kAuLbNFwqh7KOi5cUbM2Bas9en4VtMgP3tpjajmyPlv
-         J0dBR2OV2a6JRL1Wqak60Upc59dXWLaf3rsaWmk1BMNU7wYsX7z/Ilswtdx86MvKaX74
-         WXKsaPr9MHICJsvACrk7fIz+nVw8Zu3qv+MLJUSa1gnQY4TAF0r1gr2n+pn3ouadLYrI
-         GqNCYDOVNNYAoTcN3Hzr0vQGb/8A96MqVZS/jAvo9tJqAcKtd/h6grvTxPCUsAqxbuWx
-         V1pJ0LnT0WFqPnyE1k+5E/1IRmD5HLLMgoAkhExNapgOAdIERpSABkUUPNoMs2aRxF8i
-         lTDw==;
+        bh=vShOmroL+IVFg5O2uaStzrQb0QmZuFGjGvaS0v9CdoQ=;
+        fh=uA360uvxR9S0K/Y4Lovo7aIaGlBwzVBnnb2BKWupr/4=;
+        b=da+ja9eHyhJKXdlIqCdBkBV8sg+t4Jpk8O0hx7flHzhy7amUPOp873odt08MRIiR60
+         HD/NXAZq908RK0Df41XLk+9acGfX1diq2773TQCMDI5LK6rn+47xCwybtX7AsLySkNMa
+         xR4sQpv7HvdGq0ml1qq9rt+dypvYgtxExw9uoBfkFhAUaIVjFiVliJL6pBnKLTwNaNQq
+         NJr6CtgeAepXLPtPZZUn+pMvcqMB0bAyxxDKetPHDhtOIYjxBhJLXzJ40O9elBLEMohA
+         39PWbakNOmT2tE0DGHzE2iwjciQg1mB2rieJhTV/QnWipVuicr3znGQHF07BwyaQQpgC
+         jeaA==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797904944; x=1798509744; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797907505; x=1798512305; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=mTGVQ4acTUEc4OeIoiYaNCjY/DS0LCGi2R+7l5tSLIc=;
-        b=K9WXcTgNKkMfhvwLKdBFv7KwCBtR/vUFXCVGcImD8IMI1jdDYwKeW1PULZTKU04S6d
-         coMQZUKBy5dyXOKsDR4vNKT5Nkyw5vBkIiuSMtzOiYcFlO5w2HBRD1A8nxdq5mo/T6Fi
-         Plb4zWCULRFoTgC3SD1NXbL4tVx5POkanJFtitxoZusI/qaxxSmtyzPw8oAkTW6//AoR
-         ynmfZ2mQVO7E+8uKlVq2a0jIwkHkusUEb8ZqUC48sghD3DMAISh11ehF10dNBece4RN5
-         Vxy/yVfB63nXEbtRKQ9QxVozJfzdLIJYMxPDY6iVJa4sfPStfKxtNEautOjIvvgyZLvD
-         0Tyg==
+        bh=vShOmroL+IVFg5O2uaStzrQb0QmZuFGjGvaS0v9CdoQ=;
+        b=fHK++SeUsVqCaMlwCYezFaw898Door91VUmpKijvuWDtObmdM9EpZT08PIsmAunR1D
+         O4mgUiscyDa7GJrat/Wn7UmSjoRMNJowzZ6PC1iBRQkPE7dRNREoOS0BGbuzjwVYsyEY
+         6pLhWumdnvB/datksCEuukwuqztqYDymwcxENoYekg/ra2Qbijw7QJqkYmC28U91aral
+         S9gyWKy3QzuhbSosTLFIzOlGAtvZdVeLJRGfBdLIStvkAjSKOkjmUednexIBXbHRMn+H
+         yivPmyygBH4bQ4bhrxVD/Ic1iOMa3yCpTzWjdh+HNHR3XiASG6j9VyL3+NEbHTnTzdbY
+         DXyw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797904944; x=1798509744;
+        d=1e100.net; s=20260707; t=1797907505; x=1798512305;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=mTGVQ4acTUEc4OeIoiYaNCjY/DS0LCGi2R+7l5tSLIc=;
-        b=vNGOLOr8VuqYpkK6BYkSAAVZN8AZJdCeRoY/odhIQ2NXkMSfV8tR63E6fC9egIr5ke
-         okDGoiJrU15/r2wPLXJj3D2KUFteg2pcNZgbhsbq49a948xyDlaxawh5d0H9g8nfgA7c
-         Pf6Oa68TO5wor4DE51krIHnhSZY4W1Zc0Clat0AFvshEouoLFiyGKBBE99MW7clXeJ8D
-         ZQWVlvWjjTTmcRP7gfb75U93lAH1nYnm3lFYdrv/RDqMZLhsviaPGX2ff+nYHlCRwUSl
-         lNfblsfL3LsrGU2xs0FOEHH1bBaTGGnI7klZsLMWuWPw9GGnY+Er1x2tfHEYmm9eWM0j
-         uVeQ==
-X-Gm-Message-State: AB4q+uHZ3wZ/Yu7y7vrg5ABOzB+E2oVo+Hn7QIq8t+6Kxax9DOy9p/FB
-	m2s56i08AVv7ruX1FnpU8ZbQT8r6vQlGmUb2pfzXtwalecNI/ompCvqLvFUjKTAy1dvAJjXHppP
-	+T6weN86TC9fvlnnfCqxuF42Sup+8Wr5y/VhmWt0=
-X-Gm-Gg: AZFdTZfZYRIwrcN+vYB4swNrtQV3X4Om7lSzzig5NHxjhxwvJXnQ9kLNgWWDRoWpm7e
-	m+1Frz5H4Mr51Mef9GB3TJXBXq0q7uDxmK6zJEeOTXJcDzvECR6FtDqVuD4rhzZGQIBDwO+IXZY
-	UyugTH35wWyUnLEtG0xdjqKmHG9boTzDaUJGdo2zBASOEf8akz5SQ5QeLNigwQGlV4DlW1jYVfO
-	YNsFlvuXF1XgSwjK1NqDHEjHCKPJ36S3kLAJC1NtFJciu2kBC2K61zahOQi4DurBIUPl31Ma8Ln
-	kF1ahAkdoeOFYyNOvaGuOn4BG76vbFvfKlkLKdMjS1lE7Ao1kVaFFmw1PosHNbZ3zD+UQfMTOCJ
-	whTOA48+2btXakX8NdnIMwGzShVZm+P5QeHrS47rOtRrysGHwylFjw9CQr5hkIvQwdulHNJFBPL
-	dxSFBZNHLtk3hDgg==
-X-Received: by 2002:a05:6808:c125:b0:580:426a:63e3 with SMTP id
- 5614622812f47-589a396ee03mr563418b6e.51.1797904943490; Mon, 21 Dec 2026
- 18:02:23 -0800 (PST)
+        bh=vShOmroL+IVFg5O2uaStzrQb0QmZuFGjGvaS0v9CdoQ=;
+        b=a/97UPC+VFlKHw22e/t/ejkwcy7RZouWCA4wMWSGYQ+Bpyd3kBqcMPAXqxyduAg8vy
+         PvdFd+/axtFeShrqfEu1H4km8kGOUpa5+E+waqtcK5phNftpez/hqQSF20vCnZWGtDuJ
+         bdVqbQoufP9gZk8O+w5K/it3TCwF6sw+/3AFdxD3+zslyKQDGYrrrHu+pC9IZQesnKsG
+         Muz54jxwTu2y1Z1ARFHiHQawcI8vPIP9qt6hEhwMjYxpfubkWqK4Ahd1k+PGPJUZQ72f
+         /7aoVIlWkZiLU13iqNbVUxoRjnGbnR+QV/Ssk2zEJ3177Wo2H6qfL2DOSH5rGC2eIHCe
+         GZUw==
+X-Gm-Message-State: AB4q+uFZaIi5R3n2a6nRHOKmDfSfI5K0MUvRv2aElAOsX5NLILgZ2oG9
+	a6kQQFEPGmTmk/swWJVDshAR8MU05c8Hx63kh520rUqQ6viQn+IXExdg+S5Uztpi8IJnD14nMHz
+	Guemd/9W9p3NT3UrqQajSuhVOMPw5B1+x2lpGuxw=
+X-Gm-Gg: AZFdTZcF3dnhXKYSatxI0iD+WetychVpYvAJ55wQAMRgfSUXuEmihJ95PHKyLF0DGwF
+	2ppSEe0kojOBkluwoTPppFr9jZaZDHZ6sBxsqFq3LFHdjL0nvKiqeoUFemhwazqHsfMnBz9MUtG
+	qoc94bhbVVDYWqinwxbdQRsDSvcP0AgABHl28f54jMH//DM2Sc470e+yqG4wl/MDvRqiWyACoGI
+	7SdzFVqGWXhTqfWtdJMMFMJOil6Zmmuc0JsaaJKeb/h3o/hzCvGwa1vBG4P4Q0Hpwh45i7ozx6X
+	HAWfn9gFy6VQf7GgNNMpTD8pAfWJGfHD7v7p4zJ4wFkgslCnglHzJe6e8K4hnrmfWSqE/rPoQj/
+	4N7cjIQgouzLJdYcP5VMuHfCwCGiUr4I7qR9dxW2YOlm/gnxr264r3HyLBDklTa4dwKKcKl+tuQ
+	BUZjDBnYCwxd0cQA==
+X-Received: by 2002:a05:6808:350b:b0:583:3349:d687 with SMTP id
+ 5614622812f47-5899e2afdcfmr686399b6e.48.1797907504954; Mon, 21 Dec 2026
+ 18:45:04 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -104,245 +104,73 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261221232806.4149866-1-priya13swarn@gmail.com>
- <20261221232806.4149866-2-priya13swarn@gmail.com> <sashiko-outbox-283497@kernel.org>
-In-Reply-To: <sashiko-outbox-283497@kernel.org>
+References: <20261222015417.4167978-1-priya13swarn@gmail.com>
+ <20261222015417.4167978-2-priya13swarn@gmail.com> <sashiko-outbox-283610@kernel.org>
+In-Reply-To: <sashiko-outbox-283610@kernel.org>
 From: Swarn Priya <priya13swarn@gmail.com>
-Date: Mon, 21 Dec 2026 18:02:12 -0800
-X-Gm-Features: Aa3M54pl5LPasULzI-6aoWD7ywD5bKi25F6JFiZTuylNPnbTwK5tkntpcmv-KzM
-Message-ID: <CALwH25RRC01r=AH6rYCw5oWMYUnpE-95ViwGHp0pN=OmdRCadA@mail.gmail.com>
-Subject: Re: [PATCH bpf-next 1/2] bpf: Keep the difference of two numbers that
- a jump compares
+Date: Mon, 21 Dec 2026 18:44:54 -0800
+X-Gm-Features: Aa3M54qQFr385E-jm8vVzb75GxGcku1-oNTAYzqDdiA6W7aQ178T_aACSlaXWU4
+Message-ID: <CALwH25RqJrC_OE0N2uJuHJp2tESv1iGCCs_K8QkDdPpqTV_M+Q@mail.gmail.com>
+Subject: Re: [PATCH bpf-next v2 1/6] bpf: Bound the index that bpf_loop()
+ passes to its callback
 To: sashiko-reviews@lists.linux.dev
-Cc: bpf@vger.kernel.org, ast@kernel.org, eddyz87@gmail.com
+Cc: bpf@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Thanks for the review. These are fair points. v2 will build the
-difference on the existing equation helpers (assign_sym(),
-bpf_eval_diff()), keep the gating that add_distance_equation() uses,
-skip speculative states, check over_limit() before allocating syms,
-reset equation_added for the other branch, and drop the extra
-propagate_bounds() call. Please don't spend review time on v1.
+Thanks, v3 puts the opening /* of that comment on its own line.
 
-Thanks,
 Swarn
 
 
-On Mon, Dec 21, 2026 at 3:47=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+On Mon, Dec 21, 2026 at 6:04=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
 >
-> Thank you for your contribution! Sashiko AI review found 6 potential
-> issues to consider:
-> - [Medium] bpf: unconditional diff equation creation in
->   bpf_equations_jump()
-> - [Medium] bpf: shared equation_added skips forget_sym_equations() on
->   other_branch
-> - [Medium] bpf: missing speculative guard in bpf_equations_jump()
-> - [Low] bpf: add_diff() and jump_operand_sym() duplicate existing
->   equation helpers
-> - [Low] bpf: jump_operand_sym() allocates syms before over_limit() check
->   in add_diff()
-> - [Low] bpf: add_diff() calls propagate_bounds() without marking new sym
->   refined
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] bpf: multi-line comment in set_loop_callback_state() violates
+>   BPF style
 > --
 >
-> commit 94305ee629825a1b0677985f18afa45eeba8f1bc
+> commit 372af1bfe44484cc2e70ae1ed4fc25b3c954cae7
 > Author: Swarn Priya <priya13swarn@gmail.com>
 >
-> bpf: Keep the difference of two numbers that a jump compares
+> bpf: Bound the index that bpf_loop() passes to its callback
 >
-> This commit updates bpf_equations_jump() to record a new sym and differen=
-ce
-> equation d =3D a - b when a conditional jump compares two registers whose
-> difference is not already tracked and is exact in 64 bits.
->
-> > diff --git a/kernel/bpf/equation.c b/kernel/bpf/equation.c
-> > index c84ebcba9486b..2003278fe4e88 100644
-> > --- a/kernel/bpf/equation.c
-> > +++ b/kernel/bpf/equation.c
->
-> [ ... ]
->
-> > +/* Like assign_sym(), in @st: give @xreg a sym if its expr is @xreg it=
-self */
-> > +static bool jump_operand_sym(struct bpf_verifier_env *env, struct bpf_=
-verifier_state *st, u64 xreg,
-> > +                          struct expr *expr, bool is_ptr)
-> > +{
-> > +     if (!expr->coef || var_is_sym(expr->var))
-> > +             return true;
-> > +     if (expr->var !=3D xreg)
-> > +             return false;
-> > +     expr->var =3D bpf_new_sym(env, &st->equations, bpf_find_var_bound=
-s(env, st, xreg, &is_ptr));
-> > +     if (!var_is_sym(expr->var))
-> > +             return false;
-> > +     bpf_set_xreg_equation(env, &st->equations, xreg, expr, is_ptr);
-> > +     return true;
-> > +}
-> > +
-> > +/*
-> > + * "@a - @b @op 0" holds and no sym is @a - @b: make one, in the range=
- the jump gives, so that a
-> > + * bound found later for one of @a and @b reaches the other.
-> > + *   if (x < y) goto l; if (y > 64) goto l; ... x            d =3D x -=
- y < 0, so x < 64
-> > + */
-> > +static void add_diff(struct bpf_verifier_env *env, struct bpf_verifier=
-_state *st, int idx,
-> > +                  const struct expr *a, const struct expr *b, u8 op)
-> > +{
-> > +     struct scalar bounds, zero, sa, sb;
-> > +     u64 d;
-> > +
-> > +     if (op =3D=3D BPF_JNE || !var_is_sym(a->var) || !var_is_sym(b->va=
-r) || a->var =3D=3D b->var ||
-> > +         over_limit(env))
-> > +             return;
-> > +     bpf_eval_expr(env, st, a, &sa);
-> > +     bpf_eval_expr(env, st, b, &sb);
-> > +     scalar_add_scaled(&bounds, &sa, &sb, -1);
-> > +     scalar_bounds_sync(&bounds);
->
-> [Severity: Low]
-> Can jump_operand_sym() and add_diff() reuse assign_sym() and
-> bpf_eval_diff() instead of duplicating them?
->
-> jump_operand_sym() only differs from assign_sym() by taking st instead of
-> using env->cur_state, and its is_ptr parameter is never read before
-> bpf_find_var_bounds() overwrites it.
->
-> In add_diff(), calling bpf_eval_expr() on both operands followed by
-> scalar_add_scaled() and scalar_bounds_sync() reimplements bpf_eval_diff()=
-,
-> with extra intermediate syncs and BPF_COST_XREG charges even when bounds
-> is unknown.
->
-> > +     scalar_set_const(&zero, 0);
-> > +     scalars_refine_cond_op(&bounds, &zero, op, false);
-> > +     if (!scalar_intersect(&bounds, &bounds, 64)) {
-> > +             st->equations.infeasible =3D true;
-> > +             return;
-> > +     }
-> > +     d =3D bpf_new_sym(env, &st->equations, &bounds);
-> > +     if (env->no_mem || d =3D=3D VAR_NONE)
-> > +             return;
-> > +     if (!bpf_add_sym_equation(env, &st->equations, (struct bpf_sym_eq=
-uation){
-> > +                     { -1, a->coef, -b->coef }, { d, a->var, b->var },=
- idx, a->off - b->off }))
-> > +             return;
->
-> [Severity: Medium]
-> Will calling bpf_add_sym_equation() from bpf_equations_jump() skip
-> forget_sym_equations() on other_branch?
->
-> check_cond_jmp_op() calls bpf_equations_jump() on this_branch and then
-> other_branch for the same jump, while env->eq_env->equation_added is only
-> cleared in bpf_equations_before_insn().  Once this_branch sets
-> equation_added in append_sym_equation(), other_branch skips cleanup.
->
-> On revisited loop jumps, stale equations accumulate in
-> other_branch->equations between cleanups, inflating copy and scan costs a=
-nd
-> displacing newer equations in normalize_equations().  Resetting
-> env->eq_env->equation_added in bpf_equations_jump() avoids this.
->
-> > +     propagate_bounds(env, st, false);
-> >  }
->
-> [Severity: Low]
-> Is this propagate_bounds() call a no-op?
->
-> Before add_diff() runs, either propagate_bounds() already cleared all
-> refined_sweep flags or no xreg equations existed, and refine_diff()
-> returned false.  bpf_new_sym() initializes refined_sweep to 0 and neither
-> jump_operand_sym() nor add_diff() calls mark_sym_refined().
->
-> As a result, propagate_bounds() scans all syms and charges
-> eqs->sym_cnt * BPF_COST_SCAN only to return immediately with
-> refined_cnt =3D=3D 0.  Should add_diff() call mark_sym_refined() on d bef=
-ore
-> propagating, or drop the propagate_bounds() call?
->
-> [ ... ]
->
-> > @@ -1008,9 +1059,8 @@ void bpf_equations_jump(struct bpf_verifier_env *=
-env, struct bpf_verifier_state
-> >       refine_from_reg(env, st, insn->dst_reg);
-> >       if (src_is_reg)
-> >               refine_from_reg(env, st, insn->src_reg);
-> > -     if (!st->equations.xreg_equation_cnt)
-> > -             return;
-> > -     propagate_bounds(env, st, false);
-> > +     if (st->equations.xreg_equation_cnt)
-> > +             propagate_bounds(env, st, false);
->
-> [Severity: Medium]
-> Should bpf_equations_jump() skip equation creation when st->speculative i=
-s
-> set?
->
-> When CAP_BPF is held without CAP_PERFMON, env->eq_env is allocated while
-> speculative simulation stays active.  Removing the !xreg_equation_cnt ear=
-ly
-> return lets speculative states reach jump_operand_sym() and add_diff(),
-> which allocate a 1024-byte buffer via realloc_equations().
->
-> Every other equation producer skips st->speculative, and
-> bpf_equations_clean() zeroes the counts on speculative states at the next
-> instruction or bpf_flow_deliver() without freeing the buffer.  The dead
-> capacity remains charged to env->mem by bpf_equations_bytes().
->
-> [ ... ]
->
-> > @@ -1030,7 +1080,16 @@ void bpf_equations_jump(struct bpf_verifier_env =
-*env, struct bpf_verifier_state
-> >               op =3D bpf_signed_opcode(op);
-> >               jmp32 =3D false;
-> >       }
-> > -     refine_diff(env, st, &a, &b, op, jmp32);
-> > +     /*
-> > +      * "a - b op 0" is exact in 64 bits: a 64-bit jump, or the differ=
-ence does not wrap (above),
-> > +      * or an equality of two numbers that fit in 32 bits
-> > +      */
-> > +     if (!refine_diff(env, st, &a, &b, op, jmp32) && op !=3D BPF_JNE &=
-&
-> > +         (BPF_CLASS(insn->code) =3D=3D BPF_JMP || !jmp32 ||
-> > +          scalars_fit_in_bits(scalar_of(dst), scalar_of(src), 32)) &&
-> > +         jump_operand_sym(env, st, bpf_reg_to_xreg(st, insn->dst_reg),=
- &a, is_ptr) &&
-> > +         jump_operand_sym(env, st, bpf_reg_to_xreg(st, insn->src_reg),=
- &b, is_ptr))
-> > +             add_diff(env, st, idx, &a, &b, op);
->
-> [Severity: Medium]
-> Could creating diff equations unconditionally on pass 0 regress verificat=
-ion
-> time and memory usage on large programs?
->
-> add_distance_equation() gates non-equality jump diff equations behind
-> tests_rest() (env->path_sensitive or bpf_xreg_in_data_deps()) and calls
-> bpf_equations_clean().  This path creates syms and a retained diff equati=
+> This commit bounds the callback index register in set_loop_callback_state=
+()
+> to [0, min(umax32(nr_loops), BPF_MAX_LOOPS) - 1] when Spectre v1 mitigati=
 on
-> for every qualifying two-register jump without data_deps or liveness chec=
-ks.
+> is bypassed.
 >
-> Once sym_cnt becomes non-zero, bpf_equations_copy() loses its
-> zero-allocation fast path and allocates via kvmalloc(), and
-> bpf_equations_subsume() loses its empty-equations fast path, increasing
-> verification latency, memory churn, and -E2BIG rejections.
+> > diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+> > index 03817f2f7ab4c..5a6960be60581 100644
+> > --- a/kernel/bpf/verifier.c
+> > +++ b/kernel/bpf/verifier.c
+> > @@ -12968,11 +12968,25 @@ static int set_loop_callback_state(struct bpf=
+_verifier_env *env,
+> >                                  struct bpf_func_state *callee,
+> >                                  int insn_idx)
+> >  {
+> > +     struct bpf_reg_state *index =3D &callee->regs[BPF_REG_1];
+> > +     u32 max_loops;
+> > +
+> >       /* bpf_loop(u32 nr_loops, void *callback_fn, void *callback_ctx,
+> >        *          u64 flags);
+> >        * callback_fn(u64 index, void *callback_ctx);
+> > +      *
+> > +      * bpf_loop() passes index 0 .. nr_loops - 1, and makes no call
+> > +      * when nr_loops > BPF_MAX_LOOPS. A mispredicted loop exit may st=
+ill
+> > +      * call the callback with index nr_loops: bound the index only wh=
+en
+> > +      * Spectre v1 need not be mitigated.
+> >        */
 >
 > [Severity: Low]
-> Should over_limit(env) be checked before calling jump_operand_sym()?
->
-> When over_limit(env) is true, bpf_find_next_diff() returns false
-> immediately, so !refine_diff() succeeds and jump_operand_sym() allocates =
-up
-> to two syms and xreg equations (potentially calling realloc_equations())
-> before add_diff() checks over_limit(env) and returns.
+> Should this multi-line comment put the opening /* on its own line?  BPF
+> uses the modern kernel multi-line comment style, where comment text
+> starts on the line after /*.
 >
 > --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221232806.41=
-49866-1-priya13swarn@gmail.com?part=3D1
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222015417.41=
+67978-1-priya13swarn@gmail.com?part=3D1
