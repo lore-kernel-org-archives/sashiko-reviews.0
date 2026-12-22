@@ -1,95 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797964852;
-	b=rWtzs1WoPql1xvP1cPddbHDeqPSElKw5+YGjD38k2fxZkblAYMVic/alNkst1VCgISzw
-	 n4Evz38XuFlRerVUJdV1UlD8GyeONdi+S2ozhUigoxN4NY5PRkh7dogu3+EXUIK2MZOnT
-	 OTgYuntvz5kInLpQe2uooIIqwVtcT7DrEtYhGCxktWJQ3E0sZKLy7IWUi1LryhTxkvEJZ
-	 5WX9dB7CxsLPhu3ixouIuJcmaV5mR/HaW/F7OgHbK6Ud0Jlo0rro41IpoRR7GFal7yPpN
-	 YrPUm8cT5NsLejIJNXfZhlzZWOdHmP1T4AxA53VufnVpHx6r/NJYHX8qeEuizedQB2g==
+	t=1797965931;
+	b=HwRzUGXOAjagE8vYeJaLtM51TdhnCjq+Nv0fQQ4uhxnKwDL28ri6XYXsVqTLR6jhy3Hs
+	 KuNq5jlOXz8XkwmVi7mmYhL4oTGrodqggmKN34XYWv/vGrLQF5LeD+No/72GGcK/1phw5
+	 UPGdirK2zezazLfRSM1B6OTaNGiBa6cHcLWE7ijQ3Myvp494f5wJB9ntJbjsPQjzFov7t
+	 c45lFB5PpVfrIXZW7pw73mD6Sg00Fn+DHvgKc1g/MPIZt+/vxcLyAk8ty3gHTFC054hKq
+	 ibMq7ZUNkcD2Qs3HlFkp4BhFP5zGHCG3K6t6inufHepawCxFHLwYiLuSxEiBPWstqCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797964852;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797965931;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Type;
-	bh=nWoDlwO6L50nTNrcOLg2Nb2LTcb7Rvoc8onfcaGZgTY=;
-	b=J6Gonm23v7Zgrzh7JcI9NzgqBrP4CwafLiaFiUUAyk7AqooNVmrZWYkvwg5nebYusEa3
-	 W3NFVwOs29k5DbUEFa80y92H+MKRWbzi0x3ZX7SsIzLQjLPS6By1C9GBlCaHAGPyzHDq3
-	 r36EBPFsS0vZ9nbjzjweUMFMG/UmjDpn1FFgrs+KNnDOQOUqJA058QEPBl9Qd3GQSxXov
-	 K3oFqFEX1YkkTNYTSV97W8ILZjb/0EcJHbG+ESTRyD0oJg9WFOgdS9eFFKtaKFIyFJRRe
-	 Y9bvfMCKVG/6dVYnGkkID4RhT51tr+Nl4sNNAZdA4zHClgw7MpMZyhf3GpWHtmezgog==
+	bh=cn2i/VWAQyKzs8AbKAykUBc27Iwbix7hlD2F18W8nCA=;
+	b=J3xFe/3owXYvICNhZY6GLBtF0GYysjDWAxgcdGwOz2Q9i9nvwKr4NoGWUN+852LVcSw/
+	 97p8324uXYVano9ee2MO0SHSNoNCztMpGyEV/9qN6uJHpIyZN6s78kbVYY84Gp563cBUc
+	 rBSgJlopZXYPPxTezQB88TQpFG8qY9LkIRHEz5IYwYe+xycg8qXcUKXz4boqELjK18cX+
+	 NCyzs//OiZhlXegM79QiP/XR30NKo9Qt1z+dTLJCicLoXn3BBDsYo7e3VVC6gxn532biv
+	 Egx9R3iu3N/ZqtkJIVhlR0v2fe8CMtmOE7PixINFjnf3rw2Ygmdo0fVMjsbfN5cGZ7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=04Cwlzs+;
-	arc=none smtp.remote-ip=209.85.216.42
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KNAVLpwv;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5364606A333
-	for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 18:40:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5364606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36A76606A333
+	for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 18:58:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36A76606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=04Cwlzs+
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b413d04c93so662797a91.1
-        for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 10:40:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KNAVLpwv
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38ab58f2d41so2561281eec.0
+        for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 10:58:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797964851; x=1798569651; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797965930; x=1798570730; darn=lists.linux.dev;
         h=content-type:mime-version:references:in-reply-to:message-id:date
          :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=nWoDlwO6L50nTNrcOLg2Nb2LTcb7Rvoc8onfcaGZgTY=;
-        b=04Cwlzs+WWoLDMXIKKB68aCsB2Drg4a6iAIdEM2gYlFbpir7Y3QEaX0GJu5H/pC94t
-         OQoEuvOHEjEKy0xRMU41pNmGA9FFlP0ojArGidrw9maFd96MGq0Q4snz9V09aV58bb+q
-         xnJDjaWQziLr+5+x1eN7GUetRhBCvGG6HU2sI4/nz1354yX+c9eBh9zGNbxk8C8fFfgp
-         yKVBaez2GtMx4G3dJhCsgx93YIfcKaiYnZPpoiNlfDQ0l62gB8sdoiLVCDBmF5eFLAef
-         TP13qqbp51qZNCOItkJUYjJzpUgyN0KfPx4wGOTWht7ZTAIgcsrrzWjIMCwLGmBAOVlI
-         i/DA==
+        bh=cn2i/VWAQyKzs8AbKAykUBc27Iwbix7hlD2F18W8nCA=;
+        b=KNAVLpwvThGfl8g9YmFD7Ag9wn2bliUV2o9j7HCPkMTcEfLv4O68eMQxvjR4XSGJAU
+         YEboA7KTPR8hEHdCwhScMqWQFOo+X3bMZJxiUB+t42wk04BaW5zc6WTG57mYqdFjItMl
+         plYt5b00Rkm6SRW+YojafhRfJyIASmhKYoVnRi/iueBZUMknfhNsLQ16DMvnvYDSx5YR
+         9jEA5zUj6KdZm6/5zLJjrvw91CvHxBo4RCaja15Ujx5yWZm9THxtL9tf+atBKaNTEQiO
+         4y1QunIhRNoKA1/w/YFSc1F/RW5TvvYl/f5u1cNkAf7U8KhHobFeKtEQiK7zKgeRL3cw
+         BezA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797964851; x=1798569651;
+        d=1e100.net; s=20260707; t=1797965930; x=1798570730;
         h=content-type:mime-version:references:in-reply-to:message-id:date
          :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=nWoDlwO6L50nTNrcOLg2Nb2LTcb7Rvoc8onfcaGZgTY=;
-        b=hZDZ7txsJOh1aLP/LhBfxKn5m6BsbHaHJXauOqqjxPgoSYGD9V7h675f5abNh0zHRJ
-         NShU18mRH8eo8f9rYMKurcv335TU/f5vE562Hp6ROTVsz7we0HUMa6F2r2rfMzHCCeeV
-         I7sLnq11asn6mIpEWvaFOpBVfolJLz+IyUT4o2Po4YZeSuDLQC0r3ZOPUdJkB2ML2tMf
-         YoXz4X+8BNVU5UgGEThU9+hR+OctzOw/UyVAH4tqZs502YxqUcjt9ylaBDRgKYXSjckr
-         zJjREAUlF1l7SN+2yRpj0q3mfcFNiKNzzFmQa8Rjhvi3YQltsQiBfQVvjtaXAHW8JckV
-         +YQw==
-X-Gm-Message-State: AB4q+uGHxF6mVrF3YECKFZUCpx2/b8pqEJEt58H1HoXm8BVEkPWoXtGr
-	lyW8rux4lld8ZPtsU9/fYIrm7pzsPyPL0zynd10KbBaXxZki495Ug8miW0f6F4yVWwoLpA==
-X-Gm-Gg: AZFdTZdNVOp5CxOKVt3c7IQSPI3oKguiQnS4bxdeVGHWJIAcw02ZCjRtxVGrHSB+Ytq
-	oK01XnCY43BX/PCKts8ELKt9xDGYraQeRisOXT239hB/0bAvnqTRfqyY8sJjpTfqldtNMIXu3Dd
-	U0eT4bV/AfO7R21mLK7gsX4nZs6X5daYOOEWyiVWZVjc4n0DTJzk8iHPsHeluxIBQazljRVRgkC
-	ES2F1i8IUX6p8eddWKqsbIL3W8A6IwFmEYJl1RBUXoMZKEbEcJ2nPlrA8yPcBdLUdYtEEyClRHg
-	sZYHBmr7gjKyxgmuKqDQ14lza8GyT/RLxwwF0G4sEDRa1SjytVMXEGyupOQ7Vy2kk9OCkE2vjqt
-	gTseW5JiGCXPaY8YM1Pr1uUXFdxMASvOjta3oGUY5BZYFEUzgx8ZGATBXKE/RZMrcsypbLEUgxN
-	TVn3KC2V0k2+RROpG+TDH6XBq6UARTR2dXk/+NurM8B04WyvBjAaLazt/XR3thF+KAO354rKtdp
-	lF+3W/Sr9et37mxm8ZkWwWDbFfGveIm5P25/oPr/RZK/ZtpYp57HOgW+qPp3Fov0b9NcE+zHpTT
-	72ajqj3xL6DG0bXQKD0RoqYMJRgRPpZ9JX1NEix6kg9MhkVduIjMWvLeM7VqX00=
-X-Received: by 2002:a17:90b:524d:b0:3b9:b5cf:2ce0 with SMTP id 98e67ed59e1d1-3bbbb4c6805mr2553240a91.36.1797964850760;
-        Tue, 22 Dec 2026 10:40:50 -0800 (PST)
+        bh=cn2i/VWAQyKzs8AbKAykUBc27Iwbix7hlD2F18W8nCA=;
+        b=HpFE3Hs46jI1VyLDKOXGK3xYSuA0JaxG56TDZo/BUr+sbAkF4yT5VK0Ppnm+PZYIC/
+         Els/H7GP8oaS7LDPJX6Y63o5Z3Bt3UBVzgpZpDzUgfPoopCbZ360k8UY4X8Nno4J4/7W
+         3KYx9S9Huc3faJ11cTqjxaCqWRy8DZeN3WRKpni0loSyAhuPgzG61wzLkD/84nDj6mD6
+         FO5PgXGNZmgSfCDaj/nBXnKzsURvnNO0Wsk6jz/K40xImVI0Gu+XH1f8D4sBZfJhq6BS
+         dj9Z1vDba37OoLWHImjpMsSQ6yYJRLYp+2WDt9lAYjlfP5ZURF5dxm4ZliFHaacOBrJW
+         cxbg==
+X-Gm-Message-State: AB4q+uFeqpKS5rwaF9E8Icx+s0fwEtDAjx5A6J4h9AXjCrquMqQTgHR8
+	BINcUqTUATDpqS6mM9FiOF9YCD5Qbj3pq96AGcsDCMzjCbLFJrt0i10hjs5aaMrN2ewKdQ==
+X-Gm-Gg: AZFdTZcPbYzIPq4gnBPOF0zXW8wTHY20iwRWK20PHN8w94gJdHIENNoeiwrPN0ev3Vw
+	QA8poL08u2YJYi5OsmCsCB/1z6mz1AC2LV+Y5Q1ujEukGo+A/rZ4MSKe2k+5CCQkMqxB2L2T1Ox
+	PBovCLfgJuKXIE+nWIeLCnt006tDBxcp7KCDJLbKAcQZ4sD50FKg6vr+BoosrPcSGLTYuEiGTca
+	jEwQfA8F49mMVjCurNL+Zk/WdYaKWypeGJMfP5YA7Le1aIwy0q3L9TSuW0/PxdWc8n6/en04uLq
+	M8n5FZOLeauImDtrx2hZFVoEEjzWwzJjZlAznuEH0/vIzeZguKnTPSdeWBgH4p69DT9LNoslSJs
+	DZRW3W3Bjs+Rl4qXCnR6QVMOmfdzkLu3ZbxfjXq0RsRiVlRko/dM6nzWbgFD1dMAGeInATTXLZH
+	kAJCMvUqt0Y0iiJLfPRv9czd40hh3D53P3G8idzaPJFuvFiVQanCel8yf/0bdIwmNTZTdwhsbxH
+	LiaylfdaAEUTss9k4Ir12ZQLjgsqiFOX5B9pZrkLW54FwA4JVMvqHIDZR7K9jXuKWMzXuWigpYR
+	26g7OT13QidjjxKduucA7J9X4gE/9M3tQuP/jMWssrFO0UZsbmIZDU1KqbbYnzKem+VEDPtzyQY
+	b7yIW0Sg3
+X-Received: by 2002:a05:701b:4518:10b0:1b7:7922:68b8 with SMTP id a92af1059eb24-1c9b5de42edmr2688560c88.5.1797965930042;
+        Tue, 22 Dec 2026 10:58:50 -0800 (PST)
 Received: from silicon.doe.home ([197.250.83.30])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b086e607sm18050439a91.7.2026.12.22.10.40.43
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f6d75a8sm33892034c88.9.2026.12.22.10.58.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 10:40:50 -0800 (PST)
+        Tue, 22 Dec 2026 10:58:49 -0800 (PST)
 From: Stefan =?UTF-8?B?RMO2c2luZ2Vy?= <stefandoesinger@gmail.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: devicetree@vger.kernel.org, mfd@lists.linux.dev,
  linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
  vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com,
  lee@kernel.org, Ulf Hansson <ulfh@kernel.org>
-Subject: Re: [PATCH v2 2/6] mfd: zx297520v3: Add socsys to the mfd host driver
-Date: Tue, 22 Dec 2026 21:40:40 +0300
-Message-ID: <WiwrFokmQWa2Qf9etqY5Bg@gmail.com>
-In-Reply-To: <sashiko-outbox-283369@kernel.org>
+Subject:
+ Re: [PATCH v2 3/6] pmdomain: zte: Add a zx297520v3 power domain driver
+Date: Tue, 22 Dec 2026 21:58:34 +0300
+Message-ID: <IN3scuC5RH2QPvucIgh6UQ@gmail.com>
+In-Reply-To: <sashiko-outbox-283386@kernel.org>
 References:
  <20261222-zx29usb-v2-0-24b72874c3e5@gmail.com>
- <20261222-zx29usb-v2-2-24b72874c3e5@gmail.com>
- <sashiko-outbox-283369@kernel.org>
+ <20261222-zx29usb-v2-3-24b72874c3e5@gmail.com>
+ <sashiko-outbox-283386@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -99,54 +101,92 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="nextPartdY8De-C4RV6VyN3pHyOm9A";
+Content-Type: multipart/signed; boundary="nextPartZU39k-pNRc-TbPaq6fIheQ";
  micalg="pgp-sha256"; protocol="application/pgp-signature"
 
---nextPartdY8De-C4RV6VyN3pHyOm9A
+--nextPartZU39k-pNRc-TbPaq6fIheQ
 Content-Transfer-Encoding: 7Bit
 Content-Type: text/plain; charset="utf-8"; protected-headers="v1"
 From: Stefan =?UTF-8?B?RMO2c2luZ2Vy?= <stefandoesinger@gmail.com>
 To: sashiko-reviews@lists.linux.dev
-Subject: Re: [PATCH v2 2/6] mfd: zx297520v3: Add socsys to the mfd host driver
-Date: Tue, 22 Dec 2026 21:40:40 +0300
-Message-ID: <WiwrFokmQWa2Qf9etqY5Bg@gmail.com>
-In-Reply-To: <sashiko-outbox-283369@kernel.org>
+Subject:
+ Re: [PATCH v2 3/6] pmdomain: zte: Add a zx297520v3 power domain driver
+Date: Tue, 22 Dec 2026 21:58:34 +0300
+Message-ID: <IN3scuC5RH2QPvucIgh6UQ@gmail.com>
+In-Reply-To: <sashiko-outbox-283386@kernel.org>
 MIME-Version: 1.0
 
-Am Dienstag, 22. Dezember 2026, 00:57:04 Ostafrikanische Zeit schrieb sashiko-
+Am Dienstag, 22. Dezember 2026, 01:11:02 Ostafrikanische Zeit schrieb sashiko-
 bot@kernel.org:
-> Since the zte,zx297520v3-socsys DT node is a flat syscon node, the power
-> domain driver can bind to it directly for now and migrate to MFD without a
-> DT ABI change once a second subsystem child driver is added.
 
-I think this would work for me as long as switching to the MFD parent/child 
-setup when I introduce the ethernet resets doesn't cause problems. I think the 
-MFD and pmdomain changes will have to be properly synchronized, otherwise 
-we'll have two drivers fighting over .compatible="zte,zx297520v3-socsys".
---nextPartdY8De-C4RV6VyN3pHyOm9A
+> [Severity: Low]
+> Is the dev field in struct zx29_pm_domain needed?  zx29_pd_probe() assigns
+> it, but nothing reads it because zx29_pd_on() and zx29_pd_off() log through
+> &domain->dev instead.
+
+Ack, I forgot to remove that when I removed the custom devlink
+
+> [Severity: High]
+> Can unbinding the driver or unloading the module while a consumer is
+> attached cause a use-after-free on zx29_pd?
+
+As mentioned in the patch node, this is a known problem pending a fix in the 
+mfd core.
+
+If I temporarily let this pmdomain driver bind to the zte,zx297520v3-socsys 
+compatible directly until the Ethernet-related reset driver is added, the 
+issue goes away for now. It will come back again when I add a reset driver (or 
+anything else in the grab bag of registers that socsys is).
+
+> [Severity: Medium]
+> Can registering the provider on dev->parent->of_node without
+> GENPD_FLAG_NO_STAY_ON leave genpd->stay_on permanently true?
+> 
+> When this driver loads as a module after zx297520v3_crm has bound to socsys,
+> socsys had no sync_state callback at probe time, so state_synced was never
+> created and sync_state was never queued.  of_genpd_add_provider_onecell()
+> only writes dev->driver->sync_state via dev_set_drv_sync_state().
+> 
+> If the domain was powered on at probe time and no consumer of socsys probes
+> afterward, of_genpd_sync_state() never runs and genpd_power_off() keeps
+> returning early because genpd->stay_on stays true.  The same happens after a
+> child unbind and rebind once socsys has already synced state.
+> 
+> In addition, dev_set_drv_sync_state() performs an unlocked write to
+> zx297520v3_crm.driver.sync_state, which is shared across sibling CRM
+> instances.  Setting GENPD_FLAG_NO_STAY_ON or handling sync_state in the
+> parent MFD driver would avoid sticking stay_on.
+To be honest I don't fully understand what Sashiko is saying here. It seems 
+that with some probe orders, power domains will remain enabled even if no 
+consumer gets activated.
+
+The GENPD_FLAG_NO_STAY_ON description doesn't sound like I want the flag, 
+although I can't think of anything that would break either.
+
+--nextPartZU39k-pNRc-TbPaq6fIheQ
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: This is a digitally signed message part.
 Content-Transfer-Encoding: 7Bit
 
 -----BEGIN PGP SIGNATURE-----
 
-iQJPBAABCAA5FiEEQxb0tqoFWyeVMl1sPRO8yFRPGiIFAmsqxCgbFIAAAAAABAAO
-bWFudTIsMi41KzEuMTIsMywyAAoJED0TvMhUTxoiSFoQAKXzhIzTy89CCzyjjzFC
-x404n3hs8B0m/U3Tsfe7n31rve4BQNP2sxe4ZGIz/skHGr1xtRbj4bBWnm/wkLc/
-rKadPY1Ov33mDoi6DDnQJFJp330Yp+4AwvqD+fTn9E9n9Ps647ZBAYIQGB4BGZLc
-RJYJtV8xupeCh6wgWRntjBG5yhywn7iVrE4Op6tU6x+wALpOsHv2QrpLMW1G39vG
-zgEUFzaptsu5RDHjCAzAm8VYIfUySzBIR8FdgCxAy/go74igT9Nd5j5iRSJQpYwH
-sYZHIY9AgrEl2Pyin8IV0bo97BTeTb3I01BaDNIdANokmb3VxylLuOXkNlbABxDC
-YyC8d/mV3QKAnXC9oNVBL5hmKpns2J4ZWm6vKJsl66QUfw6WSrOyWtWN+hG0QzYW
-mZG0sE8TYQpRBmVmjE93Odr05x1p0oSRKGNKDmW1pohlBHydL+SYELL++ign5Uh2
-J137rx4YARBOCwkBIFmap3U820ElHq/YpwB0Scdsj3sPkktDKTIJUM1A6+Yr0ZcW
-3PRdbDSCSehhRp8AhZuAAuxv7mtkHG0xfzAkUDMyvJXLQQThfsNbR3Es9mYD7PN1
-eXkT2bzLAvaZ0xK8lXD4pNPmPxwzqi9947DqY/Vfiigs/a8Ci6WlKSYa9kX1DQj7
-GpaaM9uk7A5p8718068X+YvU
-=U2lJ
+iQJPBAABCAA5FiEEQxb0tqoFWyeVMl1sPRO8yFRPGiIFAmsqyFobFIAAAAAABAAO
+bWFudTIsMi41KzEuMTIsMywyAAoJED0TvMhUTxoi/jIQAI94JDlgGmpvqTa6FR/w
+pjfSJ8yO+IC7AZF34ZN3L8PxigGHbOLz0dNTLUPk7ryBeNiC8awBcPY7StEL+QQk
+ND2Yxw/DjAnhk0Uix1fLg1sDro8mhIsSAvC0zUT47e0xRsy+AiDUIIvyAE8FJEF9
+Fv6rWaavEYSi3JuZdC44ZZUrWaw8xGo1DVdV4hknYV16Mo5EpfZC0SeKxERmzQ6I
+cRIUqOzIOznsaCyxokfq+sL8IODW9ImyDEedYVQaDpeAi1+PIzPo2Uao4SmOipmp
+aoT7j5Y+t3iXW75PUHh10DViRdHvYft9mWHSgypNY1Swe1EBY/9V3W6B810Mu82r
+CDpHOhK3zUdqqQg6Xc/2+bfG3cHpuR19Lf95GF0OxqrknDWpxyQqNvWeER4g9ISt
+ykFvVCL0k87CoscAB/Kk9k+rAN5ESax3vg14kyEjoyk60wFtKKr5EegELOJXwAbR
+y2o9boX2d7UxX7a3vAFWLGXrnMcXY9jtxURBkB7B39Imcij/5oMGZ65tOSFx1ayF
+LB5A4SFHYhLUd2IsI0HC3Yz7Hu9l764XZ8+RiVlR/TKz20X4TXfi/F8lSWbK2JSa
+hABGVsQOUtVSsI9UhUUDCUa3hOUIdr9wM8JBRnDopiPr5RFLpPnm/eN8ItGKNKWt
+JnOPZ3mMYN6oLI59ANv8ytHk
+=0dMM
 -----END PGP SIGNATURE-----
 
---nextPartdY8De-C4RV6VyN3pHyOm9A--
+--nextPartZU39k-pNRc-TbPaq6fIheQ--
 
 
 
