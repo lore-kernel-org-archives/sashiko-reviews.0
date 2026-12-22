@@ -1,87 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797972323;
-	b=HOgsFMgmAClx83goAsyDqOVZI6qtEJiP6Uf8jOSJGnEntZMBXUQ2C31VJu9lno6tmq+t
-	 AoV9Spgu8tUwSeryY9R97RplBVu/t0vHS5AVEhdMgm5WbEqhhX3s0rjRLIfzszK0mWM6o
-	 VfpF2twKQSHxg9JS5ZFP5F9YJpnNh3u60Xs/VuUCYeViWsmq3j8y3ek2Po956PlJB4yfO
-	 1lOi0zy6I2TMj4Cu67DdcM9gPAn59XK2Hha9RbqC6I6yoEgcne/VZoB44u2usjJmhp0k8
-	 53Y8AnQU267rjOAJNEUG/eVXHViKg+u6azte2NTG53QWS5g3VD7vEj4mlL4VNqNKYQA==
+	t=1797972520;
+	b=ZXAuxg4HqBoSTZ2Mp+dEFm/9P3ro1uACvMHjttvY0AxIrEyNz3gJ5s9K8keJrcVrCzXi
+	 6YjwKh0p+tKF70JCPUG1ls4HMXMCK9Fyz/0l63s3HM/5QSqCg6GvRnN8RO5OPo/Sagx4Y
+	 qFSx4agMCSLmtDb7lUU+qXxPQmc4TGyX7zm0opa16kpmXB+0DGNCFH33OWHFN1K4H7CXW
+	 Nh3/cP1SWGS0ujyfGwDvaRc/TrWX2sWBcA4BsbI094tOoIkyaLqT6Kw6lKyPO9ySVebsy
+	 wHHsnq3DgmvPL7PiOszH/DChcjSNk4urO27BautxarY1PV+CwIbw8aFPtb0w4l3nnPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797972323;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797972520;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=URY4Fd5uAwoWq/+fam/E4qYNXkxqAtOktQZU0a9oZF8=;
-	b=NiSczjbPXK4szfdXR1dB2FchHLiKjXX7xOheU1gZ0ymYQVvqD9Ue3zXMj0Chrtp+fQ4f
-	 wD8fZcwFBV3cYmtRndpx2pM2Vh4LjlYSjmo6bYSM7wWLtbqhcvPTycz0xUphzdIynE+t3
-	 73e9yzXFWASXUIMq/wLUCr3sY69bn7aoFyI+P27ANWZjCFPNWi95tlvAY4GmDulqslOJt
-	 V1Z1eHh4InPuHUw2L/ZRrIFypdy9w6NNPlabDwuolDkcrZYhfITokNYmNQei3QfOkBQWT
-	 2dinURpTgiNOgDDXmofDvmkJTl2N37dVjtpA4EcycJ7gWo9a4uWAUhNT6POcGOX/0ZQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Subject:
+	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=BDmSoRuhoJ61wtf9/0z70R2J3wEY4KO/NEQ5nt+9ong=;
+	b=cFGAeKGrO3q9QmrEKQV0oLoOyGi/FjnFn/gqc48bU46dIeVH/fCLD9JTxfAdEjN1GLZF
+	 JXLp/tb2aCh0eToB7b7yZXyTRJB802j1f1SRrJBhIX6gtkW70TV2WNRV7Ts9kEfZDWn2x
+	 MhJ4sg1ufV/IUTzzBMbYwaY0UXZqlDX2zSbBbq/P/CKOEluC90h3sQ51aviIOC6dlBMhB
+	 TFolLTtB0A0YUHqFDM1Fy+XShdqWRKaqPPHi0rIpNRL5XBSAQX1T5mW3JOMNQL9mOarqI
+	 k3IMBNQfzUwu3MTikhAdNh4l6KqlOKzD0iyXg3AhlBuYWHVMO3plAnb8yG4DDbgMzmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fnz16bMk;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=TrRgFIvN;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACCA3606A681
-	for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 20:45:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACCA3606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E113606A338
+	for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 20:48:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E113606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fnz16bMk
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4a5348aaba5so1778315e9.0
-        for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 12:45:22 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=TrRgFIvN
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4ee2f54783bso942662f8f.3
+        for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 12:48:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797972321; x=1798577121; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=URY4Fd5uAwoWq/+fam/E4qYNXkxqAtOktQZU0a9oZF8=;
-        b=fnz16bMktnsdfOfXgRVm6VHs4r0lIpdOQbauif/cq+mgvZHQRhrdRINNYyGani3pC6
-         kXllZX45xp0nGRjMjp2Bc/OklMd5oeMo/PYWBZWRndJQVk1jOiHY3wo55NajPduimd8r
-         bcwj74qrV/v4oq7mt9Yb3PBK9HLvnvt7hzuuON17RYmGrKmmwx22J69Xwb2urwpokl/D
-         SfMS2zCfW5TodbJ/7N9AyKGtWvjz8KSN9JkFoJcISByQVCJkVtZl3VqdO4J+H4D6DAJV
-         eCxXCRtpbZwer/EOBlFbAZwZuzCtBFeBgl2NyaYtuNaqRwyBEsJ4bjsDtBCgByS5dboJ
-         M8RA==
+        d=linaro.org; s=google; t=1797972519; x=1798577319; darn=lists.linux.dev;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=BDmSoRuhoJ61wtf9/0z70R2J3wEY4KO/NEQ5nt+9ong=;
+        b=TrRgFIvNWYUw3V4yrEexewWkxNJmeRfFqj+9ccAXsfFF1CvX+utHOhmLStNb0CHNtN
+         phDU47QFXxSlHXS/ZNrvL4amOmYgz0PaHJlpdvFiZOKtOCocfo3Hn5wUrMZfX/I9Kg6r
+         1ivct4bBENjiuJ/a2mY17Ex94nk7KFi+VmE5bwzgqcLxRpWdl8YDYk5ZoKUKFRDV3wxB
+         w+r8WX+L74ZrwmeUHtjSaJo9InGz0NlqFcQyByMPYGwO9U4TP7mMqAIoOSj0PC0LUW6S
+         S9UYSYnwJyYXpX4OgpIorLZuFUK65o/j7KJ8pm+PwtWduAiapbxiai5V+fIjOShA94I8
+         WHNg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797972321; x=1798577121;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=URY4Fd5uAwoWq/+fam/E4qYNXkxqAtOktQZU0a9oZF8=;
-        b=CI697Tz98a3CcV5b+UNkIQNQYNNH3XY4M1p9/ejQ88vJ2hPqi2K2qTRtp8EPCsgD7s
-         CpdTkKtCpyOIa4cq1Wlz1qy+Tes0p0p5rYGG/A8gfXD1Vkmy9qq9cgn3tvU6v5J21vis
-         082lbUckLfIbxEf0JS5r8iL4WjqQuImNQ3BXSlQqfgpl9dVcJYsanLR5pwxlLCo7SQ9E
-         QXe6vmMXl5Uk6vQjmJnHswbEY+RZJXlRW4flRVG66QurcGTWcpY/PF8OdvA54/UuvLPw
-         FMADdeFoVXNSbzJDMeMm+jSl6AqNNeyPD5lVw4/D1N0AxKqGxBMafuxN9UE8QVz5O4we
-         sn3A==
-X-Gm-Message-State: AB4q+uHWFGYZe+hdnu6bvSBQ769HVok94n/XbmLaZNLD9Gf10exavnk+
-	51DqVi0FHXWqM0VmH39/2NlePK4IrDG7gVQNdGJCG5A2/8RU33nNQ0OrDDf5cg==
-X-Gm-Gg: AZFdTZdv0i2BT+3GpMAJZeg+SUbnL4e2CJgKvt6a7f+y3L8JsMEvoy+paOpwUtI7i1c
-	wjjwFpklD96zYNjwUk8w8qEWgAQihiQCzvXpIawgKJgMoE4tal0XSHw95AmLRVltYewYg0sGQH2
-	WGzmFsV0yzNRQQ77SMfUDLnPgc/qpyyOO/OoxUWpeZZH1dD3yKoBdFT/Z++f/NLFcF0NGy140b9
-	oKu0g3/n7oyfbd7ydiOinD5JBHXXnttUr57UhVEDi1eGXg4Cf5QzZiTlYYxEljHVUAGPzV8M6m+
-	FEbuwuhjefMV6uPSzRcRHf9q6AMuL9mhEdVdZw52G8/l5TNowlBiSaXG3Qs1ulegr68qiATLrg3
-	cwFLJsFq/gjmj7vlS9y6vnx67h6Hda5KlxF4pvHmU8gJV88h9saa/qke3JoDQyKvyWRIpqZPsdQ
-	NZvp20kp7AhFy8jiBMfS55B3JOlZGihEbe4ew0cjTDQ3wWU/6XIsWz0Fz4rOnYZnRzQGvFDP0vh
-	xIxOTr/yQAyOP1nNGxQm8bNV5brRA9IfkhvrJ0NQvVTLDe8cQzAFUUXQ4rExvF6Mq1rB2DULCDr
-	2CnB5qCWEMtNjpMI7cqxnjmlJie7m2Qz0Nl1UeU+hquDofSRUKositXN6QO7o+9CPF3zCcztToA
-	CgKF/M3UxB+i4goaMHKZAU7UosxALBFvaHg8CUWLQTEwqAmq9uCUSLib5
-X-Received: by 2002:a05:6000:22c1:b0:4e9:bad8:ace2 with SMTP id ffacd0b85a97d-4effe6c2643mr6224135f8f.4.1797972320766;
-        Tue, 22 Dec 2026 12:45:20 -0800 (PST)
-Received: from ?IPV6:2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3? ([2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef9d2c7288sm21325068f8f.58.2026.12.22.12.45.19
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 12:45:20 -0800 (PST)
-Message-ID: <b15eed8f-b386-44d0-814d-7b0083da7b18@gmail.com>
-Date: Tue, 22 Dec 2026 22:45:19 +0200
+        d=1e100.net; s=20260707; t=1797972519; x=1798577319;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BDmSoRuhoJ61wtf9/0z70R2J3wEY4KO/NEQ5nt+9ong=;
+        b=y08UUidSdsCQVktkOeU9gjlhI9JcRlMb6VvAJvp/w56JmTcU5zdkktxEpZXX9VeuJL
+         u3a9OLaWn8hTKxd58tl3l9OZmO3/EaYWaEZDX4H581QFKbbczC2m3YPax8ZJNSW+wksE
+         +2zUcimr12XqOvtoLsrvJgrNdWaLR3IAW5lEOaQHp+3pGZbomS0ERZvzBP3kVoBAPQpy
+         VhJr6pXziglwtMcBdQ0JwnONijPLwKUz0Sx/YiVz5kV4jQCquPic+sqs2FijIzfezYfG
+         PVLyIOwOjertolp50c1kPH6x7SSKSxuEmmkAtHXSUVqY4PJpiicMg7cPGzEuEZtvxZ0k
+         0z+w==
+X-Gm-Message-State: AB4q+uHuhuOvs48uV+8phFvEXQ9B36HhHv6/7skxUZmctLdaHEoMvxWm
+	ufqraUB8iaLQMPtrKvy+hnnibI6HM6jRVR6QCdGLPV2zVAyLJW5cfCtwr26JA/X4Hqlvaxe3i5d
+	g84p62TQ=
+X-Gm-Gg: AZFdTZeP3kCt9WSteYDJcVQrLsd7FDL76MGjWBYY/6Hs/6VFS1OWtGSICfdnK9/n3mD
+	cE0k2uECPZCKEfoe3CWDqT96HLVcP4RLMctRE2JyiMNJjo94C5UxR3qhU9NVtqVlF+ae+Z03qNt
+	FKvVfMjVMh5SuNcD0H18UAmbP111jexfNqsBQSt25JZRkXsOVto+svEzyUyXL8BXmoaPhU8m8yS
+	UtJVCC6ZOgeXMH0TF1l62PMiOCbLQSe2N27tyDrqYLL+sa5ljftxuFE5zDHBkQiJ6Zl/8uDd+5i
+	ayJNS4zGad00pOSQMSZ64l++4e8s3DGgdHjPTNj2y5iPguSiw7lgM3TUDDvYrxc9eYJ/tL52uG/
+	ikplda+6V+PkXur3b+lWNmTES2VyKeuLhrQV8hn6S8DWYK8fktwnaGNNeygjmalujbKVfok/jpk
+	BO011DlCL84PVppdIh8zRYw3BDejbPAr+V5u46v8lvHyVxWGc9ezhR95mXRbPnQ33qokMbyof3E
+	QIyy2llEuPVTLJtshpmAM+j+KUFDxae1yfXgMxgiRR5Ii7SLzuEBVoEuZ3jUJiMayYxSbZFRXnq
+	ZTkk6s4/mKDzxnqYNRTu4RIjEGJH+L6Dj2w+4x/nGTVlrMPj0TTYkbE=
+X-Received: by 2002:a05:6000:184a:b0:4eb:ef33:8fec with SMTP id ffacd0b85a97d-4effe8c3a0amr6788204f8f.15.1797972518949;
+        Tue, 22 Dec 2026 12:48:38 -0800 (PST)
+Received: from draszik.lan ([109.255.181.4])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13ea1423fsm1011714f8f.0.2026.12.22.12.48.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 12:48:38 -0800 (PST)
+Message-ID: <5287bc44fd3ae51458197a85ebcd58985b55e743.camel@linaro.org>
+Subject: Re: [PATCH 2/4] phy: phy-google-usb: fix UAF on probe failure
+From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: google-soc@lists.linux.dev, linux-phy@lists.infradead.org,
+ vkoul@kernel.org, 	neil.armstrong@linaro.org, olteanv@gmail.com
+Date: Tue, 22 Dec 2026 20:49:25 +0000
+In-Reply-To: <sashiko-outbox-284917@kernel.org>
+References: <20261222-lga-usbphy-rpm-v1-0-e94f1ea817d5@linaro.org>
+	 <20261222-lga-usbphy-rpm-v1-2-e94f1ea817d5@linaro.org>
+	 <sashiko-outbox-284917@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.1-4 
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -91,46 +102,34 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC] tee: qcomtee: Allow shared memory above
- MAX_PAGE_ORDER
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-arm-msm@vger.kernel.org
-References: <20261222-fix-qcomtee-contig-v1-1-9714b986324d@gmail.com>
- <sashiko-outbox-284644@kernel.org>
-Content-Language: en-US
-From: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
-In-Reply-To: <sashiko-outbox-284644@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-> Can a non-privileged TEE client use this to pin unbounded, unaccounted RAM
-> and trigger system-wide compaction storms?
+On Tue, 2026-12-22 at 20:17 +0000, sashiko-bot@kernel.org wrote:
+> [Severity: Medium]
+> Does moving typec_switch_register() ahead of devm_of_phy_provider_registe=
+r()
+> introduce the same probe-failure use-after-free on gphy for Type-C switch
+> consumers?
 
-The existing path is not accounted either and can be called repeatedly,
-but the per-call size and the cost of alloc_contig_pages() are new with
-this patch, so the point stands. This is the first question of the RFC:
-whether alloc_contig_pages() is acceptable here at all, or whether the
-buffer should come from a reserved region. I will wait for the
-maintainers on that. If the approach stays, I will add a size limit.
+Hi,
 
-The comment is wrong to call it the contiguous memory allocator, fixed
-locally.
+Thanks for the review.
 
-> Will memset(shm->kaddr, 0, shm->size) trigger a KASAN or arm64 MTE tag check
-> fault when crossing past the first buddy block?
+This is a known trade-off of registering two independent providers
+(typec_switch and of_phy_provider) when neither phy-core nor typec/mux
+drains existing consumers on unregister: whichever is registered first
+remains exposed if a subsequent step fails.
 
-I did not test with KASAN tags, but cma_alloc() resets the tags for the
-same reason, so I will do the same with page_kasan_tag_reset() in the
-next version.
+With this ordering (matching other drivers such as phy-qcom-qmp-usbc.c
+and phy-rockchip-usbdp.c), the remaining post-publish failure paths
+(after patch 3 also moves runtime PM setup ahead of PHY creation) are
+narrowed to small GFP_KERNEL allocations in devm_add_action_or_reset()
+and devm_of_phy_provider_register(), whereas typec_switch_register()
+can also fail in device_add() and previously left the PHY provider
+exposed.
 
-> Does checking get_order(size) before validating size change the UAPI error
-> code for size == 0 and wrapping sizes from -EINVAL to -ENOMEM?
+Eliminating both windows completely would require either
+consumer draining/revocation in the frameworks or custom deferral logic
+in the driver.
 
-Yes. On the phone a TEE_IOC_SHM_ALLOC of size 0 returns -ENOMEM with
-this patch. With the check changed to
-
-	if (PFN_UP(size) && get_order(size) > MAX_PAGE_ORDER)
-
-it returns -EINVAL again, and 1 to 64 MiB still allocate. Will be in
-the next version.
+Cheers,
+Andre'
