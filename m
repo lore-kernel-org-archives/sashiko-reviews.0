@@ -1,130 +1,144 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.8
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797915380;
-	b=x6S+ASpung5+UuJjVVxlAG+GkplOlr5o6letMSqKBAsiXZHzABOlAT8fUvOvXY5XEwoJ
-	 HbT2i6xg0HTVdqmbN2JwS7OAribTo/7+saOd8c76GaR9IEn+/YqzBhDM2sp1WWgi3h1PQ
-	 VArZrVH2FecumkITem/VH0sj574fHjJVJcKo5Cy1b8icP8z8p8sc8/MJ4TKgZ4dfVE9aj
-	 RiIMg9DtytCYsRWYDWdDl6Hgay+ct2CDCahm7r+zSo6tmXq6l7eeCYEt04ElqYhkmzDNm
-	 xjKUmsFDTMJz5tZm1s3fIENIt2BOXpOaUmJEldpg9OVKp34Jg0Jgf1vBu5N7JrNjkig==
+	t=1797915539;
+	b=rcRSPFxTdR02Bd84QtVypyludyNxurOPTXTjdzzf2SJ2KSebg4QuG6z4S5ViQi+cOFRy
+	 c5vluMyynDEzetTNNuXWvVEy+Q1rO384v32Ef2p+jzZRdDErVzTT/xUKAcS3grww7Fhwd
+	 9f1hnm4Tfz5PkUaP2TriDNvzGg3rVKgFFhYHpDU3ehvNG6zQCAKRHf6M513d2GF1BxxHV
+	 0E61wAv1syang6wFiiLRfQhNYYYV4jiXpCY392A7T16KYs8AAvhYZrvnsZQaVINLO3key
+	 b0et8eELRtTisl+bI7Nx5KjAVCY+TcgQIXwSA8b4ZMrFIRPUNf7nPksUupYYXHrc14g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797915380;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797915539;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=YVXLXj+/BmLCv12/OF0ut6ZOhN6bgHXxYVvGtVU44zM=;
-	b=GmZHeaTVb9WxVwaHDKx+aR2wr2Zydj0UcTzF81Wddsn2qd2L8f1oDTnJOzcneBvpWB5G
-	 Oa8vwr2NFc6OiRxbgrYsndHaa9GShV8Ze5N3w5XC9Dp0US8sdTe24zKJ5WPADaT//yLhQ
-	 hpv741wt5mx9dwoTPME2Dsu6vjI0ixLT84Xo/LffwuzmyzaJXBwOvgVk4j9Vk6pK1Qr13
-	 E9EFAOT2sBzq12ygzZDST5wjB0PZEpeX3zkhe9tbgW866OCcVsSZU3S+GVJuvgcAVXfdL
-	 qna+f7HLIXofgPrxrCq/Xj0B51USv7dRCm/HrO8Qpi7GaP5U6XKv/qrCGfYhe34+/nw==
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=uSQlBukjSe+wJJdeBGRIPZtTAtCDqHsbosSMidpDtOo=;
+	b=zxJcnYYpD9o47ldwpePbIDyBbJs9wQgbPc2swwDrPC//HLsxTVYZvsBLplbwIVokf2yk
+	 QyuLK/5rvkM22h9fhVJIFj0sEfJOqJFiQ5HbBcXGyzMrzHx4BJNKl50XeD2ahoH36eHmP
+	 j3rDC/F/f5TyDXtVOz/aYoRcLmUZfVlVSTpln/3gUqAMJ0jDsKjdzADfKHCUtuF5OgRrQ
+	 tOLvmOmfsTmKghNblie17h60Lr/PLL4+b5gVRPWZfEHhL8yNh8PfcIhqn0uWYHpJgaLGM
+	 sebxd8dSI/yPSlcDPdeMR0BUSIduRBzjoY9vN8rfA7e8C8y54eVFYLagbpweZr0k2oA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RTR92ukX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=selector1 header.b=I6lH8C3n;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.8
+Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011008.outbound.protection.outlook.com [52.101.52.8])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F27D7606A333
-	for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 04:56:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F27D7606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55FC1606A31A
+	for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 04:58:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55FC1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RTR92ukX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797915378; x=1829451378;
-  h=message-id:date:subject:to:references:from:in-reply-to:
-   content-transfer-encoding:mime-version;
-  bh=YVXLXj+/BmLCv12/OF0ut6ZOhN6bgHXxYVvGtVU44zM=;
-  b=RTR92ukXrlzM256FUD6lZuew8aIOqnI/8j+qiuMzTi7JXz3eYNr4Te4N
-   YIFi/+aYN7hMjvYQBkztUuN+aO5dGRiuGBDd1fmjq17+F1VviOXnfNKan
-   v21/TjJfDzq2FInbhwcWM1pwdgLslUXgdl/VRYCCBKcg8iZBoNbYU1RPQ
-   L3n/RkxDDOjCZ26TZQiuQihEeHLtjJzrlNzoRThFGtpWIuOdl8kc6SEZ+
-   mclwo378zqdOvZ0ERJVlGwCCOFX7ug/A8EQ+P9SdaHzMUSv1CjCn49oPS
-   7HllC1Gp1LcErd3gBsgsZ50TpqzTdjr9M7WVj/ioWdX9PzTT7RorhAhgj
-   Q==;
-X-CSE-ConnectionGUID: QSJYf02QRsqlUZDYNwu1ZA==
-X-CSE-MsgGUID: Cwgk0EE2TOyax2RmGg3vMA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6977129"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6977129"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 20:56:18 -0800
-X-CSE-ConnectionGUID: ONj/jV09RsyyurXHCmGauQ==
-X-CSE-MsgGUID: Ggoc7iimSgWNW8KuR4POuA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="19110476"
-Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
-  by orviesa007.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 20:56:17 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 21 Dec 2026 20:56:16 -0800
-Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Mon, 21 Dec 2026 20:56:16 -0800
-Received: from CO1PR03CU002.outbound.protection.outlook.com (52.101.46.44) by
- edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 21 Dec 2026 20:56:15 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=selector1 header.b=I6lH8C3n
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=QS1vpMYH7TQs6hYsuWYvwxm2ijlKWTQfq16P2V39wiYDx9zG/RHUrW2Sv76LXxhwIBkbSo5Kzz1VyJwDZum9JYpbgsOVR0DI7pPlkaWFxar+dPzgbInbd910UEHfE5aS+3KZEfKwggFNq/1Fi/I6GAvmsCMUIQcZW4N++gaIywVbH5sKCA7CB0Z/41dds1QXWwCrPflmnREhaJvJquAJKy9MMM+KclXKvgqnbnTdH6pHRUDw4JzjLAhs4gYURST4x2qVOz8K5PXYQzaP8R3GnaS+ZkhQcsHmUaSLU+JZZOFTZ85Uz5EpFCCsNgDcMe6nIH2amqhLJt5BWUqCnV6dWA==
+ b=P+6aZkLJ5wW9/zqbo9i9AcWqqoW8nc4iR72YxtD8uvrWXDvzbI12HlJ+r3AqQesR5YOHe8kOAn1b2SK+TnNr3rhilS4arn0rcMErnzNbqqvxNdttdCHqZCPoU0zKCHvJf7WCNxGzPJ3MRieS8/iCsy8PkB4cdHqneZ2Lj9tg6e/wy2jpYLGy4KdEaCW/kvVhLs9OoY83Jz1qvZiQCDcjDnjgI1VvSZ5QcqeAH9f7I6UQ8BhZOf/no7s4lojB3P4ratXGW6j3BNMxDF8HGwbcRuNAKoPCjUNnHfGuQdAVl5sZVBjEHNBrwmqCAwI8o87WWoay0CojicLDXyZRN+kWew==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=YVXLXj+/BmLCv12/OF0ut6ZOhN6bgHXxYVvGtVU44zM=;
- b=pvUsWXyBBAySe5acSI5LtHWaxTfVmG1LIlbmdA93ddRRRyjSaIKXUmeyfXmk5dekzJPPxQ+0CXrDLSLoiXuzp9fJRU7LauaczHx1uX1HH2fb43yYee9jVD0sVcHq/Yv+6VLDWMKsKjfnkL5R91/cHwMzo1yCzp1+SWpM4Iy3QZ6OMBU62rixjzsYZv0+LVf7JrYdTfVj6CMWWKHzbwUjFrT6vBYnnf0wU4Agh5FOlpLzUgRcm5Y/oWtxYur6+Dy0YUmSsB/pUjhBAUSdC8/JKdpizMnkm/HzuVkPZl881ILHL1gq+NAUCEvpK3NjXmZ+TFrmop6puIp9VdQ3SIUwSA==
+ bh=uSQlBukjSe+wJJdeBGRIPZtTAtCDqHsbosSMidpDtOo=;
+ b=CTSQE/raxo9+vUwnTTtuZWz5+avjUhlfupwpATQjsCQdhrWigbpwxO4/2u7v40LMvwt2Pov+uVPmN+n+ah6nb0FP74dB3n6KUHt+SxrHxbvfqaajPHaUV65Mpjw0p6Azpm4sWbXAhMmpdvVThuMmohWVZR1sPMPdIUK1EiM6r10g52hGYSaxcuijwkjLOXpWYkiWg/KCQdQK0JZH5oyslSuQoWw+ZvF8tPqtadJyYo9RKL8sItS2vjIlqkLXb2dA7BHq58JzmhejX0rOnNXN3H6E5EAMybMwcyOySjPoTzjIjDtNTqziYD38acQZQ6+Rq82kAbXqXWWBHLPJCE4xsQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DS4PPF691668CDD.namprd11.prod.outlook.com
- (2603:10b6:f:fc02::2a) by LV1PR11MB8849.namprd11.prod.outlook.com
- (2603:10b6:408:2b3::19) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
- 2026 04:56:13 +0000
-Received: from DS4PPF691668CDD.namprd11.prod.outlook.com
- ([fe80::9432:74c1:faa4:e962]) by DS4PPF691668CDD.namprd11.prod.outlook.com
- ([fe80::9432:74c1:faa4:e962%8]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
- 04:56:13 +0000
-Message-ID: <e1ea7443-b094-4385-b650-541fd5e6b785@intel.com>
-Date: Tue, 22 Dec 2026 10:26:06 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] drm/xe/svm: Record pagefault error on get_pages
- failure
-To: <sashiko-reviews@lists.linux.dev>, <intel-xe@lists.freedesktop.org>
-References: <20261218101551.1564094-3-himal.prasad.ghimiray@intel.com>
- <20261218101551.1564094-4-himal.prasad.ghimiray@intel.com>
- <sashiko-outbox-277287@kernel.org>
+ smtp.mailfrom=microchip.com; dmarc=pass action=none
+ header.from=microchip.com; dkim=pass header.d=microchip.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=microchip.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=uSQlBukjSe+wJJdeBGRIPZtTAtCDqHsbosSMidpDtOo=;
+ b=I6lH8C3nTIpma0O6nFDWDEFZYJcqYK2/BwaKR2Sad6E878uNWfVPnHI2AoHnlw5I3yE1sAUCU2jtFCFoXE7R1lrC/X/IwthzcN3rJOxQBRLkyH1r6Sm8wrrNijJ40ZMi2TrBVXS5AGdMPJyV0PECAjaAiD78oGmdZnpj9htLR17ASWjJjChnwDgYjYrrGZF2D4MVeufXtwDH69h0iL0/JcFEuW1x+5PqnySqW4l0ddQT7raHuBT6vUlGQQSiJFD2ahWHuD/l339phaREF2Y+LILdtf3YjEcM1RQGC0tqrUNS/AOA/fUcQXVgEzskmTyO7NfQo17/Ymu+1mIxbAqGvg==
+Received: from SA1PR11MB8280.namprd11.prod.outlook.com (2603:10b6:806:25d::21)
+ by CH3PR11MB8434.namprd11.prod.outlook.com (2603:10b6:610:176::19) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Tue, 22 Dec
+ 2026 04:58:55 +0000
+Received: from SA1PR11MB8280.namprd11.prod.outlook.com
+ ([fe80::cdde:8d34:980c:776e]) by SA1PR11MB8280.namprd11.prod.outlook.com
+ ([fe80::cdde:8d34:980c:776e%6]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
+ 04:58:55 +0000
+From: <Shravan.Chippa@microchip.com>
+To: <conor@kernel.org>, <sashiko-reviews@lists.linux.dev>
+CC: <devicetree@vger.kernel.org>, <robh@kernel.org>, <conor+dt@kernel.org>,
+	<PARTHA.MITRA@microchip.com>, <Praveen.Kumar@microchip.com>
+Subject: RE: [PATCH v2 2/2] dts: riscv: microchip: add initial DT for Motor
+ Control Kit
+Thread-Topic: [PATCH v2 2/2] dts: riscv: microchip: add initial DT for Motor
+ Control Kit
+Thread-Index: AQHdkRJXE978nn6wOkemtSJM/jCdibdn69yAgACTf4A=
+Date: Tue, 22 Dec 2026 04:58:55 +0000
+Message-ID:
+ <SA1PR11MB828012FA357441D4017F26538158A@SA1PR11MB8280.namprd11.prod.outlook.com>
+References: <20261221060409.1448973-1-shravan.chippa@microchip.com>
+ <20261221060409.1448973-3-shravan.chippa@microchip.com>
+ <sashiko-outbox-281010@kernel.org>
+ <20261221-huntsman-dropkick-64f003b2070f@spud>
+In-Reply-To: <20261221-huntsman-dropkick-64f003b2070f@spud>
+Accept-Language: en-US, en-GB
 Content-Language: en-US
-From: Himal prasad Ghimiray <himal.prasad.ghimiray@intel.com>
-In-Reply-To: <sashiko-outbox-277287@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MA5PR01CA0150.INDPRD01.PROD.OUTLOOK.COM
- (2603:1096:a01:1b9::8) To DS4PPF691668CDD.namprd11.prod.outlook.com
- (2603:10b6:f:fc02::2a)
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=microchip.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: SA1PR11MB8280:EE_|CH3PR11MB8434:EE_
+x-ms-office365-filtering-correlation-id: 8c0cc2d4-3eaf-499c-32cd-08df5fe847df
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|56012099006|11063799006|4143699003|3023799007|18002099003|22082099003|261028144727099003|261026121527099003|261009223027099003|261021121427099003|261022075727099003|261026140227099003|261022105027099003|261102123227099003|10067099003|38070700021;
+x-microsoft-antispam-message-info:
+ zbNEnXlRIqzLXkYC/7V0XJvzXKEmQPwDe4r7lno7H0R6hyk0Hb3uwlIcOletac/xDanpqQDdV5YjYjvYlbx3tuzjG8ik08vHA3TTmniZzTXbM6woYR8leaei1y+SylgP8OsyD6xw99FWpRbR6e5O/iXLUKo0s+K6Zu0BEAdFRTANVs5zlI0b8PbbR7mBiFJyds3o9ZexCOki7VEBBzQICGYDPBTSANM0kB5qYVuMXEVLe2Y3uknoDsmbDJ0RrxKcDwVUqYm4nnnWL87dGHhy/Gf+YUwBYsmVAT5Ssm8owaCT/byMPvJKyF0tcNrH/MI2C7yy1nygRVt0Y1s5/MP8XsEdOkBTED3zxuFPgG/jhIYUPJDBNnB9H8v/xWHCaA5uSjHYPaXjbfL3SswgHudqfOVxCvjnqWHsj1ddH/auad3W732inZwizVCtsMeJzdvvyL+fHEae189Q03DOnKmcxmPsFdNnEPvQrZ2+h1W+z74HAi07/PDI6b6Qm6Q2rg2JmqO7TN2Cj20Cx8b0VDHABzKoTaxObkArNIu2jkveC+sjL/ZCb6Xqp+fmPM2GHy24d3MjCoR2fTyKTMssV3wA84KxEl/N9aW+VdxUPzzpB++PhDx/7FJy2WzcboSpC6ZJDZRh/zYsDfQ8iqhkKGfOdNAGm83bsqm6sSfrSrhlGHM=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR11MB8280.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(56012099006)(11063799006)(4143699003)(3023799007)(18002099003)(22082099003)(261028144727099003)(261026121527099003)(261009223027099003)(261021121427099003)(261022075727099003)(261026140227099003)(261022105027099003)(261102123227099003)(10067099003)(38070700021);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?lA5gDeGacNw7OaCnDr1SDEkMvvodLidOHpnMntzBZApjtXyh67HVpNyWlhu2?=
+ =?us-ascii?Q?HjL/IdOZlhRs8LPQAV9UoyBh6OeGyFGTIXm8F+JcedePjwFlvZZqL/0JHmDI?=
+ =?us-ascii?Q?85t2633fyFjKoAFhevIYFSOSup4XefoOF1dD1W/by9xECFJmbsRSI0LCpz0A?=
+ =?us-ascii?Q?tdo4IjLv9LS0i6EZUJylub2If6AXxCPxDrg9Q03/Zw1nCepUF7tRe5oE+stl?=
+ =?us-ascii?Q?kigg/NSjzZibfUV1k0mkEI7Ghe5TGMdANup3keg/PswTsabbRls9WFrGNW8P?=
+ =?us-ascii?Q?55c0KBOr360vuIdl1rGQOLBnt1MrlDgzmNOy3RxPHXx6DR+ary9G3PcVFtVA?=
+ =?us-ascii?Q?TNd/KHBWfVj+28eH6cB3Kgmo77XCqbH1sT3Z8QlQPQb4wIPizskAznSP5Qxe?=
+ =?us-ascii?Q?zeygdOo2nQgSaRWHkJ7Kp/uXTmDG3xgxPtOwuyxpY12VjkICPWu1F0uDjUSD?=
+ =?us-ascii?Q?JLij0SNXr0pDbqhfgDVgtrToHT8CR3t5+0GmGxpcyofhOVDDSYhbqCdwSq0z?=
+ =?us-ascii?Q?JZbKJw0SF9cc2w5i3wf79M+JttwqapaS7xSzLNF62LhGCtfiSFmem/v72mOD?=
+ =?us-ascii?Q?ki+vSP18K/UA45oEokvCmKKotPknuX1MdUx92YBnXw+82p8aEPoke653lrG+?=
+ =?us-ascii?Q?1f461ptX/4eIxn2AW8pPY3JZUjNM6Nw3hVFTUSwzlGFS9v+e+0sqU97tDyjv?=
+ =?us-ascii?Q?1SBKk2LT09M5sBT/x/kAZMQnUcv0k+VeAR/6xv7wPhQRBMOP1DpdZzEeoxma?=
+ =?us-ascii?Q?VMUwjbm8GjrujjhaNYVuT3KtXMOlf2AlCvqfF7cRCGhZEHOYmGSVGYS1YnjP?=
+ =?us-ascii?Q?Ffk2eUJSxKerQkeSr0CtrfLWqenOIJktJqnbEeczjuVHrUtANDdwxlSUtD+d?=
+ =?us-ascii?Q?VV9jC8ZhR1g7xCWgXL1GBQQEtsAMxz7UYGru2+Nchc7acetn7OP+8whjdGut?=
+ =?us-ascii?Q?g6dgs7ymcsBWkcQTzyGJYj92drAGtvukU7z/gCTnUrF5XLL9BOuKFBDivW+E?=
+ =?us-ascii?Q?uH5CadwVGWoKGCCtHQtW0VFnOOVmcwuCvpr5q9EhdsLNYvWWRhgfEadxtJJA?=
+ =?us-ascii?Q?GBQ8btbO5c5fZ4YPP6nRkipbHosJLX+ewS5x6agHUzyw+VYdEJXo4y9MoX/O?=
+ =?us-ascii?Q?2EiSXlTJYhqG4R09D1k1Y6oszR5wBrgEcej07670OLC2QYzIJRLQdXplPGKH?=
+ =?us-ascii?Q?D28qgrlleaeumCAJQTbfdGDNtE7Mcx38aJEoHV+j+JZSSCuVTAEu4ny8VXZP?=
+ =?us-ascii?Q?AoLa7BYvmIDYqdjqh9IaCfCjpZO8ZfpUP3Y+2OfbpKlIhkajmT9byOOZmfuP?=
+ =?us-ascii?Q?3iC7YaOF+Pqy4O7xiT7VLsFMh0196IsWJ34q8vVyOhLOo8p0kC2cahqHbWrw?=
+ =?us-ascii?Q?PZg43/OMqcnBXN4SKL5enQrZxi7/WklPHq2LH7V2vF4K8w0cf7pdUj833CWT?=
+ =?us-ascii?Q?/aZOXTjr1z9FvgHrEKoWe/xe2Sx4w2CWagh1QU+DbieHXcSkf4fbb+0SE/XZ?=
+ =?us-ascii?Q?VWOA5S7/I47/K9xrgmLwb4DDa7P+cA9a2q710OkOQkajWyzNeaD3CjBYb9xx?=
+ =?us-ascii?Q?kJJCAmQs6OGeRsfmZ4XWTD0cVqo634zJNS4UPMi+0G9Cxwde0eRHXyWeSnnN?=
+ =?us-ascii?Q?PKj/4vqWxslMICd7SmYwH6WMLVyCyVllT3DkDWVLF/U8u6RnhlHSf+iGMPyv?=
+ =?us-ascii?Q?awyCQEOCuG/bN5YidtmWBuc51oOCxGc0KWl4kae04U75QdbeyG3Bzy/UYhJg?=
+ =?us-ascii?Q?usMTBJNJrQ=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -134,120 +148,159 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS4PPF691668CDD:EE_|LV1PR11MB8849:EE_
-X-MS-Office365-Filtering-Correlation-Id: df50ae9a-bc8a-416e-df9a-08df5fe7e759
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|22082099003|18002099003|10067099003|261028144727099003|261022105027099003|261026140227099003|261009223027099003|261102123227099003|261021121427099003|261026121527099003|6133799003|56012099006|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info: CDTr6y5XjL1WLQlStTix3ioiJV+IVIEKCMZH9znIiP8KynbrFmhbMo+vQaub8fS1+/sbkUtCwfU1QBa8qqR+uvdpotdxRzyRAZe4/aXcEoqFMmKaG9yl+2Cz6NWH5wxSqmQNvNROCKCJC+06TPhkC3eBoUky6QkVSD2WxR8n6fs8xEIdgub0fAGoQSEddbLF18sgxyqPBaTnYFMUWxbALY/ei/14PE9CzIeNO0PCqNAdaCH0Q/+jJE0BpfjCoB7cf980AdGBR9hDh9xAnDRxOiAxiXsAa/ZqgeKAVI58ochLBVIoUhjgRZtEw5Eu62pbl1SpDAM8eICmcqHE/H8CbAgk9oA7gI2rGHTY/CzqXpNO/FkjvjFj1R6PTgTt9mNzkyDLd/ATLrxE8okdXHPqasNAC4/vly5Hwa2d+tOfWxVzJFpMHCgA00IHr63FUbgbBerGSiM9Ikz+eNbpSUiHg7XsVPA7j/Af7d/hd+po4qOuQzYdiwu+eZDrEpLEHYsB80j64kXWzfnxp9FYgagGPPAjWYpuwyb4sUIsXjNYMBCgiczT8IFxgEfx1UNeErmlcvVabPzBOAmwwiGlXdK8oBlE0+Ih4i4zqnjQ8b0Qmq70pOab5+nLWagvatgHorFHn/SSt2UCa8enqKtxPl3JV2BCvNfQdLjh9hQH6TE8aq4=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PPF691668CDD.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(22082099003)(18002099003)(10067099003)(261028144727099003)(261022105027099003)(261026140227099003)(261009223027099003)(261102123227099003)(261021121427099003)(261026121527099003)(6133799003)(56012099006)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?OHdPSVU3N2lNYi8vd2NxWVlWMjlES2RFZFJudGVHTFVYV0tCT2loZ0drRTAz?=
- =?utf-8?B?OG9UMHlWUTR2WTFYMTRia2JENWVLMkRkY0VoaVI2R0QwdEcwTkM1OWxCNWtN?=
- =?utf-8?B?bmk3UFBFM2JxaDhDdGxwcjVCdkE2RjY3WDAvWkw2REJmOFl0SXpJUmx2VmpG?=
- =?utf-8?B?aDdjbUxmK04rdk1ibVl2ZU1wQ3dyUE5JZ3A3cXVyaEZ2OXNQK0hIWjM2Qlpi?=
- =?utf-8?B?ejFEUHJrSjRVZGVvRXRxQ3AzU3RFWDI3S2lQRnFyNTI5ZVh4SDB4cys0L2hL?=
- =?utf-8?B?R0hRUWlMSi9IL3BER1JYTlNUN3pNd2I4VFp4QkliYkF3bTZTV0JCRkJIdUtM?=
- =?utf-8?B?akgybUdJNlhNRGRHTG9EcDluSTRKVHZPNGdNQWFBaTNzYkt5Z1poZkpwUXVE?=
- =?utf-8?B?WlZvMlo4WFFtTWRvb1o4amFIeU8vbU5BWmhINm94dzFucnFuOXJXUnhrT2pJ?=
- =?utf-8?B?aEFzZWtnTmkxd3ZZNHgwT0RRbUFyU013VFVEc0VWMEROL3NkOWMwQWl1cHI4?=
- =?utf-8?B?ZThIU2VUU08yTmRnRFZlTUl1VFFxbDAxbnRqQ2d6eU1ZMkoyTU1ZS1ZUNEdq?=
- =?utf-8?B?MGhKMVp3c1RTa09kOWQzZXpwUDlyNXFpNWxHUDVYS0oxa0lhYkp5RDkyTVNX?=
- =?utf-8?B?SW1GL08rQWFDd2hIWTY1Z01xNHZ3K2dRQTRlZ05tTlU5emhqQjJtR2poQUpQ?=
- =?utf-8?B?TkQ5bnhGb0hrTHUwdURWVm42ZjUrSUVFYTBzNURtSHhXN3B1aE00dTAwK1ZK?=
- =?utf-8?B?a3QzYU5JWXpoemE2VVU0b1Q2cU9ETDd0cUF3TW5DTkdwVERYQUlBdDVmRWoz?=
- =?utf-8?B?KzlpMjVSZG5QRld4MGlzcno5Uzk1WlNGdHQ2c1JQWm54MTI2VzRkbzNhTHc3?=
- =?utf-8?B?VGFZQVBpSnJHRHRzME1JNmJZK3hSOFpvdFIzR09RaHk0TmlBYjdFVGxOV1pv?=
- =?utf-8?B?WHhJem9xQjJyNWxsa3cyNWRmWFVVSVJxM2tVYlpmSTZxNmgyWmp6NG1ENElw?=
- =?utf-8?B?N1F6M0szQ0VkOGFtRVB3K0pKcTRJYmwzSmhycWMwYlRzUi9VYldLY0NDZ3B5?=
- =?utf-8?B?NWVZVGthMWxPZUtua3pxOWZiWmdqWnY4aHEvMlJNOHVTK3B0YzM2c2gyc3Jq?=
- =?utf-8?B?bGZIN2dvYW9NTXpHUzRkWno4KzdhZDdzSkRsOWFESmV5SG9mc29SWEpYWExa?=
- =?utf-8?B?anVLUG1Id0piR0xDcitybGtkR29nU3lOSUx5RDNaQWZkZExVZzZyZUxLQnZi?=
- =?utf-8?B?NGNDOUtxdzRFZGJoY0JrTkVOa3k4S0ZQejQvM3JaRFV2S1grMEd3b0Q0VERH?=
- =?utf-8?B?ZFZ0bVZmdHFQbjV3ZUFVUXl5NE9BMlJvQUlxa2M1VHhqdUt4M3BVY2tyUVFx?=
- =?utf-8?B?ZUxzbXMzcElNcWdTa0g1OCtsUGJQbDA5RVdYV1hyL3RKbkJueXVldmtFOUpC?=
- =?utf-8?B?UkFxV2lGeWlubWRONHpRVWdtYVB1djRaRnlHM21jK2h5amVJKzcyNW9td0RH?=
- =?utf-8?B?cmJVUjlzQ0ZuR201SUtzdmhlRFpUKzJ4Q2Y1U0lwSmU0K0JCeUEyVlBFSDl0?=
- =?utf-8?B?TmtGQUNjUjVlYlhxRkZXU2RFU2dZUDgvMFRQMUlqNnlrVnRBM3c3d1JnaEVw?=
- =?utf-8?B?UDY4akxqRFBsOXp6TDlqTjJHU29TTzdXSVFZOFdIemFSeXRnYmVOakU2bzVr?=
- =?utf-8?B?VCtneURsZklUaFpZNzdqbE92N3ZWS2ppcDVnMXVSNG1xUUh1cHB6bjlyWUcx?=
- =?utf-8?B?dU8yelRuWHNBLzlwNHk4YjYxQUZUQVpHMWUvOHFWeHE0R281SGhSVGdBWlNj?=
- =?utf-8?B?YThVV0JVcy9pVTRBTlRoSDB6ZHRaWmdGYWNEZEdtSUh1dGlMZmNDZFFtc2Nk?=
- =?utf-8?B?MldYN1BSak80NXFvV1JYM1ZtVDVSWkNqdUJMTlQ5UERDZU5VWDdZOHNJVXUw?=
- =?utf-8?B?aG9ZUG9PK1FxVS8vUTFRK3MrK0hBdkZEZGZ2UUhqWnJQeFpwTFFSZGVVUGhZ?=
- =?utf-8?B?NUJSVk1HQ0JwdWtxTXRhbGJFYVlKVVRVemNXRkRPS1FBZVdqSXAwZXlBTm1x?=
- =?utf-8?B?eEh2SDh1ckRZSzlLOThGTjIzU1Q4T1gvenBoSzlPSzRBT2ppaFJadmg0L0hI?=
- =?utf-8?B?ZHlyaHBaOGwyclgyNUw2eXYvdE9kVjA4Q3ZwNUpGVWxRT1JHRzBubWRhY2ZY?=
- =?utf-8?B?Y1lwdUdLaXVSK0hjRUdMaS9pWHEzaEViSFduV1RDcEZ3b0ZmWWI3d1oxdG94?=
- =?utf-8?B?ZUp1dUJDUnI0eDRJSG1tL1ZpZjFNYkFoQ0VDbUNmMlhvb3pQc0xaMlcvMCtB?=
- =?utf-8?B?NFZFMjJaTTgyOXZ3TU1KNk5oWVhjdFYyNDNrOWNOdllXbFM4TFpsMHF0SFJB?=
- =?utf-8?Q?rlIRh3ygv3VnwrlQ=3D?=
-X-Exchange-RoutingPolicyChecked: f9eec4ASYFpqUgzREqOkiQOWNT/8VLiUr5XPVK5DgdwpEZkWBtfHlfDw+xmSBt5LnrWlMUarBFyrOnghHETHeKcxBaXV+47Jr8O+Tb1ZNZ0rB3lpKHuiRL20o2QUreIBvVOglBUu1wFx/ohHvkPeMp7wLUxrgK6FQhqz95K11E3Bc7nvRq8S8SZ6Egzwye/NqXxBVENHDtFTu91xs4YYW4aZ/yLejh+HoMwk+uAWMOWx/8ahS05KZhHp+dmJkYBRuNb00xu4fEC75cmGx32CDMlB8BhPTjIEdd6x7tsz29p5rRBBTw/RVqSEjvkV6oJtJ0+raaEMMg7D6X1t37oyzw==
-X-MS-Exchange-CrossTenant-Network-Message-Id: df50ae9a-bc8a-416e-df9a-08df5fe7e759
-X-MS-Exchange-CrossTenant-AuthSource: DS4PPF691668CDD.namprd11.prod.outlook.com
+X-OriginatorOrg: microchip.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 04:56:13.4609
+X-MS-Exchange-CrossTenant-AuthSource: SA1PR11MB8280.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8c0cc2d4-3eaf-499c-32cd-08df5fe847df
+X-MS-Exchange-CrossTenant-originalarrivaltime: 22 Dec 2026 04:58:55.2690
  (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: pnGtyzELXueLb1CO0d1K0sVUpv9dlTV4dC0sGyqkccgyvX+xQ4upSXZ9Ynb3Thr8/c6Gm33RmVwrDSWHZcMg+vpbp31RhLFNXae61WhN9NQ=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV1PR11MB8849
-X-OriginatorOrg: intel.com
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 3f4057f3-b418-4d4e-ba84-d55b4e897d88
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: zI3JCGX4HTMXBWpM2wRdUPME0ZZno9WsKnZv7xnSPiIUcF1RMdU6e5LGlyx06EgAZuO9d8FiNZ+gzjPh2ZUP2mCPY5LtBuvQ3rtJQpCcdlY=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR11MB8434
+
+Hi,
+
+> -----Original Message-----
+> From: Conor Dooley <conor@kernel.org>
+> Sent: Tuesday, December 22, 2026 1:38 AM
+> To: sashiko-reviews@lists.linux.dev
+> Cc: shravan Chippa - I35088 <Shravan.Chippa@microchip.com>;
+> devicetree@vger.kernel.org; robh@kernel.org; conor+dt@kernel.org
+> Subject: Re: [PATCH v2 2/2] dts: riscv: microchip: add initial DT for Mot=
+or
+> Control Kit
+>=20
+> On Mon, Dec 21, 2026 at 06:12:58AM +0000, sashiko-bot@kernel.org wrote:
+> > Thank you for your contribution! Sashiko AI review found 3 potential
+> > issues to consider:
+> > - [High] riscv: dts: microchip: syscontroller references flash under
+> >   disabled QSPI
+> > - [Low] riscv: dts: microchip: redundant status okay and root
+> >   address/size cells
+> > - [Low] riscv: dts: microchip: out-of-order phandle override and node
+> >   properties
+> > --
+> >
+> > commit 4f34eeaa780cbc981e57ea62dc98b77ceb08a03d
+> > Author: Shravan Chippa <shravan.chippa@microchip.com>
+> >
+> > dts: riscv: microchip: add initial DT for Motor Control Kit
+> >
+> > This commit adds initial Devicetree sources for the Microchip
+> > PolarFire SoC Motor Control Kit (mpfs-motor-control-kit.dts) and its
+> > MPFS095 SoM (mpfs095-som.dtsi), and wires the new DTB into the
+> microchip Makefile.
+> >
+> > > diff --git
+> > > a/arch/riscv/boot/dts/microchip/mpfs-motor-control-kit.dts
+> > > b/arch/riscv/boot/dts/microchip/mpfs-motor-control-kit.dts
+> > > new file mode 100644
+> > > index 0000000000000..239cf7b1d36e8
+> > > --- /dev/null
+> > > +++ b/arch/riscv/boot/dts/microchip/mpfs-motor-control-kit.dts
+> > > @@ -0,0 +1,65 @@
+> >
+> > [ ... ]
+> >
+> > > +/ {
+> > > +	#address-cells =3D <2>;
+> > > +	#size-cells =3D <2>;
+> >
+> > [Severity: Low]
+> > Are #address-cells and #size-cells redundant here since mpfs.dtsi
+> > already sets both to <2> on the root node?  The new eeprom@51 node in
+> > mpfs095-som.dtsi also sets status =3D "okay", which can be omitted
+> > because status defaults to "okay" per dts-coding-style.rst.
+> >
+> > [ ... ]
+> >
+> > > diff --git a/arch/riscv/boot/dts/microchip/mpfs095-som.dtsi
+> > > b/arch/riscv/boot/dts/microchip/mpfs095-som.dtsi
+> > > new file mode 100644
+> > > index 0000000000000..25066561b5402
+> > > --- /dev/null
+> > > +++ b/arch/riscv/boot/dts/microchip/mpfs095-som.dtsi
+> > > @@ -0,0 +1,112 @@
+> >
+> > [ ... ]
+> >
+> > > +&usb {
+> > > +	status =3D "okay";
+> > > +	dr_mode =3D "otg";
+> > > +};
+> > > +
+> > > +&rtc {
+> > > +	status =3D "okay";
+> > > +};
+> >
+> > [Severity: Low]
+> > Should &usb be moved after &rtc, &syscontroller, and &syscontroller_qsp=
+i?
+> > Its current placement matches neither alphabetical order nor mpfs.dtsi
+> > order, where rtc precedes usb.
+> >
+> > In addition, status =3D "okay" precedes dr_mode here and clock-frequenc=
+y
+> > in
+> > &i2c0 instead of appearing last before child nodes, and sys_ctrl_flash
+> > below places reg =3D <0> after the spi-* properties instead of right
+> > after compatible, contrary to dts-coding-style.rst.
+> >
+> > > +&syscontroller {
+> > > +	microchip,bitstream-flash =3D <&sys_ctrl_flash>; };
+> > > +
+> > > +&syscontroller_qspi {
+> > > +	status =3D "disabled";
+> > > +
+> > > +	sys_ctrl_flash: flash@0 { // W25Q64JWSSIQ
+> > > +		compatible =3D "jedec,spi-nor";
+> > > +		spi-max-frequency =3D <20000000>;
+> > > +		spi-rx-bus-width =3D <1>;
+> > > +		reg =3D <0>;
+> > > +	};
+> > > +};
+> >
+> > [Severity: High]
+> > Does pointing microchip,bitstream-flash at sys_ctrl_flash while
+> > &syscontroller_qspi is disabled break mpfs-sys-controller probing on
+> > this board?
+>=20
+> Why is it disabled anyway?
+> Only engineering sample kits are like this, because the read or write (I =
+forget
+> which) path from the MSS is non-functional due to an erratum.
+>=20
+> I would have expected motor control kits to be using production silicon?
+>=20
+
+I will try to remove status =3D "disabled" in V3
+And need to resolve three more comments from sashiko-bot@kernel.org
 
 
+Thanks,
+Shravan
 
-On 18-12-2026 15:50, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] drm/xe: enum xe_pagefault_error insertion shifts
->   xe_pagefault_fail codes
-> --
->
-> commit 640ab47a3bce17fad52a3223ba009242e2d12694
-> Author: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
->
-> drm/xe/svm: Record pagefault error on get_pages failure
->
-> This commit adds XE_PAGEFAULT_ERROR_SVM_GET_PAGES to enum
-> xe_pagefault_error and records it when xe_svm_range_get_pages() fails
-> in __xe_svm_handle_pagefault().
->
-> [ ... ]
->
->> diff --git a/drivers/gpu/drm/xe/xe_pagefault_types.h b/drivers/gpu/drm/xe/xe_pagefault_types.h
->> index 56defc05922e6..dae85afa0a051 100644
->> --- a/drivers/gpu/drm/xe/xe_pagefault_types.h
->> +++ b/drivers/gpu/drm/xe/xe_pagefault_types.h
->> @@ -94,6 +94,11 @@ enum xe_pagefault_error {
->>  	 * an SVM range covering the faulted address
->>  	 */
->>  	XE_PAGEFAULT_ERROR_SVM_RANGE_NOT_FOUND,
->> +	/**
->> +	 * @XE_PAGEFAULT_ERROR_SVM_GET_PAGES: Failed to collect pages for an
->> +	 * SVM range
->> +	 */
->> +	XE_PAGEFAULT_ERROR_SVM_GET_PAGES,
->>  	/** @XE_PAGEFAULT_ERROR_SVM_REBIND: Failed to rebind an SVM range into page tables */
->>  	XE_PAGEFAULT_ERROR_SVM_REBIND,
->>  	/**
-> [Severity: Low]
-> Should XE_PAGEFAULT_ERROR_SVM_GET_PAGES be appended at the end of enum
-> xe_pagefault_error instead of inserted in the middle?
->
-> Inserting it before XE_PAGEFAULT_ERROR_SVM_REBIND shifts the numeric
-> values of XE_PAGEFAULT_ERROR_SVM_REBIND through
-> XE_PAGEFAULT_ERROR_SVM_SERVICE_FAILED by one.
->
-> xe_pagefault_service() passes xe_pagefault_get_error(pf) directly to
-> trace_xe_pagefault_fail(), which emits it as raw reason=%u without
-> symbolic translation, so trace parsers or filters matching those
-> numeric reason codes will misinterpret them.
-
-This enum is internal to the kernel and isn't part of the UAPI, so shifting the
-numbers in the xe_pagefault_fail tracepoint's reason field doesn't break
-any ABI.
-
->
-
+> >
+> > syscontroller is enabled by default in mpfs.dtsi and
+> > mpfs-motor-control-kit.dts leaves &syscontroller_qspi disabled, so no
+> > MTD device is ever registered for sys_ctrl_flash.
+> >
+> > During boot, mpfs_sys_controller_probe() calls
+> > of_get_mtd_device_by_node() on that phandle, which always returns
+> > -EPROBE_DEFER with no registered MTD device.  This permanently defers
+> > probe before mailbox setup and prevents mpfs-rng, mpfs-generic-service,
+> and mpfs-auto-update from registering.
+> >
+> > Either &syscontroller_qspi needs status =3D "okay" if the flash is
+> > accessible (as in mpfs-icicle-kit-prod.dts), or
+> > microchip,bitstream-flash should be omitted while &syscontroller_qspi s=
+tays
+> disabled.
+> >
+> > --
+> > Sashiko AI review *
+> > https://sashiko.dev/#/patchset/20261221060409.1448973-1-
+> shravan.chippa
+> > @microchip.com?part=3D2
