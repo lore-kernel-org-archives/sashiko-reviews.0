@@ -1,99 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.182
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798009783;
-	b=xbma/rpru90Tt11Rp9LmXSZ8tm860sKea7RAExsdrlJPaJSveuc5KMG3T9672VijVqfR
-	 sFoWFhtsj4ub/zXook+s3UeVR3mGBz2IgZkPDm2FwSB3482iyqhcdBmBirtu06A0ORu7B
-	 TTR8kOj8mJ3O5pz2hhCr2mZhkh6piSTYLle97odgtYisPPOh3Mp9+rfNHVZL/64eVwnCI
-	 bPT8VZ+oW2dRuprsxQ6zg0/eEhQza/m9g8o0H3psNFsgd3/oyWn+1nvXw5taZtWRE7Ek8
-	 XJnOFGI1/WmY3INmca2X+ZRxN1Kvt7nl3SbJYYsqXqPWhrvVAL+Od1PfI3oZUcdZoSA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798009783;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=/71WZIWfNNlWVeZE4TVgi2Zn0iAEhWtx8nqXAdBAbfA=;
-	b=tr1Pj2r8QbVxg2fzkC15o8sxduz28MT5Dp51rIpvkFDvbMbSMVxp80nTe4g7jVyDUya5
-	 3G+KSeUzNKDXklgEbzVOXD3sol3Av+MjvaiIts+npBnoIK+0sJHFBwfGBOqhgwK8MhB9T
-	 iFYzgtyMEYi3zD3E5qvasGCvQDpf5dl8fMA9yB9I6pDJFvqx81nVk8RbsF0FjMtkH36gC
-	 A4vV1EfW5JGGPMkPJbaseU1aDbo9N9EBHopsUaEy6VGEN6KiJhNuPI2PNCC6OJr48fGpM
-	 3WP1zKSSt/wgih5+ijpfER3CQp3Q5gcfmhm5zfH7sMTQ1PgyeMC78ULZ6KG8Rz5xYGA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N5fa0fCC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798013759;
+	b=QzfFh/luXsNsJhn/co8X5u0Ywl/ZiiQyzskr6ZRrPr/rqR7KFHo7nmB7lM7iaQwl9iiO
+	 G3MGszwn9YA2cIlg26rzSz91YKkjIp0BNhLksHfj5LodTY09VT+wZGBaRDjXM2VVPlgtm
+	 8Af6Is+6vWDPh6HtJfa50XEmWMW1uK4/xlu5opcje7kEdhIwOPi72+607ZU+PGw2DYHYp
+	 9plhsmG/vQGV0q0JYTwaG1JNmBIZwI301unb6GSroymzR6XoLgL9cShm+/6k7EnDJhmG1
+	 Gz2Jh3n912PHMGn/moMY/9CyNISwHyj1dFVwNcMxhTMfQxe2g+Cb1v4HB1YMJN2MriQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798013759;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=/RT8KL7MOnhmlY2Stn/jWNCAMfqLGg4Mb2im9qtt/9A=;
+	b=ZuRDzaXOi2H/t27RSuzTCVYS+5lUWXzHarSbsWE8431resDG9YiHhrCK4UhaqMY23r2M
+	 gS6PDFrSFugirhysyJ3jINuyugRba3b7jydxyVb87IUmNctYxXp6GO+zBLnpx2mnjs+KH
+	 DtbFwve+0nfv3LKo7H8LSsdZlG5p8HuegmZhIzzniY/tpf0d+vQWjouTS92Q0c9qt/l4M
+	 jvt0yWYsKVM8l3LnvwvtwwvmmBPBjsCIVHjguE4vWoH4cQ2WiCrWVq6WXiWIItY5CrjaI
+	 yCglNtRpn+/tuL+KcB9OQYCTQPKDJdTimRccDIDGSggk9XWZCC+OuKzKTqGA9L4Sw8g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ouUIkTHY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CDB8606A334
-	for <sashiko-reviews@lists.linux.dev>; Wed, 23 Dec 2026 07:09:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CDB8606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EF90606A31A;
+	Wed, 23 Dec 2026 08:15:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N5fa0fCC
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f71743cfafso9971115ad.1
-        for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 23:09:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798009783; cv=none;
-        d=google.com; s=arc-20260327;
-        b=pu8KkZP9QdoGWo89UbvGX4qYL6TmSyt7uq6vsy9BYRygOzxk2PLnhijpHfGfUTh96o
-         VhwL333kAtraWJXzLOzyqF3T0uHgEcDGdkzDz413TzOPOX0ZbXLcrgo/JUvVEIjx5kot
-         A5/PpF81ef3dG/5gdHqkPQqDmNicL2jmwxSHDv+N6RF3OmsNhq0E965IePdiI1o4cdHi
-         cVu8NJI/MmHVdEELZR+QaY2qgMkhO5Jq0nfI2RmcKJ0UtCi5ass+BLC783PqIJcpxEko
-         BDqf3jgRbS9fLn1A0haTYyakpir12i9a7LZeVka6YGiCqp3nTIGumppGOXx8o0/Vy3MM
-         kE5w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=/71WZIWfNNlWVeZE4TVgi2Zn0iAEhWtx8nqXAdBAbfA=;
-        fh=5ZYa05XRiednXXB0q3EhgieQBGBq/94r62Ey9fWQmzo=;
-        b=VtftEUVrhjIma9aLUOC01abhscDq2evwyzNoV0EtM1uL+06WZCGqK2AuCbkDQEQQAx
-         2rcESEir6UZIIslGxHMKIum75Y9c+kxkdXhQ2wLJ5Id+VB1XfevZyhTzK/kcKtuWT5xW
-         MNmKFI5zwPV6259tuTGVyQmp5Vr87QECshyeR8x6P5VjLGSpwmFP+3famg3IuZ9N0d1T
-         Ku8GZVMRra4qnogzk7T3fjLwjs954okPen4/8e9f3lrrkkvu/+jTEtZQOS8pMbNTYyXQ
-         gLnfOG9fuqeymDHrTojlTyHUZd0UUlfWmgO5f5ql7wVdKTFistmdDHID+4aCUzcGn6Dz
-         fXVg==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798009783; x=1798614583; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/71WZIWfNNlWVeZE4TVgi2Zn0iAEhWtx8nqXAdBAbfA=;
-        b=N5fa0fCCFArRxT56n7+NIB56ibb0e0sd0P/1qK93k7cYynXlZK8OH9q7OXv7RcYF2H
-         d3oPZTDZ5CkMbXNYQ+lIrJPTHoS3bve7h3c9IBLIMUvCOxTpiEKEI3C/8nL88mp2JDNl
-         yZV99szSTlh2YMKPlZF920EqCodDG3dKEC679D6ycu9iycNRdKBkWq1kFvjVInrt4kLS
-         +8yTuSbFw+gROiJcjeZ594J9ZnpkVFLrPPPZjSCbc/3HbH6cr5EMLYQElNBjlFHu0eFH
-         EOWP8bHa9ouCIJ/hd+tKey3wxGzGTxy0Cj8cM1y6MN7Hs+MOPjJCTDDqAt4voHGHCkBe
-         ALDw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798009783; x=1798614583;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/71WZIWfNNlWVeZE4TVgi2Zn0iAEhWtx8nqXAdBAbfA=;
-        b=MrcmMfEiYw5H2OAd5nirReF/FRf1kwIgY8Iws9Ii5fwRQ3MYgBQvRCNBCxVaGziL5Y
-         ayNDI+IJUKZo2UrXlp/JA9JlVclEK/h5/UgkhgdvB8YVwopHIOyxk74F6IdapCfXI5rf
-         w8yD4J5mFayFwXEB94pKsBo/fHrXKWpjYYyH+0IrZhTZ6EHtXCkRBm+9CN7AzlS7Zd/D
-         ULlQn5Prbf5oL13Up3GAVVzCfUIcHuA9RHDqQoZZxcPIkafc8obykaKuIXo+DXX5dsox
-         0VdjTzEu8iiSlbzER350eSYrJ5CJLvMEag7uNE5uraGpaQ+rUHV3A8B2tIS1urqjPf8y
-         Dodw==
-X-Gm-Message-State: AB4q+uHcH/x+x2uCy4TS9pwcwOZR9UIM76RHjs49+PL6XHg3xSZGn+Zd
-	W7Jeqi+3vaQi8Vl63aopTS0r8JXUPtocYSQKuBeXBxfs3RcuBQuO0dUesLIQpmLDjsKkvPlRBgO
-	/eUFjljpB/B22p5gPE4a/NprTIyZu3wH2ewcc
-X-Gm-Gg: AZFdTZemujgCi005Rm+bmwYFeBmbxp6n0nDHyAoA+/PkJa7K/G+eLbBAG7nhGEaeEtx
-	bem1f7E0A+/NFS0ZSpoUl1nGVa7aujhbmjbkVP3OQVNCqlB94DMW7i2/9ZctEbIzyrd82KZSpTh
-	7Q6l4GVbmFEIvBO0d9aC7T2Saj6jrvuGQmEFwZ5agBOcAw5EEFKjPNoLvdEYqNS/njl+kt/s+8X
-	XrlqZtqUD/L5+G3oAg9mNZw9cBmSc4m2MnDEoLmtUrxyOGZd2lGAr9lc1Q5o8qj5w9DPy/Rz8EG
-	9EW+9Q8PvgfBk0aoaHSvUFahj29LhBmpcAqPB3hgjKVqxA5S6RUikGkHs3M7G4XDcex8uIpqOCx
-	Fagu++wn8VykSUgCGcKmcRRAKqKsQrZ4VGa+3ULy62aUHhrQdl8Fm4868
-X-Received: by 2002:a17:903:1b44:b0:2f7:67dd:d4bb with SMTP id
- d9443c01a7336-2f77233b001mr43983875ad.61.1798009782625; Tue, 22 Dec 2026
- 23:09:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ouUIkTHY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A5FB1F000D9;
+	Wed, 23 Dec 2026 08:15:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798013758;
+	bh=/RT8KL7MOnhmlY2Stn/jWNCAMfqLGg4Mb2im9qtt/9A=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=ouUIkTHY9ofdUR8B0dWXsX/ztagfjnvsXveWjiL12LtbcIzuhDXe/zuDE9RjM6SyD
+	 UvEZMwiHEcdUaqQ4M5R8G2Y8PtojzU6MZ+T9+RWlsVcZFhQ8c1HSAwqqxu+08F1aln
+	 NzvmKCNfFhMnAyoRRoxHWkZsQ9hY4xRMU2J41FXGw27vcO2YT5NYI9SLXVQdJiedrF
+	 js4odVgO+K+pE/4FZ9BoZ8l4EIK1PxGE3Xl73wF95P2HBDZ9jaV8thE4pRmmMSRBKC
+	 zyH0y3614iF8IGYpqC5mZC4va7DDJP8gpdUz1M7r4rZpuSQuX0mA0YP3mnXh64plfs
+	 2+1YZTHiO1Mbw==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: sashiko-reviews@lists.linux.dev, Marc Zyngier <maz@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, Oliver Upton <oupton@kernel.org>,
+	media-ci@linuxtv.org
+Subject: Re: [PATCH v12 20/37] irqchip/gic-v3-its: Allocate shared tables
+ using CoCo shared memory allocator
+In-Reply-To: <sashiko-outbox-274546@kernel.org>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-21-aneesh.kumar@kernel.org>
+ <sashiko-outbox-274546@kernel.org>
+Date: Wed, 23 Dec 2026 13:45:45 +0530
+Message-ID: <yq5acxqsl8em.fsf@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -103,107 +94,72 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261223061729.4011497-1-shengjiu.wang@oss.nxp.com> <sashiko-outbox-285648@kernel.org>
-In-Reply-To: <sashiko-outbox-285648@kernel.org>
-From: Shengjiu Wang <shengjiu.wang@gmail.com>
-Date: Wed, 23 Dec 2026 15:09:17 +0800
-X-Gm-Features: Aa3M54oMt6SPVqMngdxnrUqz5W2LC50UaX7UdAZjrPM1tYbbtMOfLPeeRKi0rrU
-Message-ID: <CAA+D8AOA1+Nr7036kfvjwL0wTzkcU090JjD2bjS57m_R2efhMg@mail.gmail.com>
-Subject: Re: [PATCH v2] ASoC: fsl_asrc_dma: Cancel Front-End DMA on Back-End
- prep failure
-To: sashiko-reviews@lists.linux.dev
-Cc: shengjiu.wang@oss.nxp.com, linux-sound@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
 
-On Wed, Dec 23, 2026 at 2:33=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+sashiko-bot@kernel.org writes:
+
+
+ [ ... 142 lines skipped ... ] 
+
 >
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] ASoC: fsl_asrc_dma: terminate_async fails to cancel unissued
->   SDMA descriptor
-> --
+>> @@ -2270,21 +2243,20 @@ static void gic_reset_prop_table(void *va)
+>>  
+>>  static struct page *its_allocate_prop_table(gfp_t gfp_flags)
+>>  {
+>> -	struct page *prop_page;
+>> +	void *addr;
+>>  
+>> -	prop_page = its_alloc_pages(gfp_flags,
+>> -				    get_order(LPI_PROPBASE_SZ));
+>> -	if (!prop_page)
+>> +	addr = its_alloc(gfp_flags, get_order(LPI_PROPBASE_SZ));
+>> +	if (!addr)
+>>  		return NULL;
+>>  
+>> -	gic_reset_prop_table(page_address(prop_page));
+>> +	gic_reset_prop_table(addr);
+>>  
+>> -	return prop_page;
+>> +	return virt_to_page(addr);
+>>  }
 >
-> commit 6bf15e9b56bc558b649eed3efc64caab70452ea6
-> Author: Shengjiu Wang <shengjiu.wang@nxp.com>
+> [Severity: Medium]
+> Should its_setup_lpi_prop_table() and its_cpu_memreserve_lpi() pass
+> cc_shared_alloc_size() to gic_reserve_range() instead of LPI_PROPBASE_SZ
+> and LPI_PENDBASE_SZ?
 >
-> ASoC: fsl_asrc_dma: Cancel Front-End DMA on Back-End prep failure
->
-> This commit terminates the Front-End DMA channel asynchronously and clear=
-s
-> its descriptor pointer when Back-End cyclic DMA preparation fails in
-> fsl_asrc_dma_prepare_and_submit().
->
-> > diff --git a/sound/soc/fsl/fsl_asrc_dma.c b/sound/soc/fsl/fsl_asrc_dma.=
-c
-> > index 6e53f4c5af28a..a562b6901dd41 100644
-> > --- a/sound/soc/fsl/fsl_asrc_dma.c
-> > +++ b/sound/soc/fsl/fsl_asrc_dma.c
-> > @@ -85,6 +85,8 @@ static int fsl_asrc_dma_prepare_and_submit(struct snd=
-_pcm_substream *substream,
-> >                       pair->dma_chan[dir], 0xffff, 64, 64, DMA_DEV_TO_D=
-EV, 0);
-> >       if (!pair->desc[dir]) {
-> >               dev_err(dev, "failed to prepare slave DMA for Back-End\n"=
-);
-> > +             dmaengine_terminate_async(pair->dma_chan[!dir]);
-> > +             pair->desc[!dir] =3D NULL;
-> >               return -ENOMEM;
-> >       }
->
-> [Severity: High]
-> Does dmaengine_terminate_async() actually cancel the unissued Front-End
-> descriptor on imx-sdma?
->
-> At this point pair->desc[!dir] has been queued onto sdmac->vc.desc_submit=
-ted
-> by dmaengine_submit(), but dma_async_issue_pending() has not run yet, so
-> sdmac->desc is still NULL.  In imx-sdma, draining the virtual channel is
-> skipped when sdmac->desc is NULL:
->
-> drivers/dma/imx-sdma.c:sdma_terminate_all() {
->     ...
->         if (sdmac->desc) {
->                 vchan_terminate_vdesc(&sdmac->desc->vd);
->                 ...
->                 vchan_get_all_descriptors(&sdmac->vc, &sdmac->terminated)=
-;
->                 sdmac->desc =3D NULL;
->                 schedule_work(&sdmac->terminate_worker);
->         }
->     ...
-> }
->
-> Because sdma_terminate_all() leaves the descriptor queued, a subsequent s=
-tart
-> still issues the stale Front-End descriptor ahead of the new one.
->
-> If the stream is closed instead, sdma_free_chan_resources() relies on
-> sdma_terminate_all(), leaking the descriptor on the channel.  When a late=
-r
-> client starts that channel, fsl_asrc_dma_complete() runs with the closed
-> substream, causing a NULL pointer dereference or use-after-free.
->
-> Preparing both descriptors before calling dmaengine_submit() on either wo=
-uld
-> avoid queueing the Front-End descriptor when Back-End preparation fails,
-> though sdma_terminate_all() also needs to drain virtual channel descripto=
-rs
-> when sdmac->desc is NULL.
+> alloc_cc_shared_node() rounds up and shares a full sharing granule, which
+> can exceed the 64 KiB LPI table sizes.  Across kexec in an EFI CoCo guest,
+> the unreserved tail pages of those granules can be handed out as normal
+> private RAM while the granule remains shared with the untrusted host.
 >
 
-This ASRC patch depends on patches 1/3 and 2/3 of the following series:
-https://lore.kernel.org/all/20261215101838.3028132-1-shengjiu.wang@oss.nxp.=
-com/
+I can use page_size() here so the EFI reservation covers the full
+backing allocation, including any rounding by the shared-memory
+allocator.
 
-They add the virt-dma helper and make SDMA cancel submitted
-descriptors on an idle
-channel. The SDMA board validation included these prerequisites.
+Marc, would you prefer this as a separate patch, or folded into the
+patch introducing shared allocations for these tables?
 
-Best regards
-Shengjiu Wang
 
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223061729.40=
-11497-1-shengjiu.wang@oss.nxp.com?part=3D1
->
+modified    drivers/irqchip/irq-gic-v3-its.c
+@@ -2328,7 +2328,7 @@ static int __init its_setup_lpi_prop_table(void)
+ 		gic_rdists->prop_table_pa = page_to_phys(page);
+ 		gic_rdists->prop_table_va = page_address(page);
+ 		WARN_ON(gic_reserve_range(gic_rdists->prop_table_pa,
+-					  LPI_PROPBASE_SZ));
++					 page_size(page)));
+ 	}
+ 
+ 	pr_info("GICv3: using LPI property table @%pa\n",
+@@ -5471,7 +5471,8 @@ static int its_cpu_memreserve_lpi(unsigned int cpu)
+ 		gic_data_rdist()->pend_page = NULL;
+ 	} else {
+ 		phys_addr_t paddr = page_to_phys(pend_page);
+-		WARN_ON(gic_reserve_range(paddr, LPI_PENDBASE_SZ));
++
++		WARN_ON(gic_reserve_range(paddr, page_size(pend_page)));
+ 	}
+ 
+ out:
+
