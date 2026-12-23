@@ -1,54 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.68.93
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798063975;
-	b=tFQEEAKzCq/giJQuInM7naSRLVUc3HQyKcl8iLcc+fbcvapeZ852sxOz/C5TpHSCCU9D
-	 4zzNSRTM5Ar1uiMzHOyNacyiLnj0YF584MMqyklsmns4fSuTjW1ZwKBPVESP0BvvO3R3M
-	 /kSvIf0x9U5l3s9k+xiNYR2dFeA5fbEgdd6gpkUl2wE9paLHKGeD0ng920JVf0cVG44dJ
-	 UR5e4S0baVXU2qlrTGGlwvXWOv0xrrwH5cqkUuqGTklVIMuDYs5dPPOtUOXotFdPExZi3
-	 26pdlSpH7C8fyfuPz3Ru/LdL6E5O8JDDRm6YYvvgCneKQc8ApozR6aHyOMyapMCSPiQ==
+	t=1798066868;
+	b=cxLSn0YH6aCwNg8Ml8QIdi6PEsUhyS02R9YOJjAQbuuGWJWOguZXAGZm0DNnQq9j72cQ
+	 TA5wYPawm9/u77oNCLptPwxNcINvWRR9ooxj0HG7zMNrtwcpxNxBC0QW3aLTQwgjRxmEI
+	 cshtWJzVp7rNnuAadzNrFzTmlLSGDQra8QTLqszT4yOskaS+ISqpbFyxA5iRMdC45faLT
+	 deQWZZj1RHzKIW/ivtsnXpAdq2DrZdY3foWtHSVKfqFzKP4cQiJYM4hHT2M0yygm/9Y1s
+	 wBF325gw5iN5IbuFk7ah1iXLR02fIztgq7XfgOLfXVFRWMUwmY8AnUpl0gC3Mw7Ow+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798063975;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Jcy7Of3Xg6ea4/ZIAYesO/5S4mANFeufKES7RrI4x18=;
-	b=1FWpo5IoZU039Er7M+yzGk/gst+hdLv6+dQFL6Hnq40T6PE/P5eAmjXcv9/docPzO+XX
-	 Jmwlo7aHCIjaAX7acwspX/EB5b1DXOARO8cwQ3poFGDgmvMFm+u2KYvEn3ClDb2w2ifOr
-	 pvitJapnscoq2q/T2bRsJC9WLuvoBLmIvfFTvc+aYxfcr69JSqVbaZvQZOFdiIr2xkNZ6
-	 BVNAHIMbcD4OwqxwCa6YZxZT7egmcelBXzC3MkCanX8FGJ27U2WPZIXNAsAgJ2OFqJpCR
-	 Qb/ZEvrXc9Bte8gxOcmuQ67Ml0m/abbDzn9L/K96SIwoTPp8CP/xEnKPtLJbE+FaaZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798066868;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:From:Reply-To:Subject:To:Cc:References:Content-Language:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Authority-Info-Out:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:X-JNJ;
+	bh=eVGq+2kKnqFPOccg3d8uB53BE0jo6pD9q/wZiSQis1Q=;
+	b=ug8o0vQKVx9Zxd4cxk58Jd3Y9QRRmVzBWehGl9Nlo9WMCi8GO+43BnSUr3SHhqU6dbLW
+	 wFCzWyZ54732ibJbsT1bfKMvSTLYYeY3AfrbpZYnvA4mMUDVKB2eEnmRTYK3lh1GvdaFi
+	 S5e0FYj0mZUHd+g3Vt5Vg8Y41GJoelNMmAy7241tp8R5q4zeSN163dwJ1AQHkc1YjOjTF
+	 jjuG16tT/hFOs0y/4UAQa+pT231hf0BAh9f0GIk/dP8ZK0KHq+keWknAjtgL+0cdXobHI
+	 Wv00Vpr/a/3uzowVDElLJcTz/mr4R259vIGRc8zR/Nvb01mTIAWIvwJNcs8UGdISK+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="MG3/owZw";
-	arc=none smtp.remote-ip=91.218.175.66
-Received: from out-66.mta0.migadu.com (out-66.mta0.migadu.com [91.218.175.66])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=malachi.au;
+	spf=pass smtp.mailfrom=malachi.au;
+	dkim=pass header.d=malachi.au header.i=@malachi.au header.a=rsa-sha256 header.s=sig1 header.b=cJZL0cx5;
+	arc=none smtp.remote-ip=57.103.68.93
+Received: from outbound.mr.icloud.com (mr-2001g-snip4-11.eps.apple.com [57.103.68.93])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9AFE606A31F
-	for <sashiko-reviews@lists.linux.dev>; Wed, 23 Dec 2026 22:12:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9AFE606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B93B606A31A
+	for <sashiko-reviews@lists.linux.dev>; Wed, 23 Dec 2026 23:01:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B93B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=malachi.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=malachi.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MG3/owZw
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=xEDn75hXM57p5L5BI+5wcnRh0CyQOTWGp5dBnaVJmQ0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798063972; v=1; x=1798668772;
- b=MG3/owZwFKsYahkNi34w6WLkRt4eHXLfUQZ1S8HAFIlVF0rcrkTnOKwDJAEJResxIlalBzLI
- v8vU2Knfn7MR1eGxRTOFM1PTcFh8KvaOknd7tWd5F5lUSFvijqtEoBI8RRFbBY5LhEi5WHWJ0n0
- apGDrsmqJdJgvLfmJ56k6d5U=
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 9625cde93eb910c5;
-	Wed, 23 Dec 2026 22:12:52 +0000
-X-Mizu-Trace-ID: 9625cde93eb910c5
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <789a0b7d-4626-4338-878f-b337c01306e2@linux.dev>
-Date: Wed, 23 Dec 2026 14:12:50 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=malachi.au header.i=@malachi.au header.a=rsa-sha256 header.s=sig1 header.b=cJZL0cx5
+Received: from outbound.mr.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-west-2a-100-percent-8 (Postfix) with ESMTPS id E51E91800270;
+	Wed, 23 Dec 2026 23:01:05 +0000 (UTC)
+X-ICL-RepId: 01a2a523-06cb-7c63-bb24-823aa7334d0a
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=malachi.au; s=sig1; t=1798066866; x=1829602866; bh=eVGq+2kKnqFPOccg3d8uB53BE0jo6pD9q/wZiSQis1Q=; h=Message-ID:Date:MIME-Version:From:Subject:To:Content-Type:x-icloud-hme; b=cJZL0cx5roIm02MSRUmF8x1RAEEBpVp/7SACu1hyMHU2FAdRJrizwXYF3EKWW/ajohzxfJVBiYgu13iljHi2svr+W2rqhzOLdqHb270WJmwFBtbGdHFt8LFwx+j8HA+xbVLLnhD9lEv4Y6AzsyJPltq+RJJKv5nLR2gy3wrxmzMiYdUQNX78duV8bBEbpmhyR0fVagete98lgUP1oRiSegb01ikfVcoiCWRVZZAndBj9APRZ2K4IHJ4J5SrAO+GE+hViQKke6v3KVjmo2QAVwO3XxF9qomGOkALb4FQME9Vpg+ua6kAMppXekoQgLIOa/C8OWGPqJF3oVmF27jNptA==
+mail-alias-created-date: 1774139523779
+Received: from [192.168.8.105] (unknown [17.156.200.36])
+	by p00-icloudmta-asmtp-us-west-2a-100-percent-8 (Postfix) with ESMTPSA id 50A0D180022F;
+	Wed, 23 Dec 2026 23:01:05 +0000 (UTC)
+Message-ID: <fffeb0fe-e3ec-4468-844f-3684e16dbd8e@malachi.au>
+Date: Wed, 23 Dec 2026 18:01:03 -0500
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -59,70 +57,92 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf] selftests/bpf: Stop the arena_htab inserts when the
- arena is full
-To: sashiko-reviews@lists.linux.dev, bpf@vger.kernel.org
-References: <20261223031313.3503536-1-vineet.gupta@linux.dev>
- <sashiko-outbox-285386@kernel.org>
-From: Vineet Gupta <vineet.gupta@linux.dev>
+From: Malachi Capela <dev@malachi.au>
+Reply-To: dev@malachi.au
+Subject: Re: [PATCH] drm/amdgpu/nv: reset dGPU on resume if it is still
+ running
+To: sashiko-reviews@lists.linux.dev
+Cc: amd-gfx@lists.freedesktop.org
+References: <20261222231708.11941-1-dev@malachi.au>
+ <sashiko-outbox-285144@kernel.org>
 Content-Language: en-US
-In-Reply-To: <sashiko-outbox-285386@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+In-Reply-To: <sashiko-outbox-285144@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Authority-Info-Out: v=2.4 cv=crQOAF4i c=1 sm=1 tr=0 ts=6b2c52b2
+ cx=c_apl:c_pps:t_out a=9mRn2PO/+PIrVdEbaIuMPg==:117
+ a=9mRn2PO/+PIrVdEbaIuMPg==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=fajnDIswKVxD1YtQT70F:22 a=x1C4zziCqCbxjpHT2gcQ:22
+ a=VwQbUJbxAAAA:8 a=ann60eCkBDElDQ-eif4A:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA4OSBTYWx0ZWRfX9xqJ1AMljygc
+ TPkhtEV26ErbYIvhDr17a7mTdG+jhcizcR+3vRgGtvt0wQ6ar4GmBXTidLQNM49gJ81lRv/Ay+G
+ MvDFHNXrnCKXjw8vs1Z3C6rGV56Uif0=
+X-Proofpoint-GUID: 7zho3_5Lx1SbZtYT_-jAmWIDZ6b-RQ_j
+X-Proofpoint-ORIG-GUID: 7zho3_5Lx1SbZtYT_-jAmWIDZ6b-RQ_j
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA4OSBTYWx0ZWRfX6m8tw6yGiEGJ
+ RUSqBRrzPOJfW2SRODJxZw5Um9Ezp1v3fN8xogWZivCuR+yY7y6C/bT8EaXVWWLCtBKFQAfX5l9
+ PI38EEduuXGtE+W/R+9HYpxvblzGCwHHJuexD9+/rKCUHeDm4xmIItK2Py0me4dZofxIeaG3VNs
+ TGswL4Oa9AOy0AA5Hyvcu3wqw6WOI4J1K6lsifFpgP6Ox6DSYyPPMkNSrTk3ETaoDj23YeJtT87
+ nJja8BtR3CEnxR+4X/mnITL/raMSrPJbkVy3DfMK/Kbcm4Osl628RtcmMwyIRmuXhdomOB05FiP
+ 6Wx5OJTg7taoNEmzWEuUIsKHh4HwVAqxsLsk/X5J+8uYjngxw+aLpzPiNOmH8Y=
+X-JNJ: AAAAAAABExj8ckJ3f/z+QbWqM4qKwmWjEq3i29oOVxXPZnQFK+gzBI2RscLAXuq44D/+Nv
+ Scb8J/Uta8PoRWtxGO2gT+VNHVVC/tH7muytdXJXifFyQHxBmZt6NIsrgWODrGahT2KTYd
+ vkyldV08CwM4uXdfmBSz3rp35EDd1cwAx9Y6C2BjouLttGpszlZ7twnISWlV19Gga8iIL6
+ /2ozr/wjrcbAVVJJYyBBHYtHZjnAZkWYjGPej4OcIuRSyqVV6XLQtEKxc77kk5gp7XIdLt
+ HKTKl2T1wmHN5Sx1burJ6jaypba/U8MM4kkhYEukyGS1BLqaNFfiRPYNIDp4lbG10XcYVW
+ bbfQtZUGJXwf7dABaNhSMKhuJUbVysH3UcT+/uIAB+dpAgkCo9ZUpHyB96s9DcgBNMFwQP
+ 1CPJmRbl5sX7cYvrIroGiq/5QcbYiOV5Wh5RIBB9ad4Tm/99mTOYY/hRp0vAWNKJz8aXjP
+ 84Z9xPbmF/zi9UAbhOxm6qrHzjIEBpzievAda8gYXB2yoDmvgfrm/gZENsEsnhUkGP+Kfb
+ 86wmlWy+K5uULrk7y9CUuurqSHZO1Da5d/pAk838FpfOTmp6aSDWJLy9/wcQZptLw0Vf3V
+ twPFAIT9zSACQKRrgt+rqOR1hzo89qE3Hq6Hn0/fmnnmoL+ffOLGXUO7IXzbq/VV7MZvtB
+ 9227AbZRP6DA7w+1vRS1Fj4qrdDt1wp/sNpBWDMVY6ufi68gn6w97/ttFAr6go5aOQOPhi
+ sUA63lnjJKahzj1Eu5edGgUT+Ums1h1UUzLn6zkzBFHC+2irPqUXCDpN7guU0mUiEJGq/J
+ 3YovHYZ0XpVBEt0PjrsJBQvMpAZ1hgXlHaz4N3jx3VWON1gCnQgSUbIBPr0jlbQ3Mfx0jo
+ kQSxIVPaLThmTohhP4v+D0cUlaBJaVBLw0BdThLs0Y6f/yucRe6NRr4Sz49HnErH8ZGP6n
+ FWp7XWBBnId+0v/2No9QjPVQTk3yUWDgrGxVSpG/mMCmaM1DGnMgdk4scpjuufGSjbR/JT
+ LhliQqCaUBi7rc1Iq/6hwzgE3X2/2u33WIpJ9H8XaID05sNlEPzwf90Ojpo1/TboCbYWCH
+ vdSDbr1jIqOjX9Rvss/QRp4AxCnEWhrB8Yl816UQc0ShJfeOL5REsE0lFGt9OXLEH5jzsH
+ j+DyvbuNSyJkueV0wDG9WE3S6r0xjxcnWW8LkspmQ4uoHbgngd
 
-On 12/22/26 7:24 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] selftests/bpf: arena_htab_llvm() fix fails on 16KB/64KB
->    PAGE_SIZE kernels
-> --
->
-> commit fc91aba76c912191144c7a03fedee0eb0fd25784
-> Author: Vineet Gupta <vineet.gupta@linux.dev>
->
-> selftests/bpf: Stop the arena_htab inserts when the arena is full
->
-> This commit breaks out of the first insertion loop in arena_htab_llvm() in
-> both arena_htab.c and plain_c_arena_htab.c on the first failed
-> htab_update_elem() call instead of continuing to 100,000 iterations.
->
->> diff --git a/tools/testing/selftests/bpf/progs/arena_htab.c b/tools/testing/selftests/bpf/progs/arena_htab.c
->> index 80cc14bb1c0f9..5ea8f58250633 100644
->> --- a/tools/testing/selftests/bpf/progs/arena_htab.c
->> +++ b/tools/testing/selftests/bpf/progs/arena_htab.c
->> @@ -34,9 +34,10 @@ int arena_htab_llvm(void *ctx)
->>   	cast_kern(htab);
->>   	htab_init(htab);
->>   
->> -	/* first run. No old elems in the table */
->> +	/* first run. No old elems in the table. Stop when the arena is full */
->>   	for (i = zero; i < 100000 && can_loop; i++) {
->> -		htab_update_elem(htab, i, i);
->> +		if (htab_update_elem(htab, i, i))
->> +			break;
->>   		arr[i] = i;
->>   	}
->>   
-> [Severity: Medium]
-> Does stopping on a failed htab_update_elem() still bound the loop on kernels
-> with 16KB or 64KB pages?
->
-> The arena map is sized in pages (max_entries = 100), so its element capacity
-> scales with PAGE_SIZE while struct hashtab_elem stays 32 bytes.  On a 64KB
-> page kernel (such as arm64 or ppc64le, which both support BPF arena and timed
-> may_goto), 100 pages hold over 190,000 elements.
->
-> That exceeds the 100,000-iteration bound, so the break is never taken and
-> bpf_may_goto_slowpath() is still called 4 to 5 times, leaving the test
-> exposed to -ECANCELED under load.  On 16KB pages, about 45,000 elements fit
-> before -ENOMEM, which also hits the slow path 4 to 5 times.
->
-> The same loop in plain_c_arena_htab.c has the same issue.  Bounding the
-> element count independently of PAGE_SIZE (or sizing the arena from a fixed
-> byte budget) would keep the slowpath count bounded across page sizes.
+On 22/12/26 18:39, sashiko-bot@kernel.org wrote:
 
-Sashiko is right as this is not arm64k page safe. I'll send a v2 which 
-caps the iters to 15k and also breaks out of loop when insert starts to 
-fail.
+I will fix some of these up and send it as a v2, likely before the
+new year.
 
--Vineet
+> Should nv_asic_reset() be wrapped in amdgpu_device_lock_reset_domain()
+> and amdgpu_device_unlock_reset_domain()?
+
+Didn't hit any timeout in any testing, but this makes sense and I will
+adjust.
+
+> Can calling nv_asic_reset() here deadlock or break resume when
+> amdgpu.reset_method is overridden?
+
+Ah, I didn't consider that. I'll call amdgpu_device_mode1_reset()
+directly, then.
+
+> Does running a MODE1 reset during dpm_resume() perturb sibling PCI
+> functions such as HD Audio (00.1) or USB-C without restoring their PCI
+> state?
+
+Audio works after both aborted suspends and s2idle. My card doesn't have
+USB-C, so I can't test unfortunately.
+
+> Can calling amdgpu_atom_asic_init() directly here cause a NULL pointer
+> dereference or return positive 1 to the PM core?
+
+Will fix both.
+
+> Can nv_need_reset_on_init() falsely trigger a reset on a 0xffffffff
+> MMIO read or a static non-zero SOL register?
+
+I'd rather leave this one. There was no second reset in 8 of 8 suspends
+aborted after the noirq reset, and psp_v11_0_is_sos_alive() uses the
+same non-zero check. A 0xffffffff read would need the card to disappear
+mid-resume, which is failing at that point anyway. But I may not be
+understanding this correctly, this isn't quite my domain.
+
+Best,
+Malachi
+
+
