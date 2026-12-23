@@ -1,92 +1,185 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798001874;
-	b=EKuVbi1yQTaqggETmZHIz77IIs0mbO/cOfS87ZdycndfK7Z4+QVvL81KWsVXK7bQvBcy
-	 21nwpnkJdtpistb2HIu0XvljcZ8JdHKPrV3rzTsqBnXzTDfq/8BfraUFuqRagL8V2M8fn
-	 9vqrQQEJTRrzheezCcCMQsaYX2PlMYMZsQEYXY3MAHJBgxpgLEgZKgE50O+ob17hdC7VS
-	 lsYWv3Uof0gw8FbF5LWDPTLzsPkncN27mn26abuh9yWeC/xyXMyXN+pBQ8sQnKsiCmoIN
-	 FoNISrKdE10AmgwWqE5diekU9sbiPw+CaknFF+qnH2H3yV3ypLZTsCxbWA4aRHksJqw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798001874;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=vWANn1PDXKIDwMDv0/94NURwRTmKv3O8ZVwrB0ZUAE8=;
-	b=zu+e/gFkv5ru0RgrXrA++GDlxjXGhEkz8GzWdnLSOclgs/h5UMp1nJZJT4BhFgJbmk89
-	 nl/buPeWpGdrmkW9qTtT6fFE97hVBtZ/wOo/HZmtSL7Qk+r3sCOLleGFZYtCPFI6eMBda
-	 pWw50OP48ay2+3SYd7KZZmKifOie1np0Qi+5KIg+hCO1soLNaw8oL2xB2q3GpZsXb75cp
-	 krixLR4rradp9yRDatztG/Ddm3Luv0gkH3+pcMm7L6Mh6RyYvEuPHXcHjdOp9PKwDky5d
-	 jgH36WCxNmEkLaWTunABPtPom0jtXswyJIFgb5ZNt+aqVqT0+3heWcr9bRytyCyX6OA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uS9qpJrz;
-	arc=none smtp.remote-ip=209.85.216.49
-Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798003073;
+	b=SGNQqcGKYEWfUN6Qd9C7cp+BxBviR8U9+mA1P8j7jUEbxpViM8eKwjG8Gi7zZM0MKarl
+	 7iFtIsh0bttF3ttW/f5q2SnQg3njx6SIo+Z9kRwV61PsQymGZIK+3LEPM7l0TS1+FQ0Il
+	 xm0C2X/Mx9G+uADzkPBdg5VPBOaqKhdlTVb7FMHcCSudHsw4bj6N61CwMzXl7uYuc05Jd
+	 l7kHjPzbmnJExNSA+y9pOqRefW2ZATqwHWkiA2dABU0nAZalUKpObN4eEgNHL97fy5ND0
+	 ZHOdvgrrpiZv6oUstUNQuze8MAr1ubyBPVniWDiETlUfRHloCKZX7LWbU7fEzlK4T+g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798003073;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:From:To:Subject:Thread-Topic:Thread-Index:
+	 Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=cqn61dunRZPa7E2G5yM1XP082CjlhBAEEGb4/GYVdeE=;
+	b=d+tePOhHHVxz0TasCAoD91Bz81wtJSBE0ryF4nJaxNLhhdbfxITYSqZhAoJUeW1BHfoB
+	 LFp+tApKFmCBt4FL9yQx1U9yMPJxaRCss1xW9wPfwt/+p0OqmpecXnuvM4o3f8NFJwm+F
+	 /ltkiBjlhGZpEWM+cZ1fbUq+SItuNV4OYB29d7h7iQ8pFFpg4P1pbE+T+bu8EUO5Ng7wE
+	 CP9FYcZXCu7ox/2XZkI87SbjMGj7RU48zhIP2RIQOYdEHJQq+9adVLQKNV7i19VHvBN+D
+	 2N8liiAkocBWiWUxtlugYoGGeNaRduy9WdeO5LlhubbSC/heoVtI8g6cbF8KVLHAjDg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BF4ekabO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.13
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D55D9606A334
-	for <sashiko-reviews@lists.linux.dev>; Wed, 23 Dec 2026 04:57:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D55D9606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A873606A31A
+	for <sashiko-reviews@lists.linux.dev>; Wed, 23 Dec 2026 05:17:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A873606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uS9qpJrz
-Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3bb81a06d39so676615a91.2
-        for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 20:57:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BF4ekabO
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798001873; x=1798606673; darn=lists.linux.dev;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vWANn1PDXKIDwMDv0/94NURwRTmKv3O8ZVwrB0ZUAE8=;
-        b=uS9qpJrzin8Vqp7faVi0sNEiGSPkJWEakbpA8u/dLkZ27rz423NoabCqnu+sDzdhkJ
-         mMFKdFITvuZXn3/GLpDcN4WV0XhTsFh6hV88/tzbRPhkSg/bgTdNEFHqNzGYKNI5xdWg
-         ML+SKrMofsm02HOkE6S9qObvkjAqKtMcFJIsrkDVLDCNjjQGa3GIc4XVrRo2R8pOead+
-         KFo616FN48Ul4mE7sLEe4h2eP/5V3eHLyB543Q82F0mFVFwdOFgIAJJwkMG6vLqv9ttz
-         AEdj1zR3k8WNAQ6+VMqDjw+C+KaJiO+KBLhpdEoVOebn3eRfrR/mEk/yTwNHFIUBufSq
-         ySog==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798001873; x=1798606673;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=vWANn1PDXKIDwMDv0/94NURwRTmKv3O8ZVwrB0ZUAE8=;
-        b=BTIuuXJFUagJFCS2UE+8NBKtNuarRkIP378HTBeh/x69ist1yPkSOG6mjLuZhS8UQ1
-         MnedaXDoGcFA0ppLbi6x7iomtPaG4SVxLEBcRhFD7AQRurdQ27v9+x8acYja15n5ByLT
-         a37ovEk0XQFP/fu9D2/JU+uXMypQCTRepCwxEY+BdO1ILhxOXg1lkHeXeHOY4alTTcm/
-         DzpmdtOVvyj0BfgYOEIsgBssfGJyTY22bvWaIxVMvX90w1iKEvD3spxg7z+4+Xi5YxZH
-         lPnKj831jFHeLOeDZ/7ka8EuxHY2frUuPIBUXSedlVmDlr/E2YwAb1ylyXGJwH3Y346O
-         BIWg==
-X-Gm-Message-State: AB4q+uFOKFifJM2G1kpNA3xWS1WBU9s15cRkst9NxUzu5Fl+20ChRI8v
-	t/PUEIbZ6ZfxwvXLANWJ9TiQqO1jJo4jtVtiL4V4TCksSASgSYV/f+8DcUsAYA==
-X-Gm-Gg: AZFdTZcnP+F6WkJpfjaDAfUznBg9jLl2UOEs60SSHXi1035JWOo83eZB29UToheZBFs
-	WRGcJ2b4V4k6X8xJGnn8tfhBj0YEUwfm5HH8rTbTJF9xQVwcO3F6RzXVRpyr7EhbGEWYN4HtOIr
-	VsIMIPuhgLiCE7dGurHEi51Hhcmolzdim9rUZa2tNVyhL7THMt26rxWHMoyheE8q/9hUKqbb+tn
-	+AiIW3p7Sm6aqCDF7S9QzkDFv3GeJPpWqIq+MDS3zyG0liNr8pM4vxNsOGuN+MGV9/8edbYhmPD
-	NjQ21Tm7LnqEHahMmi1Nx5hEDVwTQz8o0e8QvjAYvgVWfRgW0JQqPWMwcvxO51pavpo2Fmh8Mar
-	+TEfWpzvByb1MKKpnCILz8pQlbHi/6PX1EQn7ZAQrlcZB2WGG8G1SJq3w9g0ceqcB5C/ZxFfjhB
-	OI6WYLzwkwGdZt8mFdyZJFNr+GvgGfzdjANLmAnRs8MqCkGLZ5XhXF8kZwzNUer8uoaA2bWtw7c
-	mdIvrkT+/8gOaCNhzEhTu7QSaWNAWRY8mH/Jwaz1DMyr5vOab6a8daxuBwv46GBWXyx8A4DUdop
-	Ds7cifZr4tp+yh/56Qy6W2mbDP3k3NeQzoMRoFVMCiFOHyTVipFzR+vec+DZRHjzq9oFanKHPEg
-	wMbyGUga7HxlxV4LPjcLltA==
-X-Received: by 2002:a17:90a:6c90:b0:3bb:bc5b:a344 with SMTP id 98e67ed59e1d1-3bbbc6ae7d3mr2558814a91.44.1798001873007;
-        Tue, 22 Dec 2026 20:57:53 -0800 (PST)
-Received: from li-1a3e774c-28e4-11b2-a85c-acc9f2883e29.ibm.com ([49.207.201.152])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba0b0f367sm10964885a91.4.2026.12.22.20.57.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 20:57:52 -0800 (PST)
-Date: Wed, 23 Dec 2026 10:27:49 +0530
-From: Mukesh Kumar Chaurasiya <mkchauras@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH V3] powerpc: Support for generic TIF bits
-Message-ID: <aytUgqX7QhZ3UHCs@li-1a3e774c-28e4-11b2-a85c-acc9f2883e29.ibm.com>
-References: <20261221125502.609880-1-mkchauras@gmail.com>
- <sashiko-outbox-281679@kernel.org>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798003072; x=1829539072;
+  h=from:to:subject:date:message-id:references:in-reply-to:
+   content-transfer-encoding:mime-version;
+  bh=cqn61dunRZPa7E2G5yM1XP082CjlhBAEEGb4/GYVdeE=;
+  b=BF4ekabOTLRtcFw28Ns7LVdOM/bX1VCxOnvJXB7ltXD2uVnadwIG7bg3
+   1mJwfSir0JnYnjCDBP11UsrXNLVKKEK1YFiTgpp5ZE7r4rC2btNZ2TJYu
+   VBFvB6m1Wg0ISufpkeYJYDkf+1JKQOowXpvo7/9sFgx/QNIrvd9nFUYSR
+   y5BvCQq28nS8y4I2jFbKOIFvSIGXh3tRFp9hMPCJTIDr8oW5A9mFD06qu
+   pBCoEfH4FujZzXTBXkT6W75oc/9DT44/DCQ5X7atG95GlK0bSae0VKTmY
+   bA6o3dYl6ObhZjR+B7gmE4IVzXUG6g9iXtI7XSGhMhUNwSSBgtQUgJMcD
+   A==;
+X-CSE-ConnectionGUID: Rlw9R4d6RUyEfbBomC5lmg==
+X-CSE-MsgGUID: Yjb0yN+ZRhGb9wBLz23Yug==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7108812"
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="7108812"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 21:17:51 -0800
+X-CSE-ConnectionGUID: ciJf4/FBSiuoQ2GyMosLXQ==
+X-CSE-MsgGUID: WI+BFIV/RjyymNS8X+QKVg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="19091062"
+Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
+  by orviesa008.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 21:17:49 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 22 Dec 2026 21:17:47 -0800
+Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Tue, 22 Dec 2026 21:17:47 -0800
+Received: from BN1PR04CU002.outbound.protection.outlook.com (52.101.56.67) by
+ edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 22 Dec 2026 21:17:46 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=k/YvbsGw3uMTBc2MqqyMpipiYOy+hUO8+303WOYmkOyFzpwclgTyhGG1TY8rtjQ9EfErSZCnjd5o03jfOE2XCIjcYS3tOiYxpslME4xryo9DZnZyjwDQZx55MFt5LcJ8C6pgja1dqj7qONeRfRJ2JqfWKOjudSkwUiVdvb5/nzpOOPOcYep5hE69WtYpYCUjHIgsoBCli777/2rneMfhyMWOVUvmlUa7Hktkxvy9AUaVxrAdvleofD+ONFV4CLhOk3MWCP915qF9XTp/PPWheYn+VO+Z98cRs9C70mX2bS24x2BAJHFXF0Eg++JL/2sIRzkVenPD3cTwbSGLp9wrkA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=cqn61dunRZPa7E2G5yM1XP082CjlhBAEEGb4/GYVdeE=;
+ b=NIt8UUFDuP2n/segboWr0r/XehC8lHjIQ8nY+/XvszWgv63FnOYKyXES/thNwKP4fDZPbguWErLUMwjocTcqnOqt+RTYLpB7ESF7Wy6pcNeYgCLlYzv90gWXtPJzL0nWyK0yh8cGelE5wA5u5R8DFhP0Wnb4sjFywZHh4yPrB14JMbUG7+rQku2eKFNCGQGGqo044yZ3SKaAdWm+YmdvbqScpbbCiFJtl+ZFiQZe8n9YOIt9XpubwvepPBlPIeXBPNes/KzrVpQIpkEAcZ+HSKrFwze9G8V2wsDeroKXD9JTY51RkxeQ59pGlV2GXhpyQIcy4GYdTquWWs8QC52Hkg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from SJ0PR11MB5039.namprd11.prod.outlook.com (2603:10b6:a03:2da::22)
+ by CO1PR11MB5140.namprd11.prod.outlook.com (2603:10b6:303:9e::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Wed, 23 Dec
+ 2026 05:17:43 +0000
+Received: from SJ0PR11MB5039.namprd11.prod.outlook.com
+ ([fe80::d9f2:247d:ca72:fc1e]) by SJ0PR11MB5039.namprd11.prod.outlook.com
+ ([fe80::d9f2:247d:ca72:fc1e%3]) with mapi id 15.21.0731.011; Wed, 23 Dec 2026
+ 05:17:43 +0000
+From: "Murthy, Arun R" <arun.r.murthy@intel.com>
+To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>,
+	"intel-gfx@lists.freedesktop.org" <intel-gfx@lists.freedesktop.org>,
+	"intel-xe@lists.freedesktop.org" <intel-xe@lists.freedesktop.org>,
+	"dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>
+Subject: RE: [PATCH v2 1/3] drm/i915/dp: Apply the VBT data rate override to
+ all DP ports
+Thread-Topic: [PATCH v2 1/3] drm/i915/dp: Apply the VBT data rate override to
+ all DP ports
+Thread-Index: AQHdkpSHbmVzwa7VgkqjUZc/9UR20rdqBscAgAAKQkA=
+Date: Wed, 23 Dec 2026 05:17:43 +0000
+Message-ID: <SJ0PR11MB50396EAB4CB6D07E86494E7DBA27A@SJ0PR11MB5039.namprd11.prod.outlook.com>
+References: <20261223-uhbr13-v2-0-b75b5c02e0bf@intel.com>
+ <20261223-uhbr13-v2-1-b75b5c02e0bf@intel.com>
+ <sashiko-outbox-285487@kernel.org>
+In-Reply-To: <sashiko-outbox-285487@kernel.org>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: SJ0PR11MB5039:EE_|CO1PR11MB5140:EE_
+x-ms-office365-filtering-correlation-id: a652d84a-d800-4f86-e00e-08df60b412c5
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|376014|23010399003|366016|1800799024|38070700021|18002099003|22082099003|10067099003|3023799007|261009223027099003|261028144727099003|261102123227099003|261021121427099003|261026140227099003|261022075727099003|261022105027099003|4143699003|11063799006|56012099006;
+x-microsoft-antispam-message-info: atTDuv2GoEB0RiH4oxOHVKJ5aJT4QoT2uOqRRi99EMwqjJsRM/eO/O54i7HHvHn5ay2TeMpg+pGD27QF4gsakQ9/a+t4rKEjDLliHtOHRfY0iw9z+xZR++sufkfujPFSsNx3gBffhBmKgaP8/vZWNYMJfXi3q91TmWxAr8LizFZ7fUHoaK7FgPwwI2zAZDp4AOESUmKaj/EqfT8zue+T3bRMY+qOurgx2uU5J6WeDGDBXFIlO0Hy3ws4cqxsIetAL1ln7Ksle43QtXhd8gBWj5E9A94szrl1/wynQp2AjTgv6lWKD+ZTq6d//tNMgyx8Fw71h2OpGw29OgzxREb/YuijUEWst+ztDJv2tK4madomuhJO2yzhNAc3XDq2vhznZ6wlgs0ihtuMEsVWpXAeOjcOrtELrUn6Eo216j9aQXEQkho8Z/p8Kci6MQf65cBDfnGk1t4BgmR7jgPwOV+FBhyPxFrJ2j6fxDx96G9rZwG+XITrmWweKQPBTP9AndpteMf3Tc3CWgY5mlqHKOpbp3XomdoJ+/cYTpm11ug7Z7TbJVGDADQ1VTQv21R/5siBorrXu5h3FJj1c0qjAY0hMqHh5rcG1BgyuHo+t3ddYBzeV4CgQQ1WfQ5fLTK5uR930XllyydqsrLxnuIwxJToRrQAw3ZoFi4EOC2mryRfVZU=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR11MB5039.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(366016)(1800799024)(38070700021)(18002099003)(22082099003)(10067099003)(3023799007)(261009223027099003)(261028144727099003)(261102123227099003)(261021121427099003)(261026140227099003)(261022075727099003)(261022105027099003)(4143699003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?WmIxTWlTQ3loWnpXZ2k5L1BLMXVXU0JzdW1oUnMrRFVKWi9ndlo1enlBVlBy?=
+ =?utf-8?B?OUw1bTJvYnVyTEpPcStGRXFNa1F1TWt3RWhvcndzSWhQT05ybno5NEJjN2h6?=
+ =?utf-8?B?U21QZVFCNDBoMUJtbFA4ZWxSbXZmR1BGOU5UcU4vLzkrVDJGS0dMYXhyNDlC?=
+ =?utf-8?B?RE43U21aQUdWK09Ca2VraTVaMkFxK3R3Q1lLS3RhbTdVY0ZVTkpsZVdUV3M2?=
+ =?utf-8?B?em1Za0Z5eENNUnpHaHVmWjFya2V6Y3NER1RYcWR2TU9SY3Q3VnBNZjBWWVZw?=
+ =?utf-8?B?L2UwSHNJUzE5d1U3YlhUS2x2cmxIbU90dlRmWmRIenRhdTZ3NmIvS0dZaU9l?=
+ =?utf-8?B?ZjhMbTVTZGZJZnZrVDdRYjczdnRnc1haR1NjbFhHdzJjSTlkNGdNZGtsRTlH?=
+ =?utf-8?B?d0pnakpXU2RwZzYwK01xYWJKSVoxWkNkdUlvOHkvMnBpWGtGZktlcXdpQzBv?=
+ =?utf-8?B?MGdLRkVqZkFvMGF2L1F4cGhpZTBTK2lva2RMOGNHTlVnbHBpbTljdFFyMHdG?=
+ =?utf-8?B?TTRRMHBxZ0I1Y2U5U2xCdXAyVDR4Q0dmZ21TSVAwOGVmd2lGaVN4L3pvUDB3?=
+ =?utf-8?B?aTZ6ekZxcUhqbnI2eWtoU2ZHM0hJVzdOYlV0ZDJJS1ZWWFBuZUZVMkxxU2hq?=
+ =?utf-8?B?dFBaUEVLdU9tSk9BczZlNXBLeUlEMldoNHlUMVhKdk1QVml3K09TazVBNDht?=
+ =?utf-8?B?T2MwcmRpU1dlMXlNSkdmUFpOU0g4aDJCM1IycmtSY3NEa0Z0M3FEcVdqYUgr?=
+ =?utf-8?B?dXZ2c3B2NjFIa2k5VThXeHF6ekJjR3l1eGtZbTROTVI4d1dYSmc5RGpTc29K?=
+ =?utf-8?B?OUlQeUlWWkhRV0w0am5EdmFiMVF5b1Fzdy9mZWhieFUyS2lLUkw1UkFvb09V?=
+ =?utf-8?B?RWdkMmFrZ25QQmxPdFJyMFBaM0JJSGJ6Y3RxUGZTYXNuVXVmcmhPOG8xTXF2?=
+ =?utf-8?B?NkFscmR0by9LYUdaa0lDRm9TZTB2KzdiNWRwSUpIQVl6NzU2NHFiT1dDd0tS?=
+ =?utf-8?B?c0UrVnFRNis1bnRXeU9qRDJ0OXB6RUlkNjRIeWo4NzNZVkxrSGlmZkl2dHVv?=
+ =?utf-8?B?Y3h6ZjFoZ2MzSWFTbmd4dExwV2xaVUVaY0crSGgwLzB4d3ZtcHMxeW1IaHBq?=
+ =?utf-8?B?Q2djREZlV0YrTmhNTUdTellNd0FJYjZieWNpaTNpYkw2RnBKZENEOG95M1hU?=
+ =?utf-8?B?VURrRVlZVE1PZ2ZobzkzdS9kZ293QTBheDJzanpWZG5oTmFWMmZUNkNlSmEz?=
+ =?utf-8?B?ekFUbGdFUTJoeFVNKzZZdTNWc0pCNnBPWW51YmtOcSt1bHBxZ25pcit5OHEv?=
+ =?utf-8?B?NE40M0hhYTk0eVphd2ZKMTE0NndvOGNZMFNLcVJzcjhqazZ5eVA1UkM1dm5C?=
+ =?utf-8?B?QzdJOGxQbVU0Kzl6QmJ4MEFIMDUvSWlsT2JFRm9RUEJuZDJ6a1lIaDVRR2ht?=
+ =?utf-8?B?UkpjT1RobmprTTk2RWhEVVJpdGxMNHJJRVFOcVR0Wm9mVU9IekZkZkh2cXpq?=
+ =?utf-8?B?R1VNOWpRaEFwTE1yenp6R2MrQUlWVUxLYlc5VXliQzJPbnFSQ0c3UWg3RHJO?=
+ =?utf-8?B?SXBZcDNlb0FkM3ZSd3c3QnhncHhwQnFxWlNmUy95UTYyZkFGZlNpeXg2REdO?=
+ =?utf-8?B?bWxMQnJBZXJhR0RGd0JsYmQvaEZtaEFjYU9qWHJzMDE5VnBiUmVSMFBUUW5v?=
+ =?utf-8?B?eWZYamVrOTdvckNGRmRZeG5sci9wZjdRbVFnbWRjTDdIVC9HYThVY01ZQTFv?=
+ =?utf-8?B?T0FpQ1dMRVJHUGVPTFJkK1E3WisvZTJDZGV2d0tOR2JJOVNWOVc4OHBSMjU3?=
+ =?utf-8?B?RFJZVEVsdjlYcjNjckJHY0FMbDd3SE5hZlFmZlZ6a1NwK0lsTXAwaXZHeldh?=
+ =?utf-8?B?Zmw1N3RxQUlEaHFPT0dNR0Myd2RIbWlWR1JzTWZpMWFDZGhsUk9VQmlaQm1S?=
+ =?utf-8?B?SkQxaUNrT0Z6YWY4NlF0RWI2R3NWSHkvdENtVnpvQUFEQlhZbk0yVk1VYXN0?=
+ =?utf-8?B?T1dpYjZmWEUzRTYyTDZUalBpNFBla0s2Z3owbFAwYVR4VklPTGhXYmY3Wmli?=
+ =?utf-8?B?ZzZsOHNKT3hKY0xUSDNMck1wVmI0S1FzRGZuRDV5a3ovVEZvN1l3SHc5V1o2?=
+ =?utf-8?B?bmI4WVFNeGNkZnVaRUk1UWpBbTVFQjRJc3krQ0dFNFVyRUFCYzZTOHpjMU81?=
+ =?utf-8?B?cUtsM0JBYXlXNHpnTWpud241NWVrb2V0SjJwQjhRRzZ2Nm9RS1g1YkpsVmY0?=
+ =?utf-8?B?YU1Ma0tZdG14cjVRUVFDK3FseGJwVFFBSXA0ZzY3Nk1Bbk9YQ09BQlIvZS9j?=
+ =?utf-8?B?eGM3UU4wT092VHU0REVvMGxOcW5TaHRwWDdZek5NUkk0QXIxcVdYZz09?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -96,160 +189,90 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-281679@kernel.org>
+X-Exchange-RoutingPolicyChecked: IG0ZBwMeji2vocGJzlWdT5LY9uVXx4XETPQ+sNnNmUWeAe3XlWYk2ekFqdezfkwmhGFbvkXbOzeZ9ZbrQDdy0oYTGVMgu9pnn4hozcQzZOuiLEoz+9CJA/ydF1mWTJl3ziCLLEguZNvhHPY2fPujxwmY15XX21uMNGBNG5ksCAWZumI3EGfbVvuOwQ2gY7S4qnv/qgDdsGUGcm56Ed7x1AArG8soFBY8gIjlOnf5drfMgU5I6kfQN9N5Iju/8feYgNxGrLnCwUV0l2vEbbGgkmLeAXCpsZWoA5aMaYRxCm+6ABAs1FcbHp9fQ9NGw/rQm2/2Ta2oermJ2sTVvw+OuQ==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: SJ0PR11MB5039.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a652d84a-d800-4f86-e00e-08df60b412c5
+X-MS-Exchange-CrossTenant-originalarrivaltime: 23 Dec 2026 05:17:43.4951
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: /8ooP4zhaP062O4WDxuHdV6on6hX6Z+X/vA4RoqdvIEr/TDymp6dTdRCsMea1bUpnYHDDi+M090tQ0r6fSItbg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CO1PR11MB5140
+X-OriginatorOrg: intel.com
 
-On Mon, Dec 21, 2026 at 01:20:26PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [High] powerpc: timer_interrupt() leaves SPRN_DEC negative on deferred
->   hrtimer rearm
-> - [Low] powerpc: commit message lists removed TIF_SYSCALL_RET and
->   missing selftest
-> - [Low] powerpc: omit HAVE_TIF_POLLING_NRFLAG and stale TIF_SYSCALL_RET
->   in log
-> --
-> 
-> commit 3accdc4d0101e8325d1618e2cbc89d273a08bf89
-> Author: Mukesh Kumar Chaurasiya (IBM) <mkchauras@gmail.com>
-> 
-> powerpc: Support for generic TIF bits
-> 
-> This patch selects HAVE_GENERIC_TIF_BITS on powerpc, includes
-> asm-generic/thread_info_tif.h in arch/powerpc/include/asm/thread_info.h,
-> and renumbers the remaining powerpc-private TIF bits starting at bit 16.
-> 
-> > This patch selects HAVE_GENERIC_TIF_BITS and switches powerpc's
-> > thread_info.h over to include <asm-generic/thread_info_tif.h> for the
-> > arch-independent bits, using HAVE_TIF_NEED_RESCHED_LAZY to opt in to
-> > the lazy-preemption flag.  The powerpc-private bits (TIF_RESTORE_TM,
-> > TIF_SINGLESTEP, TIF_RESTOREALL, TIF_NOERROR, TIF_EMULATE_STACK_STORE,
-> > TIF_ELF2ABI, TIF_POLLING_NRFLAG, TIF_32BIT, TIF_SYSCALL_RET) are
-> > renumbered to start at bit 16, which is the reserved range for arch use.
-> 
-> [ ... ]
-> 
-> > The arch-specific bits that do not exist in the generic header retain
-> > their private numbering in the powerpc-reserved range (bits 16+), so
-> > no existing powerpc functionality is affected.
-> >
-> > Tested on powerpc (POWER11 pSeries CONFIG_RSEQ=y +
-> > CONFIG_RSEQ_SLICE_EXTENSION=y + CONFIG_HRTIMER_REARM_DEFERRED=y):
-> >
-> >   * tools/testing/selftests/rseq/ -- all tests pass (basic_test,
-> >     param_test, basic_percpu_ops_test, syscall_errors_test,
-> >     slice_test via run_timeslice_test.sh)
-> >   * tools/testing/selftests/timers/hrtimer-rearm.sh -- deferred=1
-> >     events observed; no new dmesg warnings
-> 
-> [Severity: Low]
-> Is the commit message accurate on a few details?
-> 
-> TIF_SYSCALL_RET was already removed by e1d5b0fb8985 ("powerpc/syscall:
-> Remove TIF_SYSCALL_RET") and does not appear in this diff.  In addition,
-> tools/testing/selftests/timers/hrtimer-rearm.sh does not exist in the
-> repository, and TIF_POLLING_NRFLAG does exist in
-> include/asm-generic/thread_info_tif.h behind HAVE_TIF_POLLING_NRFLAG.
-> 
-I'll update it.
-
-> > diff --git a/arch/powerpc/Kconfig b/arch/powerpc/Kconfig
-> > index 42ae97b0d16d0..b51ad7d479805 100644
-> > --- a/arch/powerpc/Kconfig
-> > +++ b/arch/powerpc/Kconfig
-> > @@ -262,6 +262,7 @@ config PPC
-> >  	select HAVE_FUNCTION_GRAPH_TRACER
-> >  	select HAVE_FUNCTION_TRACER		if !COMPILE_TEST && (PPC64 || (PPC32 && CC_IS_GCC))
-> >  	select HAVE_GCC_PLUGINS
-> > +	select HAVE_GENERIC_TIF_BITS
-> >  	select HAVE_HARDLOCKUP_DETECTOR_ARCH	if PPC_BOOK3S_64 && SMP
-> >  	select HAVE_HARDLOCKUP_DETECTOR_PERF	if PERF_EVENTS && HAVE_PERF_EVENTS_NMI
-> >  	select HAVE_HW_BREAKPOINT		if PERF_EVENTS && (PPC_BOOK3S || PPC_8xx)
-> 
-> [Severity: High]
-> Can selecting HAVE_GENERIC_TIF_BITS leave SPRN_DEC negative after
-> timer_interrupt() and trigger spurious nested decrementer traps?
-> 
-> Selecting HAVE_GENERIC_TIF_BITS automatically enables
-> CONFIG_HRTIMER_REARM_DEFERRED and unlocks CONFIG_RSEQ_SLICE_EXTENSION.
-> With deferred rearming, hrtimer_interrupt() only sets TIF_HRTIMER_REARM
-> instead of programming the clockevent device.
-> 
-> On Book3S (64-bit and 32-bit) and MPC8xx, SPRN_DEC is level-triggered
-> whenever it is negative and MSR[EE] is set.  In timer_interrupt(),
-> set_dec() is only called when should_hard_irq_enable() returns true, which
-> is false on PPC64 Book3S when no perf counters are active and
-> unconditionally false on PPC32.  When a timer callback sets
-> TIF_NEED_RESCHED without raising a softirq (such as every hrtick), neither
-> irq_exit_rcu() nor hrtimer_rearm_deferred_user_irq() rearms SPRN_DEC:
-> 
-> timer_interrupt()
->   should_hard_irq_enable() == false (SPRN_DEC stays negative)
->   hrtimer_interrupt()
->     hrtick() -> resched_curr() (sets TIF_NEED_RESCHED)
->     hrtimer_interrupt_rearm()  (sets TIF_HRTIMER_REARM; skips set_dec())
-> __exit_to_user_mode_loop()
->   local_irq_enable()           (MSR[EE]=1 with SPRN_DEC < 0)
->   <hardirq 0x900>              <-- spurious nested decrementer trap
->     irq_enter_rcu() -> hrtimer_rearm_deferred()
->     timer_interrupt()          (now < *next_tb; second set_dec())
->     irqentry_exit_cond_resched()
->       preempt_schedule_irq()   <-- preempts before rseq slice extension
-> 
-> On every rescheduling hrtick (or other softirq-free timer interrupt), this
-> turns deferred rearming into two hardware exceptions, two cpu_base->lock
-> acquisitions, and three SPRN_DEC writes.  The same spurious trap also hits
-> preempt_schedule_irq() on kernel-mode preemption when it enables IRQs.
-> 
-> Under CONFIG_PREEMPTION, the nested trap interrupts
-> __exit_to_user_mode_loop() with preempt_count() == 0 and preempts the task
-> out of its RSEQ critical section before rseq_grant_slice_extension() can
-> run; when the task resumes with stale ti_work, it spuriously grants and
-> immediately revokes a slice extension.  Disarming SPRN_DEC in
-> timer_interrupt() whenever hrtimer rearming is deferred would prevent the
-> nested trap.
-> 
-This is a legitimate issue. I'll fix this in next revision.
-
-> > diff --git a/arch/powerpc/include/asm/thread_info.h b/arch/powerpc/include/asm/thread_info.h
-> > index 8ea422efcff34..93e9e03a64547 100644
-> > --- a/arch/powerpc/include/asm/thread_info.h
-> > +++ b/arch/powerpc/include/asm/thread_info.h
-> > @@ -93,43 +93,31 @@ void arch_setup_new_exec(void);
-> >  
-> >  #endif /* __ASSEMBLER__ */
-> >  
-> > +#define HAVE_TIF_NEED_RESCHED_LAZY
-> > +
-> > +#include <asm-generic/thread_info_tif.h>
-> 
-> [ ... ]
-> 
-> > -#define TIF_POLLING_NRFLAG	19	/* true if poll_idle() is polling TIF_NEED_RESCHED */
-> > -#define TIF_32BIT		20	/* 32 bit binary */
-> > +#define TIF_POLLING_NRFLAG	22	/* true if poll_idle() is polling TIF_NEED_RESCHED */
-> > +#define TIF_32BIT		23	/* 32 bit binary */
-> >  
-> >  /* as above, but as bit values */
-> > -#define _TIF_SIGPENDING		(1<<TIF_SIGPENDING)
-> > -#define _TIF_NEED_RESCHED	(1<<TIF_NEED_RESCHED)
-> > -#define _TIF_NEED_RESCHED_LAZY	(1<<TIF_NEED_RESCHED_LAZY)
-> > -#define _TIF_NOTIFY_SIGNAL	(1<<TIF_NOTIFY_SIGNAL)
-> >  #define _TIF_POLLING_NRFLAG	(1<<TIF_POLLING_NRFLAG)
-> 
-> [Severity: Low]
-> Should powerpc define HAVE_TIF_POLLING_NRFLAG before including
-> asm-generic/thread_info_tif.h instead of keeping TIF_POLLING_NRFLAG in
-> the arch-private range?
-> 
-> include/asm-generic/thread_info_tif.h already provides TIF_POLLING_NRFLAG
-> (bit 6) and _TIF_POLLING_NRFLAG under HAVE_TIF_POLLING_NRFLAG, as used by
-> x86 and s390.  Nothing in powerpc requires TIF_POLLING_NRFLAG to sit in
-> bits 16-31, so opting into the generic definition avoids duplicating the
-> macros and frees an arch-private TIF bit.
-> 
-I'll fix this in next patch.
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261221125502.609880-1-mkchauras@gmail.com?part=1
+DQoNCj4gLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCj4gRnJvbTogc2FzaGlrby1ib3RAa2Vy
+bmVsLm9yZyA8c2FzaGlrby1ib3RAa2VybmVsLm9yZz4NCj4gU2VudDogV2VkbmVzZGF5LCBEZWNl
+bWJlciAyMywgMjAyNiA5OjU4IEFNDQo+IFRvOiBNdXJ0aHksIEFydW4gUiA8YXJ1bi5yLm11cnRo
+eUBpbnRlbC5jb20+OyBpbnRlbC1nZnhAbGlzdHMuZnJlZWRlc2t0b3Aub3JnOw0KPiBpbnRlbC14
+ZUBsaXN0cy5mcmVlZGVza3RvcC5vcmc7IGRyaS1kZXZlbEBsaXN0cy5mcmVlZGVza3RvcC5vcmcN
+Cj4gU3ViamVjdDogUmU6IFtQQVRDSCB2MiAxLzNdIGRybS9pOTE1L2RwOiBBcHBseSB0aGUgVkJU
+IGRhdGEgcmF0ZSBvdmVycmlkZSB0bw0KPiBhbGwgRFAgcG9ydHMNCj4gDQo+IFRoYW5rIHlvdSBm
+b3IgeW91ciBjb250cmlidXRpb24hIFNhc2hpa28gQUkgcmV2aWV3IGZvdW5kIDIgcG90ZW50aWFs
+IGlzc3VlcyB0bw0KPiBjb25zaWRlcjoNCj4gLSBbTWVkaXVtXSBkcm0vaTkxNS9kcDogZmlsdGVy
+aW5nIHNpbmtfcmF0ZXMgaW5zdGVhZCBvZiBzb3VyY2VfcmF0ZXMNCj4gICBieXBhc3NlcyBmYXN0
+c2V0DQo+IC0gW01lZGl1bV0gZHJtL2k5MTUvZHA6IGludGVsX2RwX3NldF9kYXRhX292ZXJyaWRl
+X3JhdGVzKCkgY2FuIGVtcHR5DQo+ICAgc2lua19yYXRlcw0KPiAtLQ0KPiANCj4gY29tbWl0IDQx
+NzM4YjZhN2Y0MjYyMTY1MGQ4MTgwZDRkMTZlYjAzOWFkNjk5NzANCj4gQXV0aG9yOiBBcnVuIFIg
+TXVydGh5IDxhcnVuLnIubXVydGh5QGludGVsLmNvbT4NCj4gDQo+IGRybS9pOTE1L2RwOiBBcHBs
+eSB0aGUgVkJUIGRhdGEgcmF0ZSBvdmVycmlkZSB0byBhbGwgRFAgcG9ydHMNCj4gDQo+IFRoaXMg
+Y29tbWl0IHJlbmFtZXMgdGhlIFZCVCBlRFAgcmF0ZSBvdmVycmlkZSBoZWxwZXJzIGZvciBnZW5l
+cmFsIERQIHVzZSBhbmQNCj4gYXBwbGllcyB0aGUgcGVyLXBvcnQgVkJUIGRhdGEgcmF0ZSBvdmVy
+cmlkZSBtYXNrIHRvIHNpbmsgcmF0ZXMgb24gbm9uLWVEUCBEUA0KPiBwb3J0cyBpbiBpbnRlbF9k
+cF91cGRhdGVfc2lua19jYXBzKCkuDQo+IA0KPiA+IGRpZmYgLS1naXQgYS9kcml2ZXJzL2dwdS9k
+cm0vaTkxNS9kaXNwbGF5L2ludGVsX2RwLmMNCj4gPiBiL2RyaXZlcnMvZ3B1L2RybS9pOTE1L2Rp
+c3BsYXkvaW50ZWxfZHAuYw0KPiA+IGluZGV4IGJjN2Q4NmQ4M2NjOTEuLmQ3YTc0MzU4NjZhODIg
+MTAwNjQ0DQo+ID4gLS0tIGEvZHJpdmVycy9ncHUvZHJtL2k5MTUvZGlzcGxheS9pbnRlbF9kcC5j
+DQo+ID4gKysrIGIvZHJpdmVycy9ncHUvZHJtL2k5MTUvZGlzcGxheS9pbnRlbF9kcC5jDQo+ID4g
+QEAgLTI5NCw2ICsyOTQsMjMgQEAgc3RhdGljIHZvaWQgaW50ZWxfZHBfc2V0X2RwY2Rfc2lua19y
+YXRlcyhzdHJ1Y3QNCj4gaW50ZWxfZHAgKmludGVsX2RwKQ0KPiA+ICAJaW50ZWxfZHAtPm51bV9z
+aW5rX3JhdGVzID0gaTsNCj4gPiAgfQ0KPiA+DQo+ID4gK3N0YXRpYyB2b2lkDQo+ID4gK2ludGVs
+X2RwX3NldF9kYXRhX292ZXJyaWRlX3JhdGVzKHN0cnVjdCBpbnRlbF9kcCAqaW50ZWxfZHApIHsN
+Cj4gPiArCXN0cnVjdCBpbnRlbF9lbmNvZGVyICplbmNvZGVyID0gJmRwX3RvX2RpZ19wb3J0KGlu
+dGVsX2RwKS0+YmFzZTsNCj4gPiArCWludCAqc2lua19yYXRlcyA9IGludGVsX2RwLT5zaW5rX3Jh
+dGVzOw0KPiA+ICsJaW50IGksIGNvdW50ID0gMDsNCj4gPiArDQo+ID4gKwlmb3IgKGkgPSAwOyBp
+IDwgaW50ZWxfZHAtPm51bV9zaW5rX3JhdGVzOyBpKyspIHsNCj4gPiArCQlpZiAoaW50ZWxfYmlv
+c19lbmNvZGVyX3JlamVjdF9kcF9yYXRlKGVuY29kZXItPmRldmRhdGEsDQo+ID4gKwkJCQkJCSAg
+ICAgIGludGVsX2RwLT5zaW5rX3JhdGVzW2ldKSkNCj4gPiArCQkJY29udGludWU7DQo+ID4gKw0K
+PiA+ICsJCXNpbmtfcmF0ZXNbY291bnQrK10gPSBpbnRlbF9kcC0+c2lua19yYXRlc1tpXTsNCj4g
+PiArCX0NCj4gPiArCWludGVsX2RwLT5udW1fc2lua19yYXRlcyA9IGNvdW50Ow0KPiA+ICt9DQo+
+ID4gKw0KPiA+ICBzdGF0aWMgdm9pZCBpbnRlbF9kcF9zZXRfc2lua19yYXRlcyhzdHJ1Y3QgaW50
+ZWxfZHAgKmludGVsX2RwKSAgew0KPiA+ICAJc3RydWN0IGludGVsX2Rpc3BsYXkgKmRpc3BsYXkg
+PSB0b19pbnRlbF9kaXNwbGF5KGludGVsX2RwKTsNCj4gDQo+IFtTZXZlcml0eTogTWVkaXVtXQ0K
+PiBDYW4gaW50ZWxfZHBfc2V0X2RhdGFfb3ZlcnJpZGVfcmF0ZXMoKSBsZWF2ZSBpbnRlbF9kcC0+
+bnVtX3NpbmtfcmF0ZXMgYXQNCj4gemVybz8NCj4gDQo+IGludGVsX2Jpb3NfZW5jb2Rlcl9yZWpl
+Y3RfZHBfcmF0ZSgpIG9ubHkgaWdub3JlcyB0aGUgb3ZlcnJpZGUgbWFzayB3aGVuIGFsbA0KPiAx
+MiBiaXRzIG9mIEJEQl8yNjNfVkJUX0VEUF9SQVRFU19NQVNLIGFyZSBzZXQsIGluY2x1ZGluZyBl
+RFAtb25seQ0KPiBpbnRlcm1lZGlhdGUgcmF0ZXMuICBJZiBhbiBleHRlcm5hbCBEUCBwb3J0IHdp
+dGggYSBwYXJ0aWFsIFZCVCBtYXNrIGlzIGNvbm5lY3RlZA0KPiB0byBhIHNpbmsgd2hvc2Ugc3Vw
+cG9ydGVkIHJhdGVzIGFyZSBhbGwgbWFza2VkLCBjb3VudCBiZWNvbWVzIDAuDQo+IA0KPiBpbnRl
+bF9kcF91cGRhdGVfc2lua19jYXBzKCkgdGhlbiBjYWxscyBpbnRlbF9kcF9zZXRfY29tbW9uX2xp
+bmtfcGFyYW1zKCkgLT4NCj4gaW50ZWxfZHBfZ2V0X2NvbW1vbl9yYXRlcygpLCBoaXR0aW5nIGJv
+dGggZHJtX1dBUk5fT04oKSBjaGVja3MgYW5kIGZhbGxpbmcNCj4gYmFjayB0byAxNjIwMDAga0h6
+IGV2ZW4gd2hlbiBWQlQgbWFza2VkIGl0Lg0KPiANCldpbGwgZGlzY2FyZCBpZiBWQlQgZGlzYWJs
+ZWQgYWxsIHRoZSBsaW5rIHJhdGVzIHdpdGggYSBkYmcgL3dhcm4gbWVzc2FnZS4NCg0KPiBbIC4u
+LiBdDQo+IA0KPiA+IEBAIC01MTUzLDYgKzUxNTMsNyBAQCB2b2lkIGludGVsX2RwX3VwZGF0ZV9z
+aW5rX2NhcHMoc3RydWN0IGludGVsX2RwDQo+ICppbnRlbF9kcCkNCj4gPiAgCXN0cnVjdCBpbnRl
+bF9kaXNwbGF5ICpkaXNwbGF5ID0gdG9faW50ZWxfZGlzcGxheShpbnRlbF9kcCk7DQo+ID4NCj4g
+PiAgCWludGVsX2RwX3NldF9zaW5rX3JhdGVzKGludGVsX2RwKTsNCj4gPiArCWludGVsX2RwX3Nl
+dF9kYXRhX292ZXJyaWRlX3JhdGVzKGludGVsX2RwKTsNCj4gPiAgCWludGVsX2RwX3NldF9tYXhf
+c2lua19sYW5lX2NvdW50KGludGVsX2RwKTsNCj4gPiAgCS8qDQo+ID4gIAkgKiBIYW5kbGUgdW5l
+eHBlY3RlZCBzaW5rIGNhcCBjaGFuZ2VzLCBvciBhIHJhY2UgYmV0d2VlbiBzZXR0aW5nDQo+IA0K
+PiBbU2V2ZXJpdHk6IE1lZGl1bV0NCj4gU2hvdWxkIHRoZSBWQlQgZGF0YSByYXRlIG92ZXJyaWRl
+IGZpbHRlciBpbnRlbF9kcC0+c291cmNlX3JhdGVzIGluDQo+IGludGVsX2RwX3NldF9zb3VyY2Vf
+cmF0ZXMoKSBpbnN0ZWFkIG9mIGludGVsX2RwLT5zaW5rX3JhdGVzIGhlcmU/DQo+IA0KQWNjZXB0
+ZWQhDQoNClRoYW5rcyBhbmQgUmVnYXJkcywNCkFydW4gUiBNdXJ0aHkNCi0tLS0tLS0tLS0tLS0t
+LS0tLS0tDQo+IFRoZSBvdmVycmlkZSBkZXNjcmliZXMgYSBwZXItcG9ydCBib2FyZCBvciByZXRp
+bWVyIGxpbWl0LiAgTGVhdmluZyBtYXNrZWQgcmF0ZXMNCj4gaW4gc291cmNlX3JhdGVzIGxldHMg
+YSBCSU9TLWNvbmZpZ3VyZWQgbWFza2VkIHJhdGUgcGFzcw0KPiBpbnRlbF9kcF9pbml0aWFsX2Zh
+c3RzZXRfY2hlY2soKSwgd2hpY2ggY2hlY2tzIGNydGNfc3RhdGUtPnBvcnRfY2xvY2sgb25seQ0K
+PiBhZ2FpbnN0IHNvdXJjZV9yYXRlcywga2VlcGluZyB0aGUgZGlzYWxsb3dlZCByYXRlIGFjdGl2
+ZSBhY3Jvc3MgZmFzdGJvb3QuDQo+IA0KPiBGb3IgdGhlIHNhbWUgcmVhc29uLCBkZWJ1Z2ZzIGk5
+MTVfZHBfZm9yY2VfbGlua19yYXRlIGFkdmVydGlzZXMgYW5kIGFjY2VwdHMNCj4gbWFza2VkIHJh
+dGVzLCBhbmQgaW50ZWxfZHBfaW5pdF9jb25uZWN0b3IoKSBjb21wdXRlcyBpbml0aWFsIGNvbW1v
+biBsaW5rDQo+IHBhcmFtcyB3aXRob3V0IHRoZSBvdmVycmlkZS4gIEZpbHRlcmluZyBpbiBpbnRl
+bF9kcF9zZXRfc291cmNlX3JhdGVzKCkgYWxvbmdzaWRlDQo+IHZidF9tYXhfbGlua19yYXRlKCkg
+d291bGQgaGFuZGxlIGFsbCBvZiB0aGVzZSBjb25zaXN0ZW50bHkuDQo+IA0KPiAtLQ0KPiBTYXNo
+aWtvIEFJIHJldmlldyDCtyBodHRwczovL3Nhc2hpa28uZGV2LyMvcGF0Y2hzZXQvMjAyNjEyMjMt
+dWhicjEzLXYyLTAtDQo+IGI3NWI1YzAyZTBiZkBpbnRlbC5jb20/cGFydD0xDQo=
