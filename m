@@ -1,58 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798063016;
-	b=2Cp1dAWeb9AnSXBMX0d5emsZIqq4Td/51IQCMqzweyxenzM/wqKE6dRMjKU1034UGXWx
-	 iYV8LUCV5OQA+uzu+xBrLKq+P5aHvivtUBkrZ5rBswPaEJJru21d/zRWAi9BzbTEK+4hf
-	 QRI0caUTOhPpibc751k2pggTh9P8ua6NK/RKtRLCk/65G3Lq2IbMQ8MKc6gE8A+1ssWw7
-	 KEkOdCmDeepXqS3RxKjF3nC4tG2zzt9pWtOKshxZFIX1+9T2DvQGuZtrpRs8DAyeXI+S1
-	 9OGPUvZVUkal44PC9C+5JmzwmLBxGd50IVJlrUQUVm42Kp6+AW6G7DsWLyWGipfgjmg==
+	t=1798063626;
+	b=I0p37INNVW6ZFwK8GiPMFxpuYVBLEfxGx2vRO7frgIVtPa+UWTRXyES79ih92CyhECBa
+	 HdXKD39CDfpzd0tegu+ge48Cml1vtwV9Uxqom+N4yDR+CClJcXrvfZ0GhiTe+4tR1zjO5
+	 qbRfae+ywgWj/+o64uGmljigp8xmPUVkDltYA8PW6/KulbL4n7YQyT8aaTQ8toj4QvSqn
+	 pWMh6bt4HfglGW1/7cnCi+b+QdabEfMr/o1VwbJW9x/rtb2YYO/LFi3ECDLhHcN++gMZL
+	 hlmA2OKPSKuvCEce4cTA0BF0nF560nbW7HSusXUer1SxRD6Gd6ReeQ2tH5BOCgnBZ0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798063016;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=F9S4H2CxgjNPtoQf1vrDeii39V41RlecfQC8xVspieY=;
-	b=m/2vLgY6qB/Frqz1xqku+2lybH8NyBYMQCLJi8chEVxXT3/ls40levOkuDXvwTb0hhRM
-	 A7zyEScZLITUHN8PFPsSNysPAyItC91KplioS2b3fF2MRwyHD3FXSxXf75Sj2OfXghCSL
-	 Z/a/JoeMwOpfBQPM3niEJV45sxdXvKPDs4uJ9oaLncuI4nKYTCYQPggralRdBbmtxij05
-	 LP7tYZPhlFEyduzU/9KvV+r4rnn3+uQ8ga0vd7wR6BQFNZIGEmbW4B+xeoIRO7APZLsu8
-	 joaGIM6n9D9g3y3ndJlymCKpVmRs8Aw93b1KwMlvgL/yMf0aR8N/7fP018uk/aETV5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798063626;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 User-Agent:Date:Message-ID:MIME-Version:Content-Type;
+	bh=r32bsbH8GzB1ff+g/HNXIiGBZ6gz7egqUA8r7IBd3x0=;
+	b=feK+Y4D8E591AASJhhuGy+L2Z/jetPAlBqyt+q7eFoAo3vKFofBC6tQRFPMJ3ZmUbPEU
+	 KKiiK5PjTOYAEFWshr3ZrKVvfk3gzwj50k+AVQX/BnXS4pdOgxZD/wQUJqoSofiFc64UX
+	 JopaL35j+MAkaSWHqQ8LGMFXb9g/Empox2DsatXcaIff+zw5k503tA+TMRknvT/GWOXWj
+	 UopnGp7VmNc1nDslv5InRpASWvf514z6+aB7spfke6WzLoMRk175zqvD2GZJpeCRn+fmk
+	 jh1Tlb2pbrHsPjPONTBxv9HtL+cMRgsifgW3NnELWo5fw8tn8mCOP2/dQWP+4o3aiyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xypntn5k;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cy+rEEfx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F5D7606A31A;
-	Wed, 23 Dec 2026 21:56:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1C01606A334;
+	Wed, 23 Dec 2026 22:07:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xypntn5k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A30501F000D9;
-	Wed, 23 Dec 2026 21:56:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cy+rEEfx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C5FD1F000DB;
+	Wed, 23 Dec 2026 22:07:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798063015;
-	bh=F9S4H2CxgjNPtoQf1vrDeii39V41RlecfQC8xVspieY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Xypntn5kbU4+atnMC/8haRSbucMGAGAl4WXr431y3sKiAnb6uli021U+t+/YY8C+y
-	 B8pzWU1TVIP6w9XD6bQl9F3c0IN51pwhzIShXB8y+dohiOYsr46zn4GKguPoSLGZ7f
-	 DeyYvyWhjNn5vym/JvwtmwX1kH3abHcbVtc1uCd3R2Uu54RNqscLn0eO+C4fJ4Uf4c
-	 5MoYh0KBNRnhihkwLbvzIPc81ib8959shE4La8wWtVpLBrGl2/0J65nEz8vLIm0x3f
-	 2j7J4Rj79FWg/I8XuI+3AOKzhDm+emSEvt7ddFRIAC6FpOHgfY/YWJTWvAqT96gJfp
-	 hpqotAptUQTLg==
-Date: Wed, 23 Dec 2026 13:56:54 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: Ruofan Zhu <zhuzhuzhuzai@gmail.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S . Miller" <davem@davemloft.net>,
-	linux-crypto@vger.kernel.org,
-	"Jason A . Donenfeld" <Jason@zx2c4.com>,
-	Ard Biesheuvel <ardb@kernel.org>
-Subject: Re: [PATCH] crypto: af_alg: reject partial skcipher requests without
- export state
-Message-ID: <20261223215654.GA2007@quark>
-References: <20261223170155.75778-1-zhuruofan.zrf@alibaba-inc.com>
- <sashiko-outbox-286459@kernel.org>
+	s=k20260515; t=1798063626;
+	bh=r32bsbH8GzB1ff+g/HNXIiGBZ6gz7egqUA8r7IBd3x0=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=cy+rEEfxxoznyHBEIy4/a/6oER8Gde8JQTuREfwWOD9EX3bwiB8wuOQtm5MIprAh0
+	 PqxRh3W/XHSBgDs/u0NU412m60cKCgQqQkUmWnaSil35dDzUJzjklVLXBL9EX49E6e
+	 WUlNxc8ENnajHfBgFWbthP8l9mJJII1QudMQSYlA5AhPhyQypRf09EYFuKzkK92BeF
+	 TO5Vbzpt6CRxEsrjpnplNhZpAMn+Dp1Qz42hlgLY4J3iNOdMosiavzdBVD/Ng5Aycw
+	 kggEqEiVRGBgUcPzOETAU1z6gbmWGFX5SsP2gkyc7+oz3B6BmsBvmJz2c4ckv6yoVX
+	 cMuACAmAvtXNg==
+From: Roman Gushchin <roman@kernel.org>
+To: Rong Zhang <i@rong.moe>
+Cc: Adrian Ambrozewicz <aambrozewicz@nvidia.com>,
+  sashiko-reviews@lists.linux.dev,  linux-input@vger.kernel.org,
+  linux-leds@vger.kernel.org,  dmitry.torokhov@gmail.com,  lee@kernel.org,
+  roman.gushchin@linux.dev,  sashiko@lists.linux.dev
+Subject: Re: [PATCH v2 3/6] leds: multicolor: Adopt guard() for mutex
+In-Reply-To: <5e0a9d4aa07680096cc4593a150492f7c79e42dc.camel@rong.moe> (Rong
+	Zhang's message of "Sat, 12 Dec 2026 00:04:59 +0800")
+References: <20261210-leds-unregister-v2-0-aambrozewicz@nvidia.com>
+	<20261210-leds-unregister-v2-3-aambrozewicz@nvidia.com>
+	<sashiko-outbox-260834@kernel.org>
+	<e24f31f58f16b5a664391af794f604e33856ddf5.camel@rong.moe>
+	<20261211000300.2073871-3-aambrozewicz@nvidia.com>
+	<5e0a9d4aa07680096cc4593a150492f7c79e42dc.camel@rong.moe>
+User-Agent: mu4e 1.14.2; emacs 30.2
+Date: Wed, 23 Dec 2026 22:07:05 +0000
+Message-ID: <7ia4bj6b7it2.fsf@castle.c.googlers.com>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -62,28 +66,42 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-286459@kernel.org>
+Content-Type: text/plain
 
-On Wed, Dec 23, 2026 at 05:12:30PM +0000, sashiko-bot@kernel.org wrote:
-> [Severity: Critical]
-> Won't rejecting statesize == 0 break streaming and multi-chunk AF_ALG
-> operations for every skcipher in the kernel?
+Rong Zhang <i@rong.moe> writes:
 
-Yep.
+> Hi Adrian,
+>
+> On Fri, 2026-12-11 at 01:03 +0100, Adrian Ambrozewicz wrote:
+>> Hi Rong,
+>> 
+>> On Fri, Dec 11, 2026 at 02:37:31AM +0800, Rong Zhang wrote:
+>> > Usually cleanness is preferred over backportability, as it's always
+>> > possible to submit a dedicated backport patch afterward. Thus, I'd
+>> > suggest adding a v6.5+ version constraint to PATCH 4 with a comment
+>> > separated by `---' stating that it will be backported to v6.1 in a
+>> > dedicated patch.
+>> 
+>> Thanks. I don't think a version limit is needed, because the build
+>> failure Sashiko predicts does not happen: cleanup.h and guard(mutex)
+>> have been backported to the older stable trees. include/linux/mutex.h
+>> has DEFINE_GUARD(mutex, ...) at line 228 in v5.10.276 and at line 250
+>> in v5.15.227 and v6.1.194. With patches 3 and 4 cherry-picked in that
+>> order, drivers/leds/led-class-multicolor.o builds without warnings on
+>> all three.
+>
+> Thanks for the clarification. So LTS kernels seem to have backported the
+> cleanup helpers. I personally don't use LTS kernels at all so I didn't
+> verify that myself.
+>
+> +CC Roman, the Sashiko list
+>
+> Apparently Sashiko threw false positives on backportability without
+> correct verification. Perhaps it only checked the commits reachable in
+> mainline but not the ones in the stable tree?
 
-The current code is very confusing because the skcipher API tries to
-pretend like CRYPTO_SKCIPHER_REQ_NOTFINAL actually does something, when
-in fact it was only ever implemented for ARC4 which has now been
-removed.
+Good call, I implemented something, will roll out soon. Let me know if
+you'll see the problem again in the future.
 
-I am planning to remove the unused lskcipher and skcipher
-statesize/export/import support, which will help clear this up.
-
-After that AF_ALG should just do what it should have done in the first
-place: special case cbc, ctr, and ecb to allow incremental operations
-for those for backwards compatibility, and reject them for all the other
-algorithms where they have never worked.
-
-- Eric
+Thanks,
+Roman
