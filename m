@@ -1,47 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798024166;
-	b=Kxp5mi5o0rIeMt4FYI/eyC3wWM8XRPCTFEJbXGXBN0ma4VJ1S2aTb/EG6/jW1hYn4F13
-	 mhEOJOGiZA9xYDsdfI2fRr1De2v+wFxitlj403L3fNBNNOaC6yevT/++xBI/EGgmw7rHo
-	 tHFyupOOttonY3H2Hx/7jvjhPGYM5mfdC7HTyL4kFSecPHZcQ7hkGnkdBJRvZQHs2sKAv
-	 qYKAsTynxIQciyU4WB60OwBcyhlbXlCexY7zmxP7GoNi5IEVd+EjYoEkrULW8N2Eh9ruV
-	 xEHnm7VFmLxKFaeGyh5jylUZHFqiMO7wWqjRD7fGLb5HZMOgRcmh9APqkZozpafzCkQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798024166;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=JJwxP+WUMxEsaYaQjGmJr0aY1jI3SWZ8V9t3HSsfVDI=;
-	b=Wg6Mfl0ItuzPtN7cWSUUzyMq7j+ep2+N3b+zqeao2lOs97fz432V87pmYrYAFMjHA/Fk
-	 w0spilIjiuDTWxqQgK+nh0UEGEXUeSGiJsM2UHH7NaGZU8XSl5ulD7XHOa1N0oE2V7k6Y
-	 2WSokrrbFksc/6MduflMRAy8ERsk5THl3JiUHS8DMMP3hsYiWIWkUzYrEEiQdaV9mOqxn
-	 B7eeAxhZKxqKgyR9rW2mUeiYAc+GaJrqRwkUxCGQZJVI530Pg0BHNj5NPNKY/8LbEx7lv
-	 BLZbGWFWFqLenxGM5N6nzkxUx8Iak6e7FQ62a5ugSQ/v0TwgWHzubuau9xMwTs2wnsQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fRknpiBM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798024921;
+	b=HDn+SzWcgFU4GVDZLJnI85dln7f7lFkbec2gA2Na1tRqmbkt4VQY+A/i7OWFTqhkfSar
+	 GVtoDHJYwEcdWbo/T3JqCWDx2GitczC7G+YTbFvra+SdUikDS5N5kIO8fsHhzmLfP9c5g
+	 qu4Z0E32u6Kyfu1822QGg4FWJ+qK32Gbn2MY1Pz8v6qcKtFawI5XFFFJTyyWYCiS+GxsT
+	 6C0z6g/aGMAapDD619EWExf3zxPL5tOMl4BC77xTxT2/KReO8YbW2lkUHWTo4XiePSFgH
+	 Op+1sZ/+0mLc7WoZhcCAJDzZuJ+o/6I8EbOpblOGXfVbb+yD0QrQzynhpdZ5MyhAbkw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798024921;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=/OD9YD1Ic8xb0Lu1Ylxd7uho/x6/ecTo06h+KLo/GyQ=;
+	b=mMk9y2IDx/gBdvmS6oxaDkXiXCPL/mZOld4Oz/PwWdyFgjDzJQIY+rF/qMAjfCQ/Lj5c
+	 Bb50lD3L1Vy0NZ8cl6ohcrimqbHogo4SkOPirbwp6tWNspBysm5xUvsjF/ctP/pDi1juC
+	 BfF1LfaRPiM84NW9kRQyuc+Vm774I4Bx7kbmeYgvsVglMZO5D7S/rEokiZvcPr9ntpijE
+	 5Zm8RJNSuZJxDjK0NLqbCMIaZbfrZ6Og78nbat96BtQ1s57A78aBizu02tqifLME80bRi
+	 CW8xxTSkzK8Dq9Mlt+MKVk14zN0RYnw1hlsAvBnkRuuXTmWwNE+m2sHzLXuTLeBTZmA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lBu8rnin;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0A52606A31A;
-	Wed, 23 Dec 2026 11:09:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 798B0606A333
+	for <sashiko-reviews@lists.linux.dev>; Wed, 23 Dec 2026 11:22:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 798B0606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fRknpiBM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A58FB1F000D9;
-	Wed, 23 Dec 2026 11:09:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798024166;
-	bh=JJwxP+WUMxEsaYaQjGmJr0aY1jI3SWZ8V9t3HSsfVDI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=fRknpiBMadFxGCK4wqf5FjNSYrUKybyvtxljXPyelLH/FAbbbKuG0vVnk5C2DZ/BE
-	 khnQQzVDABMueTCXI+wRBLIHZtjXPu+PzfdfWVR+piSs+HY1V5GN16QFMKjSrlyIbC
-	 gZ9u2TCexr3tV6JEZtE3vZdW22EP3WXuh5lnHvC+N8Zpl+S8e98YFWWP+h+B0pbWxh
-	 TwI2DyGJPIK2l8VfjadurKtBABIXu9va/GgLtLt2haiwpImylWHIfdFLeBziRGVvUK
-	 IaTDvVDoRG76dSaeTkCZrtTm29CyrdW2LVdwyyI6cRb4L/+k3H0J26RqBs9wqTchsL
-	 +sPJ+0Gc5/7wg==
-Message-ID: <883df9e0-6418-46da-a6db-d6369c71b338@kernel.org>
-Date: Wed, 23 Dec 2026 20:09:23 +0900
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lBu8rnin
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f7a4fad4a4so521735ad.1
+        for <sashiko-reviews@lists.linux.dev>; Wed, 23 Dec 2026 03:22:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798024921; cv=none;
+        d=google.com; s=arc-20260327;
+        b=KEeT6uX48GxB6Sg7PR9h9rJrnJWmEmVVNTlsq9p2sTagEaiVHmx0444+f3jaHCzSrf
+         gdG5cbc8e56T/fsGgOayUXLcZJZ3L5ArmYzQ8ma8wQf6N04B2R6B1zQtGj7IcrT0nXf2
+         dZQUb3kJh73I6M+eY2Kid1B9pf/P0fiucfrxtp1Z/BFarT6wuHxF/gVorQae9Bl4LYCy
+         tlVEwv5Sazk4lhK7YZSuVgCRVUvlnkfzWnsSzFolTsp31edgzxMzBSd13BFAAf++MeAL
+         nITYJ6DW72279eaoBEE/6SyWWW7By0x/pNcZwTY+2IkRPnq2c6sTz5NV74lLS+ZWDJ6g
+         eEaA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=/OD9YD1Ic8xb0Lu1Ylxd7uho/x6/ecTo06h+KLo/GyQ=;
+        fh=j7qE0RlvzNR5Qm6xA4ehUDBqPqcz09gsE3Wa6zaxdUU=;
+        b=WjEikSyoI2jC8cSNPK76urZ/cS5/ydKExu4WMq8qm8fndmOhD7MGOLc3OJXabrDRaQ
+         cQXWQtoOK3Q1pgDIPRsOuZdqE7SNNTZtSp9ELHe5Ajt3EzdFPF5vhLA0dMm5NobBtCEI
+         YeEO/VSdbtdb0nQvnOOihm7tnSQaHmlHXSoT/jxQN29Ti+UuYu3ijxAvCseRMC2uE2qi
+         rLeyn5YArlS1D35sEkVzLyK/XucqmO6gPHdi/58MoggIN1cG6fIHIL42JMDDUAc1LQ5y
+         Ik7HjfwjIuZQZE1W019ENpcNxo62o0d1sBDxCIGpl+2uF979wekvbywO38RYJrrTaWBP
+         BltQ==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798024921; x=1798629721; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/OD9YD1Ic8xb0Lu1Ylxd7uho/x6/ecTo06h+KLo/GyQ=;
+        b=lBu8rnin2wnMlMcw8+LaenRL96jFQVNVCanNYo4PJ+DqLZHP4IMgRgGbbtBAG21S9K
+         EE/7MWbQNTjDfpeid3lyF9sYKFsdgwsVYBGDYkqdqBCeqhxzXmyqsX/rm2zE5TZk15vf
+         G1R6w+zmBuezi3XOhh7wXby/utyqtn1udEAtTd1Ovt6G9hgd/mYsRSNo6/FaeQm4P52n
+         tQuq7Zvjouqjrt2RS0EgpGc0bEba8YzDYscjSinWy+bw9ILDeL5RmMBo3zu4IZWLStcH
+         5lT7G9GVspAdOu+VnBk+ndxlX6U4IIYMocq1ykaHekJm32nKPqIuj96ZVmhohQYCFtqB
+         DyNA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798024921; x=1798629721;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=/OD9YD1Ic8xb0Lu1Ylxd7uho/x6/ecTo06h+KLo/GyQ=;
+        b=l6r7NqwVDkOdkYi2gZARhAc86cXMctnVsJ0C9Xi5MH5RAnRtzUWWGQuQ5ufnH/Dky5
+         VoSrMkeJz/MCNnVbDaMQ48xjCE+K/HGYKNe1pqSqRKxI1wfM3fESdl5aDkMll/cpSzpd
+         SUyRDhmA7akPNFTW0hgd3xF72OspCGwcHs2FjD3fLPa1NrLPXc3BaPfzvU8tinqkxrWa
+         I5nbKejE/xfbdp836sKkJUzDHJhoOuo34BT7aQcdb8+X6c1ibMdwvTAB108Ko+/CCzeN
+         2kCUs7fLPTwvPfzPtOmvcme50nqOQE2fMplM51/gVYEl3gJopsGvoqa/UsEaBHWs0yB5
+         T80w==
+X-Gm-Message-State: AB4q+uFVTokpxXafIbQfDo8qZU0MfLb0XxoWlGbVMxe7180N/BfxzVMi
+	YPI014CXgkr9oyTs9IrP0GG7g+FnuxFYY+RhDFKVXkpNoXf+W0Z98tzJB+TIptxEXm/y5BrZAv9
+	ZG/Yt88bV92AguRqTODzh0hddMxUNA0a6Nw==
+X-Gm-Gg: AZFdTZeQQg5crmH+xE8uHopPPWNyz6kqzZ59WkbdDL5tfwmTsXheiyDQ5cG9wtHPMKc
+	82TIujzK2gPWveGbCmrVpZQrs3yOzJbqmt1Rig64DYrF32qugW7MJPaKaW01DMo+i8fvkCilJQo
+	/aukHKenRDI+oKttOslV2K9rVMoupHsFp88XwA7F4migFiM57RD+of+dt4CFtvkNE0dGGZAttT9
+	TPT4vew4GTiHpFbj0Ts0oPZUS+7+Thnhltbrd8Q6ozGoEJAfidtqUsQt6THQLhtjgF+FlvD7Gem
+	aJnQp7xl9BNPDroJabuYK9aUZmsooKEDMJIxb1lAwtCUfOa2jwZ6Db2fv7h39cpozRUOXiGMm6+
+	zyRElhODZsN7ZvC2BBoKPRULU8qorIiNKP8Ph1d41O5OEvXNXMCAX5OWAc4p0rli+aZVyW4Qf9E
+	7JA0OltDdDQnyZXJxq+AjETEM3jsQIXAJlqeYjz2SvbKv0SX2+XcHeKOewvNliqywqh1F4qlEUU
+	BQ=
+X-Received: by 2002:a17:902:e74d:b0:2f5:a1a0:2b42 with SMTP id
+ d9443c01a7336-2f76588b4a2mr44800095ad.11.1798024920621; Wed, 23 Dec 2026
+ 03:22:00 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -51,64 +104,36 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH] ata: libata-scsi: avoid stalls when switching between
- PMP links
-To: David Dreschner <david@dreschner.net>,
- David Dreschner <kernel-2026@dreschner.net>, sashiko-reviews@lists.linux.dev
-Cc: linux-ide@vger.kernel.org, cassel@kernel.org
-References: <20261220124831.736359-1-kernel-2026@dreschner.net>
- <sashiko-outbox-280362@kernel.org>
- <ce0eb0ef-4c80-4f91-9228-93b90a1483d4@dreschner.net>
- <4b78591b-4e3f-4333-945c-3d6d8846ec46@kernel.org>
- <206703ca-ee81-46ac-af2a-dc835a6803ae@dreschner.net>
-Content-Language: en-US
-From: Damien Le Moal <dlemoal@kernel.org>
-Organization: Western Digital Research
-In-Reply-To: <206703ca-ee81-46ac-af2a-dc835a6803ae@dreschner.net>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261223053905.184995-1-phucduc.bui@gmail.com>
+ <20261223053905.184995-4-phucduc.bui@gmail.com> <sashiko-outbox-285594@kernel.org>
+In-Reply-To: <sashiko-outbox-285594@kernel.org>
+From: Bui Duc Phuc <phucduc.bui@gmail.com>
+Date: Wed, 23 Dec 2026 18:21:48 +0700
+X-Gm-Features: Aa3M54odxvX_DGOjr1JokbvyISQdn8tIZBq0YF2fuKZEoXTr_BgB7ry7JPo1RUw
+Message-ID: <CAABR9nHx6Nx3ts2Tcs9FMEi9u__WLMJvRtkzK4=ScxmHyFoX4w@mail.gmail.com>
+Subject: Re: [PATCH 3/3] ASoC: rockchip: rockchip_i2s: Let runtime PM control hclk
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-sound@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/23/26 11:30, David Dreschner wrote:
-> There are two reasons:
-> 
-> 1. If ->queuecommand() returns SCSI_MLQUEUE_HOST_BUSY, scsi_queue_rq()
->     does not add the device to the starved list. So it has to wait for
->     the blk-mq retry.
-> 
-> 2. If I add it there, host_blocked stops scsi_starved_list_run(). It is
->     set again when the port is idle, but reserved for the waiting device
->     (ap->excl_link), and the other device sends a command.
-> 
-> With both fixed, the starved list does its job. For 2, I let
-> scsi_starved_list_run() ignore host_blocked if no command is active.
+>
+> Reading /sys/kernel/debug/regmap/<dev>/registers before the first runtime
+> PM cycle calls regmap_read_debugfs() -> regmap_read() without a runtime PM
+> reference, falling through to MMIO reads on volatile or uncached registers.
+> An MMIO read with hclk off can hang the bus or trigger an external abort.
+>
 
-You completely lost me here. I understand (1), but nothing about (2). "If I add
-it there" -> Where is "there"? "It is set again when the port is idle" -> What
-is set again?
+This is possible in theory, but hard to hit in practice. As far as I can
+tell, the driver itself does not access the registers until the first
+runtime resume, so it would need root to read the regmap debugfs file
+while the sound card has never been bound. Once the card binds,
+set_fmt() normally resumes the device, and the following runtime suspend
+puts the regmap in cache-only mode.
 
-> 4 KiB random reads per second on my two SSDs together, and the longest
-> read at QD8:
-> 
->                 original    only 1     1 + 2     my v2
->     QD1            14482     14763     14835     14823
->     QD8            18537      1182     32752     41798
->     QD32           20414      2599     38329     42043
->     longest      40.2 ms   32.1 ms    1.9 ms   16.2 ms
-> 
-> v2 is faster because it switches between the SSDs less often. The
-> drawback from my last mail is the same with v2 and 1 + 2.
-> 
-> I would prefer 1 + 2: it is slower than v2, but still much faster than
-> the original at QD8 and QD32, and its longest read is the shortest.
-> Should I send it as an RFC to linux-scsi? It affects all drivers that
-> refuse commands in ->queuecommand(), and I can only test libata.
+> Calling regcache_cache_only(i2s->regmap, true) right after
+> devm_regmap_init_mmio() would keep the regmap state aligned with hclk
+> until i2s_runtime_resume() enables it.
+>
 
-Not sure what v2 patch is. I only see your original patch, which I think is not
-bad if we can cleanup the queue run to call a scsi function
-(scsi_run_queue_async() ?) and use a proper ata_for_each_link() loop instead of
-the manual for loop. ANd this all needs to be safe against concurrent devie removal.
-
--- 
-Damien Le Moal
-Western Digital Research
+Still, it is easy to avoid, so I will set cache-only mode in probe() in
+v2.
