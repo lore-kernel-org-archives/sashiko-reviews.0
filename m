@@ -1,94 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.41
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.182
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798009307;
-	b=AbBTHA2UyGoFsBf3iCWE2kpZiHWvUB7XEH4hQvcbJlEMZU40B4ckYT23QxdjZn5bbMoh
-	 IxwQXrRCS558SoUhytCNrHe/xi2X7dK/O0DYJJpZVC9wAmsudLtpNxTtnUcCayMnqkFul
-	 PeLXqJII4tS0HQw65oH+/sFoROcZ1+2ABA9SDpNrvlD0a51Nan3wde+VFozcsmYK/psOT
-	 gqMf2reMXaAOk2Bsb701RVtes+ALgG/+7ehvxc9HqpRIffJ5IZBlzK4hbhPLoh0LYqT5D
-	 7ACiHcs3qbibc5kIuKabbWuneUh4mMWC1ABYEGzjmWjyqRpTv+AJgOmgqpk/XkZWG3g==
+	t=1798009783;
+	b=xbma/rpru90Tt11Rp9LmXSZ8tm860sKea7RAExsdrlJPaJSveuc5KMG3T9672VijVqfR
+	 sFoWFhtsj4ub/zXook+s3UeVR3mGBz2IgZkPDm2FwSB3482iyqhcdBmBirtu06A0ORu7B
+	 TTR8kOj8mJ3O5pz2hhCr2mZhkh6piSTYLle97odgtYisPPOh3Mp9+rfNHVZL/64eVwnCI
+	 bPT8VZ+oW2dRuprsxQ6zg0/eEhQza/m9g8o0H3psNFsgd3/oyWn+1nvXw5taZtWRE7Ek8
+	 XJnOFGI1/WmY3INmca2X+ZRxN1Kvt7nl3SbJYYsqXqPWhrvVAL+Od1PfI3oZUcdZoSA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798009307;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=YNCze5+3kqp0fvKU5kYNAaejZEKNmWro04gS4Q4AqPo=;
-	b=mGvs7431JtyXU0wyBMv4NUS/w4BwMGHzd/y95CnXVj/BiCh8mp3azW4dNd/wVK9u8RXn
-	 xTTpArTtU5tmoTfImbHlavwM+5FsQL6dhsS6TUXERY7En2WBEcpXG7kx5Q8cUo9JF/wPB
-	 GlesZvytsIW9aXJnSnr6Y4VnJJA2fiyqsCOyMJF76w9OvOqOAG5gb8wsZBhtq3wVHsmPj
-	 eUz2XRvnU/+YaUNjUPuH7L5cW+5na0P1kSPTNGDIodGky6+gbmVfONT1ch/6D0IJ16iIb
-	 hk/qWUzO2tFXMg1nSJwiGkmbiaHRLcWiFXCSbN9Wwi1bOIUoJ5qoXeRbxXho8LsKb3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798009783;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=/71WZIWfNNlWVeZE4TVgi2Zn0iAEhWtx8nqXAdBAbfA=;
+	b=tr1Pj2r8QbVxg2fzkC15o8sxduz28MT5Dp51rIpvkFDvbMbSMVxp80nTe4g7jVyDUya5
+	 3G+KSeUzNKDXklgEbzVOXD3sol3Av+MjvaiIts+npBnoIK+0sJHFBwfGBOqhgwK8MhB9T
+	 iFYzgtyMEYi3zD3E5qvasGCvQDpf5dl8fMA9yB9I6pDJFvqx81nVk8RbsF0FjMtkH36gC
+	 A4vV1EfW5JGGPMkPJbaseU1aDbo9N9EBHopsUaEy6VGEN6KiJhNuPI2PNCC6OJr48fGpM
+	 3WP1zKSSt/wgih5+ijpfER3CQp3Q5gcfmhm5zfH7sMTQ1PgyeMC78ULZ6KG8Rz5xYGA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ScATa40n;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.41
-Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011041.outbound.protection.outlook.com [40.107.208.41])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N5fa0fCC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD40A606A333
-	for <sashiko-reviews@lists.linux.dev>; Wed, 23 Dec 2026 07:01:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD40A606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CDB8606A334
+	for <sashiko-reviews@lists.linux.dev>; Wed, 23 Dec 2026 07:09:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CDB8606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ScATa40n
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=YaaeeTQg6eAQSeAGG7QehxlVhNbfVerRcnZN1X/GdNf11q4lXMPz1j13teY89h7jaoXfHRbSnNJvW4yJCR6KcMj39D4qsFPxVA/Cu70TWlBCuPruaOieUBLV4ZpzpEYNbPi4VB346dAKqhGzTE5SxVAthIqmKGUFpgxXo2vnaYZTz8sxiqPw8UC1InBeE+DA47riQ+fmRCgZddjUYK5LXVC/c5bSiy/O1tzTtWYOBDe1yJ6OAUYsI6K86h6uQDiIODrmt7bpy2jtiUdOPDDgOzTbBVo/wHxwidZTGwS5cItD4n01fhtaeX2DttpaXExvmdCdSFrysiNNO82sbfChkQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=YNCze5+3kqp0fvKU5kYNAaejZEKNmWro04gS4Q4AqPo=;
- b=T/drrE6PqpqZL34/0QznKX9OBHKS2h8gP/XixHu2cwWNPfhvIfqQzr4FMzHdwfmgeJEluQWlSIQLL7RdZcY8bJ1FPicVj3QDX/B8wpH0a3cuFu8I5zn9ZOg2PwRzQfz5s162+fiU+fcjxsLnZKNqLLsFTIctu0iur/OIiREpQC/me0fg99I3XXWIqZRGn71enP9Cf6LdUb+W4NFlMxJm+EAh9Gza5oy+BgN4Di4swKfLxenqU+iqzphMxtQBgrO/wN7jfk3IBrQaj3tNQ1XXMVyeRV2e3xqvNCNJTAHtA4txskO4eP0Je4BsaS/DnyJeo2hJkFiU4Rp9CbfK7nIMTw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=YNCze5+3kqp0fvKU5kYNAaejZEKNmWro04gS4Q4AqPo=;
- b=ScATa40nurxGcHzZirwKv3uitIozoQZPkruWWCe7OiGARgd+FGydu9hBskqrifMegX12P4MebqQLvwJcdPHB/b+aXv457yG6B6Tli4t630Zzjr84kpUYXxLPULuPmMyOKScbjC3arM9TQJFqLdLrJgazQQL39EBmar3w6WsPdOC3sOG1XpRrPUYbS71F/Axm3PoN290b8qoxwsLqV3YcrqAOrq1NWDPI5Ok8iOehd5NVwPcx+q7LXPtZv3TSiN/DaCxDOVevdxP3/gpP6jFiczhAqMOmy6MIDjtbG7drlaucXWEzJqjpRYChBk7lB29QT69DfgJHuTsm1I+/AKdjXA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SAVPR12MB999143.namprd12.prod.outlook.com
- (2603:10b6:806:4e5::21) by PH7PR12MB8779.namprd12.prod.outlook.com
- (2603:10b6:510:26b::8) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Wed, 23 Dec
- 2026 07:01:40 +0000
-Received: from SAVPR12MB999143.namprd12.prod.outlook.com
- ([fe80::219e:6553:2ec0:3761]) by SAVPR12MB999143.namprd12.prod.outlook.com
- ([fe80::219e:6553:2ec0:3761%2]) with mapi id 15.21.0731.011; Wed, 23 Dec 2026
- 07:01:40 +0000
-Message-ID: <18deba3b-4e74-42fa-975b-d2ff814d8063@nvidia.com>
-Date: Wed, 23 Dec 2026 15:01:34 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net/mlx5e: TC, Fix sample restore modify_hdr sharing
- across flows
-To: sashiko-reviews@lists.linux.dev, Ziyang Yang <1762197443@qq.com>
-Cc: linux-rdma@vger.kernel.org
-References: <tencent_C808CA81C14084116ED97F156E0303BB4505@qq.com>
- <sashiko-outbox-281889@kernel.org>
-Content-Language: en-US
-From: Jianbo Liu <jianbol@nvidia.com>
-In-Reply-To: <sashiko-outbox-281889@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SI1PR02CA0020.apcprd02.prod.outlook.com
- (2603:1096:4:1f4::9) To SAVPR12MB999143.namprd12.prod.outlook.com
- (2603:10b6:806:4e5::21)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N5fa0fCC
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f71743cfafso9971115ad.1
+        for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 23:09:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798009783; cv=none;
+        d=google.com; s=arc-20260327;
+        b=pu8KkZP9QdoGWo89UbvGX4qYL6TmSyt7uq6vsy9BYRygOzxk2PLnhijpHfGfUTh96o
+         VhwL333kAtraWJXzLOzyqF3T0uHgEcDGdkzDz413TzOPOX0ZbXLcrgo/JUvVEIjx5kot
+         A5/PpF81ef3dG/5gdHqkPQqDmNicL2jmwxSHDv+N6RF3OmsNhq0E965IePdiI1o4cdHi
+         cVu8NJI/MmHVdEELZR+QaY2qgMkhO5Jq0nfI2RmcKJ0UtCi5ass+BLC783PqIJcpxEko
+         BDqf3jgRbS9fLn1A0haTYyakpir12i9a7LZeVka6YGiCqp3nTIGumppGOXx8o0/Vy3MM
+         kE5w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=/71WZIWfNNlWVeZE4TVgi2Zn0iAEhWtx8nqXAdBAbfA=;
+        fh=5ZYa05XRiednXXB0q3EhgieQBGBq/94r62Ey9fWQmzo=;
+        b=VtftEUVrhjIma9aLUOC01abhscDq2evwyzNoV0EtM1uL+06WZCGqK2AuCbkDQEQQAx
+         2rcESEir6UZIIslGxHMKIum75Y9c+kxkdXhQ2wLJ5Id+VB1XfevZyhTzK/kcKtuWT5xW
+         MNmKFI5zwPV6259tuTGVyQmp5Vr87QECshyeR8x6P5VjLGSpwmFP+3famg3IuZ9N0d1T
+         Ku8GZVMRra4qnogzk7T3fjLwjs954okPen4/8e9f3lrrkkvu/+jTEtZQOS8pMbNTYyXQ
+         gLnfOG9fuqeymDHrTojlTyHUZd0UUlfWmgO5f5ql7wVdKTFistmdDHID+4aCUzcGn6Dz
+         fXVg==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798009783; x=1798614583; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=/71WZIWfNNlWVeZE4TVgi2Zn0iAEhWtx8nqXAdBAbfA=;
+        b=N5fa0fCCFArRxT56n7+NIB56ibb0e0sd0P/1qK93k7cYynXlZK8OH9q7OXv7RcYF2H
+         d3oPZTDZ5CkMbXNYQ+lIrJPTHoS3bve7h3c9IBLIMUvCOxTpiEKEI3C/8nL88mp2JDNl
+         yZV99szSTlh2YMKPlZF920EqCodDG3dKEC679D6ycu9iycNRdKBkWq1kFvjVInrt4kLS
+         +8yTuSbFw+gROiJcjeZ594J9ZnpkVFLrPPPZjSCbc/3HbH6cr5EMLYQElNBjlFHu0eFH
+         EOWP8bHa9ouCIJ/hd+tKey3wxGzGTxy0Cj8cM1y6MN7Hs+MOPjJCTDDqAt4voHGHCkBe
+         ALDw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798009783; x=1798614583;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/71WZIWfNNlWVeZE4TVgi2Zn0iAEhWtx8nqXAdBAbfA=;
+        b=MrcmMfEiYw5H2OAd5nirReF/FRf1kwIgY8Iws9Ii5fwRQ3MYgBQvRCNBCxVaGziL5Y
+         ayNDI+IJUKZo2UrXlp/JA9JlVclEK/h5/UgkhgdvB8YVwopHIOyxk74F6IdapCfXI5rf
+         w8yD4J5mFayFwXEB94pKsBo/fHrXKWpjYYyH+0IrZhTZ6EHtXCkRBm+9CN7AzlS7Zd/D
+         ULlQn5Prbf5oL13Up3GAVVzCfUIcHuA9RHDqQoZZxcPIkafc8obykaKuIXo+DXX5dsox
+         0VdjTzEu8iiSlbzER350eSYrJ5CJLvMEag7uNE5uraGpaQ+rUHV3A8B2tIS1urqjPf8y
+         Dodw==
+X-Gm-Message-State: AB4q+uHcH/x+x2uCy4TS9pwcwOZR9UIM76RHjs49+PL6XHg3xSZGn+Zd
+	W7Jeqi+3vaQi8Vl63aopTS0r8JXUPtocYSQKuBeXBxfs3RcuBQuO0dUesLIQpmLDjsKkvPlRBgO
+	/eUFjljpB/B22p5gPE4a/NprTIyZu3wH2ewcc
+X-Gm-Gg: AZFdTZemujgCi005Rm+bmwYFeBmbxp6n0nDHyAoA+/PkJa7K/G+eLbBAG7nhGEaeEtx
+	bem1f7E0A+/NFS0ZSpoUl1nGVa7aujhbmjbkVP3OQVNCqlB94DMW7i2/9ZctEbIzyrd82KZSpTh
+	7Q6l4GVbmFEIvBO0d9aC7T2Saj6jrvuGQmEFwZ5agBOcAw5EEFKjPNoLvdEYqNS/njl+kt/s+8X
+	XrlqZtqUD/L5+G3oAg9mNZw9cBmSc4m2MnDEoLmtUrxyOGZd2lGAr9lc1Q5o8qj5w9DPy/Rz8EG
+	9EW+9Q8PvgfBk0aoaHSvUFahj29LhBmpcAqPB3hgjKVqxA5S6RUikGkHs3M7G4XDcex8uIpqOCx
+	Fagu++wn8VykSUgCGcKmcRRAKqKsQrZ4VGa+3ULy62aUHhrQdl8Fm4868
+X-Received: by 2002:a17:903:1b44:b0:2f7:67dd:d4bb with SMTP id
+ d9443c01a7336-2f77233b001mr43983875ad.61.1798009782625; Tue, 22 Dec 2026
+ 23:09:42 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -98,155 +103,107 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SAVPR12MB999143:EE_|PH7PR12MB8779:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4b05ee3a-e808-42c8-630d-08df60c29837
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|56012099006|4143699003|11063799006|22082099003|18002099003|260925022911599003|260925021311599003|260925021911599003|261102123227099003|261021121427099003|261026140227099003|261022075727099003|261009223027099003|261022105027099003|261028144727099003|261026121527099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	aS1s3xPx/2mqJI6gLwQHbirn8Fn7Ku6ZI/vm9ZDsusSbju+MsqLlUNHt2LPDWTmz0hmy4JJZzU93hv61u3NlO/eBKpGpdPcsI0yKkDCRgcscRPQC+OfAfNqREfxVnlCG1j5N6d84lvWLCM6YCi3qdgezptP3+bBi0zq8bYRQGN9MH+AzWTqtFzdQxMtozHi8trYcX5Em97fCzv4rA50ceVhuMS/bGSDYLDsRyRf1rSnsAtOqQMwF6aa+EeRetKthqr1Ng7VGoXcmXn/ZdK9Rl05vtr+oB/jnXhTslZghjUYU4riFyekQ4kTTc2KA9bV+dA1TorFHkoPB3kNAAGWN6xyGgh/1rImZ1F5cTwdtWhNdFnjcWlb5zkMR9N5wgX5DM7K6Kc7Mj70+8bJ38zfx5+2pkiywRTBZBKDGCF7yUAubOQiDFAjKIqLohGxP9TmFOuugpTTGVb9WQgpDL1mReLk9609W/9YmR0wfbCqEa2dzz9ONW8AgJhQ23iVIwqzE7ekBEEk/SdChwS3rgeFhWcpqYzXCaBbFqg6VzLp64uiFJ9H7tNfTBr9V57+NiQFb+QeZWm+3tFoAuqEv+EEZ7znMnudIx1StKG1hNiYi57zHjLQLHxd6kLmRsW5ssjDeR1A/DpgsTgz8B88+frAlu1OY3JlqAeLw6GPD9U4mL8Y=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SAVPR12MB999143.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(56012099006)(4143699003)(11063799006)(22082099003)(18002099003)(260925022911599003)(260925021311599003)(260925021911599003)(261102123227099003)(261021121427099003)(261026140227099003)(261022075727099003)(261009223027099003)(261022105027099003)(261028144727099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?eHg3R05nZ2ZlOEpORWM5U1J2VjBXbkxjQ0YrTVZNSGFvRXdHMDBQNStZb0M5?=
- =?utf-8?B?RlI2a1FMeEhsNGg2ejRleC9oR0l5Y0Vrc0UydHJMZWNjSi9VZlJCY1lLZzBV?=
- =?utf-8?B?eVBGQVAzdGtGQUhaeUF1dTNoWGx3OXFLYWx1dWNORnhPWXBlWm1ic201U2w4?=
- =?utf-8?B?RUI3dmtETkxXMVlYd2dYS0RHVGVLS252NUd3SjlQQXhPd25WbmJIN3k1RTlm?=
- =?utf-8?B?YWVTR3hmVHUzcVRTMVVXYUx2bEV5QThhYkpWNGtyNm1VRlgvYVpYNW1mQjB6?=
- =?utf-8?B?d29VbHRPbmR5b05XSU5XSm9VNHFMQnM2eEp2Tjl6bjE3S0tEZXArS1VPOWx5?=
- =?utf-8?B?OFFCQkRKdFcwZTVZaUp2UjBGMkRkampUWjJ1NE5uVHJ1Y243RXVnTE0zUFo5?=
- =?utf-8?B?emNISzN1RVJxMjh6eFk2MHRFa0pzTGl5ZVNnSW01QmZ2QVRoemhyS2xOMHlm?=
- =?utf-8?B?clZWaVdkQTFoQ3QxWlZDMVVXbjBpdVdzTTVjbmx3REZ2UEVrRWRQaHora0ZI?=
- =?utf-8?B?WHVDWXdxZVZBbHFvOUIzeTFJY0crTG5mNytsZU1Rb0lHcVB2bTIrMkl6YThz?=
- =?utf-8?B?eTBuZEVvTW5CTFFUVjRMK0hpZkVwcjNwQ29jcE5TakNNN3dMc29Bbm9GZjJ5?=
- =?utf-8?B?TWpRL0dyeldJZDlldHdZOUhzWjhBL0tzcVFPbE9MWU8wQmlFMWhtRmIrbFlH?=
- =?utf-8?B?cld0WXR1YjhXTWR2U0RRRUNYYzdrMmVOWm53RnZaaHNWS0MxejRub3hJa3kv?=
- =?utf-8?B?ZjhMQ1ZJa3N3VW43VmszcGdWRWJSTDZKTGVoMjZ2V0pJT05kejJ1dWpDQ1U2?=
- =?utf-8?B?b21QS3ZHNDc0K2lOQzdBejlQcnpINnBYamEySlhvamF6a2YvSS9qU3FaTWVU?=
- =?utf-8?B?cXpxTzRIUVFPNUcxZnZyQnF6NHRha1VweWFmU0Jiak8zd2pOME1EOTQxSDRX?=
- =?utf-8?B?dmUrUFlkQjVOZnIzZlFSNVBDTkprdDkzSTk5dW5BOGthQVI2Ny9lNWpBZ2ZI?=
- =?utf-8?B?Y3ZyN05MZlpQTmYzRlBIL2pxRXB2K2lKUHpLN3l1U3RGSlA3ODJjMEZRS3Zp?=
- =?utf-8?B?QmdDZFNYbU9lNWJnSVMrNzB0b25OUG14YVpma2g2akY0VEVYY1NRQ2VrTlRF?=
- =?utf-8?B?b0JBeGtnUzhBZnZVU2pEditQaU9NSlkvUGQweW45UFI1MmowY0lsZGFtb2hH?=
- =?utf-8?B?djBhbzE0amZYblNNNnJUUGhySzdkb0I2OFhHRXg4bTYvT0VxMkpJTkhyV2Qv?=
- =?utf-8?B?NWo1bUxSRWY3Nm5Ra3JQQnp3OURzMEZ6Rm92SG1mMldnY2Nhc1lRS1NhMGNx?=
- =?utf-8?B?RFoyekRVa0xFKzNDVlcrdzFYc0RqY1F5bTVyWXFmUmpkRDVTdVg1UmRqWjYz?=
- =?utf-8?B?UEFvdmRhTzNRYVhQRnNpRk5JbjVTa2NNS3FuQU41d3ZxRUN0a25oamRXL2dU?=
- =?utf-8?B?NU1MeFhmaCtER3F1eEp3NCszVWFRbkxoWnZmSDIxUEpMam5RZFJTWDRIU3BY?=
- =?utf-8?B?eVAvWWhHL0p2cTlzb0FsaUNjaTVidGxoT2pKSFR2S2VUODh4Wm9VUk1NV3JI?=
- =?utf-8?B?RG1WVlZQN0VaeXMyT0NnTzdKcE83WlNyVUZ4SzNDNTRxNVdadzBLd2dPU1pi?=
- =?utf-8?B?NkhlTm4wK1FSWWptUklUTTZjVzZ4UVRVNDlWeW0zMnRBR2duUUUxTnk3QTBZ?=
- =?utf-8?B?RlFlUWthV095S05vcVZWcGg1dFU0dGVVWnRBdmNVL3FkbTZzUEVKMnZhWWx0?=
- =?utf-8?B?cFlwOC9JRDlBcHRGcldXS1dvUEp1eFhlakVlM1VaWCs5a2JLUGljMm9wQWZs?=
- =?utf-8?B?VGw3VUhyWHFvSkRVWWx3WnZzbnRGSjllcFhsUlphT0VKWDMvYmlLbTU2aVVP?=
- =?utf-8?B?QzJvZmJPQUJWTkI0ZkVEN01jRFNKU21Xamc2Q2tBV3dtQjlLOUtvVVpRYklN?=
- =?utf-8?B?ODNPc3VyNkJCRGFyY3BIUk8wNlNPVnhHR3kyOTdwSThaR24xN3g3a3J1ZDJw?=
- =?utf-8?B?NWFpcVhGdzB3TDd5WEZhNlJ2QVlwQ3VvK24vdDVZUHY0RGtGdmN4dDVEMXVz?=
- =?utf-8?B?SCtVMFZHRGY3QkJVSUFPeU1mWURNenVXQW1Ob29wb3Jad1ZHeGpIWHN0NDNX?=
- =?utf-8?B?ZndQRDVSU1FHcWpJclM0cUFQQ3dZY2NmNkJVKy9ENWdidXlSUkl3S2Z1NVFi?=
- =?utf-8?B?RnFmNWZWUmFPT21RdElGczA0Q1c4R2VYQUxJdkkxOXR1WXMwbk00cG9WNTJI?=
- =?utf-8?B?cDBRUGN2RXFkTmlRQytZc01DRXBvbUxGendYcWZNOVpvcDgwZUcxZzgvZ0hY?=
- =?utf-8?B?RzVMbmFMcnRJeG9CS3lTL2xpczdZY094NFBPRWRyNjhmOCt2dU9PQT09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4b05ee3a-e808-42c8-630d-08df60c29837
-X-MS-Exchange-CrossTenant-AuthSource: SAVPR12MB999143.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 07:01:40.4433
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: pzXhrMy50kWtFX1K9PCRsFTz1QiVYKjPJcLwdyXn7Ba3eha5aPAdfR9RFeVRuddK6d5z2gjCFjK13Atbnyf/nQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB8779
+References: <20261223061729.4011497-1-shengjiu.wang@oss.nxp.com> <sashiko-outbox-285648@kernel.org>
+In-Reply-To: <sashiko-outbox-285648@kernel.org>
+From: Shengjiu Wang <shengjiu.wang@gmail.com>
+Date: Wed, 23 Dec 2026 15:09:17 +0800
+X-Gm-Features: Aa3M54oMt6SPVqMngdxnrUqz5W2LC50UaX7UdAZjrPM1tYbbtMOfLPeeRKi0rrU
+Message-ID: <CAA+D8AOA1+Nr7036kfvjwL0wTzkcU090JjD2bjS57m_R2efhMg@mail.gmail.com>
+Subject: Re: [PATCH v2] ASoC: fsl_asrc_dma: Cancel Front-End DMA on Back-End
+ prep failure
+To: sashiko-reviews@lists.linux.dev
+Cc: shengjiu.wang@oss.nxp.com, linux-sound@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-
-
-On 12/21/2026 11:42 PM, sashiko-bot@kernel.org wrote:
+On Wed, Dec 23, 2026 at 2:33=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+>
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Medium] net/mlx5e: unconditional per-flow modify_hdr alloc regresses
->    sample scaling
+> - [High] ASoC: fsl_asrc_dma: terminate_async fails to cancel unissued
+>   SDMA descriptor
 > --
-> 
-> commit 0ec4a9136e9171f189d386af9ace9185114d49bb
-> Author: Ziyang Yang <1762197443@qq.com>
-> 
-> net/mlx5e: TC, Fix sample restore modify_hdr sharing across flows
-> 
-> This commit moves the sample modify_hdr from the shared mlx5e_sample_restore
-> object to the per-flow mlx5e_sample_flow struct, allocating and freeing a
-> modify_hdr on each offloaded sampled flow while keeping the restore rule
-> shared per obj_id.
-> 
->> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/tc/sample.c b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/sample.c
->> index 93c62d3f3e5bd..b6d186d561219 100644
->> --- a/drivers/net/ethernet/mellanox/mlx5/core/en/tc/sample.c
->> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/sample.c
-> 
-> [ ... ]
-> 
->> @@ -532,12 +519,22 @@ mlx5e_tc_sample_offload(struct mlx5e_tc_psample *tc_psample,
->>  
->>  	/* Create sample restore context. */
->>  	mod_acts = &attr->parse_attr->mod_hdr_acts;
->> -	sample_flow->restore = sample_restore_get(tc_psample, obj_id, mod_acts);
->> +	sample_flow->restore = sample_restore_get(tc_psample, obj_id);
->>  	if (IS_ERR(sample_flow->restore)) {
->>  		err = PTR_ERR(sample_flow->restore);
->>  		goto err_sample_restore;
->>  	}
->>  
->> +	/* The modify header contains per-flow data (e.g. FTEID_TO_REG post
->> +	 * action id and actions applied before the sample action), so it must
->> +	 * not be shared between flows that reuse the same restore obj_id.
->> +	 */
->> +	sample_flow->modify_hdr = sample_modify_hdr_get(esw->dev, obj_id, mod_acts);
->> +	if (IS_ERR(sample_flow->modify_hdr)) {
->> +		err = PTR_ERR(sample_flow->modify_hdr);
->> +		goto err_sample_modify_hdr;
->> +	}
-> 
-> [Severity: Medium]
-> Does unconditionally allocating a per-flow modify_hdr here regress scaling
-> for sampled flows that have no per-flow rewrite or post-action entries?
-> 
+>
+> commit 6bf15e9b56bc558b649eed3efc64caab70452ea6
+> Author: Shengjiu Wang <shengjiu.wang@nxp.com>
+>
+> ASoC: fsl_asrc_dma: Cancel Front-End DMA on Back-End prep failure
+>
+> This commit terminates the Front-End DMA channel asynchronously and clear=
+s
+> its descriptor pointer when Back-End cyclic DMA preparation fails in
+> fsl_asrc_dma_prepare_and_submit().
+>
+> > diff --git a/sound/soc/fsl/fsl_asrc_dma.c b/sound/soc/fsl/fsl_asrc_dma.=
+c
+> > index 6e53f4c5af28a..a562b6901dd41 100644
+> > --- a/sound/soc/fsl/fsl_asrc_dma.c
+> > +++ b/sound/soc/fsl/fsl_asrc_dma.c
+> > @@ -85,6 +85,8 @@ static int fsl_asrc_dma_prepare_and_submit(struct snd=
+_pcm_substream *substream,
+> >                       pair->dma_chan[dir], 0xffff, 64, 64, DMA_DEV_TO_D=
+EV, 0);
+> >       if (!pair->desc[dir]) {
+> >               dev_err(dev, "failed to prepare slave DMA for Back-End\n"=
+);
+> > +             dmaengine_terminate_async(pair->dma_chan[!dir]);
+> > +             pair->desc[!dir] =3D NULL;
+> >               return -ENOMEM;
+> >       }
+>
+> [Severity: High]
+> Does dmaengine_terminate_async() actually cancel the unissued Front-End
+> descriptor on imx-sdma?
+>
+> At this point pair->desc[!dir] has been queued onto sdmac->vc.desc_submit=
+ted
+> by dmaengine_submit(), but dma_async_issue_pending() has not run yet, so
+> sdmac->desc is still NULL.  In imx-sdma, draining the virtual channel is
+> skipped when sdmac->desc is NULL:
+>
+> drivers/dma/imx-sdma.c:sdma_terminate_all() {
+>     ...
+>         if (sdmac->desc) {
+>                 vchan_terminate_vdesc(&sdmac->desc->vd);
+>                 ...
+>                 vchan_get_all_descriptors(&sdmac->vc, &sdmac->terminated)=
+;
+>                 sdmac->desc =3D NULL;
+>                 schedule_work(&sdmac->terminate_worker);
+>         }
+>     ...
+> }
+>
+> Because sdma_terminate_all() leaves the descriptor queued, a subsequent s=
+tart
+> still issues the stale Front-End descriptor ahead of the new one.
+>
+> If the stream is closed instead, sdma_free_chan_resources() relies on
+> sdma_terminate_all(), leaking the descriptor on the channel.  When a late=
+r
+> client starts that channel, fsl_asrc_dma_complete() runs with the closed
+> substream, causing a NULL pointer dereference or use-after-free.
+>
+> Preparing both descriptors before calling dmaengine_submit() on either wo=
+uld
+> avoid queueing the Front-End descriptor when Back-End preparation fails,
+> though sdma_terminate_all() also needs to drain virtual channel descripto=
+rs
+> when sdmac->desc is NULL.
+>
 
-I agree with this. Allocating a separate modify header for each flow, 
-even when the actions are identical, could unnecessarily consume 
-hardware resources and limit the number of sampled flows that can be 
-offloaded.
+This ASRC patch depends on patches 1/3 and 2/3 of the following series:
+https://lore.kernel.org/all/20261215101838.3028132-1-shengjiu.wang@oss.nxp.=
+com/
 
-> When sample is the final action or runs on the non-multi-table path,
-> mod_acts is empty and the modify header only sets the shared restore
-> obj_id.
+They add the virt-dma helper and make SDMA cancel submitted
+descriptors on an idle
+channel. The SDMA board validation included these prerequisites.
 
-However, on the non-multi-table path, we don't split the actions at
-sample, so mod_acts can also contain pedit actions after sample.
+Best regards
+Shengjiu Wang
 
-For example, if a flow matches on a destination MAC and rewrites it
-after sample, this patch can apply the rewrite in the pre-rule,
-causing the packet to miss the post-rule, which still matches on the
-original MAC.
-
-Have you reproduced the issue and verified the fix on hardware?
-
-> 
-> Calling sample_modify_hdr_get() and mlx5_modify_header_dealloc() for
-> every flow replaces one shared context per obj_id with a per-flow
-> hardware or firmware modify-header allocation, increasing offload latency
-> and risking pool exhaustion at large scale.
-> 
-> Could flows without unique per-flow actions keep sharing a modify_hdr on
-> mlx5e_sample_restore or via mlx5e_mod_hdr_attach(), following the pattern
-> in mlx5_tc_ct_entry_create_mod_hdr()?
-> 
-
-Please also provide the information requested by the netdev bot, and 
-include all recipients reported by scripts/get_maintainer.pl (netdev 
-maintainers and mlx5 reviewers).
-
-Thanks!
-Jianbo
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223061729.40=
+11497-1-shengjiu.wang@oss.nxp.com?part=3D1
+>
