@@ -1,89 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798015617;
-	b=N5WWkbZSJpcAtNpWjkBWOk9S7Bzlo8UvWA2NQ+/NpnLTMkrBjuN8/c7H5P+eJ+cuX9R/
-	 s2fUKZ3tIZ3qvgK0Nw31A3tu9Yo6YtC9Fk3JWGrK1D9Exkr+UMRY5wAB0bFi4r1Ra4R2d
-	 Sd1mm5g7pzXfUQ2tICQF7Y9Y7PXL/Sm1RZBWiIS1Ehebk3G5rnGKwWrT3YiXOc79QL5+C
-	 VpThe0LclfwhbEfOILilZcR+B7mOZAU7pGRZVcoh4WAhzb+E5mlxQazNYBzcZrVIWLZ8n
-	 rPmoPWD/HNsDagLFSIewbC2TKrwhn1MjHEnq9qzLnZ+sDOKTXVMNF8F/MEiHYYOY/Og==
+	t=1798016892;
+	b=BzBoqOpMnQ9BwPrkyuTh5k6fKlUaKJVv5MLltGYbakonZCFegCz3osXCGvFJfCEernv7
+	 cV6ZH1Ihywslg3SQulr21dPmtQ0PEuBCXdYavaliIzlICElhNUzySXpKqWvLlhzJQv6bf
+	 GJA0obBSokwCU6DSd6JLn9k7vpYcZrihgXXoglwIcZ0d8uZH0wu8mkO3xd92D8QOM69uL
+	 ip6YzRBL+E/w8rK7/qXZPyhUdC2tl5kruIwMvkRxowUiMQq+xLj8NakFmAt1Glnjc2QEC
+	 B6P/NRpTcS54K9ez+sNw+nK4dv97stNHOl2FaQXF7MLXAj8pvqrJiLe2QrrajdSW7LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798015617;
-	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=6fYCuELcnK1+6GIwXnL8M/b6XE77oe9ZR/lWKTG26ww=;
-	b=x8uvu+UZApWSCHqmcVYbpINvy722qKxx2EOpq9ARmkIkqK7jDwI1FNsKotsWAG7q7O6S
-	 dej7zq2/O9+P/DZR8WcbRgdqFcK6v3NeUoGgfCzcU1OXpDps+pqgmNyhBpkqIhxAqwAkw
-	 cvtnYNTaK50HZ7qQ7m0qQ4UN9Cfj5bpP0q14JYHyjHLDSJSAfeXh2seG7py/WrkRZRR3v
-	 R5jS+Glw6thQhjdUILvc+u8Ej7UJ1BzVS9sSD34DEE1oh5L7UjHC5JfJ06wSYsXVRWJVY
-	 FyouvVTf3rLyYlkUJR1ZvWXREZG7yRa2WTc/MX2r0wcVmKmziQyhOa8gwMGMoP53+5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798016892;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:References:Content-Language:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=er1GrIJGw/+4zRj/KoQJidvcUiyAY35WK2QF6UAFgiQ=;
+	b=Cz7uc0xQoU7HjfNk40AvFsPCIDfabXFX91rgP4L+qKZBd8Ra9pPJUYnfUWOLiqfiACO5
+	 sLLzBKXdr4AvaGkAA3+H9eSQcvY1PQHWsum8RMe1TqZjBtE9wVQfzqaw50TbMJUJ2iwmy
+	 naOB/A/8L5A7cNOEgXy5zCOgZOcnvQ8no71n+xNLq3LqaZHv6+2M8gJQGnpMp/nU1N8jo
+	 aZme8m4xwSv37a98+4FtY4Ya1CIP6bG/he13MytgWvu5vIP1J7+P1Zuh4umXCwK/GzPe3
+	 V5ZSseNFvA8uHOeD8NPlttYn5QuH07lObN18E76SxAmG8f17p3EjedwFJ+6XNIQMSlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F1F2Xm2b;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDB99606A31A;
-	Wed, 23 Dec 2026 08:46:57 +0000 (UTC)
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=AzKfLgi1;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 34BC0606A333
+	for <sashiko-reviews@lists.linux.dev>; Wed, 23 Dec 2026 09:08:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34BC0606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F1F2Xm2b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A32821F000D9;
-	Wed, 23 Dec 2026 08:46:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798015617;
-	bh=6fYCuELcnK1+6GIwXnL8M/b6XE77oe9ZR/lWKTG26ww=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=F1F2Xm2bZR6bkI7U7iYFlW2rC72W8NDGmto4i4Hy0zKnQjr0jYvYAfjxeBEasRB5z
-	 YEAbQhYBwUyS0proFB7fog9vKBDElxfG7yoO8EcniNNyyRNnebQ4XDRwqBQK11uram
-	 zvb3f9W+T2xuv2CZIduusho+ux+RfJxPjyz+3mhpCGG9j37HR5uJbMvbojbqeOQLs8
-	 LTj1cUMaVHYGwkdPhrwyagx6g+NvGcGCfF6f6eUAhMcfJ91sUU0JBwnewiP8OQM/4f
-	 MGMgjVnbhn9FxvXz+5/zbAAAHKIGVWsBcDLlA7jvsocKll9Nmd2N8U4Oe5Hyw4/kYI
-	 DQhI9XXqUaeeg==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, linux-mm@kvack.org,
-	kvmarm@lists.linux.dev, Oliver Upton <oupton@kernel.org>,
-	media-ci@linuxtv.org
-Subject: Re: [PATCH v12 02/37] mm: Add an allocator for CoCo shared memory
-In-Reply-To: <sashiko-outbox-274528@kernel.org>
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-3-aneesh.kumar@kernel.org>
- <sashiko-outbox-274528@kernel.org>
-Date: Wed, 23 Dec 2026 14:16:43 +0530
-Message-ID: <yq5a5wwkl6z0.fsf@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=AzKfLgi1
+Received: from [10.26.7.43] (unknown [4.213.232.18])
+	by linux.microsoft.com (Postfix) with ESMTPSA id E510D20B7169;
+	Wed, 23 Dec 2026 01:08:09 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com E510D20B7169
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1798016890;
+	bh=er1GrIJGw/+4zRj/KoQJidvcUiyAY35WK2QF6UAFgiQ=;
+	h=Date:Subject:To:References:From:In-Reply-To:From;
+	b=AzKfLgi1KHb3lTzkoKvESzbAShQ8qky3UDE5r5LdFgvR8sU/IIYYHEXO45GjY2ODI
+	 HPWtGV+4t79v6YK2ZMMAaZTMy+2eovpNO8RLGZsDMgBP3AjCd+2eRBC5e+eESyARwt
+	 0mj0eliLKYjZtKoJ9+LbBuRza8NLaNWhoSei/ybs=
+Message-ID: <6a2292f4-19c1-4c41-ad0b-d0a814476846@linux.microsoft.com>
+Date: Wed, 23 Dec 2026 14:38:08 +0530
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -93,83 +53,129 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v6] net: mana: Avoid waiting on dead HWC after device
+ reset
+To: sashiko-reviews@lists.linux.dev, linux-hyperv@vger.kernel.org,
+ linux-rdma@vger.kernel.org
+References: <20261221092651.1743799-1-sahilchandna@linux.microsoft.com>
+ <sashiko-outbox-284071@kernel.org>
+Content-Language: en-US
+From: Sahil Chandna <sahilchandna@linux.microsoft.com>
+In-Reply-To: <sashiko-outbox-284071@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-sashiko-bot@kernel.org writes:
-
- [ ... 41 lines skipped ... ] 
-
->> +int cc_make_shared(void *addr, size_t size)
->> +{
->> +	int ret = cc_validate_transition(addr, size);
->> +
->> +	if (ret)
->> +		return ret;
->> +
->> +	return set_memory_decrypted((unsigned long)addr, size >> PAGE_SHIFT);
->> +}
->
+On 22-12-2026 14:57, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] net: mana: mana_drain_tx_cqs() skips polling if timeout
+>   expires before loop
+> - [Medium] net: mana: MANA_TX_DRAIN_TIMEOUT is shorter than 15s
+>   watchdog_timeo
+> --
+> 
+> commit 3299b5fbd9d2d492654034cb35fcef8b7dd7eb78
+> Author: Sahil Chandna <sahilchandna@linux.microsoft.com>
+> 
+> net: mana: Avoid waiting on dead HWC after device reset
+> 
+> This commit replaces the sleep-based TX drain in mana_dealloc_queues()
+> with synchronous TX CQ polling under a shared 5-second timeout, marks
+> the HWC dead after a successful device reset, and fails fast on later
+> HWC commands and teardown steps.
+> 
+>> diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
+>> index 735c771a2fb15..9ab441b653089 100644
+>> --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
+>> +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
+> 
+> [ ... ]
+> 
+>> @@ -3806,19 +3812,60 @@ int mana_attach(struct net_device *ndev)
+>>  	return 0;
+>>  }
+>>  
+>> +#define MANA_TX_DRAIN_TIMEOUT	(5 * HZ)
+>> +#define MANA_TX_DRAIN_POLL_MS	300U
+> 
 > [Severity: Medium]
-> Does passing a KASAN-tagged addr to set_memory_decrypted() and
-> set_memory_encrypted() fail and leak memory on arm64 CCA Realm guests?
->
-> Under CONFIG_KASAN_SW_TAGS or CONFIG_KASAN_HW_TAGS, page_address(page)
-> returns a linear-map pointer with a non-0xff top-byte tag.  On arm64,
-> cc_validate_transition() succeeds because virt_addr_valid() and
-> virt_to_page() strip the tag, but __set_memory_enc_dec() checks
-> __is_lm_address(addr) without stripping it and returns -EINVAL.
-> alloc_cc_shared_node() and free_cc_shared() then permanently leak the
-> compound allocation.
->
-> Under CONFIG_KASAN_HW_TAGS, hardware MTE tags written during alloc_pages()
-> are also not preserved across a destructive private-to-shared transition,
-> risking tag check faults on subsequent accesses.  Passing
-> (unsigned long)kasan_reset_tag(addr) in cc_make_shared() and
-> cc_make_private(), and accounting for MTE tags under CONFIG_KASAN_HW_TAGS,
-> would avoid both issues.
->
-
-TF-RMM currently hides MTE from Realm guests, so hardware-tag KASAN is
-not enabled in that configuration. However, I have not found a statement
-in the RMM specification that rules out MTE support for Realm guests.
-
-For an implementation that supports MTE, would we need to restore
-allocation tags after a private/shared transition?
-
-@@ -284,6 +285,9 @@ int __set_memory_enc_dec(unsigned long addr, int numpages, bool encrypt)
- 	if (!is_realm_world())
- 		return 0;
- 
-+	/* Callers may supply a KASAN-tagged linear-map address. */
-+	addr = (unsigned long)kasan_reset_tag((void *)addr);
-+
- 	if (!__is_lm_address(addr))
- 		return -EINVAL;
- 
-@@ -314,9 +318,22 @@ int __set_memory_enc_dec(unsigned long addr, int numpages, bool encrypt)
- 	if (ret)
- 		return ret;
- 
--	return __change_memory_common(addr, PAGE_SIZE * numpages,
--				      __pgprot(PTE_PRESENT_VALID_KERNEL),
--				      __pgprot(PTE_PRESENT_INVALID));
-+	ret = __change_memory_common(addr, PAGE_SIZE * numpages,
-+				     __pgprot(PTE_PRESENT_VALID_KERNEL),
-+				     __pgprot(PTE_PRESENT_INVALID));
-+	if (ret)
-+		return ret;
-+
-+	/* The transition may have destroyed the allocation tags. */
-+	if (kasan_hw_tags_enabled()) {
-+		struct page *page = virt_to_page((void *)addr);
-+		int i;
-+
-+		for (i = 0; i < numpages; i++)
-+			kasan_unpoison_range(page_address(page + i), PAGE_SIZE);
-+	}
-+
-+	return 0;
- }
- 
- #ifdef CONFIG_DEBUG_PAGEALLOC
-
+> Is 5 seconds too short for MANA_TX_DRAIN_TIMEOUT compared to the 15 * HZ
+> ndev->watchdog_timeo set in mana_probe_port() for hardware FPGA
+> reconfiguration?
+> 
+> If a routine detach (such as mana_set_channels()) overlaps a 5-15 second
+> FPGA re-config stall, mana_dealloc_queues() prematurely resets the
+> device and sets hwc->hwc_dead, disrupting all vPorts and mana_ib users.
+> 
+> On CDX, mana_cdx_bus_ops has no schedule_serv_work, so a premature reset
+> leaves the device down until manually rebound.  Aligning
+> MANA_TX_DRAIN_TIMEOUT with at least the 15 * HZ watchdog timeout would
+> avoid this.
+> 
+This is a corner case but i analyzed this scenario. The timeout of 5
+seconds was agreed with the hardware team: if sends are still pending
+after that, the device can not complete and hence issue flr.
+On the paths that reach mana_dealloc_queues() during fpga reconfig
+,the reset does not affect anything that is not already
+being torn down:
+- GDMA_EQE_HWC_FPGA_RECONFIG is handled by mana_serv_fpga(), which
+removes the device and rescans the parent bus. The drain runs as part of
+that removal.
+- On the TX timeout path, the drain only starts after the 15s
+watchdog_timeo has fired, so the device is reset only after about
+20s without completions. watchdog_timeo is how long a TX queue may stall
+before the stack calls mana_tx_timeout(). In testing under load, the
+outstanding completions arrived within about 100ms, and completions
+delayed by 1s were drained without a reset.So, I would still argue to
+keep this version as is with 5 seconds timeout.
+>> +
+>> +static int mana_drain_tx_cqs(struct mana_port_context *apc,
+>> +			     struct hw_channel_context *hwc)
+>> +{
+>> +	unsigned long timeout = jiffies + MANA_TX_DRAIN_TIMEOUT;
+>> +	unsigned int delay_ms = 1;
+>> +	struct mana_cq *tx_cq;
+>> +	struct mana_txq *txq;
+>> +	int i, pending = 0;
+>> +
+>> +	while (!READ_ONCE(hwc->hwc_dead) && time_before_eq(jiffies, timeout)) {
+>> +		if (pending) {
+>> +			fsleep(delay_ms * USEC_PER_MSEC);
+>> +			delay_ms = min(delay_ms * 2, MANA_TX_DRAIN_POLL_MS);
+>> +		}
+>> +
+>> +		pending = 0;
+>> +		for (i = 0; i < apc->num_queues; i++) {
+>> +			txq = &apc->tx_qp[i]->txq;
+>> +			tx_cq = &apc->tx_qp[i]->tx_cq;
+>> +
+>> +			if (txq->napi_disabled) {
+>> +				do {
+>> +					tx_cq->work_done = 0;
+>> +					mana_poll_tx_cq(tx_cq);
+>> +				} while (tx_cq->work_done);
+>> +			}
+>> +
+>> +			pending += atomic_read(&txq->pending_sends);
+>> +		}
+>> +
+>> +		if (!pending)
+>> +			break;
+>> +	}
+>> +
+>> +	return pending;
+>> +}
+> 
+> [Severity: Medium]
+> Can mana_drain_tx_cqs() return 0 without polling or counting
+> pending_sends if the deadline expires before the loop starts?
+> 
+> If a VM pause or preemption delays the thread past timeout before the
+> while check, the loop never runs and pending stays 0.  Then
+> mana_dealloc_queues() skips mana_gd_dev_reset() and immediately unmaps
+> and frees live txq->pending_skbs, risking DMA use-after-free.
+> 
+> Checking hwc_dead upfront and using a do-while loop guarantees at least
+> one CQ poll and pending_sends check.
+> Ack.
