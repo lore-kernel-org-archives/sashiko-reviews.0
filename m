@@ -1,49 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798016892;
-	b=BzBoqOpMnQ9BwPrkyuTh5k6fKlUaKJVv5MLltGYbakonZCFegCz3osXCGvFJfCEernv7
-	 cV6ZH1Ihywslg3SQulr21dPmtQ0PEuBCXdYavaliIzlICElhNUzySXpKqWvLlhzJQv6bf
-	 GJA0obBSokwCU6DSd6JLn9k7vpYcZrihgXXoglwIcZ0d8uZH0wu8mkO3xd92D8QOM69uL
-	 ip6YzRBL+E/w8rK7/qXZPyhUdC2tl5kruIwMvkRxowUiMQq+xLj8NakFmAt1Glnjc2QEC
-	 B6P/NRpTcS54K9ez+sNw+nK4dv97stNHOl2FaQXF7MLXAj8pvqrJiLe2QrrajdSW7LA==
+	t=1798020863;
+	b=S9xpnbn2JbdAkR6LoOZs3cAY92T4UJDUlyzxAnAOww4iH642oRziLsd5G4ithLTbU6ta
+	 E+F7WNKB4UALmPM+J9y8cI51ZuKRHzkLl5jfDhZ5Srgj8lwMZ49nhl4aEFkp5WFEFDGHd
+	 VxcLbkdu7IsZPx8SIec6KN6S4USPYVZCzS3oW7Hz33QAboxSeR0lrblBg3qVDX9SYAiFV
+	 lpyewe9g6/OD9psKQKB7Dd26Qq8nyrSZZmsuT/qqKA1DcYlc0tv3QW91/X4I2oPLd/rg9
+	 pUSv1VP8WTETuVDPgIjns5L8D2U68VQL58wyLDpcfNEUPwgcCeTLYAlZTIeoQ12kzCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798016892;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:References:Content-Language:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=er1GrIJGw/+4zRj/KoQJidvcUiyAY35WK2QF6UAFgiQ=;
-	b=Cz7uc0xQoU7HjfNk40AvFsPCIDfabXFX91rgP4L+qKZBd8Ra9pPJUYnfUWOLiqfiACO5
-	 sLLzBKXdr4AvaGkAA3+H9eSQcvY1PQHWsum8RMe1TqZjBtE9wVQfzqaw50TbMJUJ2iwmy
-	 naOB/A/8L5A7cNOEgXy5zCOgZOcnvQ8no71n+xNLq3LqaZHv6+2M8gJQGnpMp/nU1N8jo
-	 aZme8m4xwSv37a98+4FtY4Ya1CIP6bG/he13MytgWvu5vIP1J7+P1Zuh4umXCwK/GzPe3
-	 V5ZSseNFvA8uHOeD8NPlttYn5QuH07lObN18E76SxAmG8f17p3EjedwFJ+6XNIQMSlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798020863;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:References:From:Cc:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=O9zmGN+bkVJKMJi7TLJQa2Jg3pyfefwa+k8KXbv4jrg=;
+	b=GdZXQt/is79aOMPXXdC3gFUAnnA79he/QOfi2w3uF20ElP0R1Xc2l13CxxgVNrJZGYLq
+	 GIot5kkOtzPKuZzqNa14SrmDGN5LKNBjHd6VFifOmoDW8h62HNJwEOo7bSL32hqH+6RYR
+	 TnVfIkq2rzRfxjvkmChtECTwyPpGYo1XMHrEsgc5Pb8u/9PLSkKsJg+adsWKy4ChTpk3c
+	 TjdnagJwwp7xFuPRmXGQT/AHX8K208Xu//PI2x9kmvGWItHD3g3Xi34v7XMY+Qh4KZhCH
+	 ORmoedQVmE/ebEUsAeXeS/1y/DPkDOim6AB7a7vaYERke9Q96kpMinhs6/9UcTQFc6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=AzKfLgi1;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 34BC0606A333
-	for <sashiko-reviews@lists.linux.dev>; Wed, 23 Dec 2026 09:08:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34BC0606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aoWajq0U;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48375606A31A;
+	Wed, 23 Dec 2026 10:14:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=AzKfLgi1
-Received: from [10.26.7.43] (unknown [4.213.232.18])
-	by linux.microsoft.com (Postfix) with ESMTPSA id E510D20B7169;
-	Wed, 23 Dec 2026 01:08:09 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com E510D20B7169
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1798016890;
-	bh=er1GrIJGw/+4zRj/KoQJidvcUiyAY35WK2QF6UAFgiQ=;
-	h=Date:Subject:To:References:From:In-Reply-To:From;
-	b=AzKfLgi1KHb3lTzkoKvESzbAShQ8qky3UDE5r5LdFgvR8sU/IIYYHEXO45GjY2ODI
-	 HPWtGV+4t79v6YK2ZMMAaZTMy+2eovpNO8RLGZsDMgBP3AjCd+2eRBC5e+eESyARwt
-	 0mj0eliLKYjZtKoJ9+LbBuRza8NLaNWhoSei/ybs=
-Message-ID: <6a2292f4-19c1-4c41-ad0b-d0a814476846@linux.microsoft.com>
-Date: Wed, 23 Dec 2026 14:38:08 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aoWajq0U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A78A1F000DB;
+	Wed, 23 Dec 2026 10:14:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798020862;
+	bh=O9zmGN+bkVJKMJi7TLJQa2Jg3pyfefwa+k8KXbv4jrg=;
+	h=Date:Subject:To:References:From:Cc:In-Reply-To;
+	b=aoWajq0UiYSs8AxEv4J0AcKFGIWTJ9u0wnuwsJocJDADCqHWbW6sesNcBoUwXb7/d
+	 6n/8Vwevv3cSQ9Ulwc8fUhaIqExgcNRcOx4DUn3PIDBpBmXP5AHOOtBMBzGC8N4D2j
+	 KBJ7ILkoDxX20ByJGqkMejtndwZM5GsASPfaXWqcHZapyn8sOy4AcgICmPZ0hlvJQ/
+	 zyl3hzwhLMXMgYK4bmMpNQJeo/YcMP/ZNzq25xVaJWZO4+WSHlCTPqZ40I3Fi6hUWT
+	 8cFGpXqwuO41bPHf3IZhEovzCQrMVg+mJXsYIYJQNtUZbOHTnnjgtTaTd4NUIQcQj4
+	 c4+ZxYLLErf9Q==
+Message-ID: <c69d0943-9241-4ade-9e55-64b8a8a298d4@kernel.org>
+Date: Wed, 23 Dec 2026 11:14:20 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -53,129 +51,122 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v6] net: mana: Avoid waiting on dead HWC after device
- reset
-To: sashiko-reviews@lists.linux.dev, linux-hyperv@vger.kernel.org,
- linux-rdma@vger.kernel.org
-References: <20261221092651.1743799-1-sahilchandna@linux.microsoft.com>
- <sashiko-outbox-284071@kernel.org>
-Content-Language: en-US
-From: Sahil Chandna <sahilchandna@linux.microsoft.com>
-In-Reply-To: <sashiko-outbox-284071@kernel.org>
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH mptcp-next v7 3/3] mptcp: options: reset parsing in case
+ of invalidity
+Content-Language: fr
+To: sashiko-reviews@lists.linux.dev
+References: <20261221-mptcp-mib-inval-opt-v7-0-486072fc1958@kernel.org>
+ <20261221-mptcp-mib-inval-opt-v7-3-486072fc1958@kernel.org>
+ <sashiko-outbox-282149@kernel.org>
+From: Matthieu Baerts <matttbe@kernel.org>
+Cc: MPTCP Linux <mptcp@lists.linux.dev>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <sashiko-outbox-282149@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 22-12-2026 14:57, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] net: mana: mana_drain_tx_cqs() skips polling if timeout
->   expires before loop
-> - [Medium] net: mana: MANA_TX_DRAIN_TIMEOUT is shorter than 15s
->   watchdog_timeo
+Hello,
+
+On 21/12/2026 18:38, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] mptcp: unvalidated and order-dependent DSS with MP_CAPABLE ACK
 > --
 > 
-> commit 3299b5fbd9d2d492654034cb35fcef8b7dd7eb78
-> Author: Sahil Chandna <sahilchandna@linux.microsoft.com>
+> commit 50ee06853d4009a90397f128630ca744af7aa7fa
+> Author: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 > 
-> net: mana: Avoid waiting on dead HWC after device reset
+> mptcp: options: reset parsing in case of invalidity
 > 
-> This commit replaces the sleep-based TX drain in mana_dealloc_queues()
-> with synchronous TX CQ polling under a shared 5-second timeout, marks
-> the HWC dead after a successful device reset, and fails fast on later
-> HWC commands and teardown steps.
+> This commit changes mptcp_parse_option() to return a boolean indicating
+> whether an MPTCP option was valid, and updates mptcp_get_options() to clear
+> mp_opt->status and stop parsing when an invalid option is found.
 > 
->> diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
->> index 735c771a2fb15..9ab441b653089 100644
->> --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
->> +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
+>> diff --git a/net/mptcp/options.c b/net/mptcp/options.c
+>> index 0243586c541f2..2d7fb820938f7 100644
+>> --- a/net/mptcp/options.c
+>> +++ b/net/mptcp/options.c
 > 
 > [ ... ]
 > 
->> @@ -3806,19 +3812,60 @@ int mana_attach(struct net_device *ndev)
->>  	return 0;
->>  }
->>  
->> +#define MANA_TX_DRAIN_TIMEOUT	(5 * HZ)
->> +#define MANA_TX_DRAIN_POLL_MS	300U
-> 
-> [Severity: Medium]
-> Is 5 seconds too short for MANA_TX_DRAIN_TIMEOUT compared to the 15 * HZ
-> ndev->watchdog_timeo set in mana_probe_port() for hardware FPGA
-> reconfiguration?
-> 
-> If a routine detach (such as mana_set_channels()) overlaps a 5-15 second
-> FPGA re-config stall, mana_dealloc_queues() prematurely resets the
-> device and sets hwc->hwc_dead, disrupting all vPorts and mana_ib users.
-> 
-> On CDX, mana_cdx_bus_ops has no schedule_serv_work, so a premature reset
-> leaves the device down until manually rebound.  Aligning
-> MANA_TX_DRAIN_TIMEOUT with at least the 15 * HZ watchdog timeout would
-> avoid this.
-> 
-This is a corner case but i analyzed this scenario. The timeout of 5
-seconds was agreed with the hardware team: if sends are still pending
-after that, the device can not complete and hence issue flr.
-On the paths that reach mana_dealloc_queues() during fpga reconfig
-,the reset does not affect anything that is not already
-being torn down:
-- GDMA_EQE_HWC_FPGA_RECONFIG is handled by mana_serv_fpga(), which
-removes the device and rescans the parent bus. The drain runs as part of
-that removal.
-- On the TX timeout path, the drain only starts after the 15s
-watchdog_timeo has fired, so the device is reset only after about
-20s without completions. watchdog_timeo is how long a TX queue may stall
-before the stack calls mana_tx_timeout(). In testing under load, the
-outstanding completions arrived within about 100ms, and completions
-delayed by 1s were drained without a reset.So, I would still argue to
-keep this version as is with 5 seconds timeout.
->> +
->> +static int mana_drain_tx_cqs(struct mana_port_context *apc,
->> +			     struct hw_channel_context *hwc)
->> +{
->> +	unsigned long timeout = jiffies + MANA_TX_DRAIN_TIMEOUT;
->> +	unsigned int delay_ms = 1;
->> +	struct mana_cq *tx_cq;
->> +	struct mana_txq *txq;
->> +	int i, pending = 0;
->> +
->> +	while (!READ_ONCE(hwc->hwc_dead) && time_before_eq(jiffies, timeout)) {
->> +		if (pending) {
->> +			fsleep(delay_ms * USEC_PER_MSEC);
->> +			delay_ms = min(delay_ms * 2, MANA_TX_DRAIN_POLL_MS);
->> +		}
->> +
->> +		pending = 0;
->> +		for (i = 0; i < apc->num_queues; i++) {
->> +			txq = &apc->tx_qp[i]->txq;
->> +			tx_cq = &apc->tx_qp[i]->tx_cq;
->> +
->> +			if (txq->napi_disabled) {
->> +				do {
->> +					tx_cq->work_done = 0;
->> +					mana_poll_tx_cq(tx_cq);
->> +				} while (tx_cq->work_done);
+>> @@ -485,9 +480,12 @@ void mptcp_get_options(const struct sock *sk, const struct sk_buff *skb,
+>>  				return;
+>>  			if (opsize > length)
+>>  				return;	/* don't parse partial options */
+>> -			if (opcode == TCPOPT_MPTCP)
+>> -				mptcp_parse_option(sk, skb, ptr, opsize,
+>> -						   mp_opt);
+>> +			if (opcode == TCPOPT_MPTCP &&
+>> +			    !mptcp_parse_option(sk, skb, ptr, opsize, mp_opt)) {
+>> +				/* invalid option, drop previously parsed opt */
+>> +				*(u32 *)&mp_opt->status = 0;
+>> +				return;
 >> +			}
->> +
->> +			pending += atomic_read(&txq->pending_sends);
->> +		}
->> +
->> +		if (!pending)
->> +			break;
->> +	}
->> +
->> +	return pending;
->> +}
+>>  			ptr += opsize - 2;
+>>  			length -= opsize;
+>>  		}
 > 
-> [Severity: Medium]
-> Can mana_drain_tx_cqs() return 0 without polling or counting
-> pending_sends if the deadline expires before the loop starts?
-> 
-> If a VM pause or preemption delays the thread past timeout before the
-> while check, the loop never runs and pending stays 0.  Then
-> mana_dealloc_queues() skips mana_gd_dev_reset() and immediately unmaps
-> and frees live txq->pending_skbs, risking DMA use-after-free.
-> 
-> Checking hwc_dead upfront and using a do-while loop guarantees at least
-> one CQ poll and pending_sends check.
-> Ack.
+> [Severity: Low]
+> Can a malformed DSS option placed after an MP_CAPABLE ACK bypass
+> MPTCP_MIB_OPTINVALID and the mp_opt->status reset here?
+
+Same as for v6: this DSS is ignored, whatever its size, and the reverse
+order is not used by valid peers. Not changed.
+
+Regarding Clashiko's comment:
+
+> With this reset, can the result now depend on the order of two options of
+> the same subtype?
+
+Yes, but a valid peer never sends such duplicates, and the result is
+safe in both cases: not worth more code here. Not changed.
+
+Cheers,
+Matt
+-- 
+Sponsored by the NGI0 Core fund.
+
