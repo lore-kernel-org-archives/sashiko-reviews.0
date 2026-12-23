@@ -1,95 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797985041;
-	b=xr1qvgCZLpLy+j2Z69+WT+EO0QJKZnBIkMzbbiTSz1wPJSp4/eheHVrMSwHPepxqFdN6
-	 5HKil7AyS8SMm4oEJxRTTDKRqK7/cDRbRCwmMAR8Vc4L6cE/yaI8fUxzRueJb4ObXwslY
-	 9JQltLoTUpaRQvl2GnQdB00cJRAoBdNVgzxDxr3rl6B8FmorHA+WYkMzPC0el6LhsaDCe
-	 O2nIWjH7tuZ6vwbQiUEr0ZKnJbH0TEek6pYDILXouuxNUrDQIUCdCsqseCXItR4imWHaf
-	 Mh1p+qvEU2zOByCl9GZMEKdWiH91DsUl+4G/BhqAPJp9eDkEa+dd7TMJLoGKF/TkqqA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797985041;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797989177;
+	b=Byg3IWDwQvdo37s8KagGcui/sXkl388fyYi2rQjQ+WL/2vpWxV+QOS4V8mwq2v9opqrR
+	 VQSnA2mTOhJ8gFmN+WRJSdZY76F2gCBhIiQUDl3/vzLSk4oSch4Uzxm0CzqwAyL6lEXPx
+	 QJe4BK4mbfJDWsssBf3MJbCWcAHzwlQj9Be6p6BIxYgp2I9ATdkfyzrb4HP1J5EKBpuNY
+	 jkLxDfy/wCZmyEC/Qb93vWpESi4BdnjawcWNwdm38L4MRsi0QRGlv4IenX5D2+87xu2DC
+	 uE5FUCvFrZHNvCd/p6sbbXhXPGW/NdW/ewAZzAo4WMboFMx/tqbHUP65btC3shubMOw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797989177;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=cOPXudeZjudGTaeUTHqmX0B522NygzuCGheQYPEpxDU=;
-	b=x8/LjnKUwQ/IF1mqyR0swBHkU+99fgyc37Gsz0Qmta4chwIaHwcw/4JCAGhQVjPtzn3w
-	 H1yudv9/+GJOuDuXzXVhgjEe7xg7hVplx0c3PmxdBRturiOkUkOyTm8csY2SgJBHz6f0r
-	 ZNnq6e5N+gyZnlR/s5ZK9tByOdHRYkVXnPYDkyHKR4XhCjJgckoxM/g1Ubhs057wzJQB9
-	 nOkA1AKn2JjxGE3Q4exIj8h4mJ4KLufbRYk/PUMfOMuR5eWjuyQOe8TictREDfZnqci7J
-	 r/95E7TEyfawC9bVFjt1dHSb/Hf5NL/NnAGjg1lsGQWEUG5vfKxLVDxQLnNa+BbjtuQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=purestorage.com;
-	spf=pass smtp.mailfrom=purestorage.com;
-	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=Y6sQhw+C;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=hD3iiY58TbDzTzy1WRgEAtbWBlXfSOjpDSJteIY0KLI=;
+	b=H/NcqtDPfZMeBbgFKtPXz9qS6nwho3QMGiMJ9MMWx53fiyr5wed6DXYEnQ8CmWQcQkoM
+	 9xWoNUn7xELhuVdbTViVLSZdcmSLuKUBgdVH8FENQ7REOIEXUqB3zR4FmDena1dQp96pO
+	 kpdC9rjP+D2MxgeeRdUcbhHApiHY4YEN3mq7aI5II7VUjZufDRkhwxiEJ7cG2GyRfc4x8
+	 k4XTQ9ctLP5bgOhcpTTNIXoH8+RcEVcuIMWToyy5FYUhnMs+88Sbmu65LYjvoQ/sy3vGj
+	 hC8Y8D/CnFHyzZhJzLXItMS9NFPA/Bv16Z5gvmDIPQR/BXuVw91WxBsHlWyf4l3xTjA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=D0Z41laH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
+Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFF01606A333
-	for <sashiko-reviews@lists.linux.dev>; Wed, 23 Dec 2026 00:17:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFF01606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68DE8606A31A
+	for <sashiko-reviews@lists.linux.dev>; Wed, 23 Dec 2026 01:26:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68DE8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=Y6sQhw+C
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-3282db206d3so160739eec.0
-        for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 16:17:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=D0Z41laH
+Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6ba4ce91e21so19634a12.1
+        for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 17:26:17 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797989176; cv=none;
+        d=google.com; s=arc-20260327;
+        b=AoDODvuTQPkRCwT62lliq6PdpsIx+tchNboxyNCxdcu1bv1LUplhdDiJK/o/yCvfF+
+         AlxKF7hKVU14y1xCwegKWQqWobJoH5aJ+213b23WYp9NM60QNbFWJh442cSOfKjPjVUt
+         dXzLBwntOM2FH2YEePeaNWdpv9eG/tb4rLD7r4A693rsxdho/LdeOOBDhz26HtnK5tJS
+         i7wFHw3VWRQvVCeT7Ie+rvcyibM4rHexpLUEz0TNp2abSAIIeJcYjjsibkhxHhSV9F+S
+         qHeM2tHs0adcsm3aYrPmIIXUed7gI0HNScxJ0pqtT7SxmT8An20xfF+ONoBgeHUHDpcx
+         dprQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=hD3iiY58TbDzTzy1WRgEAtbWBlXfSOjpDSJteIY0KLI=;
+        fh=gUfsL9ppqjROwdjOOpA7gVU01au1qshFQ+BhECdF0Kg=;
+        b=r+E7GMldAtaFBztMubNgPDrrbGue395MtWt9Dy754G3263fsmEi0IC+XqOsVv3Zgda
+         IrIVk5g2MbzhF9Mib31QaNqqu0I42V0FfyBqAOSYb0O4BXnysABXLtSLPizUu45Stm2b
+         LA+T/kbNJw2HzFe5V4j7I5hV8I4wLgHxJDJFfujO6JpJb/bW3wCKofZT2Cy/tvPe0vX8
+         k1DqCo3p8rXcA5N5BCY2Px8QJR31EmT+r214+i++uwKarpyHvZ6pMeffsU0xQrG/2vVC
+         Imn5ySJZT9PcIUfASQZP8EiQc3puNwaVOSmDkKFfkLac5HREz056kwsER+LZEzz+LqtE
+         Vrpw==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=purestorage.com; s=google2022; t=1797985040; x=1798589840; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=cOPXudeZjudGTaeUTHqmX0B522NygzuCGheQYPEpxDU=;
-        b=Y6sQhw+CrmJnOIiZ0hV3Aq58bF5IW8ips2JiuUfImCJhlRGXZKhuAQNPlLDcxiZZ2q
-         AoEeleB4zKj4m54Szkan2kbqyP4lzfR3pu78yLoNdCEXwOVWe2QX+hn29iFcVlco4Vgm
-         Ct05d4Xl+gIk3VHw5h3uP3W5w/dvR08DG/EhB+g9l7BP1mgaiHtOerEeME8CaG5Za8Wy
-         a2G1jMEkizEmjcqtV3JmV+jHX/HEgbBg/PFo6Gkf19sgZvLcNf/jHRBkGqAP9Q+X+rbF
-         8sx/LGucm2RvqoE3hsDOj0AOKGhn0fh5dxEQKBQo9C3k/BCTiYAWnRPOzbUjE9M01Uvo
-         gt+Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797985040; x=1798589840;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797989176; x=1798593976; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cOPXudeZjudGTaeUTHqmX0B522NygzuCGheQYPEpxDU=;
-        b=w1p/Byjv3tJrnvv/Y4HDqnigTV4BfbrbNjQrors23Wrc15P9kTR/GSVzvUVLJfmHBg
-         lG6TB/UWSZXIMWSMh54scqOQMearYXLw3emNqkrClWUmXW4zpqbenyg24sg1QCsSaOzR
-         Dx+7gO60j1NLyTltBq88Od9uwz6E9Eh+j9wVOAIyjcEAHOwl03wdTu3xNfxgbo/22C+a
-         Hf7C86UOf1Os0yv0dXccBXowlgW8mNciv8QzE+/ydKD26VFFttcftO0VXBoL6ZRmJ+Md
-         tFcBXkhDZuJnGuveOoimnYtkUaJayYM9j5j9Xzbhs4FqZsiBpwW4hsFjnzbpD38hOU/P
-         6EJQ==
-X-Gm-Message-State: AB4q+uE5Hu03rXbbggjNM9/+JIYUSY5mEMbSMu8jdhtM4YbylCt5n5hi
-	KOVfBWtqDE3Rw0zn1nsFpif0S+X/HMBEJg5K5brslq/czdmUp3OtCr6cHBKGw/ALTW54qgynPvd
-	RaR8HlKGw2ygBsJ6rWGTG4Y6sT3GYIY6QkMT3nDf0DoUDZLAVS1sx0/nnJ/7pKP8iziAiHCgolS
-	iKTILyanwAXZ6o1VEbjAl/sS7gF75TFVjKwOY48NhudJLA4f678KuDlcEi/QKT
-X-Gm-Gg: AZFdTZfBMQefK2FgjN5BkIbAKPPWAhTWG5Xi4ZuCNTVeuRpVRN0HOzonZRRJnpZppqU
-	fvmBSmhMmf/UPoWt2R0aDq18uavotsJO7AyNsGbzvusR+3AeKUqyORv8e2FubSaqrYCEgtwVt5Z
-	QzFLCwu9FBFUN/Q2tjGoypsNsjWk9OMXs6NsKc+beJSek4Q9UWjpj2wcmhEpOnIDa+PzQDhliKt
-	nuuSp+YIiFaQtFiFAjCaShDWb8R/ZUN0JIIQZ6Dwfs5WuEzIE1d19NZsa3e5wf3oy4Lloqp6X8k
-	40q1bzKvwwRAzNqP0Dnk7d9flr7mlDYPcz/Tg1J0HplMlj5V3/8wNwe2tOUnUQwspyWFSOnpQfp
-	88UP6UaR3VEVgOs2/8vcNfOoO0k9yGkk9wPHaP9enjO6uptWKd8gRIl4nNX09sAIOwoiQOHgZhv
-	DmXt8zhDRxm8QD/YrQxeXvd0nJickHSVyDgJ8OHNFnaJ8Us56GzQTgtp9Wff75WrsQR1z7HyPqB
-	4GvcbG4vcI8/kfrkt3mhwLBQE/wkl7w8e6T6NqKAsNxRu0kLGBnujBRzf08HtMHrsjMPo7msCGD
-	LfaqgAqrEs4zAATTva382VgonOZsJ9X0+iZ3/pDtKeJTzdU+AClKAnCwsn8drD5m1kKd+Zc=
-X-Received: by 2002:a05:7300:50a:b0:385:ce95:2e14 with SMTP id 5a478bee46e88-38b27b0042amr5158871eec.30.1797985039414;
-        Tue, 22 Dec 2026 16:17:19 -0800 (PST)
-Received: from medusa.lab.kspace.sh ([208.88.152.253])
-        by smtp.googlemail.com with ESMTPSA id 5a478bee46e88-38ab4b131c0sm31054318eec.4.2026.12.22.16.17.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 16:17:18 -0800 (PST)
-Date: Tue, 22 Dec 2026 16:17:17 -0800
-From: Mohamed Khalfella <mkhalfella@purestorage.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-nvme@lists.infradead.org
-Subject: Re: [PATCH v7 15/17] nvme-fc: Hold inflight requests while in
- FENCING state
-Message-ID: <20261223001717.GG724369-mkhalfella@purestorage.com>
-References: <20261114030454.2836543-1-mkhalfella@purestorage.com>
- <20261114030454.2836543-16-mkhalfella@purestorage.com>
- <sashiko-outbox-214135@kernel.org>
+        bh=hD3iiY58TbDzTzy1WRgEAtbWBlXfSOjpDSJteIY0KLI=;
+        b=D0Z41laHMDeRbbVrfCG1M1fp6oUBXF13oP1UL0C/C8HKAOYzcOhbNqrSXeVLPKR23i
+         jk3Ifr4CQ+PH1NMbVDD7LBt3o2U9JwppyWggIwMV23rgM2CkyGIkJKs3/URF1JNMBJ6N
+         lf0mvXhtv/23fV0Abq0ZZKP4lNxKh5+NicUfUEluldP2h5QPww2/cC3VOp+YrhEv4uYz
+         8O6G+cOLxQ1k749T6yGFLoOrVOcGPFPsmJmzYRwCqpjwC0thUXf7HYUjh5LOe6fLFaqg
+         HW3IEYzj1yCodt499TVrS192Y6zSF96YdwuTo7C59ghk3sqhrrJTQw+KMpWi3DMT8EFR
+         tlow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797989176; x=1798593976;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=hD3iiY58TbDzTzy1WRgEAtbWBlXfSOjpDSJteIY0KLI=;
+        b=vLZZ6Q8WsFyMHM/WhKqM72kOrc/f+zvgxTPluMT3ZGFcAb40hhDzLSIz44U/Avp4cQ
+         ugcxyU3jPG9GGsDnY7sp/sxmPBTPx6pJb79e6hFqN2SfvVyVt327uUbjb3YprPCZd7qk
+         neZqW6fyiQwBtURRiJBok4rYOvIHlcM6FnChMURaKm9TqKrFkGJZ5+J5/wRYyO5JNxQW
+         jj+C3l8NIFGY3FprkJgo1Ctv1RyxEdpWY2QnqAEFYUD0S/aeD40/SBmbmtbq7GdwvnWq
+         GvQ4lKs/MOVaT3sg8ZqlusuAwM/E6+LHsqt81xuygo0wWAC9ThYXJdjCaEnA3goNf8O4
+         Om1A==
+X-Gm-Message-State: AB4q+uERwqH+9bzOdgxPb6PNFkj4r5vGrKM21sN3d9OdZkxWb9jZHFeX
+	8CY6fYjSU119SFBVI3N1+eeho1/kSgGHkP136q1FDX7INdiSXDyW5sWkTzR+kl78sn6hzBhHpxL
+	7iWm61qXsZlSVYDPHGw3UgQQ95zDt3DRLUnSa3fFOepzNL8rsJVWzZS2SRSY=
+X-Gm-Gg: AZFdTZevdLUGKJZA6es51mJhIYWltDKYpioog9ky7xabYxSTFQV6mLF1oJ0ICu6Zutd
+	8iLnCE/f2WfrpBEqFspf9AY2trCFmaHviYUarCUA/81VKIZrVdpbNsfNzt8CoYgRmxByAEi3P72
+	md/zvub0Q5xhULL7kIUzRua/YxgsQrK8UdaEyGwZ5nrWLBFapwG8WkSbVxS2NlD8pSqLwTood7n
+	g+fU8qEzHF+gYEBzN51hxV71tc2Gr/i6Uq7hrI5Px2jIRT9+W/r9o3FjPBldNhKFwxk0xJI1DE8
+	Wopof7owHHbhwtyye07WOtYGyT1myyuACN4rbugN0R+PqKxyZYPxJ9RK06EPSst4vlas5QHsRax
+	x83zNE9KN/xMEXKATbKtqXOzd/oaRcAcO3OBDyt9E11Y2qyJiEO9paH4z7A==
+X-Received: by 2002:a05:6402:a583:10b0:6d1:b75e:5eb9 with SMTP id
+ 4fb4d7f45d1cf-6d2909d69cdmr83850a12.8.1797989175536; Tue, 22 Dec 2026
+ 17:26:15 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -99,284 +102,38 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-214135@kernel.org>
+References: <20261222122110.689729-1-powenkao@google.com> <20261222122110.689729-7-powenkao@google.com>
+ <sashiko-outbox-284296@kernel.org>
+In-Reply-To: <sashiko-outbox-284296@kernel.org>
+From: Brian Kao <powenkao@google.com>
+Date: Wed, 23 Dec 2026 09:26:04 +0800
+X-Gm-Features: Aa3M54pWOxo_sU-Q2SD6mKhHTYeyJZiDcmFpADbCPYCZckGzLyFkN17XkSK-14A
+Message-ID: <CA+=0d2bkWj-EjA-dDor=-DTr_9KQVANytnQz3sV61wp1+XxsjA@mail.gmail.com>
+Subject: Re: [PATCH v2 6/9] scsi: ufs: core: Stop EH work during ufshcd_remove()
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-scsi@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Sat 2026-11-14 04:06:48 +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [High] nvme-fc: use-after-free on ctrl in nvme_fc_fcpio_done() after
->   completing rq
-> - [High] nvme-fc: missing drain of completing ops in
->   nvme_fc_fcpio_done()
-> --
-> 
-> commit 37b80917265ea84d22dcb27e9731ac42994f67a4
-> Author: Mohamed Khalfella <mkhalfella@purestorage.com>
-> 
-> nvme-fc: Hold inflight requests while in FENCING state
-> 
-> This commit splits nvme_fc_delete_association() into teardown and request
-> flushing helpers, tracks held requests with FCPOP_STATE_HELD, and delays
-> completing in-flight requests until controller fencing finishes.
-> 
-> > diff --git a/drivers/nvme/host/fc.c b/drivers/nvme/host/fc.c
-> > index 095adc9011ccd..5e8977ad51cf8 100644
-> > --- a/drivers/nvme/host/fc.c
-> > +++ b/drivers/nvme/host/fc.c
-> [ ... ]
-> > @@ -2113,22 +2125,58 @@ nvme_fc_fcpio_done(struct nvmefc_fcp_req *req)
-> >  	terminate_assoc = false;
-> >  
-> >  done:
-> > +	/*
-> > +	 * Start recovery before completing or holding anything. A held
-> > +	 * request is only completed by nvme_fc_flush_held_requests(), which
-> > +	 * fencing_work runs once the fence is over, so a request may only be
-> > +	 * held once FENCING has been claimed and fencing_work is guaranteed
-> > +	 * to run. If the claim fails because a reset or a delete already owns
-> > +	 * the controller, the request is completed below and that owner
-> > +	 * tears the association down.
-> > +	 */
-> > +	if (terminate_assoc) {
-> > +		nvme_fc_start_ioerr_recovery(ctrl, "io error");
-> > +		hold = nvme_ctrl_state(&ctrl->ctrl) == NVME_CTRL_FENCING;
-> > +	}
-> > +
-> >  	if (op->flags & FCOP_FLAGS_AEN) {
-> >  		nvme_complete_async_event(&queue->ctrl->ctrl, status, &result);
-> > -		__nvme_fc_fcpop_chk_teardowns(ctrl, op, opstate);
-> > +		if (__nvme_fc_fcpop_chk_teardowns(ctrl, op, opstate))
-> > +			__nvme_fc_fcpop_count_one_down(ctrl);
-> >  		atomic_set(&op->state, FCPOP_STATE_IDLE);
-> >  		op->flags = FCOP_FLAGS_AEN;	/* clear other flags */
-> >  		nvme_fc_ctrl_put(ctrl);
-> > -		goto check_error;
-> > +		return;
-> >  	}
-> >  
-> > -	__nvme_fc_fcpop_chk_teardowns(ctrl, op, opstate);
-> > +	/*
-> > +	 * We can not access op after the request is completed because it can
-> > +	 * be reused immediately. At the same time we want to wakeup the thread
-> > +	 * waiting for ongoing IOs _after_ requests are completed. This is
-> > +	 * necessary because that thread will start canceling inflight IOs
-> > +	 * and we want to avoid request completion racing with cancellation.
-> > +	 */
-> > +	op_term = __nvme_fc_fcpop_chk_teardowns(ctrl, op, opstate);
-> > +
-> > +	/*
-> > +	 * If the controller is FENCING, do not complete this request now.
-> > +	 * Move the op to HELD and let nvme_fc_cancel_held_requests() cancel
-> > +	 * it when it is safe to do so. HELD is only reachable from COMPLETE
-> > +	 * through this cmpxchg: if the cancellation has already walked the
-> > +	 * tagset it moved the op out of COMPLETE, the cmpxchg fails and the
-> > +	 * request is completed here instead. Either way exactly one path
-> > +	 * completes it.
-> > +	 */
-> > +	if (hold && atomic_cmpxchg(&op->state, FCPOP_STATE_COMPLETE,
-> > +				   FCPOP_STATE_HELD) == FCPOP_STATE_COMPLETE)
-> > +		goto check_op_term;
-> > +
-> >  	if (!nvme_try_complete_req(rq, status, result))
-> >  		nvme_fc_complete_rq(rq);
-> >  
-> > -check_error:
-> > -	if (terminate_assoc)
-> > -		nvme_fc_start_ioerr_recovery(ctrl, "io error");
-> > +check_op_term:
-> > +	if (op_term)
-> > +		__nvme_fc_fcpop_count_one_down(ctrl);
-> >  }
-> 
+On Tue, 22 Dec 2026 12:45:44 +0000, sashiko-bot@kernel.org wrote:
+> [Severity: Medium]
+> Should fatal errors still transition hba->ufshcd_state to UFSHCD_STATE_ERROR
+> when hba->shutting_down is set?
+> [...]
+> [Severity: Medium]
+> What happens if eh_work is already running for a fatal error when
+> ufshcd_remove() sets hba->shutting_down?
+
+Pre-existing on ufshcd_wl_shutdown() (and ufshcd_remove() already frees
+hba->tmf_queue before scsi_remove_host()); Patch 6 only exposes it in the
+narrow window where eh_work is already mid-flight during ufshcd_remove().
+Shutdown/teardown fatal-state preservation will be handled in the
+follow-up series.
+
 > [Severity: High]
-> Can __nvme_fc_fcpop_count_one_down(ctrl) cause a use-after-free on ctrl
-> when a non-held aborted request completes?
-> 
-> nvme_fc_complete_rq(rq) drops the FCP op's reference via
-> nvme_fc_ctrl_put(ctrl) before check_op_term runs.  When
-> __nvme_fc_fcpop_count_one_down() then decrements ctrl->iocnt to 0, a
-> concurrent controller deletion can finish teardown and free ctrl before
-> wake_up(&ctrl->ioabort_wait) runs:
-> 
-> CPU0                                  CPU1
-> nvme_fc_fcpio_done()                  nvme_do_delete_ctrl()
->   nvme_fc_complete_rq(rq)               nvme_fc_delete_ctrl()
->     nvme_fc_ctrl_put(ctrl)                ...
->   __nvme_fc_fcpop_count_one_down()          wait_event(..., iocnt == 0)
->     atomic_dec_return(&ctrl->iocnt)
->                                           ...
->                                         nvme_uninit_ctrl()
->                                         nvme_put_ctrl()
->                                           ...
->                                             kfree(ctrl)
->     wake_up(&ctrl->ioabort_wait)  <-- use-after-free
-> 
-> Acquiring an extra reference on ctrl around
-> __nvme_fc_fcpop_count_one_down(ctrl), or dropping the op's ctrl reference
-> only after check_op_term when the request is completed, would keep ctrl
-> alive across the wakeup.
+> Can cancel_work_sync(&hba->eh_work) deadlock with system resume by
+> transitively waiting on hba->host_sem?
 
- CPU0                                            CPU1
-  nvme_fc_fcpio_done(admin op)
-    __nvme_fc_fcpop_chk_teardowns()
-      --iocnt == 0 -> wake_up                     wait returns, teardown continues
-    nvme_try_complete_req() == false
-    nvme_fc_complete_rq(rq)
-      nvme_complete_rq(rq)  -> request freed      (admin queue teardown no longer waits
-      nvme_fc_ctrl_put(ctrl) <- op ref gone        for this request)
-    ~~~ stall ~~~                                 ... tag sets removed, uninit, kfree(ctrl)
-  check_error:
-    nvme_ctrl_state(&ctrl->ctrl)  <- use-after-free
-
-This is a pre-existing issue. Similar use-after-free can be hit by
-execution paths above. This is rare to hit because it takes long delay
-on nvme_fc_fcpio_done() for the controller to be freed. I think the
-proper fix need to come from LLDD by implementing something to drain
-inflight ops, similar to ib_drain_qp() in RDMA. For this series, since I
-will take the easy path and keep maintain a reference of the controller
-in case we know that we are about to terminate this op.
-
-+++ b/drivers/nvme/host/fc.c
-@@ -2181,6 +2181,8 @@ nvme_fc_fcpio_done(struct nvmefc_fcp_req *req)
-         * and we want to avoid request completion racing with cancellation.
-         */
-        op_term = __nvme_fc_fcpop_chk_teardowns(ctrl, op, opstate);
-+       if (op_term)
-+               nvme_fc_ctrl_get(ctrl);
-
-        /*
-         * If the controller is FENCING, do not complete this request now.
-@@ -2199,8 +2201,10 @@ nvme_fc_fcpio_done(struct nvmefc_fcp_req *req)
-                nvme_fc_complete_rq(rq);
-
- check_op_term:
--       if (op_term)
-+       if (op_term) {
-                __nvme_fc_fcpop_count_one_down(ctrl);
-+               nvme_fc_ctrl_put(ctrl);
-+       }
- }
-
-The diff above should fix the issue for now.
-
-
-> 
-> [ ... ]
-> 
-> > @@ -3323,13 +3372,71 @@ nvme_fc_delete_association(struct nvme_fc_ctrl *ctrl)
-> >  	__nvme_fc_delete_hw_queue(ctrl, &ctrl->queues[0], 0);
-> >  	nvme_fc_free_queue(&ctrl->queues[0]);
-> >  
-> > +	nvme_fc_ctlr_inactive_on_rport(ctrl);
-> > +}
-> > +
-> > +static bool
-> > +nvme_fc_cancel_held_request(struct request *req, void *data)
-> > +{
-> > +	struct nvme_fc_fcp_op *op = blk_mq_rq_to_pdu(req);
-> > +	struct nvme_ctrl *ctrl = data;
-> > +
-> > +	/*
-> > +	 * A single cmpxchg decides who completes this request. If the op is
-> > +	 * HELD, nvme_fc_fcpio_done() is done with it and we cancel it. If it
-> > +	 * is still COMPLETE, nvme_fc_fcpio_done() has not decided yet: move
-> > +	 * it to IDLE so its own cmpxchg to HELD fails and it completes the
-> > +	 * request itself (nvme_fc_complete_rq() sets IDLE anyway). Doing this
-> > +	 * as read-then-cmpxchg would let the op become HELD in between and
-> > +	 * leave it with no one to complete it.
-> > +	 */
-> > +	if (atomic_cmpxchg(&op->state, FCPOP_STATE_COMPLETE,
-> > +			   FCPOP_STATE_IDLE) == FCPOP_STATE_HELD)
-> > +		nvme_cancel_request(req, ctrl);
-> > +
-> > +	return true;
-> > +}
-> > +
-> > +static void
-> > +nvme_fc_cancel_held_requests(struct nvme_ctrl *ctrl, struct blk_mq_tag_set *set)
-> > +{
-> > +	if (!set)
-> > +		return;
-> > +
-> > +	blk_mq_tagset_busy_iter(set, nvme_fc_cancel_held_request, ctrl);
-> > +	blk_mq_tagset_wait_completed_request(set);
-> > +}
-> 
-> [Severity: High]
-> Does nvme_fc_cancel_held_requests() return without waiting when it wins
-> the cmpxchg against an in-progress nvme_fc_fcpio_done()?
-> 
-> When nvme_fc_fcpio_done() exchanges op->state to FCPOP_STATE_COMPLETE
-> before __nvme_fc_abort_op() runs, ctrl->iocnt is not incremented for that
-> op.  If nvme_fc_cancel_held_request() then runs before nvme_fc_fcpio_done()
-> reaches the hold cmpxchg, it moves op->state from FCPOP_STATE_COMPLETE to
-> FCPOP_STATE_IDLE without calling nvme_cancel_request().  Because
-> blk_mq_tagset_wait_completed_request() only waits for requests in
-> MQ_RQ_COMPLETE state, and rq is still MQ_RQ_IN_FLIGHT until
-> nvme_fc_fcpio_done() calls nvme_try_complete_req(), the flush and fence
-> can finish while nvme_fc_fcpio_done() is still executing:
-> 
-> CPU0                                  CPU1
-> nvme_fc_fcpio_done()
->   atomic_xchg(&op->state, COMPLETE)
->   dev_info(...)
->                                       nvme_fc_fencing_work()
->                                         __nvme_fc_teardown_association()
->                                         nvme_fence_ctrl()
->                                         nvme_fc_flush_held_requests()
->                                           nvme_fc_cancel_held_request()
->                                             cmpxchg(COMPLETE -> IDLE)
->                                           blk_mq_tagset_wait_completed_request()
->                                         ...
->                                         /* reconnects to NVME_CTRL_LIVE */
->   nvme_fc_start_ioerr_recovery()
->     /* enters NVME_CTRL_FENCING */
->   cmpxchg(COMPLETE -> HELD) /* fails */
->   nvme_try_complete_req(rq, ...)  <-- completes rq during FENCING
-> 
-> A late nvme_fc_fcpio_done() from the old association can then trigger
-> nvme_fc_start_ioerr_recovery() on the new association and complete rq
-> immediately while in NVME_CTRL_FENCING because op->state is already
-> FCPOP_STATE_IDLE.
-
-An nvme_fc_fcpio_done() that has already moved the op to COMPLETE is not
-counted and not waited for, but that is not new. The old teardown had
-the same gap like shown above. A late completion queued ioerr_Work on
-the next association just as it would now start error recovery.
-Completing such request while the next association in FENCING is safe
-because it belongs to the old association, which has already been
-fenced, and the command is not expected to still be running on the
-target.
-
-> 
-> In addition, for AEN ops in nvme_fc_fcpio_done(), calling
-> __nvme_fc_fcpop_count_one_down() before resetting op->state and op->flags
-> lets __nvme_fc_teardown_association() proceed to nvme_fc_term_aen_ops() ->
-> __nvme_fc_exit_request() (which unmaps DMA and sets FCPOP_STATE_UNINIT)
-> while nvme_fc_fcpio_done() is still accessing the AEN op and subsequently
-> overwrites op->state back to FCPOP_STATE_IDLE.
-
-__nvme_fc_fcpop_chk_teardowns() before this series decremented iocnt and
-woke the waiter before op->state and op->flags were reset. This is a
-pre-existing issue. The fix is easy though. Use op_term for AEN ops just
-like we do for requests.
-
-+++ b/drivers/nvme/host/fc.c
-@@ -2165,10 +2165,11 @@ nvme_fc_fcpio_done(struct nvmefc_fcp_req *req)
-
-        if (op->flags & FCOP_FLAGS_AEN) {
-                nvme_complete_async_event(&queue->ctrl->ctrl, status, &result);
--               if (__nvme_fc_fcpop_chk_teardowns(ctrl, op, opstate))
--                       __nvme_fc_fcpop_count_one_down(ctrl);
-+               op_term = __nvme_fc_fcpop_chk_teardowns(ctrl, op, opstate);
-                atomic_set(&op->state, FCPOP_STATE_IDLE);
-                op->flags = FCOP_FLAGS_AEN;     /* clear other flags */
-+               if (op_term)
-+                       __nvme_fc_fcpop_count_one_down(ctrl);
-                nvme_fc_ctrl_put(ctrl);
-                return;
-        }
-
-The diff above should address the issue
+Pre-existing issue; this patch does not worsen it. ufshcd_remove() already
+calls ufshcd_hba_exit() -> destroy_workqueue(hba->eh_wq) under
+device_lock(hba->dev), and avoiding host_sem directly keeps idle or
+merely queued eh_work from deadlocking with system resume.
