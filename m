@@ -1,50 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797992312;
-	b=dBGoWXg3xH4JC8qWYWhE0fkBLiqRomHpUjSCHV+f/aUiK/yeej6JA7X2jpYiEXp+Y6K2
-	 O8f+L5ak7mugCIRzg0YtQ/y7x4/jAD/EoIsvbhWGcdyOakGoco8QhHB5GEGNdgA1tn3tO
-	 FtRwlVF0xh6EhSJyZUwF1YuYmedUTD4HEP90xr3kRWSt3qgCp1jGYpBnKk+ABjr8TqZkV
-	 XfFCPE7Quygcr2eNRmTIDgQeKZZ9iDaazgQSc28zm69QNXoMhe+crIM7f7R9aYTaPO038
-	 SylwEgL5EqPSFxKX6zB+vOnyIvw+XjLTbRsSeGxCA6G93dvofVH1qmgAWaXNto5kMrw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797992312;
-	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
-	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
-	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=6iu39mtTVb3I5YypIycvJJBBjZgPmGeEotSBItaRRfI=;
-	b=toZ8/oTZzSlvESesqcPYRKXETklm46B26k4jfQ6NPey18xLlV0EOc6v8fVShxWhGxtdl
-	 duz6SKll6hwsDsd1/ONfTJAKw8Jeh74fU9UClejsTqM8DaKIvu1q6yT6XzvWLI937epL2
-	 ZEY00Yct5uJ0nsAxgxhVHF2FlhFIaFQ7pTy1JfQc6D5DY7bvu+yiMdeky4WhKhIWBt63M
-	 axL5MaZQFGcA6ILxJJ/ziPZvXSRMKvH/uHISu95+zVA9l3IDqowHWNY/7WF2xJHO58Q/W
-	 GjPeWtU3QnJv02vpHHXJ+sResUJ3IKfs0hR2FlcYcy5wkaWeVv7+bguLcc0iipVTfZQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8C189606A33A
-	for <sashiko-reviews@lists.linux.dev>; Wed, 23 Dec 2026 02:18:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C189606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [10.20.42.62])
-	by gateway (Coremail) with SMTP id _____8CxyLV0Lytr+W0rAA--.11923S3;
-	Wed, 23 Dec 2026 10:18:28 +0800 (CST)
-Received: from [127.0.0.1] (unknown [127.0.0.1])
-	by front1 (Coremail) with SMTP id qMiowJCxNs1yLytrw5BAAA--.47799S2;
-	Wed, 23 Dec 2026 10:18:28 +0800 (CST)
-Subject: Re: [PATCH] LoongArch: KVM: Remove lock parameter from
- kvm_flush_range()
-To: sashiko-reviews@lists.linux.dev
-Cc: kvm@vger.kernel.org
-References: <20261222114329.2019762-1-maobibo@loongson.cn>
- <sashiko-outbox-284226@kernel.org>
-From: Bibo Mao <maobibo@loongson.cn>
-Message-ID: <7e264935-e179-fcf0-e96e-ba15779d8b19@loongson.cn>
-Date: Wed, 23 Dec 2026 10:19:35 +0800
-User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
- Thunderbird/68.7.0
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797993012;
+	b=s7AvqDrF5agOTPWNpbdJHNBIXNTnUkviYuPPL79uIUhg1eeLhSRG9al+0QeWkBluJOMl
+	 bBNzXNVuSR9EGochCqk/R2G8IA884uV3HvFpcByI648GDnqJgSs7Axh7KvJ2QDO6gZR+O
+	 6H7X1eEv+4UySRDDx44rlOXvDEVgosGt3XJxKgvsmR36aebgxrH4Ru7RLmb9asYJlov/h
+	 tSbsGittpBmzwpyqYQY2Ihknn8yk1zPNRMFWBhF92xtxFtiCoTpP64VgGMwEsq+eXv0kw
+	 uNcVWGPCPkMyoWS+BnpwDNwEs9VvTo6bLCH9F5rU+CQagKtFeYK63M2j9OI7sdUoKqw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797993012;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=7JWIYaNN5s4FZPqAA8I4H1/HwoWwmYura3vsXWDOB7w=;
+	b=KIYPCs91b4GG+jrNLX6MBrTK5gMvCG41T5aQxXAAmhlZc8I8X8jKPeqWRT7PDYIFG82Y
+	 RB1DrAM0oPsoSSD3Zk9uf23WXSRXADVwT6w7S907YONZXN1hfdBR6BLtTAmXzA2/q/lXX
+	 SuyVXS/j2mDvAAZxYfbn6h4mbIXYswCULAZ+ORTod6+/bxbou0fdwFhalMi9MMDjzCHna
+	 cJSTjhhIDyE4XcAjE72ZLdKSd0Ir/GmQ5fTjEL3ZioXZzsfOcDYWGEngkoznhZrIUdNxQ
+	 IC/6N1K2kVVS/mv3I7T+1c/0cd2Zb+7bC1HwaadgwvwhqJYGKhGUJTIRLZwImt3Xcqw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=We1Mcx37;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
+Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87A06606A337
+	for <sashiko-reviews@lists.linux.dev>; Wed, 23 Dec 2026 02:30:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87A06606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=We1Mcx37
+Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6ba4ce91e21so19989a12.1
+        for <sashiko-reviews@lists.linux.dev>; Tue, 22 Dec 2026 18:30:12 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797993011; cv=none;
+        d=google.com; s=arc-20260327;
+        b=VXs1alv7sH8nD0xOTSXe2THwMlvEgYJSv5SskXJiehPNwFHr5BenTf8T9p/Jn/Kfjj
+         TlXwGBtiWJSjPETmjbBMm/Z8RxuSDECnPr8AGDsl8s6OYFiw4a+JyDw4JRR2/DIqH7os
+         2B9dKXM1jlCxohLj+/TSqa5XFcLCxidG/+7Hc7d0G/SSjE+r8UVP1ES69I7eNUPVvh3W
+         R9kY5O05e9dsb/9cQjIIBStZLUsv7KEexh612cPcQXrDW1wiUaWkuf+A2bsqowHv8/fL
+         K4Te7WUbNJFCcfvAH5f2L0bjN/TAhafPIt6vs09BVAjVDE/Ez6hLESrFrT99Gc7umEIV
+         IvsA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=7JWIYaNN5s4FZPqAA8I4H1/HwoWwmYura3vsXWDOB7w=;
+        fh=gUfsL9ppqjROwdjOOpA7gVU01au1qshFQ+BhECdF0Kg=;
+        b=hpoQEvfyVFoRtLL8D8o+KjqghYYthCsCkKl2VTjvjkpWybrSj8YXIbMzyAeiDLysiD
+         kcGAv037aOIlndF9E/do9plWq0e5dJZCSNSAu2eKIowQrLaQVn9yPRtn1ud5De3R84KQ
+         JWagyz1QoS1b6E7y/7H/oiVUkRuMLyxLloieSondNYkcsQDjITrAuOV28yK+uGTeqW/u
+         RFW4FyPCbiQiyqgRYywlD32eZ3BbtxmBqEbOE3gs/B+1VZCFWweDAYEILWn4+vpSH8qD
+         NqwNx3OhMXCvxgWTHe4Sihha0QARc1UrGL1sSs9F74v9B7r6L3DSg2DtiT2vFeKVEZ9e
+         moNg==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797993011; x=1798597811; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7JWIYaNN5s4FZPqAA8I4H1/HwoWwmYura3vsXWDOB7w=;
+        b=We1Mcx37Rrdd9OhxLbr6fNZhNi36SopT+emOphHHevAhmys3dyBVJDhEkpmIhOaak0
+         sbbdJQ2MS+5BSCMtfNEuH8EVY30qweA5hFriWmFSBYSFlTmVF3EudCHW+bCkrBk8rXuA
+         XPjd6T6o1F2/wx9IOfk/hhoLZ6rTUO+WxnKS4uUPzyQ656INzhzY0nuBakPbLVhzYsln
+         UdfGzEcm2qowaAmLh5mVbSxmbG90Q5cosQbwqZhH8zvyku59fYuztqsic6m3TMgLcuYp
+         dm/wBPyfysKLKgM04VMNmsLy+2M80L9Hd5UY/IGm1JEkviZfIPKEacXPtsqnZNkioDPN
+         2zkw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797993011; x=1798597811;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=7JWIYaNN5s4FZPqAA8I4H1/HwoWwmYura3vsXWDOB7w=;
+        b=LvHBgY6bN0zhZXjBTvorWzRQzyaJ4O5+DNf/XsEYOhPChP+Tt2+sMh7RntgpwyQSpR
+         pbpfELjZFtIZ2drE3c1LXAeG99RoltoZUPzfimlIGWVVt6nkuJ7u7JAqFEt/X4DXf+3w
+         Hzl56F79xDNGk9s4RTfHuQ4z9FFBLf/lLTTr2Fi+OU5a/unC6H/jcGbJWNEuO7J2KCkS
+         eunFc5JWz9HSX0VukDdXyU4qGhhjXUkVf3wjrSs63bC4r3EUuPlSSq7SqpbqynsrQb6P
+         /xS5U0eLEzmxnwKqChnSBWJBgyB551PSqnXmlzcZ+3EP8OyJfnJh3gcw4XD8RwDVAyjl
+         iRIg==
+X-Gm-Message-State: AB4q+uGNXD9SCT+TwJk9BHWybA+HpoF3XB5I9BZXGU4XFKmoMbjtJxAt
+	XTKrF0VleoTozcsv/KzTawopnLqNhscfdQWKGNePM4kn+BKAcDSCAOBKzOiTubYRam/YkhO+Zak
+	6Cos2Wai+LRuGf2UQVXKQy+Eqf5uOGfwJUL18M0brtgAVs1+HAExUnkwUgVQ=
+X-Gm-Gg: AZFdTZdgLCETwmUhirTYRVSqTVuWNCE7UjyjeugHh14I2HrUZdx7/K4vX+24b/x/Ltx
+	PIcOtDQ0xnm+Z0pAH5ssmviCB1H0Qx1BSILXQ4mmursTofAhmK+gvnHWLCk9JHMyKNUTdpq4D1x
+	bVBFfdcPxta6Eoselr/YO2axTZkJNPNzwEMiSdYkd9Uf730bYd1PjjVGKUIN8DsrYVuX/eA7gE7
+	Aafc/PqTGdeDgKq30SmFWEbjmlgNd7StOrdmoOQvN0et4zwUTJOh5kANPQYwc9ZyWXduzPqSKj6
+	YYCC44oeBTCxMjoFZGtFW5+XCH7Mbp5z44T5iJ/AhnudSECy9igb9GX6QzK3Ag4vB2dIUW5Busp
+	g1mQTYbcLElNs/nZQH9M3qjHiBUxI7VSrmSlBRClEPSqEHO3XIo2I4jjAGRs=
+X-Received: by 2002:a05:6402:190d:b0:6c1:ea17:60f1 with SMTP id
+ 4fb4d7f45d1cf-6d2b4b19cc8mr122625a12.17.1797993010539; Tue, 22 Dec 2026
+ 18:30:10 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -54,89 +102,36 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <sashiko-outbox-284226@kernel.org>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-US
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJCxNs1yLytrw5BAAA--.47799S2
-X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
-X-Coremail-Antispam: 1Uk129KBj93XoWxGw18tr4rKFy8Cw4Dtr4rXrc_yoW5Jw13pF
-	W3ua9xJr4kArWv9wsrK3WxuFyfWw4kWFyUJwn8KrZYyrZ8X3Z8GFW7JrySkFWkXrn3Ga1j
-	vFW3Xryrua4YvFgCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
-	0xBIdaVrnRJUUUv0b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r106r15M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_
-	Gr0_Gr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx1l5I
-	8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AK
-	xVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7I2V7IY0VAS07AlzV
-	AYIcxG8wCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E
-	14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jrv_JF1lIx
-	kGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAF
-	wI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r
-	4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU8czVUUU
-	UUU==
+References: <20261222122110.689729-1-powenkao@google.com> <20261222122110.689729-8-powenkao@google.com>
+ <sashiko-outbox-284269@kernel.org>
+In-Reply-To: <sashiko-outbox-284269@kernel.org>
+From: Brian Kao <powenkao@google.com>
+Date: Wed, 23 Dec 2026 10:29:56 +0800
+X-Gm-Features: Aa3M54rVVoyjHJtxkRYca_28pb57XHQAHQqxml254UfL_FPB2FcFPR7oiVjJ-ac
+Message-ID: <CA+=0d2ZzZT3o7Y0HUH9_rBC=RTQCJcjdCsRD1yLq3n44XX_2jw@mail.gmail.com>
+Subject: Re: [PATCH v2 7/9] scsi: ufs: core: Disable W-LUN runtime PM during
+ error handling
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-scsi@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
+On Tue, 22 Dec 2026 12:35:37 +0000, sashiko-bot@kernel.org wrote:
+> [Severity: Medium]
+> Can disabling runtime PM on hba->ufs_device_wlun allow consumer SCSI LUNs
+> to transition to RPM_ACTIVE while the W-LUN supplier is still
+> RPM_SUSPENDED?
 
+Keeping as is. On non-fatal EH, wlun_dev is already RPM_ACTIVE so
+rpm_resume() returns 1. During fatal EH, consumer I/O stays blocked by
+host state and tagset quiesce until Patch 8 activates wlun_dev before
+unquiescing. If recovery fails, the host stays in UFSHCD_STATE_ERROR
+and all I/O fails with DID_ERROR.
 
-On 2026/12/22 下午7:54, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Low] LoongArch: KVM: missing Fixes tag for
->    kvm_arch_flush_shadow_all() lock fix
-> - [Low] LoongArch: KVM: inaccurate commit message and missing Fixes tag
-> --
-> 
-> commit 04a5b62b630d196ca79344901a972c5dff096c62
-> Author: Bibo Mao <maobibo@loongson.cn>
-> 
->> LoongArch: KVM: Remove lock parameter from kvm_flush_range()
->>
->> kvm_flush_range() currently takes a parameter indicating whether it
->> should acquire mmu_lock. This was needed because some callers already
->> hold mmu_lock. However, with the kvm_arch_flush_shadow_all() API,
->> the shadow-flush path is invoked when the VM is destroyed, so any
->> savings from skipping mmu_lock are negligible.
-> 
-> [Severity: Low]
-> Is this description of the callers and locking accurate?
-> 
-> kvm_flush_range() is static and only called by kvm_arch_flush_shadow_all()
-> and kvm_arch_flush_shadow_memslot(), neither of which holds kvm->mmu_lock
-> (if either did, unconditionally taking kvm->mmu_lock here would
-> self-deadlock).
-> 
-> kvm_arch_flush_shadow_all() is also not limited to an exclusive VM-destroy
-> path.  It is called from kvm_mmu_notifier_release(), which runs before the
-> notifier is unlinked in both mn_hlist_release() and
-> mmu_notifier_unregister().
-> 
-> Because of that, it can race with a concurrent ->release call, other MMU
-> notifier callbacks, or active vCPU page faults.  The commit message should
-> describe the concurrency fix rather than framing this as a cleanup.
-I am not familiar with MM subsystem. From AI prompt, there is
-a race condition between mmu_notifier_unregister() and 
-__mmu_notifier_release(). Assume two tasks, one calling 
-mmu_notifier_unregister() as a result of a filp_close() ->flush() 
-callout (task A), and the other calling mmu_notifier_release() from an 
-mmput() (task B).
+> [Severity: Medium]
+> Does disabling W-LUN runtime PM also cause a racing system suspend to skip
+> __ufshcd_wl_suspend()?
 
-Will add fix tag and modify commit message.
-
-Regards
-Bibo Mao
-> 
->> Drop the lock parameter and always take mmu_lock inside
->> kvm_flush_range() for simplicity.
->>
->> Signed-off-by: Bibo Mao <maobibo@loongson.cn>
-> 
-> [Severity: Low]
-> Because acquiring kvm->mmu_lock in kvm_arch_flush_shadow_all() fixes a
-> race on kvm->arch.pgd that can cause use-after-free or double free of
-> page-table pages queued on ctx.list, should this include:
-> 
->    Fixes: 752e2cd7b4fb ("LoongArch: KVM: Implement kvm mmu operations")
-> 
-
+Keeping as is. On recovery success, Patch 8 activates wlun_dev before
+releasing host_sem so ufshcd_wl_system_suspend() runs normally. The
+remaining window only applies when fatal EH fails and leaves the host
+dead in UFSHCD_STATE_ERROR.
