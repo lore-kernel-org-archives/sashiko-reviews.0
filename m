@@ -1,119 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.144
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798042836;
-	b=TJimVZpkvLrEr1N4QJ6Kgr9uDm9pR4Il4SzaZQ49Q5xAy7jSAUkQ5COSRWWq7uDel5bq
-	 2Wez3sGDF/uKp5HPwZkXw+NNFUCfPeO1iJPcEvmXEyFOXvQ5b7Vq0qvtMi3KtjQnAszU6
-	 /cIow0UA+hSHBYLOTtlhqwkQewB8Vncji5Aha7vTHfw85ytWabnLAWTxeCGtxItezVxAc
-	 se5h0eI8WmLApXQ99Fb3H9NHTp93WwvraBNutcp+8fKiNlTXurCJK7BY2GvLMsobQm+p2
-	 Q7FXeZTdsUOcslEi5SUlsVaVFeq9vpuFCmxB14ZTe78EBB8psxKqwE+SNkNZ5ULtsew==
+	t=1798044407;
+	b=A1YWqan6W9xvOtdJmHfQPONhxBQsqkAq6JuKv4bkweE/kmssXssbAPOO6SrdDZz8o2KB
+	 NCLF6yOwuhHhOuf47IUQXtKLJ64KR23fsZzaHZNHbESXnAArI23mO/ZSrt/nBwXUqG4fI
+	 Bpzakv3FqHMryZzMaPPixGHrdP6KpEdIokb6jLgO+gmrJuGBdGEvr2UP+Qyy8hg6xLYIM
+	 PguRjdWo9dOHhKDPRpsu+AwrfFxgWkqC7KH1m1mTbCPYGhlDuribBsJZPjIa6S6Ao6pIx
+	 njQi0BCPDgIAC60rbyMW5XRkCH5OByUalfP2wsEqwMZncRCwJzU5d9Os5QzPeVYheHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798042836;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=zmX0H74gvq/a28s8ukq7Gpo5HzKeftXV/s1F+I7FMgE=;
-	b=A3ufaVewlORPQPphiV3GiosuL0M/4EuwfA4oednBn5FpnJezQpm96Tvpz8nLCuJtfeSL
-	 hSJD2ey0sPVoDGKMyx9bOFcv9U5/XXX7tgT/mpIfnc4TjVEE6gwIBVZs1QLycHDVehh1P
-	 nE/yfJn7FOFNfBdy4qeOLTzQLy1RpbO+vEmtJuxy9YSrlJA4w7Ldu37GMBztCvwTQNtIA
-	 /LcHt5heiE9p0MxORzIoJuXGKqn2o0eZP6K4b0zLk3AKVzgLB3JHZ75rIVFXDKv2/a1jT
-	 el59PqRvjjWkgVBKkonMDFcLXMH2Y9oLKvnEK+/KwxY4lI+PAzdDJNya8ocjv0Uls2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798044407;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=tfCE0NCozwti9KO3plROWpNOBk/Ux2t47QaCpmPOSZg=;
+	b=DIk+Cg4eWp/j3wf3VnUVmfP4/XwUNx0QlHREjJDkfyvsChh7ryKf+am51xK0RaZZLvxC
+	 gm2wCWgNdu50QkFkJxnw+3AHsPoCQOo3pTLHHtj2cki0SWdq5I9DR1RbEeZwSVvCLAQR+
+	 GigxCYc2xOYGBCmQzdDzQb//mRX3ovIj3VIv8UfCznDbjcGOsC1fU4bNg+POIbFeHKYAV
+	 kYSDUn0WosLCY4a2ruKFJanTm9HsKIZWgWW3vN93Grv+X3E+Sh4e2apSnCkKwGALGmg1y
+	 cKROtFH64kyyWzzv1do0WYCwER6z98eBNXkSzjFu4nITPa9tuzVV6DCBLG3oJ4sb95w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kroah.com;
-	spf=pass smtp.mailfrom=kroah.com;
-	dkim=pass header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=ZpDLonuC;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=WwDHwPPP;
-	arc=none smtp.remote-ip=202.12.124.144
-Received: from fout-b1-smtp.messagingengine.com (fout-b1-smtp.messagingengine.com [202.12.124.144])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ncmKQP09;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9877E606A68B
-	for <sashiko-reviews@lists.linux.dev>; Wed, 23 Dec 2026 16:20:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9877E606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kroah.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kroah.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3482606A31A
+	for <sashiko-reviews@lists.linux.dev>; Wed, 23 Dec 2026 16:46:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=ZpDLonuC;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=WwDHwPPP
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfout.stl.internal (Postfix) with ESMTP id 2851B1D0023F
-	for <sashiko-reviews@lists.linux.dev>; Wed, 23 Dec 2026 11:20:30 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-03.internal (MEProxy); Wed, 23 Dec 2026 11:20:30 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kroah.com; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm1; t=1798042829; x=1798129229; bh=zmX0H74gvq
-	/a28s8ukq7Gpo5HzKeftXV/s1F+I7FMgE=; b=ZpDLonuCPiI0h5Zc1cChF2lPZD
-	GD6+pjnOjnG8SGmpmbPkAwyp8MhxwI5DC0bkkBczp8JiSjt53uo5RBuWPdbnRN+i
-	XcIX0Q1pVtN+bweTwSHpFhfUB7FR1eRoSFa9No8zJ7upmnpUW0NFb1ST1h/FtHVo
-	SjJla8hV3Tjy9uQIy6cUUmpgh/KNojajkpzn8j3fbu8e6QgTalb4Oobea0/io/oO
-	0p7qkRA7JzHdwo+VmANHpctZa7kfQWPnfLpDwbEVruFUDnPRUNW4Go7BmedKL5vY
-	Q81xUi7uZmylykBsmKCKVlNq3ydva1LjVVkhqwU3HoXzPfGXpCkPZHtOajEA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1798042829; x=1798129229; bh=zmX0H74gvq/a28s8ukq7Gpo5HzKeftXV/s1
-	F+I7FMgE=; b=WwDHwPPPgRkqgZijZL5Y4tkoN/esRgn+0+zWa+fUafTKMDL08Ex
-	o9CdjcpHX53JPAtO9gEHmPn0UR/c+DvtVRdLH0TrPop7KUxebnMzVYNhRQpYDkLI
-	jozKELp1WM9v4cJjjj5erRpWylUqJQ8apk8PdycJI0VKq80bKJK9I7Ts1UnDjFrR
-	1MWC9jkQYSJoAgZMuosRaGxOS42nMwblEye8FKoKBK69dxL/jq//wIkxLJO3ej6B
-	KQdrME1HixfFv/v0nbqBP98ShBZHjjqU84XLw+/OMnSyAlPxzi2mX6U6A02D21zt
-	u1SUC1xnyv6KcxxkJ5sNCaYHFpuXCFTEy1A==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=kroah.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798042829; d=kroah.com;
-	mf=PGdyZWdAa3JvYWguY29tPg==;
-	rt=PHNhc2hpa28tcmV2aWV3c0BsaXN0cy5saW51eC5kZXY+;
-	s=fm1:rsa-sha256:iDPD0Ljcl6E01r5H6u3rCb3W6VGwzKySPFZpaKjmw9E7oCO
-	VC93iMdyCe+Y9iqlt8hjiwMAtvYDGPCi5lqjtuCmNFCONFngwR7bHefcQBt5fxBQ
-	FLdI+BOepbXcb9EbrPdhwrEZ0q0gbTYBKu5Dbz+Ccg9alkrBU0mb6djoukiJLk56
-	F8Tle0xXe157rD9TAgb26T4ynQHMMHWLBIanwOqP4YJTH7O5Hksb5plNe0LFFYsi
-	XeT9QQjZp9VFSOHnT9sRG22mQ+LZytwEoMN7PakJmgmDFMTbLFpC5yhAeOCgFzSD
-	rb1zSmwoz0lusYVgfIthJuTJVmLWg+8cte7VvrQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:Is+zeB1cB+tbZHQpQNaA2t48l53JE4/XTinNszrw3sw=:HEMrYxYT9txrhRqhcEF0Atc4T0RPIm9msaHGl80dnGk=;
-X-ME-Sender: <xms:zfQra4euHEVvlSh0IJQyHV5I7CPyJjmdo-bUdcZm6WuqqV5vLy3bcQ>
-    <xme:zfQra6pPGToMEzuLnCslGVp0plAAx_L698ueCyxJejXlQdcj6kj6XE17mFA2zT4pH
-    IVsMauLMF4cCeTu5bd3hnMs6gM6anPIerC-9h6WBGxYkXk>
-X-ME-Received: <xmr:zfQra6OjGCB42u8qSOA8ZeChQxp-TlcRFDQtKjxLamWWimzC7C1oiZizNpjHpf8B2wMZPHL0ziOyVO-jFzwto02ZzNhdyGU>
-X-ME-Proxy-Cause: dmFkZTFIQtMC+M1U9cpl8mwGQiirQsDMH9g56J1CNDyNn8A0w3I9+pbsDQwHjG2Lmam3nV
-    r0kgIgEjCTIpyVln8Fgeq7/ZYD/wKEHw7prkZHUNaHsjn8dBfyJqjoVmOcrnfpphIL1SRK
-    +5I1ntsHMKgfSHw7QNosYPWYEQ8PHZKnQGCs4sVMGIDCo7KorxLnv3Bj/r0dWXxX2snwdr
-    1+RCFl8sYMCzNg9FSJAVFVfXZoY2u3WpMksLaBmGrdxdRBIn1soH7ijIX6nvXM9Cec8Mna
-    IN7BuL5JfTNXcMazaaI1/uWuBiQBV2UNIbmCKX9iZgPmFvbXYPWM/dALPf3tQU2cMKvUnx
-    GI2I56LTiopiTGoPuB4kTKZtzYgH5wySVvaCBhdUCHuigNaXG8xMAMhC1UPW3h8GJKkwW8
-    7E7sbBFcvj97qpObt4PiWzI+vuXT1eA6w+/UKsBOXfcoWSxvBZozXXNqNMDbK5/8gqdjND
-    J9gypQ2KK4rVR4l5s9pGK6TZ7Z4fDKbfGuoS3Kw5lsIO6EcJytD6Gy1eTXYZ64YOsVtJxj
-    gpdTHo6Kamj6D3ca2hRQ2tlNP/6O+Cz/lPrNCA+UF28v4j86AXrJL4ozlqmRn4Wwzmvji2
-    UplvkEaTMz7VR+j3vqU1WgwP9DdyfhXuaYZFOPLsdd4uIhfvZCYWaxB0Mb9Q
-X-ME-Proxy: <xmx:zfQra1gFknlLpfiA-wYXRw-n4zFf1y1PaavphvSkaFQVSOBQKCYemA>
-    <xmx:zfQra1uPv6RY3X5o0LDyClvgAv-ujBKmo9qZSK7e5m_kGkCYpTadCA>
-    <xmx:zfQraxjNtIKzT1-IZCLpWX_Zoquyh8VVOA-bFpJ_TVG5loS4yAeHZA>
-    <xmx:zfQraza7fFUcBBvcjk1xVRpG708_5aB6_ZxCP6U1NlNpy4HQpziCbg>
-    <xmx:zfQra17yjOoUdlPPEA0sZE-F3V725bvSo2e8l0YH9InDppw3IIq-vTDu>
-Feedback-ID: i787e41f1:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 23 Dec 2026 11:20:28 -0500 (EST)
-Date: Wed, 23 Dec 2026 17:21:05 +0100
-From: Greg KH <greg@kroah.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Wencong Xu <xuwencong2003@foxmail.com>, linux-sound@vger.kernel.org,
-	linux-usb@vger.kernel.org
-Subject: Re: [PATCH v2] ALSA: usb-audio: shut down chip on unbind of unused
- interface
-Message-ID: <2026122330-overload-mystified-311b@gregkh>
-References: <tencent_A28549421819D87CED4049CF88A17A825505@qq.com>
- <sashiko-outbox-286360@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ncmKQP09
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3949D1F000DA
+	for <sashiko-reviews@lists.linux.dev>; Wed, 23 Dec 2026 16:46:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798044407;
+	bh=tfCE0NCozwti9KO3plROWpNOBk/Ux2t47QaCpmPOSZg=;
+	h=Date:From:To:In-Reply-To:References:Subject;
+	b=ncmKQP09i0MD69i+W2XPnRCnfK64LPkBjzuqexnag8ua6HLEXVdFkwiIeG1MYt4P1
+	 7LJB6CRXFZHjrahcwfHWQOnZ183IDfYKdMOrZ/jZv1jKyY9FviHttSVLd9HGG4i+HX
+	 juD6H6LLKcuoHnWvJNjoV0TL08L/Tg2Ul+1ZRV4tQQ+DFHLCMXewWeBT1ku6wHtjzm
+	 zEP6DW+bTDO9xXnX2MvKmENMb4/96isPGS/VV6JM+ymMX4djEfCXHqxEgcxcy5s0CK
+	 5b5zBAaOFSqZa9MtCXonEQW5X21/rmdJ0xI4T8FiHQFDcup2o3P3PP7tFHsbJJ0kjd
+	 pFjOApk3Hskew==
+Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 6B29C198004A
+	for <sashiko-reviews@lists.linux.dev>; Wed, 23 Dec 2026 11:46:45 -0500 (EST)
+Received: from ams-imap-19 ([10.64.2.39])
+  by ams-compute-01.internal (MEProxy); Wed, 23 Dec 2026 11:46:45 -0500
+X-ME-Sender: <xms:9Pora58Fjjz0U3oGK4fM2fHbTEmaqz9_3Wurkorqur_I-xtP4lFLOA>
+    <xme:9Pora4gSqE0b78MHmTEJRz-guni80hmlKD-xVC-tk_wwh4FYkkUI1TtvrbbmZxnb0
+    zv-nXcx_1VxTtn0s1Za9sznmmvq3qkUff-4YxZdOpMGq4XdMRD9Ew>
+X-ME-Proxy-Cause: dmFkZTESTzAVSgy4DZUigpSYk+9aSF9cJJ9IsleBeIDJwwvbz/B7vI+909t8MrtIBksebk
+    duv2DpUQT5QSs7NVTq2wKdR8W5UPEeewUmAdAJcMVAU8bXQEI6zCz39uITvxmB7ugU/yU3
+    ESeHCZx6lxNI9TAfwoVfYXDhD5Dvh7TyzmuzypT2uTuAbwLWIoGZ/+CtLra/kGX1FEBQEU
+    XZiLpnkUIwGvk7gbvbBCau/C9s8EevnjRWObhqko0XrprArPWeUFRZ+W+XA5luXrIVHVuG
+    tmT4LbxIwdMQBfffkP+vNTCEdks8/HZ8jnSleRqsjzgPB1R+OaNR3h4wgJjvRdBX+VXyPq
+    alyd2DKJD+x5dcJLzGC9qYqQeoU5x7mrhc/F457rGJrWafSBYZ9qMNpJB/IfRIfksX24Om
+    3TxBTRMybwTBOlOgaa4zlLCSalWfFFLBqNwoaqcERMK8BszbQaTZy14xoR2T020oP04+GQ
+    lYL8VcSCF0RT84FPyuo41Euhnc+DcTshKy51YJTD3Rizmls1rJt0xVJD1uBwzJmbCRAjDg
+    2CXK5SwkcFol/Tftm6JjUNs2WE/hV5qWCtIZL6uV+Toe4uSWCB+cwkK6LZFR86kAEs9Unr
+    c4weibLtGXIs5ScACL8/d/Fa3UAYdTBRT8EMST2jj9FDIf3wxkXgNiPR1IdQ
+X-ME-Proxy: <xmx:9fora-tUAJSUEI_I0yuKwJmSQPQKN0smnmjCPVZAFMZnVipQdGMM1A>
+    <xmx:9forazbLiMv60UuY_UFkTezbacmuQDZwLYEY8Z-lUsvsbxVjKM2ZaA>
+    <xmx:9fora2r_vVpBGUvsGxgxyWTPS0D6Vmrcj4a44jEXab7s20UVseWSNg>
+    <xmx:9foraw_pwXmvXyshafuXuyJNmVbZhrJ9s8qoX_o2bx5SJ-Fj8Kr31A>
+    <xmx:9fora9--xvms3Xhy9ip2c_smj25ArOTnuy2TEUzt9DzSNLBvJEYl9_d2>
+Feedback-ID: ia3204a8f:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id C069E2F8005A; Wed, 23 Dec 2026 11:46:44 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -123,23 +77,80 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-286360@kernel.org>
+X-ThreadId: AUxa7zyt6ZhB
+Date: Wed, 23 Dec 2026 17:46:24 +0100
+From: "Imre Kaloz" <kaloz@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Message-Id: <ea02d586-ae8e-46a3-8d95-aac638e11d6f@app.fastmail.com>
+In-Reply-To: <sashiko-outbox-286117@kernel.org>
+References: <20261223122627.22960-1-kaloz@kernel.org>
+ <sashiko-outbox-286117@kernel.org>
+Subject: Re: [PATCH] mmc: cavium: Do not enable eMMC DDR mode on OCTEON
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 23, 2026 at 04:11:00PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [Medium] ALSA: usb-audio: binary chip->autopm_active flag leaks
->   runtime PM refs
-> - [Medium] ALSA: usb-audio: partial disconnect leaks autopm refs in
->   chip->intf[]
-> - [Medium] ALSA: usb-audio: unused disconnect races with offload
->   snd_usb_autoresume()
+On Wed, Dec 23, 2026, at 13:38, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] mmc: cavium: disabling DDR52 on all OCTEON SoCs halves eMMC
+>   throughput
+> --
+>
+> commit c618ace775566a359e7b7e8485cfe54feb4004cc
+> Author: Imre Kaloz <kaloz@kernel.org>
+>
+> mmc: cavium: Do not enable eMMC DDR mode on OCTEON
+>
+> This commit stops setting MMC_CAP_3_3V_DDR unconditionally in
+> cvm_mmc_of_slot_probe() when CONFIG_CAVIUM_OCTEON_SOC is enabled, leaving
+> DDR mode off on OCTEON unless the device tree specifies mmc-ddr-3_3v.
+>
+>> diff --git a/drivers/mmc/host/cavium.c b/drivers/mmc/host/cavium.c
+>> index 37a88f2a0c86f..e5490da2db10d 100644
+>> --- a/drivers/mmc/host/cavium.c
+>> +++ b/drivers/mmc/host/cavium.c
+>> @@ -1034,7 +1034,14 @@ int cvm_mmc_of_slot_probe(struct device *dev, struct cvm_mmc_host *host)
+>>  	 * Disable bounce buffers for max_segs = 1
+>>  	 */
+>>  	mmc->caps |= MMC_CAP_MMC_HIGHSPEED | MMC_CAP_SD_HIGHSPEED |
+>> -		     MMC_CAP_CMD23 | MMC_CAP_POWER_OFF_CARD | MMC_CAP_3_3V_DDR;
+>> +		     MMC_CAP_CMD23 | MMC_CAP_POWER_OFF_CARD;
+>> +
+>> +	/*
+>> +	 * DDR52 returns corrupt data on CN7020. Leave DDR off on OCTEON
+>> +	 * unless the DT sets mmc-ddr-3_3v.
+>> +	 */
+>> +	if (!IS_ENABLED(CONFIG_CAVIUM_OCTEON_SOC))
+>> +		mmc->caps |= MMC_CAP_3_3V_DDR;
+>
+> [Severity: Medium]
+> Does gating MMC_CAP_3_3V_DDR on CONFIG_CAVIUM_OCTEON_SOC halve peak eMMC
+> throughput on unaffected OCTEON SoCs?
 
-Please slow down, there is no rush here, take at least a few days
-between versions.
+No. Cavium's SDK limits the eMMC DDR clock on every OCTEON board, not
+only on one model, so DDR there never ran faster than SDR at 52 MHz.
+The patch follows that. Boards whose device tree has mmc-ddr-3_3v
+still get DDR.
 
-thanks,
+> Unlike Cavium's 3.10 SDK, mainline cvm_mmc_set_ios() runs DDR52 at the
+> full clock up to 52 MHz without halving it.  Boards with device trees
+> that omit mmc-ddr-3_3v will fall back to SDR HS52, cutting peak eMMC
+> bus bandwidth in half.
 
-greg k-h
+Correct, cavium.c does not halve the clock for DDR52, and that is the
+reason for the patch: with the full clock the CN7020 returns corrupt
+DMA reads in DDR52. The commit message sentence about the SDK
+describes what the SDK does, not mainline.
+
+> Since cavium-octeon.c already checks OCTEON_IS_MODEL(OCTEON_CN70XX) at
+> runtime, could this workaround be scoped to CN70XX instead of all OCTEON
+> SoCs?
+
+The SDK applies the limit across OCTEON, so the gate on
+CONFIG_CAVIUM_OCTEON_SOC matches it and I would keep it as is.
+ThunderX is not affected, since CONFIG_CAVIUM_OCTEON_SOC is never set
+on arm64.
+
+
+Thanks,
+Imre
