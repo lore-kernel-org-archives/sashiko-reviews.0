@@ -1,88 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798124222;
-	b=lRnp+9JuHyz0mkYj5DXQGluYN2J8j8zzoiknDSXLnE1MIwULjm8HVk5CCXQidICgy5Xh
-	 p8aR/5068liOr4q+fYF6ij5mjYqUhxOjiUCJpv7YDxPBxrZLc/tC+yVGUf9YG8FUsdOFe
-	 l0975saJee89IrfOtO2TeM73oYUjBcYerG6qqDf02FB96FLenUPtj4CjD+Ufq9joWH0Nh
-	 Xiqa+JrDGgpLOY2zxVI90vTjzBHNhnMpQjAbkyhpYgsJfjx+nsI2cM5Bbhi3vxLa4l6k3
-	 jmMW+/fu+BbGeVOZV90McG0XSlOUPr1/keedcqR8zejEgtDQa3I8Z23nYmpi6KB5vCA==
+	t=1798131076;
+	b=gawVhbGh+mZm8+42hVkHx133qp4g/cbVgEeZmRbvLtzqs2jY3XuGCRc0U0JK3CZcYUhh
+	 Oi6cwwsQOFsRzpsaKa1DKXaQo0Xbl8f0SZvuE3TwN3ASDELS+51eTH8ulGMup5YDM5qub
+	 0ogLVUK30IgI/SoSIbVZeUnTKvmCT96/NM7r3aMe/djuZl2ELteEUAt7qCVTOFIsbaKOr
+	 n1tm6/egkaELU/OJ6ZH0UcUcbGzRP6/eal/brtMbYEDBjDYHs02BwcoQ+DwNyFvNqkiFB
+	 OR0Hn5Pn54L/KHTPadYlmWx83QEqJiLycxaVtREvk3h5iKyJf7plMbBN8XGZD5h7djA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798124222;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798131076;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=jycqXfdzcH2De28rMvD6zjQH9CBeUiCAKkLtQmSz7IU=;
-	b=DcVI8KGQgiEA7pdu/plAOxn7MmUTMiPmBPtzfk/SkKPRUmmZqXb0qDnDdjvr3rYzwwWh
-	 UWeBy60FL4RYhS4MPriAUtaNdUEEOT+JPBm65DVqHctSdBKW42zbx3hTttLBMUoVogBGb
-	 0XKkDKRUYv/jEvjC4q5a0D/rOYSMJwkg6gcRe2nMdvf7PvYWQfJXC1iJKK6VVMxNwfynF
-	 rH/7yKn+9Ou5sDEgDLvJjZFNjT71Tb7uN0DFeFaxRGhvEasDQ+V9dTWa0Kfhyl1bVBAzJ
-	 6OAfE8KDmGePu9ax2bekQvpNivalIO2suxOxKG+FvEjTDtNAxLmhsMo44gpn23C7IGg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:References:
+	 In-Reply-To:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer:Thread-Index:Content-Language;
+	bh=KjSvOuK4WBCbRlpxbqBxmpBfsenqVfVdHjmAr77dGMk=;
+	b=Ml5DQXMb+wSSgQ+dJnYFlv65TlPHv3K0ITSJqfP/IK9erqA3tIwBy2siiqYGu5xvPiup
+	 mDXpVVII8l4iE0xcthraccbcyVPcb2th8kBv2EZtdiZ0q7ULtVZtSDwP/9Dp4nuN3qk/e
+	 hp67IXYzcJUl2pCZgfxIaGKPiN9fUaYRpJVqidtIs80FZJTlfkcYEnYdTU6tBV2GuafpE
+	 lJ0ch9i9uGUIg/w2GX8qZaqaEjTLkGzbeIg3by8JrKgVyXIkyM1MRdVEgyaKvZXbgeaxE
+	 56IUQ8TW62UDzCfPOgdSNaivNO12obl6QLJ9prz3Gy0LljeOyifJJ+qEvC9d51b8Gdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h0rgsStv;
-	arc=none smtp.remote-ip=209.85.210.182
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ftJ2szoy;
+	arc=none smtp.remote-ip=209.85.222.182
+Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4E71606A31A
-	for <sashiko-reviews@lists.linux.dev>; Thu, 24 Dec 2026 14:57:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4E71606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24FE3606A31F
+	for <sashiko-reviews@lists.linux.dev>; Thu, 24 Dec 2026 16:51:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24FE3606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h0rgsStv
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8b271e573adso1364599b3a.2
-        for <sashiko-reviews@lists.linux.dev>; Thu, 24 Dec 2026 06:57:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ftJ2szoy
+Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-9528b562a48so326379485a.1
+        for <sashiko-reviews@lists.linux.dev>; Thu, 24 Dec 2026 08:51:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798124221; x=1798729021; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1798131075; x=1798735875; darn=lists.linux.dev;
+        h=content-language:thread-index:content-transfer-encoding
+         :content-type:mime-version:message-id:date:subject:in-reply-to
+         :references:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=jycqXfdzcH2De28rMvD6zjQH9CBeUiCAKkLtQmSz7IU=;
-        b=h0rgsStv7PACAnf0WNhGkpzzk65vguhRmsbeFy/1OzlkmP8LjlmS7casgQsbjh5NH4
-         H3OfYw1HILSQpF6NccVOYwmRpIY4RnvJ96uSF7FI7PdmlEoybvjKiIEkHjWe+mJxHnFm
-         vV//p9gnOg9nzFWpMxDN/k2gFXZgoCbCTT+fqHOBw17qmYADRt/tCcME7lMqwIb3ysMF
-         HME8n9apxeiVo02H2mrEYe2cIsBQAzRxS6T/I+6u3KOiX8JnsnWo0TchbteDFrRQ75hJ
-         +9FNtFWV7FXfzPSw/MRHcKfzuRwCkHprjeK5x2UBqERsZT4P0nZJnSGCSpkqVwPkFIRF
-         UEhQ==
+        bh=KjSvOuK4WBCbRlpxbqBxmpBfsenqVfVdHjmAr77dGMk=;
+        b=ftJ2szoyI7fDWMIoR0hkScNyZufmHy2r5VguG1HxP3aUbLA9Ar9wGdB6fDdywT8h4k
+         JlSYACNRBNWbyVOw1mRa6eDBdR+dNRZdn0CuGepOUG1W8pfROiXZOy+NwC+VpYpcKUyz
+         zxe0DxABRQzVgVco5ZD/r0W0thvzZJgUaUqt6FDdF4/aggXV67+gdLM6+KwhPaEEgTEt
+         xoTeEGjL5LqSVRH+07jlzUCOXd/5xLajc07tqNofJWnmZfkKysu8kBV5SVgDQE/LMl4v
+         AWgRFeibkGGbEs/zlDWS1dKjs0rGT0g9IpAer+Atg9Eed67zh+RfwXv5wp1e8yLPE1cK
+         EF1Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798124221; x=1798729021;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jycqXfdzcH2De28rMvD6zjQH9CBeUiCAKkLtQmSz7IU=;
-        b=2BI9iELNs1/AJedtsXz1+ZIwHHeQ0Wz8lALDjn7A/0zcnE9Q5XuDf+5BN6sO19G3Rw
-         Xpizh2WX4Na+xzA0M9FeHN0YxLcZwMhiO+HsIc/KOa1Gdm/fBFAc3bOkGh84FOchzTAt
-         yiR0ZAA49x0MmcCv2FrULsLgqlVo36wHUASXsq2Mi+rgEAPC61W1G8Kcz4kOTYDxUnl/
-         nvoyWAtYwpsObfpMv2gmY59mBdnS0D2P8VodgkDK5dvEzbt6bJ91nAQu/mgk6sVguYbO
-         vyBppDL77XoxtUyzlREg/DsCsunCXkUMEX200IYu+1DAL6Wx+qSA+WH0Tqx+YmqNKRnC
-         TfoQ==
-X-Forwarded-Encrypted: i=1; AL+hErHvjIW/ysla1YWaXss81fZJ0daV1/jX/tl7MZYgysdjcVzO0tTfbGcFdeH6HgIw9EH9ztHHzYzn59iJ0rDMAx0=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEIojftnbXZOcFwhnkJiDgp2QBRrGxcHvSqnokR9mOGd6QXL78P
-	Gs+MbxZD0yqRiKnsPfWkVXfyuCh/ltmVbAQIK6kZV28m8QYXPCq8xM2p
-X-Gm-Gg: AZFdTZeMne13l8/GyZt+WtKuFhkbB+xcfdg/Bck+12VOUhojfUhe2gkmMVGgtzmcaHQ
-	C511xHyS4XmH9VwpESes9PSZDWisUYjBzkRlX2fidFmxSV16MCOShByz4yw4/qiE1Uz/x7Rzuvp
-	sCZSnnWwc+7yLkVp9AtEAv/9JbO/BTrto5yBuIKy0O8oqUCpyJ2RK1A5GqOWhYUQDzJT9Sn0qwH
-	RLl4NgyWfarr2Llyisk/iQskqmxjFv6v78B4Xvvv7VdV1TkTOcBzdQi8dK00Mz8wRCPxdLvxKfZ
-	/RFIZp0KE73i3oC/r+sCwJ/2Gq/Si9VxwINEpOCWTLNJqAihImIV1j4xt40sBIuwwixZpQdlyuf
-	gaVP1xE5tXm4yC7mCxJ0bQBIi1qqNzWXX5uRVhRoxhgQ9PtsIo2S3cCLzypblu+Ggo5CAxijd20
-	90qnW+eN3QSIhyrwCiydv6w1inlMwmQ297Ht0JW4nJTZRvq7AQphkiRKMoMEJfCT1UoEl0sBTfu
-	6xkyl2y59xY7BnWqW+PjVheN6BlNcJtIU+FnBuZM4o6Mqev+tc/Z22B+E6qJ+gA83vPechWR7OC
-	/eVLt+0LYXO4slUNuaAFyYV0W/4glcZjGehhglvUso3UzC9m98GzSSEW9x1YY09j3HDE5A==
-X-Received: by 2002:a17:90b:1a82:b0:3ab:36c4:b4ff with SMTP id 98e67ed59e1d1-3bbbb4c6810mr8035415a91.24.1798124220648;
-        Thu, 24 Dec 2026 06:57:00 -0800 (PST)
-Received: from [192.168.50.131] ([101.71.39.207])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbf8da3b87sm7012190a91.6.2026.12.24.06.56.57
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 24 Dec 2026 06:57:00 -0800 (PST)
-Message-ID: <9e4f23f8-9f45-4277-a05a-fc15ff608bcd@gmail.com>
-Date: Thu, 24 Dec 2026 22:56:52 +0800
+        d=1e100.net; s=20260707; t=1798131075; x=1798735875;
+        h=content-language:thread-index:content-transfer-encoding
+         :content-type:mime-version:message-id:date:subject:in-reply-to
+         :references:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=KjSvOuK4WBCbRlpxbqBxmpBfsenqVfVdHjmAr77dGMk=;
+        b=wPLziBD3bpQD3g2j5L4spzUhx5BgWY5sqY/AhfCBm1T1195eDQCnbcRQAxW5b8wIQM
+         MnigUneyLMO/zF8Y9E5KYyzych23EVjgAnizSK+kAUydRXTybOJAmGclpjGE9MxDg5Ga
+         8pHNVwQQT887K1mn6UWUnuwLvjIWC9HgW3prVPwOOjG87qzexJEVsW3QxFvys7ptyy9k
+         XvW0OTGmW9f3pQCUxHe5LwEOMAMmGvP054vrC4Z0T6Ao52WQz6Sx/C6YKHw/4sm7K+Jk
+         g8Nj/llez/Z67cNgDFN0daMzPYxKNZv7mxx3Vmvn5oSAC38E5DQ+10Rxml/btBEdEmFa
+         l3gA==
+X-Gm-Message-State: AB4q+uFczrEroOBsE6TXX0C8scQ8uIijRv+0W6GRBUupxj/CMMoaXoNW
+	FQebBsGulnpOJ9G88gmX7y1sIik2pZpDleJIi7LbW/CaA/r5mJtPMnqRB0PV1w==
+X-Gm-Gg: AZFdTZdGtYVmPrnFDyoMi+RaqVKP9u9zswG7hfKdeDYuSW9t271ahH378gGSbWgXiC6
+	Nrm5E20IHiqGbzfIkaQdnXSpA0/IP/sCVj9R663WS4GIkLGu5PlUlSmI1kwW74/v5+0mWRaUItQ
+	NJNKxDDduwDz9r6tF+xRfeGPXgwHat/ArwH5e+LXy8VJv96+uh3vSoPmYEzTSA91zDkBHVbGXkJ
+	l4vxmEo5+dlTqBuM++Q1UWEXnx0l5xQHL8xVBvcXotr8EcuEb6DdLn8aHK0YviiYCuhQKADE6dI
+	0ag+CkXXacpes4deGvkSUbLZZmHqcjoz9AmKlmqvSPTxxkGhBsFnj9qs85HvFj17aqffVA5JE5n
+	u2Bf2JzbRD3zQlO5+TxKVssmQxWIqNaiuPq2gfRi9AQMstzAi6MDbjaOgN0CukPgQlG9j/V1vXm
+	AkFm/IU6v3QITfhtxjF+xV3gzR23kBTEnyRaV8taPiOHAIM/PA/aEbm2qQ3gQv/yR1mVNKkwKpE
+	/md+YjX9aWJhtY+O97hsvow6YOA/InUHd5idbWOvVPfzSid9VazmXQlAl/i5F3tKdWId8/yv1iX
+	MVZfnRQxwQP97+DCiX5wPahPwSfBz2kA7KGEbALOyxBXtDk=
+X-Received: by 2002:a05:620a:31a2:b0:949:68b6:db42 with SMTP id af79cd13be357-9562b3666d1mr1809149385a.23.1798131075114;
+        Thu, 24 Dec 2026 08:51:15 -0800 (PST)
+Received: from RicsPC ([155.117.189.95])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f6b37sm1327652185a.25.2026.12.24.08.51.14
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Thu, 24 Dec 2026 08:51:14 -0800 (PST)
+From: <ericdelang@gmail.com>
+To: <sashiko-reviews@lists.linux.dev>,
+	"'Hang Nan'" <2122295973@qq.com>,
+	<mptcp@lists.linux.dev>
+References: <20261223164811.81548-1-2122295973@qq.com> <tencent_254CF4A2DBBE8EB8F6490E09FC6B2A5DBA05@qq.com> <sashiko-outbox-287529@kernel.org>
+In-Reply-To: <sashiko-outbox-287529@kernel.org>
+Subject: RE: [PATCH net v6 4/4] mptcp: reject token 0 in mptcp_token_get_sock()
+Date: Thu, 24 Dec 2026 10:51:10 -0600
+Message-ID: <109301dd93c6$fafc9d90$f0f5d8b0$@gmail.com>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -92,113 +97,84 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 03/14] ext4: introduce CONVERT_PENDING extent status
- type
-To: Ojaswin Mujoo <ojaswin@linux.ibm.com>, sashiko-reviews@lists.linux.dev
-Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
-References: <20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com>
- <20261220-ext4-endio-zero-bug-v3-3-4c55cd5fb5ae@linux.ibm.com>
- <sashiko-outbox-280189@kernel.org>
- <ayjcrAgbuY9OQqZO@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
-Content-Language: en-US
-From: Zhang Yi <yizhang089@gmail.com>
-In-Reply-To: <ayjcrAgbuY9OQqZO@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+X-Mailer: Microsoft Outlook 16.0
+Thread-Index: AQHdkv1xHe56PETSxECOwPywr9ibUrdsZzSAgAAAaJA=
+Content-Language: en-us
 
-On 12/21/2026 4:00 PM, Ojaswin Mujoo wrote:
-> On Sun, Dec 20, 2026 at 08:58:47AM +0000, sashiko-bot@kernel.org wrote:
->> Thank you for your contribution! Sashiko AI review found 1 potential
->> issue to consider:
->> - [Medium] ext4: ext4_es_cache_extent() evicts unwritten extents on
->>    CONVERT_PENDING
->> --
->>
->> commit 05c41f5fba64f793567e835052afb91965f7ddb7
->> Author: Ojaswin Mujoo <ojaswin@linux.ibm.com>
->>
->> ext4: introduce CONVERT_PENDING extent status type
->>
->> This commit adds the EXTENT_STATUS_CONVERT_PENDING extent status type to
->> track unwritten extents with in-flight I/O awaiting endio conversion,
->> keeping them in the extent status tree under memory pressure and allowing
->> them to conflict with on-disk unwritten extents during caching.
->>
->>> diff --git a/fs/ext4/extents_status.c b/fs/ext4/extents_status.c
->>> index b7fb8502f9d46..ac9ba117c64ca 100644
->>> --- a/fs/ext4/extents_status.c
->>> +++ b/fs/ext4/extents_status.c
->>
->> [ ... ]
->>
->>> @@ -1076,6 +1080,15 @@ void ext4_es_cache_extent(struct inode *inode, ext4_lblk_t lblk,
->>>   	    ext4_es_type(&chkes) == EXTENT_STATUS_DELAYED)
->>>   		return;
->>>   
->>> +	/*
->>> +	 * An ondisk unwritten extent is allowed to conflict with
->>> +	 * convert_pending since the latter signifies an ondisk unwritten extent
->>> +	 * about to be converted to written due to endio.
->>> +	 */
->>> +	if (status == EXTENT_STATUS_UNWRITTEN &&
->>> +	    ext4_es_type(&chkes) == EXTENT_STATUS_CONVERT_PENDING)
->>> +		return;
->>> +
->>>   	ext4_warning_inode(inode,
->>>   			   "ES cache extent failed: add [%d,%d,%llu,0x%x] conflict with existing [%d,%d,%llu,0x%x]\n",
->>>   			   lblk, len, pblk, status, chkes.es_lblk, chkes.es_len,
->>
->> [Severity: Medium]
->> Can this silent return leave preceding unwritten extents evicted from the
->> extent status tree?
->>
->> Suppose an on-disk unwritten extent [0, 1000) is split in the extent status
->> tree into [0, 500) unwritten, [500, 10) EXTENT_STATUS_CONVERT_PENDING, and
->> [510, 490) unwritten.  When ext4_cache_extents() caches [0, 1000),
->> ext4_es_cache_extent() calls __es_remove_extent().
->>
->> Because __es_remove_extent() removes entries incrementally, it erases the
->> matching [0, 500) unwritten entry before returning -EINVAL on the
->> EXTENT_STATUS_CONVERT_PENDING entry.  ext4_es_cache_extent() then skips
->> __es_insert_extent() and returns silently here.
->>
->> The [0, 500) range stays uncached until endio clears the pending conversion,
->> causing repeated extent status misses and EXT4_FC_SNAP_ERR_ES_MISS fallbacks
->> in ext4_fc_snapshot_data_ranges().  Stopping at the first pending entry also
->> masks any genuine status conflict after it.
-> 
-> Hmm so I've been thinking a bit about this and yes it's unfortunate to
-> have the entry dropped when caching but there are a few things that make
-> it not that big of a problem:
-> 
-> 1. The fact that we have this state implies the write/falloc paths would
-> already have read the leaf extents from disk and cached them in the es
-> cache. Which means chances of ext4_es_cache_extent() running are pretty
-> low for this leaf/range and will mostly show up when the es cache is
-> reclaimed or when the leaf ex bh is reclaimed or becomes unverified.
-> This means we are probably in memory pressure scenario which is not a very
-> fast path anyways.
-> 
-> 2. CONVERT_PENDING entries are short lived, they shouldn't exist for too
-> long and we should eventually be able to cache the extent back.
-> 
-> Although we can do some smart caching around here, I think its okay to
-> let it be for now because of the above 2 reasons. In case we do see this
-> affecting performance in real world scenarios, we can revisit. Thoughts?
-> 
+Do you know of any MPTCP monitoring apps that can estimate the actual =
+usage of MPTCP across the Internet?
 
-Yes, I feel the same way. This report is not directly related to this
-series.
+Rick Lang
 
-Thanks,
-Yi.
+-----Original Message-----
+From: sashiko-bot@kernel.org <sashiko-bot@kernel.org>=20
+Sent: Thursday, December 24, 2026 10:48 AM
+To: Hang Nan <2122295973@qq.com>; mptcp@lists.linux.dev
+Subject: Re: [PATCH net v6 4/4] mptcp: reject token 0 in =
+mptcp_token_get_sock()
 
-> Regards,
-> ojaswin
-> 
->>
->> -- 
->> Sashiko AI review · https://sashiko.dev/#/patchset/20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com?part=3
-> 
+Thank you for your contribution! Sashiko AI review found 2 potential =
+issues to consider:
+- [High] mptcp: token 0 guard misapplied to mptcp_token_exists()
+- [Medium] mptcp: mptcp_token_exists() returns NULL and inverts token 0
+  check
+--
+
+commit cf55d34ee92786de63dfb909ba310fb8f9f440c1
+Author: Hang Nan <2122295973@qq.com>
+
+mptcp: reject token 0 in mptcp_token_get_sock()
+
+This commit adds an early check to reject token 0 before walking the =
+token hash bucket chain.
+
+> diff --git a/net/mptcp/token.c b/net/mptcp/token.c index=20
+> 0c19a93015059..9c81a50a9d617 100644
+> --- a/net/mptcp/token.c
+> +++ b/net/mptcp/token.c
+> @@ -263,6 +263,10 @@ bool mptcp_token_exists(u32 token)
+>  	struct mptcp_sock *msk;
+>  	struct sock *sk;
+> =20
+> +	/* Token 0 is never assigned, but is what a torn down socket holds. =
+*/
+> +	if (!token)
+> +		return NULL;
+
+[Severity: High]
+Was this guard placed in mptcp_token_exists() instead of =
+mptcp_token_get_sock()?
+
+Because both functions share the same prologue, this hunk leaves
+mptcp_token_get_sock() unchanged.  An incoming MP_JOIN SYN with token 0 =
+via subflow_token_join_request() still walks bucket 0 and can race with
+mptcp_token_destroy() to return a torn-down or half-initialized msk.
+
+Moving the check to the start of mptcp_token_get_sock() fixes the =
+intended lookup path and matches the commit message and Fixes tag.
+
+[Severity: Medium]
+Should mptcp_token_exists() return a bool rather than NULL, and is false =
+the wrong polarity for token 0?
+
+Returning NULL from a bool function is a pointer-to-bool mismatch that =
+evaluates to false.  Its sole caller, subflow_check_req() on the =
+syncookie MP_CAPABLE path, treats false as an available token and skips =
+retrying key generation.
+
+If a random local_key hashes to token 0, the server sends a SYN-ACK for =
+it, and mptcp_subflow_init_cookie_req() fails with -EBUSY in
+__token_bucket_busy() on the third ACK, dropping the handshake.
+
+If mptcp_token_exists() is also meant to reject token 0, it should =
+return true.
+
+--
+Sashiko AI review =C2=B7 =
+https://sashiko.dev/#/patchset/tencent_B18CF480B2D00B79FB536280A75524DB2F=
+07@qq.com?part=3D4
+
 
