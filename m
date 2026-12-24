@@ -1,88 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798118062;
-	b=SxmFy5ATQlk7nqJVF02T+vFuOkLjZ5iLm+QbjrrxiTqk7XKAxQNPL87GWqiKuba+3YYz
-	 C2LZmlqasMquvYzu7YI9qoHQ/JPqKn5II+NITzOvs4r3H80HWkTRTSBT7iwaAjAGAHiAC
-	 nriehUITEjFyaEVWe1GLyYadWe9EO7kxzpc758csCt1g8Oyvmm60jVoeCGk6jN7bY56zY
-	 PpsKnJJ4c98l2EyPuRkbx/aA1m/UWlb8nXIfe7zZUNB4QM+07Fa1aHbxUltv/1E2k0Dfh
-	 9c27lw5MqCi293tGehIvlyK5dBHZwLJTrzi2GXf3jKwiFGeCMowjJVvPtaIVqfV+wXw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798118062;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-TM-AS-GCONF:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=svHpNryLmbjK67lx5DVQBZwqTb0rpPb5HXuYrRk5RWw=;
-	b=klMNdX+D9NkOCK0/W7GStofwpSg3zvBKZ3kQCYuVXJW2sbdA2A9Fr7Hm2ALqJlWWHkZl
-	 ArmHYPiTODqDoOorYVq+GI7ZgRdREUC+gnSsrRqrvMurIYf2wD8a8QfAY+wIbEDwhcEqh
-	 yEQfxv9W2D4iHT+NMhjsO8uNSMBQtnzXdo8bBjZTwulp6YbwUOm/6XjYz9liIzlSdqKIl
-	 Tx14k3eEu+omUUnCb+tZ7Pp8mKmTCqpPzOS7n/xmkcLVMC4TZ5f49E45tb9wNxfBEjTHE
-	 8drUGvivJBkfVJKa/AQA73rjjRHu8pXl19tgNChSpNXOYT4g7nfW+hVZsbVN1hbn98A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="KTv/sMTd";
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.70
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798123228;
+	b=3i370os6uvIINiJVAulgHnwIdmIq8utzAU/EYS64WLVfIetbIxOSIIOA2drnPU3Ji5Uz
+	 GX5KMMMYFFDoUDGYgCPJE0lFt1w46qJxqN/2wJkpBJdkdFy1glKTkc62vIOzoFnuY2XAa
+	 t/srUv/iqUTYiC5CeU/tE5jK1tV7wRnKkNHtseNOcU07g6Oc5nlKatbVbTBrZBQDCS/3b
+	 BQpvIhDQfZRFzJEYloydSH6VaCeM0wl/XpDLyT7RrecH/GUJMDvRVWavO6bf3ZMZgXlu2
+	 JAp+sArrW7Km/8f0fXVxN7xVmyLWfeRzC8LU54cNwYfw3Y400bNEms9jwF0udvIPNfA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798123228;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:Content-Type:
+	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=teX8RlU7RLzcQSIDd3XQr33vY2v9mIJkNAabu3YzJrY=;
+	b=y6oTFE5pFFdCyC75pmOMReABNqU/lJkKpDMIdiaH7eqp6E1J/d+cxvEXKIEByy0zNQgb
+	 9ngrK8XQSOG1HMvmE9aLgzqNRJciMoOjEfWrY17L64FJPOQsRAWgAmw1V38VwwxeC4mHM
+	 hoF6RlFnlPwmZCe3IB/gF1e3ZnmIYqNVdeBae5W1u60lapcr/b/fo9gPEcXOkTmUavZQ3
+	 8q4kux75bKEkTucHgN2H+ajhpTd/JNRVScmRw4kz8uKC4RnQ51m4U3SvPaR45Lgn76iKS
+	 0F1RpWfYNHWhjKKw6gr5MmAwxHg6askBV0gm3etGBr2Hbt30lEpEPKRLDi5fpMUPVPw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=renesas.com;
+	spf=pass smtp.mailfrom=renesas.com;
+	dkim=pass header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=XO7g08an;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.70
+Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazon11010070.outbound.protection.outlook.com [52.101.229.70])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B64C8606A31A
-	for <sashiko-reviews@lists.linux.dev>; Thu, 24 Dec 2026 13:14:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B64C8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6115C606A31F
+	for <sashiko-reviews@lists.linux.dev>; Thu, 24 Dec 2026 14:40:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6115C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=renesas.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=KTv/sMTd
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO9UIk92059101;
-	Thu, 24 Dec 2026 13:14:20 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=svHpNr
-	yLmbjK67lx5DVQBZwqTb0rpPb5HXuYrRk5RWw=; b=KTv/sMTdK1G0+HAlZygpO4
-	RRoDp1vEGpx6bdjoz0hNAslgw6PHdUtpiKNASsivKrruraK1XCfsOF7nAvwXmhHL
-	ytYlyIkgXgoc8AvSnWBlODVEvSP5AJ6rFp5ypUHERe1AKzc2oXwkzlYVShzmLhx4
-	BLr1awzmZCzG+SuolvZrNjacBu//H+KZnyNDNIb9eMjEMAgDy+40qzxs5VOIxtyr
-	eRrr63Tmeg+9BLOxJjTk3nrWXBukELZA7iX+I/zKY8orOVulenDe0omTVNP0V4da
-	P8uEr4vPFYGFArP5k3CTDDLaC251BsIP3UrzLib1Xitqbtmv3NYJmR1lb7QtnVpg
-	==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jp2uf3cws-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 24 Dec 2026 13:14:20 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BOD4Lco2737121;
-	Thu, 24 Dec 2026 13:14:19 GMT
-Received: from smtprelay04.fra02v.mail.ibm.com ([9.218.2.228])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jr40vnghj-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 24 Dec 2026 13:14:19 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay04.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BODEHgD13566358
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 24 Dec 2026 13:14:18 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id D55D620043;
-	Thu, 24 Dec 2026 13:14:17 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 7BFA220040;
-	Thu, 24 Dec 2026 13:14:16 +0000 (GMT)
-Received: from li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com (unknown [9.124.214.113])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTPS;
-	Thu, 24 Dec 2026 13:14:16 +0000 (GMT)
-Date: Thu, 24 Dec 2026 18:44:13 +0530
-From: Ojaswin Mujoo <ojaswin@linux.ibm.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
-Subject: Re: [PATCH v3 00/14] ext4: fix endio zeroout corruption by tracking
- to-be-converted unwritten IOs
-Message-ID: <ay0apbOTPBKcp6jW@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
-References: <20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com>
- <sashiko-outbox-280214@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=XO7g08an
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=f26Vf/X7IFWIgi7aplmgTEdpej9wWjg9wmow50tXXF0zc54N0cOyWkHMDjeeaeuEXj95qnpTFtW1VYkGUu0TmUKEag+f7f73K3CJpxz31t3+RDOBHQUFjwr8qT/3q8egef8YaTXt4tW5c7pNpVOv9s924oV8DNAm/yxT9xNQbIbzHExYuEdDqVYD0M4mbxv2lIkn4AipzMZpRDVwZOm5zQQtT5tYRMoTzngI2CfmlJGdTW9XSmXtXGAUw/Ijir2UsqwimOtQXJca/InE9oL2xHrQ20kU/u1MaAp+vJ5mzue5amAeCSkjT0K2LjHlb8OptWAAhvPnfLl8J2i970EWBA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=teX8RlU7RLzcQSIDd3XQr33vY2v9mIJkNAabu3YzJrY=;
+ b=kAX8sMENkBKFaFWds39ceajQh3IDgjuAwroUAiaPHc/eyaC6HfEO9nJi3Dj3fFp18mOgYryPy5hVqQKevVSxp6/oIelQ5rZMk8qEguBqiVZ2uqA9Ko2GbxGfGqHHcUjvGzjnO1jUjr+i3xnBitfAR7x2rTIDVLA4fOzNQmD67teD149Gbn7A3//9w01cf2T5xeZeRvT1bjdn0vYtyZyQCnTWlErlpL0u6nVqFnXVoHbM3q+TPCb0lftRBzEMBuv1KqzdXA19UoVAjpYwTxej7G6SwTn84/Tm2r8qb7cidzdpqWitx8E1+NPEjN4uoCtb+B7Ylt4N8AcNmb/u1XAtGg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 8.62.32.50) smtp.rcpttodomain=bp.renesas.com smtp.mailfrom=renesas.com;
+ dmarc=pass (p=none sp=none pct=100) action=none header.from=renesas.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=renesas.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=teX8RlU7RLzcQSIDd3XQr33vY2v9mIJkNAabu3YzJrY=;
+ b=XO7g08ant7JCjxcRgsUbnHPNocmtnCuVCvzvWZK9i3fQagqqN7acByh/Jkro82OKJQNWS9xQFg00bb6X0gXm+epDzYOpt3XQi2ImGh+qAdJ6XCV5ZnDfzTFkI9lE+HZo2qQheopj1f45xog3lp3Dl2TjOtBjDyuyi+tmhRPQeI0=
+Received: from OS3P286CA0068.JPNP286.PROD.OUTLOOK.COM (2603:1096:604:201::10)
+ by OS7PR01MB894462.jpnprd01.prod.outlook.com (2603:1096:604:825::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.13; Thu, 24 Dec
+ 2026 14:40:24 +0000
+Received: from OS1PEPF0000D20E.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:604:201:cafe::44) by OS3P286CA0068.outlook.office365.com
+ (2603:1096:604:201::10) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.755.13 via Frontend Transport; Thu,
+ 24 Dec 2026 14:40:24 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 8.62.32.50) smtp.mailfrom=renesas.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=renesas.com;
+Received-SPF: Pass (protection.outlook.com: domain of renesas.com designates
+ 8.62.32.50 as permitted sender) receiver=protection.outlook.com;
+ client-ip=8.62.32.50; helo=ejcrelay005p.adwin.renesas.com; pr=E
+Received: from ejcrelay005p.adwin.renesas.com (8.62.32.50) by
+ OS1PEPF0000D20E.mail.protection.outlook.com (10.167.240.37) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.755.12
+ via Frontend Transport; Thu, 24 Dec 2026 14:40:24 +0000
+Received: from ramesh-linux-pc.adwin.renesas.com (unknown [10.24.8.6])
+	by ejcrelay005p.adwin.renesas.com (Postfix) with ESMTP id 3409E3000240;
+	Thu, 24 Dec 2026 23:40:21 +0900 (JST)
+From: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesas.com>
+To: sashiko-reviews@lists.linux.dev,
+	geert+renesas@glider.be,
+	linusw@kernel.org
+Cc: claudiu.beznea.uj@bp.renesas.com,
+	biju.das.jz@bp.renesas.com,
+	wsa+renesas@sang-engineering.com,
+	linux-renesas-soc@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] pinctrl: renesas: rzg2l: Do not cache shared power source
+Date: Thu, 24 Dec 2026 14:40:20 +0000
+Message-ID: <20261224144021.96092-1-ramesh.shanmugasundaram.vt@renesas.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <sashiko-outbox-287407@kernel.org>
+References: <20261224135039.86458-1-ramesh.shanmugasundaram.vt@renesas.com> <sashiko-outbox-287407@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -92,83 +112,97 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-280214@kernel.org>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA1MSBTYWx0ZWRfXxDalnqn5U9US
- CZxG0BC/GP3EjWgB2FmHlDoTUku4gdMKnx0vbmaseBBwf8wsKvvILNqf4zIcAUDVYFT4WyIQ6B2
- xpAgW1pxNI8vbdd6wfnF5UYdx2v5nzHRcFp6jUPs9AulRTSPZkx+EGDy2wA6LomlrFBpfBmGtwO
- u2GCEoUxUFS4qQEYfSEdSZH62EFoeKU/Ixwa9Azhjj88wqVMBBYhFGhwMRB1+UdjsPjTWdzj9cT
- Ha6FMoupa4GUo0dkttGxE8yPbqj1V1gavLiFViyqL5x7gFaMRTl69cYr2xhtcbPgJEay2p69LSK
- xmsnMHJl0NdCYfQy4y6jt+TlEEj7eURiEJ0jI64gc1nBjLWeM+9XoREc0uGgeu2bm09lMJTbx6P
- 2GGpqKTnbNelf6LGpVeG0FrtNRzCEiKlISdztB1S62VIQG+OFVpFtK5SShbO61mORNGXHkzmwAm
- BUvBz79ZiXOIIS6N/8w==
-X-Proofpoint-ORIG-GUID: ccvzyQk-VfK2FwMK52fDapNNzTsOOQzP
-X-Authority-Analysis: v=2.4 cv=e6qT2qp/ c=1 sm=1 tr=0 ts=6b2d1aac cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=c92rfblmAAAA:8 a=xqNOfqPpc6Ui-axc9_YA:9 a=3ZKOabzyN94A:10
- a=wPNLvfGTeEIA:10 a=GvGzcOZaWPEFPQC_NcjD:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA1MSBTYWx0ZWRfX/7gaTiK+joGe
- Ffgcf4qkjjfGEBkzB/6QjKqBYT0v6N/T5kvAXpBGzdgetCEqxqzE2ygNGWsUu8C9SBqNTyvA6tk
- LMrGEcmtQkdgoAdPv5paU3BXmTP4uWw=
-X-Proofpoint-GUID: ccvzyQk-VfK2FwMK52fDapNNzTsOOQzP
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-24_03,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 malwarescore=0 clxscore=1015 priorityscore=1501 adultscore=0
- suspectscore=0 bulkscore=0 impostorscore=0 lowpriorityscore=0 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240051
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: OS1PEPF0000D20E:EE_|OS7PR01MB894462:EE_
+Content-Type: text/plain
+X-MS-Office365-Filtering-Correlation-Id: a677a104-345f-456d-4cb6-08df61cbd88d
+X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|261223233116899003|376014|36860700016|1800799024|23010399003|11063799006|4143699003|56012099006|261009223027099003|6133799003|22082099003|18002099003|261028144727099003|261102123227099003|261026121527099003|261026140227099003|261022075727099003|261021121427099003|261022105027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	mFaziHTk+rznDwE/SPLcD6ivh28DDoAiDBf5hzQR/6fVch29qitMTZzwDYUaSXnmiNna/6adXC03FAxExy+GmO4PVNZlcPRGFVSowoCcZj2CpSrzeUDj74Im6I/ugn5BohiildGmgp3fMR/MBVFf4sNsvXULTyhSk7xxwR8tg2tclWAf6yUDxij8+hpERKA4rS+4VHgt+E36JsVKsvwM7wXgoyJNR0rtngbKPX8XA0tXtnf3lne+incdlUnSHG9fKqmCBwQAWvO08/gK93U07L6y+hgCc5P78PqcrfPicMKRALcW26uYYPsU3kgOJnboWUcnh9/iBSA1wzjjmIpRvMR2QH7iC0Qr3zxvEgVm+UKEsPDK3URaBC8ey3Kb2QmGl88KTfQ6zJtgX0yTz45dm3PUB6c0TfJyYH3kxY+R/qw+aYjYjkqMsAOVjzmnhIpTRACNo19j/vIfEzYfJmLkNNDvJ1hY4tof+fRyd/aiccZvQqtmEegvq49yLevQQ0dwlNcRLZ3bNEKeLSuaKRm8iHahrUN6jN5ScilxtKlx3tszuP5es/s4nnO17DEH4eT1hE2VHJNJy+gKPPkDCYHRuRWLCns1lQmqmLVHc6fOoXkdgGXrrBSsJ0ZiHfM0XeGVokt3U0YPQiiPvgBoW+s/palUExaL/KHzL4wyyRAgBHdKaok1AQ8Ov15nSoUomOm+m4gJDKAc3CfRxUyKzlUNQA==
+X-Forefront-Antispam-Report:
+	CIP:8.62.32.50;CTRY:JP;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ejcrelay005p.adwin.renesas.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(261223233116899003)(376014)(36860700016)(1800799024)(23010399003)(11063799006)(4143699003)(56012099006)(261009223027099003)(6133799003)(22082099003)(18002099003)(261028144727099003)(261102123227099003)(261026121527099003)(261026140227099003)(261022075727099003)(261021121427099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	zgouMPnACNSEmBqn5DVFpeEZTunIZgox+EhJnDI9mBSw6oA72LXIOTQOhRHSe/qaFlUV84Zr6+BVG6+AIKxnBhmsaaFHALwhcf3uRxJt+OUbEJjpZEOb4SbGwuDBT9b3LURWDnA/YMjqSlUMR+uRh25m9y4QC1SGDFyZ8bqNqM5p0vWFvOsgVg8LylpxF3xuRd0MkEqpYx7Yjmp+iKk+AlOn36WcxypkAKFmSjgvVFJipJVX3h/8ZwoSoYvpYBoZB+LYBLA5lNR7s2lbPbjCFZ3rcD0doY2zWu1P9FfcP3JCDIMxtydpUqq7ZMKCPV9RIQnVyBrEpxh2zLx3blbxVnGETwz6wIjmmGS4iNfpKqVLiwkKfclsXOCtXwDVcx0Q2KJR1fMI0nfGCkPvoIVYigpMjsWgtjhFut/qRWDCmQ7jxQqLgQsy5CXZ5tBPYgvf
+X-OriginatorOrg: renesas.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 14:40:24.8658
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: a677a104-345f-456d-4cb6-08df61cbd88d
+X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=53d82571-da19-47e4-9cb4-625a166a4a2a;Ip=[8.62.32.50];Helo=[ejcrelay005p.adwin.renesas.com]
+X-MS-Exchange-CrossTenant-AuthSource: OS1PEPF0000D20E.JPNP286.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS7PR01MB894462
 
-On Sun, Dec 20, 2026 at 09:17:11AM +0000, sashiko-bot@kernel.org wrote:
-> Sashiko has finished reviewing this 14-patch series:
-> 
+Hi all,
 
-So I went through all the issues. Some are valid and I'll fix those.
-There are a few issues pointed here [1] where we might need a bit of
-discussion.
+On Thu, Dec 24, 2026 at 02:00:17PM +0000, sashiko-bot@kernel.org wrote:
+> [Severity: Low]
+> Can an unsigned pinconf argument above INT_MAX make power_source or
+> drive_strength_ua negative and silently bypass validation?
+>
+> On 64-bit platforms, parse_fw_cfg() packs any 32-bit DT value into the
+> pinconf config, so an out-of-range value with bit 31 set converts to a
+> negative int here.  The later >= 0 checks then skip validation and
+> hardware programming, returning 0 instead of -EINVAL.
+>
+> Using separate boolean presence flags or rejecting values above U16_MAX
+> before storing would avoid this.
 
-[1]	https://lore.kernel.org/linux-ext4/aykTJ6biXsgxzTjt@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com/
+Agreed. I will reject values above U16_MAX in v2. The lookup helpers take
+a u16, so this also prevents oversized values from being silently
+truncated, which can already happen without this patch.
 
-I'll wait for some more reviews on it and otherwise on the series,
-before the next revision.
+> [Severity: Medium]
+> Does reading the hardware power source without holding pctrl->lock across
+> the IOLH update open a TOCTOU race between pins sharing a selector?
+
+[...]
+
+> CPU0                                CPU1
+> rzg2l_pinctrl_pinconf_set()
+>   rzg2l_get_power_source() -> 3.3V
+>   val = rzg2l_iolh_ua_to_val(3.3V)
+>                                     rzg2l_pinctrl_pinconf_set()
+>                                       rzg2l_set_power_source(1.8V)
+>   rzg2l_rmw_pin_config(IOLH, val)   <-- writes 3.3V encoding at 1.8V
+
+Holding the lock would prevent this interleaving. However, the same final
+state is possible if CPU0 completes its configuration before CPU1 changes
+the shared selector. Serializing the two operations can therefore still
+leave CPU0's pin with a drive strength programmed for the previous
+voltage.
+
+> Even when CPU0 requests both power_source and drive_strength_ua, a
+> concurrent switch between rzg2l_set_power_source() and
+> rzg2l_get_power_source() can make rzg2l_ds_is_supported() fail with
+> -EINVAL or program an encoding for the wrong voltage.
+
+Yes, -EINVAL is possible here. But this needs two active users that ask
+for different voltages on the same selector, which is a DT conflict. With
+the lock, the last one would still win and the other pin would run at the
+wrong voltage, only without an error. If all users of a selector ask for
+the same voltage, this cannot happen.
+
+> Similarly, rzg2l_pinctrl_pinconf_get() reads the power source and IOLH
+> without pctrl->lock and can observe a torn pair.
+
+Yes, this is also possible without this patch.
+
+> Holding pctrl->lock across the power-source access, table lookup, and
+> IOLH update would serialize these operations.
+
+For the reasons above, I would prefer to keep the locking as it is in
+this fix.
+
+I will wait for further comments before sending v2.
 
 Thanks,
-ojaswin
-
-> - Patches 5 and 6: no issues found.
-> - Patch 1 ("ext4: disable zeroout fallback in ext4_split_extent()"): 1
->   potential issue (1 Low)
-> - Patch 2 ("ext4: only drop es cache if extent changed during split"): 1
->   potential issue (1 Medium)
-> - Patch 3 ("ext4: introduce CONVERT_PENDING extent status type"): 1
->   potential issue (1 Medium)
-> - Patch 4 ("ext4: reset resv_used and pending variables on retry..."): 1
->   potential issue (1 Low)
-> - Patch 7 ("ext4: add support to track convert pending ranges in..."): 6
->   potential issues (4 Medium, 2 Low)
-> - Patch 8 ("ext4: add tracking for unwritten to-be-converted ran..."): 7
->   potential issues (3 High, 4 Medium)
-> - Patch 9 ("ext4: add tracking for unwritten to-be-converted ran..."): 5
->   potential issues (3 High, 2 Medium)
-> - Patch 10 ("ext4: add tracking for unwritten to-be-converted ran..."):
->   3 potential issues (2 High, 1 Medium)
-> - Patch 11 ("ext4: don't zeroout if conv pending ranges are present"): 4
->   potential issues (1 High, 3 Medium)
-> - Patch 12 ("ext4: add tracepoints for extent split and convert"): 2
->   potential issues (2 Low)
-> - Patch 13 ("ext4: drop extent status cache when zeroing extents"): 1
->   potential issue (1 Medium)
-> - Patch 14 ("ext4: re-enable zeroout fallback"): 4 potential issues (2
->   High, 2 Medium)
-> 
-> Detailed reviews have been sent as separate replies to patches 1-4 and
-> 7-14.
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com
+Ramesh
