@@ -1,89 +1,90 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798116649;
-	b=EpvpqIHYTtMSBbjHOEQCYuiI3stnrWvNUkNCyQuQ/qKFPtQ+kwPvrPpw8KSzVngtVDKt
-	 D5oDTBQqJz3VTTUJxbkR4TG55qylBsHEpKvnVcl7zKzDs+lO6bOcaB6nq9cuocJogk9yC
-	 DnIe4qssH+7SYYq5mx24b9upmhUDXPluBcuzzsdm2n0PMfhSMz1knmvgm+DsRDpr6Tnkz
-	 yiMjI164q0c2XYpQqU0xw+19kYfQ1UltG+Sq7/0nxSwCxZoBDxjGX20TGUuQWc+2vKGEf
-	 3oYH5XGcCN5opSFUwmGitXPYUrAaCNwEmqleQjmIs3yrpwiP3S4lahx1t2uk1dQgIfQ==
+	t=1798116747;
+	b=ZssJBS8dE6fLHoqHaPDf1Lgc0g08KrU/c8Hf/amXsXcVFG6Sqa5aZTr9WLcN/PEmEU7P
+	 2a/glG656CIyVDNH/UTd+di7aBWVHYADu23lJE8jOibcUcIdfXnGwdRhbp8XDTYqwF/Em
+	 uQAaWjXVWvn7S2Hcd01mwC18Z4vJs6Z4VuNjPnSmIJPP0QLd27hPXtQ8W1dKWNGu1Q+It
+	 uErys7xFjTNCMxb9TqAX7JgKktawCzgEYBuGwF9mEhK8ZuqDi5M5jT+qYSOu8JC40t3ml
+	 9Y4IbngWHYK+Z3+y2YiLyzSSGkeyYKXsoX+jgeZi79euwn6Bj7rNtxc/a48ALvmrTmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798116649;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798116747;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To:X-TM-AS-GCONF:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=CvFRVff74wSJkd/IoGSqETVErFQ/+NXs+tSMExey8lA=;
-	b=2lVsuvxiKlDw3G3cdWmJGRx3geuk4GCZ6V3WOkFwzxPZB7tm49bQ2xQbmK6J8QrcQWJW
-	 vQ9ViJr2Bv50cjBGk9yA1Asvubd5sRAcPTGFRevxwIMmEh8qYsYo5pFJWOJVhgLj/QoKe
-	 oIFyPSEK3CDmZh5i4aHofcm3TVAljx0DzlJg3biy67ITq6CikKUnHGyu0F6T6GQT7cv99
-	 QPtKbgmlHAKk7p+NEFHA1Ru6iaUpjZpdItCBeWPoB1KnygTP51/QGCqZ73UIP84CxseLn
-	 AJHLt6Cr+IbxKPgL8p9Iw0QCs22Ykru2k+Q1oqT9J3OV5tqB3GweNUShJij9Ib369/g==
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=AlzKQRM/ChnV/1DsoZA0Imn+nWODVGxVK9+8Ot6sBhw=;
+	b=r1E0it89SJ31ZWi2ZD78NnRAmhRSXrASnD1CWWHEPR0w2HrB13LHC4L+ItFmuHPYPBP2
+	 R5fCLSkdCFkH4BdjF0d9hstfyMPl2wtclgzpRCW/5CtwWqy14/UJrZ9GN65gZKeeHq1xa
+	 OJ1uVVGKb0bkD58FRtd954DPjppaU/DWqAMOr1JGMWw9bVGhk0wGtvNyD72NzjbfumCHR
+	 iHMvtcfa3JDDn32Irwa6uTFp00UQuEw9zQXq9YBFZmVIxronG1vU6wzHBx6qpGrEjEy01
+	 AhyYv+sgl1sJXWoewaD3G3avoQK5mpBnEMk7pK1bk7zyplOUSzV1CDE+LaWAvVM9McQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=msr+88TO;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=QY0O7YXZ;
 	arc=none smtp.remote-ip=148.163.156.1
 Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28E41606A680
-	for <sashiko-reviews@lists.linux.dev>; Thu, 24 Dec 2026 12:50:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28E41606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94ECA606A31A
+	for <sashiko-reviews@lists.linux.dev>; Thu, 24 Dec 2026 12:52:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94ECA606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=msr+88TO
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO9UHO5394112;
-	Thu, 24 Dec 2026 12:50:48 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=QY0O7YXZ
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO9UFrD1995939;
+	Thu, 24 Dec 2026 12:52:25 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=CvFRVf
-	f74wSJkd/IoGSqETVErFQ/+NXs+tSMExey8lA=; b=msr+88TOZ3Rb1URpbzheYG
-	b/aLZi1Pud6nHLsGKFU//RK8HPiYOb486xVD7CUFQ0DUoKH3xkL9cCKtV2JkMg9w
-	ebaRu86sp5dYjo2WWUDwYE/gk3JwJ1O3zK3WB6d69Iag4nj+APAHqOH+mMd43Cpq
-	3F9p3Oz6VgHBZJ35oxMbCxHeJtibAo5lqHsa7G175U1QCL/DW/1Oxk54bt8DtNx/
-	9pDEQSA+b9chB9y6s9S0tOJBdacy39tBJnjrlHFYxEJFgpzTy/z8Mo4ge2aGL70v
-	4dso3Q7zUvi6mnnyCeW+BrVfnt9lKXUqQANWDPt6GlrmxzMBhqj529L/YP6Mf+ag
+	:message-id:mime-version:references:subject:to; s=pp1; bh=AlzKQR
+	M/ChnV/1DsoZA0Imn+nWODVGxVK9+8Ot6sBhw=; b=QY0O7YXZ4c/ffNGY4RxKXL
+	z9pqtFfLbv0xnJUor2nMsHDb17G3BuM9QThbOW7f/CzgpLKvam9ykdmaIUfTAwi5
+	rrmS3A1WoW9CLyT3QkcQRmcYM+K5IKECs7vnzSRaal4Rk2rSUD+3lT8Z5inT+nps
+	5LUHjxuIa5LajhgDqVBkpiGNi8OkZWQyKwBFifx2KdQscddQOoKNh8Au8JvH85YF
+	E10+M+OOHAbmKE/yBZE4hthgZV334a7kFPW45McPE0eQZpKH71q73pky2HicEQOS
+	6215Ukfuo3k0B7wl3uFWWjv1MDiVEMZt20X9Qf5lxs4cD05svc3zsjaM3cGLiveg
 	==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkpmeftg-1
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jqeeftqa1-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 24 Dec 2026 12:50:48 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO94Hrd909130;
-	Thu, 24 Dec 2026 12:50:47 GMT
+	Thu, 24 Dec 2026 12:52:25 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO94Jm32857830;
+	Thu, 24 Dec 2026 12:52:24 GMT
 Received: from smtprelay05.fra02v.mail.ibm.com ([9.218.2.225])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jqs19qggn-1
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jrctgm0fu-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 24 Dec 2026 12:50:47 +0000 (GMT)
+	Thu, 24 Dec 2026 12:52:24 +0000 (GMT)
 Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay05.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BOCoinP51511678
+	by smtprelay05.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BOCqMwV38404432
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 24 Dec 2026 12:50:45 GMT
+	Thu, 24 Dec 2026 12:52:22 GMT
 Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id C6E9920043;
-	Thu, 24 Dec 2026 12:50:44 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 56DE420043;
+	Thu, 24 Dec 2026 12:52:22 +0000 (GMT)
 Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 5B08F20040;
-	Thu, 24 Dec 2026 12:50:43 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id D768020040;
+	Thu, 24 Dec 2026 12:52:10 +0000 (GMT)
 Received: from li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com (unknown [9.124.214.113])
 	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTPS;
-	Thu, 24 Dec 2026 12:50:43 +0000 (GMT)
-Date: Thu, 24 Dec 2026 18:20:40 +0530
+	Thu, 24 Dec 2026 12:52:10 +0000 (GMT)
+Date: Thu, 24 Dec 2026 18:22:07 +0530
 From: Ojaswin Mujoo <ojaswin@linux.ibm.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
-Subject: Re: [PATCH v3 12/14] ext4: add tracepoints for extent split and
- convert
-Message-ID: <ay0VIA0i7aA9UUEv@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
+Subject: Re: [PATCH v3 13/14] ext4: drop extent status cache when zeroing
+ extents
+Message-ID: <ay0VdwU97-DkXO9n@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
 References: <20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com>
- <20261220-ext4-endio-zero-bug-v3-12-4c55cd5fb5ae@linux.ibm.com>
- <sashiko-outbox-280196@kernel.org>
+ <20261220-ext4-endio-zero-bug-v3-13-4c55cd5fb5ae@linux.ibm.com>
+ <sashiko-outbox-280211@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -96,134 +97,93 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-280196@kernel.org>
+In-Reply-To: <sashiko-outbox-280211@kernel.org>
 X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA0OSBTYWx0ZWRfX2JjdB31b35O/
- zd0g0JvqWB0fUBpcTQZvFj1cTLyZmPMQqfoI7rhDKvBdtsq2UW6bso+BuYvODDwK3el1pkejVQn
- n6uIIIhdoreYXnoXwng4bi1LvLA/DmWWYYO+L9RaVxcQ3o8+x08zaYf3wqE0b6N8WQU4i1DqMWN
- 4WBnr4ewOr3aIPL8IHxNJm83mvp0ZIa7O0j3HNzq810I30cauU9mMliVvquNwQ65LtJKZBmKtES
- T6FH7PItnZAhpJqlIlSARyhZIQLoshL8iq3uCqa3vICfDoFWRb3rRtwgYoSmaw9WLjBW/Sd2G9D
- ekHQ+vZb1/inZRh7Vc0G3d1RHPP5ZhMkRhrM2w4lPABMv3my6t06Gu/Zx3Teh08CNk7lka/7mqN
- K7N/8hN5pXUBXc8yOxumC/MkUQjeT22/rPq6MpRwUuUmO6DweATX9xRcOMkJacAOf95K8bmpYP1
- hK+f1C3zg4jxedbFm+w==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA0OSBTYWx0ZWRfX9jpsn9VOXRRF
- VzdPlQUREQvBK2pZMUAvFEEf8EN92NoN2enTWriZyZw3FEWbqHcWFq14JynRQx1xswsW5hwMQ5I
- KlqAAZsKzW9EFbhZE+WENntOKREjAq8=
-X-Proofpoint-GUID: mFzDw2kie2SGAXg0b4DlaXIZ_7_dLCQJ
-X-Authority-Analysis: v=2.4 cv=fphJ914f c=1 sm=1 tr=0 ts=6b2d1528 cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+X-Authority-Analysis: v=2.4 cv=d9NgWhjE c=1 sm=1 tr=0 ts=6b2d1589 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
  a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=c92rfblmAAAA:8
- a=VnNF1IyMAAAA:8 a=VwQbUJbxAAAA:8 a=hOKW5EHSfcSQ6xiiuS4A:9 a=3ZKOabzyN94A:10
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=c92rfblmAAAA:8
+ a=VnNF1IyMAAAA:8 a=VwQbUJbxAAAA:8 a=FHepTFV1BF32l9tYhbAA:9 a=3ZKOabzyN94A:10
  a=wPNLvfGTeEIA:10 a=GvGzcOZaWPEFPQC_NcjD:22
-X-Proofpoint-ORIG-GUID: mFzDw2kie2SGAXg0b4DlaXIZ_7_dLCQJ
+X-Proofpoint-ORIG-GUID: o3JvND1A_hK2HBVyAxc5m9VlKMEN6W4B
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA0OSBTYWx0ZWRfX5vKoenp/mZnQ
+ gGxwpAgjnH8z2iLDEbl4beHv1BXwL/xEAp4+R6oNjCruqzz28Xz5E2qBzRloVDb4jXqZtibOM5d
+ bZiYZwDHPVy6o0C1eSOIoVzwV4oFrkDweIgACODtwXDY7sfpcPo+l4pZqLtFmHFdeoRgMY74iwg
+ bOmsHYmEkIWi251erFon2O7ck2T6oe44hsImCqzjemEV3xV7jYH48P4vbRvBItEohuJ2hfx2Q3O
+ YjwSpLH2Atxr64bJh5cUBeqtLubuSdCcowcMXxjEBU28uqjdNvg1I3KQyws6idCHDgwnRrM6Y74
+ m9dpcB9i3Ng75Ws/lqzkoqXTNTr8UUvceJplrrSCzr79eobYBHnNytzYiZXHRY5/KtiVUa+S8ck
+ S1x42qaygWYsuuTxvOPvXgZjnrZRrynU1hkGpaBgoK+eNIrKWiOW34kaogiUiK0OQcUE4sGOz3C
+ ZSKdfyLie3L7k2qr2zA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA0OSBTYWx0ZWRfX8LiawFKw/fBa
+ +4EW2dWgAiqFzdCUjyRuMmetO1MKW7A93iPiGmu154Mfg4Uy1D+VXZlkVqhnUFii668yj3kWfoW
+ 6EVsPRDDGdNYKEYgrazbeaF/6PNx7Zo=
+X-Proofpoint-GUID: o3JvND1A_hK2HBVyAxc5m9VlKMEN6W4B
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-24_03,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 priorityscore=1501 lowpriorityscore=0
- clxscore=1015 malwarescore=0 adultscore=0 impostorscore=0 bulkscore=0
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612240049
+ malwarescore=0 spamscore=0 adultscore=0 lowpriorityscore=0 phishscore=0
+ suspectscore=0 priorityscore=1501 bulkscore=0 clxscore=1015 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240049
 
-On Sun, Dec 20, 2026 at 09:05:48AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Low] ext4: ext4_es_cache_extent_conflict records raw sentinel pblk
->   values
-> - [Low] ext4: inaccurate trace_ext4_extent_split() emission in
->   ext4_split_extent()
+On Sun, Dec 20, 2026 at 09:16:54AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] ext4: ext4_split_extent_zeroout() leaves map range cached as
+>   unwritten
 > --
 > 
-> commit a18509590f3ab80c6b67389148a0a644095ca36f
+> commit fb1403a70ca650889255ae29bad59f163cdac259
 > Author: Ojaswin Mujoo <ojaswin@linux.ibm.com>
 > 
-> ext4: add tracepoints for extent split and convert
+> ext4: drop extent status cache when zeroing extents
 > 
-> This commit adds tracepoints to track extent splitting, conversion,
-> zeroout fallback, and extent status cache conflicts.
+> This commit removes zeroed subranges from the extent status tree in
+> ext4_split_extent_zeroout() after ext4_issue_zeroout() succeeds, so those
+> ranges are reloaded from the extent tree instead of remaining cached as
+> unwritten.
 > 
 > > diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
-> > index d0c5f5463bcf9..b7bdbc9385b52 100644
+> > index b7bdbc9385b52..c53406314275c 100644
 > > --- a/fs/ext4/extents.c
 > > +++ b/fs/ext4/extents.c
-> 
-> [ ... ]
-> 
-> > @@ -3538,6 +3549,9 @@ static struct ext4_ext_path *ext4_split_extent(handle_t *handle,
-> >  			goto try_zeroout;
-> >  	}
-> >  
-> > +	trace_ext4_extent_split(inode, map, ee_block, ee_len, flags,
-> > +				unwritten);
+> > @@ -3416,6 +3416,8 @@ static int ext4_split_extent_zeroout(handle_t *handle, struct inode *inode,
+> >  			if (err)
+> >  				/* ZEROOUT failed, just return original error */
+> >  				return err;
 > > +
-> >  	goto success;
+> > +			ext4_es_remove_extent(inode, lblk, len);
+> >  		}
 > >  
-> >  try_zeroout:
+> >  		/* zeroout right */
+> > @@ -3432,6 +3434,8 @@ static int ext4_split_extent_zeroout(handle_t *handle, struct inode *inode,
+> >  			if (err)
+> >  				/* ZEROOUT failed, just return original error */
+> >  				return err;
+> > +
+> > +			ext4_es_remove_extent(inode, lblk, len);
+> >  		}
 > 
-> [Severity: Low]
-> Can trace_ext4_extent_split() fire when no split actually happened, and be
-> skipped when a partial split did?
+> [Severity: Medium]
+> Does leaving the map range in the extent status tree here cause a cache
+> conflict when ext4_ext_mark_initialized() marks the whole extent written?
 > 
-> Callers of ext4_split_convert_extents() pass an unclamped map->m_len when
-> converting across multiple extents.  When map->m_lblk == ee_block and
-> map->m_len > ee_len, the fast path misses and ext4_split_extent_at() exits
-> early on split == ee_block, yet trace_ext4_extent_split() still fires.
+> Under EXT4_GET_BLOCKS_CONVERT, [map->m_lblk, map->m_len) stays cached as
+> unwritten.  On a depth-0 tree, callers without EXT4_EX_NOCACHE (e.g.
+> ext4_write_begin()) hit ext4_split_convert_extents() -> ext4_find_extent()
+> -> ext4_es_cache_extent(), triggering an ES cache conflict warning.
 > 
-> Conversely, when map lies strictly inside the extent and the first
-> ext4_split_extent_at() succeeds while the second fails, jumping to
-> try_zeroout skips trace_ext4_extent_split() even though the extent was
-> already split on disk.
+> If ext4_ext_dirty() or ext4_find_extent() fails afterwards,
+> ext4_map_create_blocks() skips ext4_es_insert_extent().  This leaves a
+> stale unwritten or unreclaimable EXTENT_STATUS_CONVERT_PENDING entry over
+> a written extent, causing later reads to return zeros.
+> 
+> Dropping the entire [ee_block, ee_len) extent from the extent status tree
+> instead of only the zeroed subranges would avoid both issues.
 
-I'll fix this to only fire if we actually split.
+Duplicate, I'll take care of this
 
-> 
-> [ ... ]
-> 
-> > diff --git a/include/trace/events/ext4.h b/include/trace/events/ext4.h
-> > index fb18fdcb30034..20f1bf7b5ae28 100644
-> > --- a/include/trace/events/ext4.h
-> > +++ b/include/trace/events/ext4.h
-> > @@ -2273,6 +2273,50 @@ DEFINE_EVENT(ext4__es_extent, ext4_es_cache_extent,
-> >  	TP_ARGS(inode, es)
-> >  );
-> >  
-> > +TRACE_EVENT(ext4_es_cache_extent_conflict,
-> > +	TP_PROTO(struct inode *inode, ext4_lblk_t lblk, ext4_lblk_t len,
-> > +		 ext4_fsblk_t pblk, unsigned int status,
-> > +		 struct extent_status *conflict_es),
-> 
-> [ ... ]
-> 
-> > +	TP_fast_assign(
-> > +		__entry->dev		= inode->i_sb->s_dev;
-> > +		__entry->ino		= inode->i_ino;
-> > +		__entry->lblk		= lblk;
-> > +		__entry->len		= len;
-> > +		__entry->pblk		= pblk;
-> > +		__entry->status		= status;
-> > +		__entry->conflict_lblk	= conflict_es->es_lblk;
-> > +		__entry->conflict_len	= conflict_es->es_len;
-> > +		__entry->conflict_pblk	= ext4_es_pblock(conflict_es);
-> > +		__entry->conflict_status = ext4_es_status(conflict_es);
-> > +	),
-> 
-> [Severity: Low]
-> Should ext4_es_cache_extent_conflict use ext4_es_show_pblock() instead of
-> recording raw pblk and ext4_es_pblock(conflict_es)?
-> 
-> Callers such as ext4_cache_extents() pass ~0 as pblk for holes, and cached
-> hole or delayed entries in conflict_es have ext4_es_pblock() equal to
-> ~ES_MASK, emitting raw sentinel values instead of 0.  All other ext4_es_*
-> tracepoints normalize unmapped extents with ext4_es_show_pblock().
-
-Sure, I'll fix this
-
-> 
-> Since ext4_es_cache_extent() already populates newes with
-> ext4_es_store_pblock_status(), passing &newes and &chkes and using
-> ext4_es_show_pblock() on both would keep the trace output consistent.
 > 
 > -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com?part=12
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com?part=13
