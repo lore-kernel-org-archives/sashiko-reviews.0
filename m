@@ -1,185 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.19
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798099863;
-	b=VJCcDq3ug1/FAiCSWGZLdZfnGavc15jxP50fXqGaycJlABVMpoxkF5v54huqKDeVcnHf
-	 3xn2TVyEq1bLTEKRghb5FKwCCQniZqa1wxJylGPKtSZ1vq/mUa+uQEz95oZ37Lm2vJXil
-	 G4nvQkjMzco0aG4/PpUiTZt0psecP0eVYrxuice0NGRcMsRM/WXH+CP77lSC89+UMIj64
-	 KPwdkIqokL3k9EP5IUSWpqayS+e4KIfaKCbodF5XkM/oUtrEI79+ee0mJ4PwWcR3MUy4k
-	 T9n7hfkQpP6YQLUC+j74PvzzaYUIY9PSleDOyOVfx981kqMnw1WXGSYLsqt4PXpH/Gw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798099863;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:From:To:Subject:Thread-Topic:Thread-Index:
-	 Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=9jg+gt3zRCwyRf1yQiVKfKdfU/IqTsFXAihV/0cuSnY=;
-	b=al+sinyvyJ67ZB52NyY26q86T6sReL6fkaTAs7ePL65oCeQ3/ZMWMHVY2hS1YRoPtwnG
-	 qovnggoj2lnVDPXtp9rmVtH7pkx0VkRocC1tEKK6KLP6cZ3MNjEJLWNgDePccLUOpamEV
-	 SPYFAF9CMl9yfjsn9b54UnNOjOHCMwms3s13n3e6tjj7CynonL83VyRZca2mmrHw3AZ3K
-	 fgMFLazwGFL7sGOakYFaCM/ViJQFB5DpqLJkTM3De6RBsIxDYy/swRXJX6qolmUVR7BhH
-	 INB4zwQsjGW4FqcwALgWB5fAv/jBdfRVwZ2AN7RtGaJL9K29q4ExlFWhSdalRYgSnZQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SdOMdNyX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798100765;
+	b=sNIZs/zUDI9M4tVAhypp7xcO+PpiRF6vyIqZ9i78uUPiEiUieiGGsUL04bsS3ZMlzEmW
+	 JACjG40ko0+RWEH6cNZIkXB2/7CZ+x19bxXoJE0HGdKGyIgpSRcCcGs8qpwgGfSi8WyBP
+	 KcGlJtTUyrEXsG/7u5tliiQc/pTURxUsfkJX/+L7JtnMwp/p7brXXkJC9AtjeSz22l9W+
+	 tRw+hkuhmrMP65aI5hQ07vau9OkmmFyVhLU98DqrIXFjsaX+ZcptIx1mQlmBZ+8xPnMH3
+	 JZyDwuGOHf12OwwsotSL6vdJ2JmUycNO39h0tpRDRQGtGkOTqqt21AXLjYPsw2Otchw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798100765;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=de6y3E65iCLUEqIG4icFG7M8HFTgbpmo2nA1OHFsNs8=;
+	b=Qgww8bZHn5Pmo9h0zVdpDOo0d0yEV8oPqbXuf3LY3Axl961ndEzIzH3Exxae7U4BMrT6
+	 uBzcO/8tOjOp/D575ktY2iyQxmSyZsVaCK956zn7gd71Y3uJNrMw2+/ii5ZlCokb1vYTd
+	 oQPETt3IXvNbwbkeEBXGNSX5d4njx8+1cQhO4r+5y0ePusQkqYK4sqPtVMb3Mr42KXf53
+	 mx/I7wRUAid/7Yjzg8tmXp71uB/Yg0EwkZ/j+SceNaIi3AhI54sxl5NDoDgS9HZ7llPX0
+	 CODlIGOE1o0+XXRR/Z2qpJ654PHh5RYpnygYjF/SRdUseCt+h0xCm7KDcfD2orRauoA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Ko9rZ9wW;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AE56606A31A
-	for <sashiko-reviews@lists.linux.dev>; Thu, 24 Dec 2026 08:11:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AE56606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36575606A31A
+	for <sashiko-reviews@lists.linux.dev>; Thu, 24 Dec 2026 08:26:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36575606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SdOMdNyX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798099863; x=1829635863;
-  h=from:to:subject:date:message-id:references:in-reply-to:
-   content-transfer-encoding:mime-version;
-  bh=9jg+gt3zRCwyRf1yQiVKfKdfU/IqTsFXAihV/0cuSnY=;
-  b=SdOMdNyXMcRVyqD0Ndc7gv6yk+Ntsq+IhvUnsB5+U+rFLleKbxtc7C3n
-   Yvm67LIjmhPhXkFvfjBRG/M5b/YhMaYi7ay14PDzGtZhvVC1rud0IfqaY
-   VDbe6LUOL9GAvnw5/cIj6FTQd1au27SaNBIB807541bYNQaRbZN34GvOM
-   Jq65QGQh1QRhdYi5/ASwzak7RSa572WLsysQqYqAd1M0TIZFkJk12ikPI
-   /18jMw0kjz76kg6NYs2jIX9rHN5G0RL0ifsjzzYgWOjUr9Rl3ggLf7CHD
-   mexd2FORethUIDdMIdE8+9Ap+vuizWxF4A9DeYxwGRCiN4+4WxSJ1g7T4
-   Q==;
-X-CSE-ConnectionGUID: l6hihNlRQ0KkW99fbYNuUA==
-X-CSE-MsgGUID: mZpBgw4ZTtClmbN/EeuVWw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7278961"
-X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; 
-   d="scan'208";a="7278961"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 00:11:02 -0800
-X-CSE-ConnectionGUID: 05qQuUNWTHKFb2xA9gMULg==
-X-CSE-MsgGUID: 11GfMKEZQpaBOsbkgTti/Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; 
-   d="scan'208";a="16648105"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
-  by fmviesa001.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 00:11:01 -0800
-Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 24 Dec 2026 00:11:01 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Thu, 24 Dec 2026 00:11:01 -0800
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (40.93.194.27)
- by edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 24 Dec 2026 00:11:00 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=J5HB50TxElgJRPgglNt1aeqVQQWukQu3vF7T8IFFAsPRQZqoILeD8x4KZs2ja6nvCeHYqJP/q3GIVu/LYleDfntVLRBV9ZCwJ1zJgRVIHO1QdZNql123jy79rbuPGa4RZO5HgTdzzsvLMvWWOZj3RsghVRcOlnEHKLL3sCmosvVQkt9762gpyDB3CA2TwTHXpQDVth6wgmrVx33IHjOF76aJql/+J8S9Vkt3akxKZ1C45HPcIauSgo/o1AYrxE6JFasktMO1qQb1wGTSKzthegwm1lykHr8aQ4nmr9pA/qM2kNeOCtxXVTlzs1JT7gnDUDed/UQWDKOT3XSPBWEQ6w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=9jg+gt3zRCwyRf1yQiVKfKdfU/IqTsFXAihV/0cuSnY=;
- b=k1C5qbjKaghzT2jVs1eup3qrhH6fgyent7oCXQbARUO1rnECZPqJBAHDynyeX41U881hzFGTrLmhU4AMqOUnSQ1Kc11ycnYzarIkERxfV1XIiKNglUoo5gTtCXorSi34c3UgkQa2Nsu12OmP18PaJHGhwoEiV3b4iyQ3VLesvF4hchCQCxpcLkGFxi2HrNoCfd5l7lb1gQz/+PmKDqHJVphXnK47bOZb9TeUSGid5zhx3kylLqwuG3Bs/PvHvByy0GNcsBKAJp8UB2L92vSqa6h2pHwHLtsL0xao7JpjgGA1waPyqZvdVtRGLcPMhww3fl+mf1HMLX80KhmsUFhlUA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Received: from DS4PPFE901A304F.namprd11.prod.outlook.com
- (2603:10b6:f:fc02::5b) by BN9PR11MB5260.namprd11.prod.outlook.com
- (2603:10b6:408:135::9) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Thu, 24 Dec
- 2026 08:10:58 +0000
-Received: from DS4PPFE901A304F.namprd11.prod.outlook.com
- ([fe80::cbe1:5331:dc19:6436]) by DS4PPFE901A304F.namprd11.prod.outlook.com
- ([fe80::cbe1:5331:dc19:6436%6]) with mapi id 15.21.0755.012; Thu, 24 Dec 2026
- 08:10:58 +0000
-From: "Kandpal, Suraj" <suraj.kandpal@intel.com>
-To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>,
-	"dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
-	"intel-gfx@lists.freedesktop.org" <intel-gfx@lists.freedesktop.org>,
-	"intel-xe@lists.freedesktop.org" <intel-xe@lists.freedesktop.org>
-Subject: RE: [PATCH 2/3] drm/client: Pick lower refresh rates of each output
- when probing
-Thread-Topic: [PATCH 2/3] drm/client: Pick lower refresh rates of each output
- when probing
-Thread-Index: AQHdk3uoRMw1u475eUW2mE6VXg2jSLdr03aAgAABwuA=
-Date: Thu, 24 Dec 2026 08:10:58 +0000
-Message-ID: <DS4PPFE901A304FE62B0A5FEA21F4DFA207E326A@DS4PPFE901A304F.namprd11.prod.outlook.com>
-References: <20261224075133.3183419-1-suraj.kandpal@intel.com>
- <20261224075133.3183419-3-suraj.kandpal@intel.com>
- <sashiko-outbox-287047@kernel.org>
-In-Reply-To: <sashiko-outbox-287047@kernel.org>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: DS4PPFE901A304F:EE_|BN9PR11MB5260:EE_
-x-ms-office365-filtering-correlation-id: 1aa5dcae-a917-47c6-b7fe-08df619570f3
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|261223233116899003|23010399003|376014|366016|1800799024|4143699003|11063799006|56012099006|3023799007|22082099003|18002099003|261021121427099003|261022075727099003|261022105027099003|38070700021|261028144727099003|261009221227099003|261026121527099003|261102123227099003|261026140227099003|261009223327099003|261009223027099003|261009221727099003|261009220027099003|10067099003;
-x-microsoft-antispam-message-info: dOJQ8TvuWgZ4F7gv2vVa6ooV9+ZKaHnmozk+1yBgpeUggjEF2xhJ8UFuRSas5sZGNml0kFjA6SuuCEkLxGw6IBsnIt96nMOa0i23HL0qgbu8Lz4LZhQsgach7QA8BtAMVl1MxS1w6hWM+snCRXTBszc5ClxywJP2BXTQKbJNOjjXiX7TADD0XmAPj8JkRPf8pjZBcdsMdcjyvSl4aEpmUzu56tYcauwANdOHD6ZVA2Hr+qLp4PRW60ePMD4uVmDoAAbQdUw3F4nv1AoCubJeg2OYkNBpibHKdCdUz8bShe8dtdI2vamzUcxE6uY5qrkXctOk3sMu3KvMgx1UGocTkG+FlnjwWM9UoQEvycxaKjRuNWLd4R5xe7+t8CrYNbS1uyJsLAmI+NSi9sH9bl3KWp6ZDp5mP7NiAH5s3fwfzBodwssbG0s2BgX3mlceD3AlmIYXUKqx2Yr5+joFJDRNBGKpK72HjBImlbF0vy0KvCtV8p9Nw1J4Tp0tgsBwaiTfKXeR9PjjZu4tunDDtL6JwJgTx5D9pcww0lKTuj9YSpuSwp1C7md2Kkgz7bHMbT4cr8YpsoAFS7BmziKSGbpeFmH56FrZpggv0erW+LhX7sV/AwHP5q1fxdQCpTiXZ982g2vBxSy1ju9lIUUcIQbEwsMMZTr6I8E4Sux4IjyDvkQ=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PPFE901A304F.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(23010399003)(376014)(366016)(1800799024)(4143699003)(11063799006)(56012099006)(3023799007)(22082099003)(18002099003)(261021121427099003)(261022075727099003)(261022105027099003)(38070700021)(261028144727099003)(261009221227099003)(261026121527099003)(261102123227099003)(261026140227099003)(261009223327099003)(261009223027099003)(261009221727099003)(261009220027099003)(10067099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?cmMrOXQwdkYrbmNON1hzbzNSclhCSFJjU0ZuRSs3OWFUMHVLL2thZ0RuZjJq?=
- =?utf-8?B?YmdOeUsrY1VnZFE5UFBSMWpRcWZ3cjJyVmJkTzlBQ2hzUlhhOWN5VGQwNFow?=
- =?utf-8?B?VENMVW1paUpjL1V4VUwzNjNxVHh4WDdnUVU4TytPWk5iQ1pNK2ZvTE9QakpD?=
- =?utf-8?B?OUFOOFNqR3gzRnZiUDBOVDJqS2w4MXRHYlhuM29PeFI3cDhZNlZDeHZlZE1w?=
- =?utf-8?B?YU01K0pOV3g1Ukw2WGFZMXpLTGhGbHQyMnpvL2JTd0R2aXZid0VKUm1lajN5?=
- =?utf-8?B?OGl2ejkxbXVVdnI0UVdsejB3bUorTThZUGdUcFdadEtVMmlYWVhVMDRkU0dT?=
- =?utf-8?B?R0VyTlp5bFlZTUhQK0dpZlVETldTL3RuZkVwdkNiTHhTR1BUVVlDcnVUT2Fr?=
- =?utf-8?B?Z1VHeDdKTGloZVhYZjBEZVBRbk9Tb3JuWkVKVkxIcVFGYzRvYmx4TTFXZ3pW?=
- =?utf-8?B?OFBzRjdXQ3hiWFV2RjMveWlxUFp3MXY4ZGZVT3NWZjVpZzFWY0VPT0czWmdl?=
- =?utf-8?B?MzRQWitSTzFuOTI2Y28vMzYrMUVFcks0UHZscWh1SFZJOThVQkFjTFAwL3J1?=
- =?utf-8?B?Nk1seUw0elhFMmlxUlZzcmhzTGtzSmMzeWVhY3NxMDEyYXBIRVQ2aGM0dWlE?=
- =?utf-8?B?Rmg1aEhKNmRrRm55ZXphYWtBaDFzR2NOK0hUeW5ubUpScUtRcjZxMnRzWVFF?=
- =?utf-8?B?VGo2TzRyMzhvT3Jjcjl2OU41RnRCeHZUbU4xYzZMY2lOZ2hONWdUWEFYOEo1?=
- =?utf-8?B?SHZ2cXVCNWV6RVlZc3IrUXBPUGdpVnlGbmxCNU14a1lGUGhXWmdwTUE2VGxz?=
- =?utf-8?B?T0NWTjNlUHA3ZmxnUitoMWRMVEVRUnpXR0RVeUQ2anBpb1NyN3cvbXFhK3RJ?=
- =?utf-8?B?cmdDMUdtS3lyOW4vTi9ybzRGaVNIZWdwaEx3ckV5OWxYeUoxcXh2dGVtbmhU?=
- =?utf-8?B?MGFYUjZuQXl5VndhbmN2TktiZUdqVmtCaHY3OTBKbi82eEszQjduZEtvbWZT?=
- =?utf-8?B?dEpJdXlHU0pJclE5bjVmK0swTGdqVXBsMzRWbDhmeDRDcCs2Z2FhZ09VUmFU?=
- =?utf-8?B?Z3NscC9WVW00c01HV1RFcEFodlFxdVh0WDJ2OHF5dm9vUGpSaUJqZitzNVl1?=
- =?utf-8?B?ODFGcTZoQnEzb0c4cjkyblRRdHJKTWtkUTFQaWlrRGpyaEZLblpxc1crUHZ0?=
- =?utf-8?B?d3p5UVczVURFMEZIR2tUZ3RnaFl4cHlZeE9YOU4wOURtNWZQeUwzeTkrd2JZ?=
- =?utf-8?B?TWRYb0RDalY0bkpwVG9wK0IreUt0YmhNdlR1QkcxUVFueDR3SUtyRjFiSmhh?=
- =?utf-8?B?SzZuQmhXWkgrQkp5UTlrMDhyMitwd1dsQURCS3ovTlFqajRibC9hUDFMeXBj?=
- =?utf-8?B?WjdKZFk4T2dnTW1yMWFtT2didzFubE9IelBGYW1JbWthWFphbXB2Z1l0cUsv?=
- =?utf-8?B?N3dvQ01EbStqRW92SmdnRHk2V2kyVzBLZU9rZm4vZDh0K3l0NUIreWtaN25i?=
- =?utf-8?B?OFVwNisxMTlyb3lPQWtweUZaQ2QzUmR0aklMNk9xNzdKeHl0S0hlQVIyZlRV?=
- =?utf-8?B?S3VzZGZMMUlHR0h5bUN4WHV3SzNUWjZ2eExaSFMwT2pwQ3JiN3VvYXg0U0tT?=
- =?utf-8?B?OXlMdjE0TDBMSjV6MC9TUTMrUVZwNWMwemRacE5oN1I0QUdnRVBnR2xuNHVH?=
- =?utf-8?B?QlNUZDNwVVVielRPRVgzZHZacm5HdGhTRFVIMHVGN0Nlc1RpbGlhQlM1ZndG?=
- =?utf-8?B?OUVhK2dEMVRSL1JPSW9OL1dSSzdOaDNOTEtVa1JxZzFtUE1oM3haZW8xcmV4?=
- =?utf-8?B?eDNYUStZdTZ6Q2RVRjlhWUxDdlQzdXBhRHJQUDA1ajFFUVV4SnRjYXVkOHh6?=
- =?utf-8?B?NVdMNVk2M0FIREFPdk1wT0h5Sjd5L1JyUG9hSHJwQkwxNXlTTHJpMEFXWjhB?=
- =?utf-8?B?SU1ZMGR0U1NwbkNSMWNmUnJyUDd4MWFENWEwaGM2YXF2aWgrOHI0dGNMSmVo?=
- =?utf-8?B?ZG00eGo4NjZFRGZOMVVQNnI1WUlJSjV5TjlWendiNWdNeFVzcHhiRG0yNHkw?=
- =?utf-8?B?NGdVN3NTaWo3ZGpTYmNDdXpDdlN6UVIxeVJ3dXA1QzNQSEVmZG1lMlE3REVl?=
- =?utf-8?B?VlIwT21WUUM3MStoRzdWak5EZk9sSkxZUUFrMnJvU2lZWDNVaWxEVVI4MjRn?=
- =?utf-8?B?YldaRmp1SXJYZGVkYkdqZDVFcWNTSzl3R3ZJTHFxYkk1VnBPTHFHUUQ3cnh4?=
- =?utf-8?B?bWlGRGNvRk1LOTJCUktobThLSld4S0lObjNxUmpEWjVXRFdMeEcyZUQzOHNK?=
- =?utf-8?B?QlI4QmUwR0lpM0kwOGs3S1kyVEg5b3RxQkpWalR0TVpWMlU4TzhwQT09?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Ko9rZ9wW
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5UQq41504393;
+	Thu, 24 Dec 2026 08:26:04 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=de6y3E65iCLUEqIG4icFG7M8HFTgbp
+	mo2nA1OHFsNs8=; b=Ko9rZ9wWRz22wSCJTidRVFsZplETVv4MLLhP6vP3Ov5qOv
+	0TLF9Upijpfh8cAP8vWh/NRtHy2gVjXNOnxr1BH/rxJweIDWPHzvByVnwppT4pER
+	+FLA3pd668/lMZkA/MqmAcdief6VzwYYwh2kDIM9puMtXhPbHLXfJmsQDcIAzDV+
+	wVEi5o4+CB6X6Y218u1Y3vbpJYXs1jgg1JShi48NxiL4tNl5fEEpOVnHsXFR1NqW
+	9fv5FeaYto2q6gZdy/n3N5anciq06kL1TwaEo3s94v1g6k5txKm3wBwGpR9C+hXm
+	fMyJ2CoCeWXq0uobh4CkCyt0GeWDUw3IpbuRRzyw==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jp2uf2m05-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 24 Dec 2026 08:26:03 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5YoBH3366601;
+	Thu, 24 Dec 2026 08:26:02 GMT
+Received: from smtprelay04.fra02v.mail.ibm.com ([9.218.2.228])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jqw5g6132-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 24 Dec 2026 08:26:02 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay04.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BO8Q0FJ32375456
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 24 Dec 2026 08:26:01 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id DD04220043;
+	Thu, 24 Dec 2026 08:26:00 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 37C1C20040;
+	Thu, 24 Dec 2026 08:25:49 +0000 (GMT)
+Received: from li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com (unknown [9.124.214.113])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTPS;
+	Thu, 24 Dec 2026 08:25:48 +0000 (GMT)
+Date: Thu, 24 Dec 2026 13:55:45 +0530
+From: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+To: Zhang Yi <yizhang089@gmail.com>
+Cc: sashiko-reviews@lists.linux.dev, linux-ext4@vger.kernel.org, tytso@mit.edu
+Subject: Re: [PATCH v3 02/14] ext4: only drop es cache if extent changed
+ during split
+Message-ID: <ayzVRMkzfuCxju9E@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
+References: <20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com>
+ <20261220-ext4-endio-zero-bug-v3-2-4c55cd5fb5ae@linux.ibm.com>
+ <sashiko-outbox-280187@kernel.org>
+ <ayjTXU2lf9Qt-lyw@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
+ <2d4f5f5e-9b70-4b71-9a3b-ad8bef470062@gmail.com>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -189,87 +94,152 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: m8kO6iRiOZhV70+C49s1jh6d6u4tLBjHJRHOLqfoA3ghppAud8bGwU57BOFfMzHGCSDbozSehpUDneTrIAEhE5msltAWkE1wYLIX8etip59tMLW3wvomyCb3MpoH+2VNbMy+8dOIcqgJH+IHRjpAzuZURdqfvFgWJieJuJ+Ky9ldBzFUEiBRrLx6+rJz7Oe1O544cOSmgvNOxMs3G0MDhSzzjHPEzsRzlbooASSRjYY1A07daY4Bwx7yvFuBtC4v3ZW04kpAFi/crGQMQnDR6xWlpx4WSToMfc+lI1ZBVG2Zs7RiG01sBqdF5VfjIX/UHVbRFdCJH1R44s/9I3p16w==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DS4PPFE901A304F.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1aa5dcae-a917-47c6-b7fe-08df619570f3
-X-MS-Exchange-CrossTenant-originalarrivaltime: 24 Dec 2026 08:10:58.2445
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: MoMFNXs8dDx6hrAoYX9sRSR4f8/ZkPkJxr7yOd5F7dEMbd6pa7IeSaDXG3BNacfx91hX6egGTpc/xiqfb1X2Ig==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN9PR11MB5260
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <2d4f5f5e-9b70-4b71-9a3b-ad8bef470062@gmail.com>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAzMSBTYWx0ZWRfXzvzv6O0mRI5y
+ bfzUUTJWd5xSTR4+07MziPhc83TfxJs20Nl6Xsus6xAjuo7nGS5MhYDgkNYqvtnRK7mBk/2VJm4
+ 0Z1rjGqVNA0LAG+2hRq0nqnTyee5xXtlElX3yVBy2whLLB3oXDVsWtpPY20+zxhI0QcH5MJJ/uC
+ 3wntmLaOP2OFBDkvR7x+zTOyEhWd0T0kG4RcyxgmJf5ARqF2uORQCmnZS8ZO7byoo9cV3+tqvRB
+ YFy326ET3eDWRyGnLfFwrjsB23zPIfRlZwgNnsQt0yWwN0EvWEGfX9DAXtmlichEmvKsBLIxIvu
+ 5JaG9TKh4qMd7tLRTEpbqI8x8k86YIK3d35S4VjMRhvds8ePi0QbrTdy25qyqDAbqFVWpbsjzgD
+ cghM2WhoBNt0n91CYDgGxjZDVpcoQwy3Fe3b/neCf5dcHuHdEb4inrJ4QD0eQo+Qny4d1Piu8hV
+ 6CpJCV6N3jU7OoL7bAg==
+X-Proofpoint-ORIG-GUID: UHvuwvyFWW3BXZwHMIlbGIGsJEk-49Jd
+X-Authority-Analysis: v=2.4 cv=e6qT2qp/ c=1 sm=1 tr=0 ts=6b2cd71b cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=u6ZwcNtd5Id1iG0ANN4A:9 a=CjuIK1q_8ugA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAzMSBTYWx0ZWRfX3LjESlh6PNYE
+ aYQ+dn0Ej8FYw/vaZi5A3lBtHmFg0Zh6mMrH4PWm13CT7f6eOnEw4DD++6gX9x4DzKZ15xts83W
+ 2dYWOvEohZoeg7mQXfd8isSez9xUpvA=
+X-Proofpoint-GUID: AF4CIE2dbRTZLugBm6PWDEPNTpUaKDWo
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-24_02,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 malwarescore=0 clxscore=1015 priorityscore=1501 adultscore=0
+ suspectscore=0 bulkscore=0 impostorscore=0 lowpriorityscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240031
 
-PiBTdWJqZWN0OiBSZTogW1BBVENIIDIvM10gZHJtL2NsaWVudDogUGljayBsb3dlciByZWZyZXNo
-IHJhdGVzIG9mIGVhY2ggb3V0cHV0DQo+IHdoZW4gcHJvYmluZw0KPiANCj4gVGhhbmsgeW91IGZv
-ciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQgMSBwb3RlbnRpYWwg
-aXNzdWUgdG8NCj4gY29uc2lkZXI6DQo+IC0gW0xvd10gZHJtL2NsaWVudDogc2lnbmVkIG92ZXJm
-bG93IGFuZCB3cmFwYXJvdW5kIGluIGxvd2VyIHJlZnJlc2ggcmF0ZQ0KPiAgIHNvcnRpbmcNCj4g
-LS0NCj4gDQo+IGNvbW1pdCA0MjFiYzIxODkyYzc1NGQ5ZDVmN2MxMDQxZWFhN2VmNmI3Yjc2MWRl
-DQo+IEF1dGhvcjogU3VyYWogS2FuZHBhbCA8c3VyYWoua2FuZHBhbEBpbnRlbC5jb20+DQo+IA0K
-PiBkcm0vY2xpZW50OiBQaWNrIGxvd2VyIHJlZnJlc2ggcmF0ZXMgb2YgZWFjaCBvdXRwdXQgd2hl
-biBwcm9iaW5nDQo+IA0KPiBUaGlzIGNvbW1pdCBjb2xsZWN0cyBsb3dlci1yZWZyZXNoLXJhdGUg
-bW9kZXMgb2YgdGhlIHNhbWUgcmVzb2x1dGlvbiBmb3IgZWFjaA0KPiBjb25uZWN0b3IgZHVyaW5n
-IGRybV9jbGllbnRfbW9kZXNldF9wcm9iZSgpIGFuZCBzdG9yZXMgdGhlbSBvbiBzdHJ1Y3QNCj4g
-ZHJtX2NsaWVudF9kZXYgZm9yIGF0b21pYyBkcml2ZXJzLg0KPiANCj4gPiBkaWZmIC0tZ2l0IGEv
-ZHJpdmVycy9ncHUvZHJtL2RybV9jbGllbnRfbW9kZXNldC5jDQo+ID4gYi9kcml2ZXJzL2dwdS9k
-cm0vZHJtX2NsaWVudF9tb2Rlc2V0LmMNCj4gPiBpbmRleCBiYTMzNDQwZjE1NmJhLi5hYzcyODVh
-Nzc0ZjgxIDEwMDY0NA0KPiA+IC0tLSBhL2RyaXZlcnMvZ3B1L2RybS9kcm1fY2xpZW50X21vZGVz
-ZXQuYw0KPiA+ICsrKyBiL2RyaXZlcnMvZ3B1L2RybS9kcm1fY2xpZW50X21vZGVzZXQuYw0KPiAN
-Cj4gWyAuLi4gXQ0KPiANCj4gPiBAQCAtODAyLDYgKzgyNSw3MCBAQCBzdGF0aWMgYm9vbCBkcm1f
-Y2xpZW50X2Zpcm13YXJlX2NvbmZpZyhzdHJ1Y3QNCj4gZHJtX2NsaWVudF9kZXYgKmNsaWVudCwN
-Cj4gPiAgCXJldHVybiByZXQ7DQo+ID4gIH0NCj4gPg0KPiA+ICtzdGF0aWMgaW50IGRybV9jbGll
-bnRfbG93ZXJfbW9kZV9jbXAodm9pZCAqcHJpdiwgY29uc3Qgc3RydWN0IGxpc3RfaGVhZA0KPiAq
-bGhfYSwNCj4gPiArCQkJCSAgICAgY29uc3Qgc3RydWN0IGxpc3RfaGVhZCAqbGhfYikgew0KPiA+
-ICsJY29uc3Qgc3RydWN0IGRybV9kaXNwbGF5X21vZGUgKmEgPSBsaXN0X2VudHJ5KGxoX2EsIHN0
-cnVjdA0KPiBkcm1fZGlzcGxheV9tb2RlLCBoZWFkKTsNCj4gPiArCWNvbnN0IHN0cnVjdCBkcm1f
-ZGlzcGxheV9tb2RlICpiID0gbGlzdF9lbnRyeShsaF9iLCBzdHJ1Y3QNCj4gPiArZHJtX2Rpc3Bs
-YXlfbW9kZSwgaGVhZCk7DQo+ID4gKw0KPiA+ICsJaWYgKGRybV9tb2RlX3ZyZWZyZXNoKGEpICE9
-IGRybV9tb2RlX3ZyZWZyZXNoKGIpKQ0KPiA+ICsJCXJldHVybiBkcm1fbW9kZV92cmVmcmVzaChi
-KSAtIGRybV9tb2RlX3ZyZWZyZXNoKGEpOw0KPiA+ICsNCj4gPiArCXJldHVybiBhLT5jbG9jayAt
-IGItPmNsb2NrOw0KPiA+ICt9DQo+ID4gKw0KPiA+ICtzdGF0aWMgdm9pZCBkcm1fY2xpZW50X3Bp
-Y2tfbG93ZXJfbW9kZXMoc3RydWN0IGRybV9kZXZpY2UgKmRldiwNCj4gPiArCQkJCQlzdHJ1Y3Qg
-ZHJtX2Nvbm5lY3RvciAqY29ubmVjdG9yc1tdLA0KPiA+ICsJCQkJCXVuc2lnbmVkIGludCBjb25u
-ZWN0b3JfY291bnQsDQo+ID4gKwkJCQkJY29uc3Qgc3RydWN0IGRybV9kaXNwbGF5X21vZGUNCj4g
-Km1vZGVzW10sDQo+ID4gKwkJCQkJc3RydWN0IGxpc3RfaGVhZCBsb3dlcl9tb2Rlc1tdKQ0KPiA+
-ICt7DQo+IA0KPiBbIC4uLiBdDQo+IA0KPiA+ICsJCWxpc3RfZm9yX2VhY2hfZW50cnkocHJvYmVk
-LCAmY29ubmVjdG9yLT5tb2RlcywgaGVhZCkgew0KPiA+ICsJCQlpZiAocHJvYmVkLT5oZGlzcGxh
-eSAhPSBtb2RlLT5oZGlzcGxheSB8fA0KPiA+ICsJCQkgICAgcHJvYmVkLT52ZGlzcGxheSAhPSBt
-b2RlLT52ZGlzcGxheSB8fA0KPiA+ICsJCQkgICAgKHByb2JlZC0+ZmxhZ3MgXiBtb2RlLT5mbGFn
-cykgJg0KPiA+ICsJCQkgICAgKERSTV9NT0RFX0ZMQUdfSU5URVJMQUNFIHwNCj4gRFJNX01PREVf
-RkxBR18zRF9NQVNLKSB8fA0KPiA+ICsJCQkgICAgKHByb2JlZC0+cGljdHVyZV9hc3BlY3RfcmF0
-aW8gIT0gbW9kZS0NCj4gPnBpY3R1cmVfYXNwZWN0X3JhdGlvICYmDQo+ID4gKwkJCSAgICAgcHJv
-YmVkLT5waWN0dXJlX2FzcGVjdF9yYXRpbyAhPQ0KPiBIRE1JX1BJQ1RVUkVfQVNQRUNUX05PTkUg
-JiYNCj4gPiArCQkJICAgICBtb2RlLT5waWN0dXJlX2FzcGVjdF9yYXRpbyAhPQ0KPiBIRE1JX1BJ
-Q1RVUkVfQVNQRUNUX05PTkUpIHx8DQo+ID4gKwkJCSAgICBkcm1fbW9kZV92cmVmcmVzaChwcm9i
-ZWQpICsgMSA+PQ0KPiBkcm1fbW9kZV92cmVmcmVzaChtb2RlKSB8fA0KPiA+ICsJCQkgICAgcHJv
-YmVkLT5jbG9jayA+PSBtb2RlLT5jbG9jaykNCj4gPiArCQkJCWNvbnRpbnVlOw0KPiANCj4gW1Nl
-dmVyaXR5OiBMb3ddDQo+IENhbiBkcm1fY2xpZW50X2xvd2VyX21vZGVfY21wKCkgb3ZlcmZsb3cg
-YSBzaWduZWQgaW50IHdoZW4gY29tcGFyaW5nDQo+IHJlZnJlc2ggcmF0ZXMgZnJvbSBkcm1fbW9k
-ZV92cmVmcmVzaCgpPw0KPiANCj4gZHJtX21vZGVfdnJlZnJlc2goKSB0cnVuY2F0ZXMgaXRzIERJ
-Vl9ST1VORF9DTE9TRVNUX1VMTCgpIHJlc3VsdCB0byBhDQo+IHNpZ25lZCBpbnQuICBBIERpc3Bs
-YXlJRCBUeXBlIEkgbW9kZSB3aXRoIGEgbXVsdGktR0h6IHBpeGVsIGNsb2NrIGFuZCBtaW5pbWFs
-DQo+IHRvdGFsIHRpbWluZ3Mgb24gYSBkcml2ZXIgd2l0aG91dCBhIHBpeGVsLWNsb2NrIGNhcCAo
-c3VjaCBhcw0KPiBib2NocykgY2FuIHRoZXJlZm9yZSByZXR1cm4gYSBuZWdhdGl2ZSB2YWx1ZS4N
-Cj4gDQo+IEJlY2F1c2UgZHJtX2NsaWVudF9waWNrX2xvd2VyX21vZGVzKCkgZG9lcyBub3QgcmVq
-ZWN0IG5vbi1wb3NpdGl2ZSByZWZyZXNoDQo+IHJhdGVzLCBzdWNoIGEgbW9kZSBwYXNzZXMgdGhl
-IHZyZWZyZXNoIGNoZWNrIGFuZCBlbnRlcnMgbG93ZXJfbW9kZXMgZXZlbg0KPiB0aG91Z2ggaXRz
-IGFjdHVhbCByZWZyZXNoIHJhdGUgaXMgaGlnaGVyLg0KPiANCj4gV2hlbiBsaXN0X3NvcnQoKSBj
-b21wYXJlcyB0aGF0IG5lZ2F0aXZlIHZhbHVlIGFnYWluc3QgYSBwb3NpdGl2ZSByZWZyZXNoIHJh
-dGUsDQo+IGRybV9tb2RlX3ZyZWZyZXNoKGIpIC0gZHJtX21vZGVfdnJlZnJlc2goYSkgb3ZlcmZs
-b3dzIHNpZ25lZCBpbnQgYW5kIGJyZWFrcw0KPiBjb21wYXJhdG9yIHRyYW5zaXRpdml0eS4gIFJl
-amVjdGluZyBub24tcG9zaXRpdmUgdnJlZnJlc2ggdmFsdWVzIGFuZCB1c2luZw0KPiBjbXBfaW50
-KCkgaW5zdGVhZCBvZiBzdWJ0cmFjdGlvbiBhdm9pZHMgYm90aCBpc3N1ZXMuDQo+IA0KDQoNCkht
-bSwgZHJtX21vZGVfdnJlZnJlc2goKSByZXR1cm5zIHRoZSByb3VuZGVkIHJlc3VsdCBhcyBhbiBp
-bnQsIHNvIGEgbW9kZSB3aXRoIGFuIGFic3VyZCBwaXhlbCBjbG9jayBhbmQgdGlueSB0b3RhbHMg
-Y2FuIHdyYXAgbmVnYXRpdmUsIGFuZCB0aGUgc3VidHJhY3Rpb24gY2FuIHRoZW4gb3ZlcmZsb3co
-SGlnaGx5IHVubGlrZWx5IHNjZW5hcmlvKQ0KVGhhdCBuZWVkcyBhIGJvZ3VzIG1vZGUgb24gYSBk
-cml2ZXIgdGhhdCBkb2Vzbid0IGNhcCB0aGUgcGl4ZWwgY2xvY2ssIGFuZCBpdCB3b3VsZCBvbmx5
-IGxlYXZlIHRoZSBsaXN0DQp1bnNvcnRlZCwgYnV0IHNpbmNlICBpdCdzIGNoZWFwIHRvIGF2b2lk
-OiBpbiB2MiBJJ2xsIHNraXBzIG1vZGVzIHdob3NlIHJlZnJlc2ggcmF0ZSBpc24ndCBwb3NpdGl2
-ZSBhbmQgY29tcGFyZXMgd2l0aCBjbXBfaW50KCkuDQoNCg0KUmVnYXJkcywNClN1cmFqIEthbmRw
-YWwNCg0KPiAtLQ0KPiBTYXNoaWtvIEFJIHJldmlldyDCtyBodHRwczovL3Nhc2hpa28uZGV2LyMv
-cGF0Y2hzZXQvMjAyNjEyMjQwNzUxMzMuMzE4MzQxOS0NCj4gMS1zdXJhai5rYW5kcGFsQGludGVs
-LmNvbT9wYXJ0PTINCg==
+On Wed, Dec 23, 2026 at 10:04:57PM +0800, Zhang Yi wrote:
+> On 12/21/2026 3:21 PM, Ojaswin Mujoo wrote:
+> > On Sun, Dec 20, 2026 at 08:58:10AM +0000, sashiko-bot@kernel.org wrote:
+> > > Thank you for your contribution! Sashiko AI review found 1 potential
+> > > issue to consider:
+> > > - [Medium] ext4: ex_changed cleared after partial insert ENOMEM in
+> > >    ext4_split_extent_at()
+> > > --
+> > > 
+> > > commit 31606c5e83c1a98596d986bf610529c651c7ec30
+> > > Author: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+> > > 
+> > > ext4: only drop es cache if extent changed during split
+> > > 
+> > > This commit adds an ex_changed flag to ext4_split_extent_at() so that
+> > > ext4_es_remove_extent() is only called on error if the extent tree was
+> > > modified and not restored back to its original length.
+> > > 
+> > > > diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
+> > > > index a8d0a0aa1d11a..7fb48bbece43f 100644
+> > > > --- a/fs/ext4/extents.c
+> > > > +++ b/fs/ext4/extents.c
+> > > 
+> > > [ ... ]
+> > > 
+> > > > @@ -3319,13 +3322,15 @@ static struct ext4_ext_path *ext4_split_extent_at(handle_t *handle,
+> > > >   fix_extent_len:
+> > > >   	ex->ee_len = orig_ex.ee_len;
+> > > >   	err = ext4_ext_dirty(handle, inode, path + path->p_depth);
+> > > > +	if (!err)
+> > > > +		ex_changed = false;
+> > > >   out:
+> > > >   	if (err || insert_err) {
+> > > >   		ext4_free_ext_path(path);
+> > > >   		path = err ? ERR_PTR(err) : ERR_PTR(insert_err);
+> > > >   	}
+> > > >   out_path:
+> > > > -	if (IS_ERR(path))
+> > > > +	if (IS_ERR(path) && ex_changed)
+> > > >   		/* Remove all remaining potentially stale extents. */
+> > > >   		ext4_es_remove_extent(inode, ee_block, ee_len);
+> > > >   	ext4_ext_show_leaf(inode, path);
+> > > 
+> > > [Severity: Medium]
+> > > Can clearing ex_changed here skip ext4_es_remove_extent() even though
+> > > ext4_ext_insert_extent() already mutated the extent tree?
+> > > 
+> > > ext4_ext_insert_extent() increments eh->eh_entries and writes newex into
+> > > the leaf before calling ext4_ext_correct_indexes() and ext4_ext_dirty().
+> > > Neither error path rolls back that insertion.
+> > > 
+> > > On a root node (p_bh == NULL), ext4_ext_dirty() can fail with -ENOMEM
+> > > via ext4_mark_inode_dirty() -> __ext4_get_inode_loc() ->
+> > > ext4_sb_getblk().  Because ext4_split_extent_at() treats -ENOMEM as a
+> > > transient error, it jumps to fix_extent_len and restores ex->ee_len.
+> > > 
+> > > Under errors=continue, if that rollback ext4_ext_dirty() succeeds,
+> > > ex_changed is cleared and ext4_es_remove_extent() is skipped.  That
+> > > leaves the extent status cache populated and out of sync with the
+> > > overlapping extents now in the tree.
+> > 
+> > Okay so this is a valid issue but the root cause seems to be an existing
+> > bug.
+> > 
+> > Apparently, ext4_ext_insert_extent() can return errors like ENOMEM after
+> > adding the extent to the leaf. This causes us to reach fix_extent_len:
+> > and then corrupt the extent tree because we restore the split extent
+> > while the other half has also been inserted. This patch only makes it so
+> > that we don't punch the es cache for this, but the underlying tree
+> > corruption is preexisting.
+> > 
+> > I think a cleaner approach might be that if ext4_ext_insert_extent()
+> > fails after inserting the extent, we shall remove the extent from
+> > the leaf.
+> > 
+> > Regardless, since this is a pre existing issue, I think we can fix it
+> > separately.
+> > 
+> 
+> Hi ojaswin,
+> 
+> I think the path reported by Sashiko does not actually result in an
+> ENOMEM return, since the lowest-level __getblk() call adds __GFP_NOFAIL.
+
+Oh right, thanks for pointing it out.
+> 
+> However, given that other paths calling ext4_ext_getblk() do not add
+> __GFP_NOFAIL, this issue may still be worth attention. Perhaps a
+> separate fix later could pass EXT4_EX_NOFAIL to the
+> ext4_ext_insert_extent() call and ensure it propagates to all the bh
+> allocations inside, which seems relatively straightforward.
+
+The issue pointed here occurs when ext4_ext_insert_extents() 1) fails
+with ENOMEM/ENOSPC/EDQUOT after it has put the extent in the leaf. 2)
+This can cause the ext4_split_extent_at() reach fix_extent_len: and thus
+expanding the existing extent to now overlap the inserted ex.
+
+As you pointed out, ENOMEM can't happen after 1), i think an
+EDQUOT is also not returned back. ENOSPC can come from ext4_ext_dirty() 
+if we have underaccounted the credits, which is a bug, but even if it is
+returned and errors=contiune is set the later ext4_ext_get_access() call
+in ext4_split_extent_at() will return EROFS on handle and that would
+skip fix_extent_len:.
+
+So yes, I think this issue probably can't happen in practice.
+
+That being said, your suggestion of making calls in
+ext4_ext_insert_extent use NOFAIL still makes sense to me especially
+when used for writeback or endio paths. I think that's something we can
+improve regardless.
+
+Thanks,
+ojaswin
+
+> 
+> Thanks,
+> Yi.
