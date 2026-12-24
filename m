@@ -1,54 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.108
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798074720;
-	b=r22l9utbcRCvdBAHm8yhluYFEr9LC23YvNVsGbEM3MCzZGFrw0W5IXgNpTTuE3vDGUU1
-	 hrZ/yH97/rKqByavDOIe5BfTm2ycnHOmUeY7Ft0xpsBQby1x4RoMBd4zwzsX975J06PRH
-	 9QX/Hh/AbphoJlss7PVhWqtERF9WpgZn00E2F5zECpfeMbpdd1QXsM0NPHddJOl0uSJ7J
-	 DRPWIb6UDievjjsVq5tkJEqTZ8IQulvP61wSwyzm70oHA1/1NQ7e8IipkjyiNpv32sl2X
-	 5PKlAfJPjV8H+XVkb8S+czrV8KJxxGLRtajWy3YDxc1NVsoLz0cbHXL6ySr42ks05WQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798074720;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=vHYFGcVH0yGJuL/+LTUNw0EwmcUmSy/OzsXnAIU2ANQ=;
-	b=zyOoAsxhGkN0Sp+6LvTGOLrXfyNK0P/XpzD33Xqexor5fL4pV0ebB7aWhTOsT/awcMPv
-	 i01ihbFWopIAtxyGf5hbaPWeid9h7jlwILLPxmBHiBDhFwXj0JUzR3c59aQzhDDLWW89u
-	 9mDzQbVGvhP/72lA+EdEOYjclizBm2tVW/1OOEAI6nqsUGR1749QOe7r8k7igVmHSYNDl
-	 FQtHTK9KTdqt26y1t7mraaQpn7vuaFJvfRoAjB26nTmQ4kZEIq8F6SSXOED/fihIVJPn1
-	 NxyVHw1lxkS8nCuAXA4PyCcpUd2RBUtOsmu6aJweNoZ4HKcEZP0TNTWx/fSFA+xrsDQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bmak.me;
-	spf=pass smtp.mailfrom=bmak.me;
-	dkim=pass header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=VEqc+90X;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.108
-Received: from sender6-pp-e108.zoho.com (sender6-pp-e108.zoho.com [165.173.180.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11F6E606A31A
-	for <sashiko-reviews@lists.linux.dev>; Thu, 24 Dec 2026 01:11:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11F6E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bmak.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bmak.me
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=VEqc+90X
-ARC-Seal: i=1; a=rsa-sha256; t=1798074717; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=a8bb5WY8bTnsp8uCROSF1MjOwryuexZQ5LRVgiBHriTNYJXErn682YkxS6g6ODq222Bcs2MXFqsRXdqOi2tnBSiwUyofD13IIGn+Dou6WS3mSAdFqv0Bp73lfeypU0MsN5j/cmc/79EXOaIUQAK9kIbLv6X9AyA/gLvFgusWKSQ=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798074717; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=vHYFGcVH0yGJuL/+LTUNw0EwmcUmSy/OzsXnAIU2ANQ=; 
-	b=i0skHPNsFO8c8oE9p2i9NSufXLEtX+9Bwp5VjsfrAy4gpiXIilyQNxxfrDXb+6JkDwOWeoZltqJoS7b2gA51jGA0vAveI+2TX/Z+z/FTWWkgmg2xcoo08feRN1AkEVyQQwLKD8ZXnxx8IBt0R5926D5LLPKZf5Zt4JiOgceXP4c=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=bmak.me;
-	spf=pass  smtp.mailfrom=brian@bmak.me;
-	dmarc=pass header.from=<brian@bmak.me>
-DKIM-Signature: a=rsa-sha256; b=VEqc+90X64TPz2gKRNJ5NPd8iXMwQVxfUqj1Luibp/WgvBqs0e9y2Vzi8gixBKE8Hw2xT297Di+OFmRdNIjoZu0573Hpk8Lbq4DWB21a/a0VthA+S7ip4cr8CR6wikKbp7BgacREaU3xSqrhKvfdulnUC3z7WqzD1/yunhhRoeM=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=vHYFGcVH0yGJuL/+LTUNw0EwmcUmSy/OzsXnAIU2ANQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798074716283664.1017603976823;
-	Wed, 23 Dec 2026 17:11:56 -0800 (PST)
-Message-ID: <e835f30c-8ba1-416b-9b1e-b26df12afba3@bmak.me>
-Date: Wed, 23 Dec 2026 17:11:55 -0800
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798077354;
+	b=EMQFtOMt0y7gDvrWnJSKSJDWDfHXi5kraNLkxm/dYxAS7zofVDq3g2Lg6u7fKs0ExLeq
+	 /wxlBB4ZhKtpc0th3uZeG5jxJA3Ng7joKWEXfahWTE7Zp9s0DFvOLyWpCYx/WSq2CwNUZ
+	 vYWkQPGFtNs15ygzaZx01vSgDdJ5x7WMK8+71K/GrWKFMhA/A3c5xj8evwd+6CQX8XRAP
+	 fnVcF5kc2gbSNGNtmDIFFFle4vY62BHsnW7T340OfEX37ILlEiEn7ilO0uFfCUZobRdUb
+	 9T8hhX7NoLLQ0kK4Voe71iE2jNsj45ZmtQONdAB/w34Y/uk/u+7nMCV/lOcD29AxncQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798077354;
+	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
+	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
+	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=75dpHpo+DE0HRoGxo+FNfXdZRKHbB5SYQjlWYe2o6OE=;
+	b=bwBl4qw0d9jjesKLi9Y2ISC0pTo/EG7M2t3mC/inix0ZI7x1EwKoI+d5qsLqG6dKJKfI
+	 BLuIGjzIKTiv5rQRA6k2D5QppBu+XlRFAge3+t9wub7p9vy1nS5Af0uM678uDgOrA20vQ
+	 khlfsQ9kvasgEcIaHgNXjsblIKgfNeNXI8lRhY8AM71BLmzGp9zvEeQvG/PzMEcN6WKaI
+	 Fm+J1JlnTIVQv6JOlSXKdmBD4IrwOr1of/n9NIDIFOnkNKzqPiY32L5oOQpz1X5jYr5u3
+	 ipSXtrmNBanJUxQiNppiP2SIZCOkpW0ktCW23LeYlKp4lrybj/e5A7GV6BgkPJKMo8A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 24126606A31A
+	for <sashiko-reviews@lists.linux.dev>; Thu, 24 Dec 2026 01:55:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24126606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [10.20.42.62])
+	by gateway (Coremail) with SMTP id _____8AxS_CmeyxroLgrAA--.52871S3;
+	Thu, 24 Dec 2026 09:55:50 +0800 (CST)
+Received: from [127.0.0.1] (unknown [127.0.0.1])
+	by front1 (Coremail) with SMTP id qMiowJCxf8+jeyxr9PZAAA--.64899S2;
+	Thu, 24 Dec 2026 09:55:49 +0800 (CST)
+Subject: Re: [PATCH v2 4/4] LoongArch: KVM: Move page table walker out of lock
+ in kvm_arch_flush_shadow_all()
+To: sashiko-reviews@lists.linux.dev
+Cc: kvm@vger.kernel.org, Tao Cui <cui.tao@linux.dev>
+References: <20261224011801.2691478-1-maobibo@loongson.cn>
+ <20261224011801.2691478-5-maobibo@loongson.cn>
+ <sashiko-outbox-286705@kernel.org>
+From: Bibo Mao <maobibo@loongson.cn>
+Message-ID: <2dd76a07-716b-b7c8-d269-4d32bc01692c@loongson.cn>
+Date: Thu, 24 Dec 2026 09:56:56 +0800
+User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
+ Thunderbird/68.7.0
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -58,57 +55,136 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/4] HID: hp: Register the battery once its level is known
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-References: <20261224005825.1716517-1-brian@bmak.me>
- <20261224005825.1716517-3-brian@bmak.me> <sashiko-outbox-286683@kernel.org>
+In-Reply-To: <sashiko-outbox-286705@kernel.org>
+Content-Type: text/plain; charset=utf-8; format=flowed
 Content-Language: en-US
-From: Brian Mak <brian@bmak.me>
-In-Reply-To: <sashiko-outbox-286683@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ZohoMailClient: External
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:qMiowJCxf8+jeyxr9PZAAA--.64899S2
+X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
+X-Coremail-Antispam: 1Uk129KBj93XoWxurWUJF18Jry7tryfKF48GrX_yoWrXrWfpF
+	WY9FZ8WFWktryvywnrX3WkZry2vr4UXrWxAF1Yka4fArWjgrn5uFWIyr9rCF1UArs3uayS
+	vr45t345Za10yacCm3ZEXasCq-sJn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUUv0b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_
+	Gr0_Gr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx1l5I
+	8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15McIj6I8E87Iv67AK
+	xVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7I2V7IY0VAS07AlzV
+	AYIcxG8wCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E
+	14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jrv_JF1lIx
+	kGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAF
+	wI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r
+	4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU8j-e5UU
+	UUU==
 
-On 12/23/26 5:07 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] HID: hp: missing Fixes trailer for commit 7a7618c8427e
+
+
+On 2026/12/24 上午9:27, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Critical] kvm/loongarch: uninitialized ctx.list walk in
+>    kvm_arch_flush_shadow_all()
+> - [Critical] kvm/loongarch: NULL pgd dereference in MMU notifier
+>    callbacks
 > --
 > 
-> commit a2a7574ed27db2df7572831456e972c983152611
-> Author: Brian Mak <brian@bmak.me>
+> commit bf4514b740e89c94f98c32eacc20c92b75ab314f
+> Author: Bibo Mao <maobibo@loongson.cn>
 > 
->> HID: hp: Register the battery once its level is known
->>
->> The battery is registered when the headset connects, but its level is
->> only known once the headset reports it. Until then, reading the capacity
->> returns -ENODATA.
->>
->> UPower checks the capacity of a peripheral when it is added. If it
->> cannot be read, UPower ignores the device until it is removed, even if
->> the level becomes known later. The HyperX Cloud Alpha Wireless, support
->> for which is added in a later patch, takes about 0.2 seconds to report
->> its level, so it would never show up in UPower.
->>
->> Register the battery when the first level is reported after the headset
->> connects. This also applies to the Cloud III Wireless, whose battery now
->> appears with its first valid level instead of as soon as it connects.
->>
->> Signed-off-by: Brian Mak <brian@bmak.me>
+> LoongArch: KVM: Move page table walker out of lock in kvm_arch_flush_shadow_all()
 > 
-> [Severity: Low]
-> This fixes the -ENODATA registration window introduced when
-> hp_headset_battery_get_property() was changed to return -ENODATA until
-> the first battery report arrives.  Should this include:
+> This commit clears kvm->arch.pgd under kvm->mmu_lock in
+> kvm_arch_flush_shadow_all(), walks and frees the page table tree outside
+> the lock, and guards the pgd free in kvm_arch_destroy_vm().
 > 
->    Fixes: 7a7618c8427e ("HID: hp: Do not report a battery level before the headset sends one")
+>> diff --git a/arch/loongarch/kvm/mmu.c b/arch/loongarch/kvm/mmu.c
+>> index 2eab21071859c..0850ad61c27c1 100644
+>> --- a/arch/loongarch/kvm/mmu.c
+>> +++ b/arch/loongarch/kvm/mmu.c
+>> @@ -491,18 +491,26 @@ void kvm_arch_commit_memory_region(struct kvm *kvm,
+>>   
+>>   void kvm_arch_flush_shadow_all(struct kvm *kvm)
+>>   {
+>> +	kvm_pte_t *pgd;
+>>   	kvm_ptw_ctx ctx;
+>>   	struct list_head *pos, *temp;
+>>   
+>> -	ctx.ops = kvm_flush_pte;
+>> -	ctx.flag = _KVM_FLUSH_PGTABLE;
+>> -	kvm_ptw_prepare(kvm, &ctx);
+>> -	INIT_LIST_HEAD(&ctx.list);
+>> -
+>>   	spin_lock(&kvm->mmu_lock);
+>> -	kvm_ptw_top(kvm->arch.pgd, 0, kvm->arch.gpa_size, &ctx);
+>> +	pgd = kvm->arch.pgd;
+>> +	if (pgd)
+>> +		kvm->arch.pgd = NULL;
+>>   	spin_unlock(&kvm->mmu_lock);
+> 
+> [Severity: Critical]
+> Can setting kvm->arch.pgd to NULL here cause a NULL pointer dereference in
+> concurrent MMU notifier callbacks?
+> 
+> Contrary to the commit message, kvm_mmu_notifier_release() is also called
+> from kvm_destroy_vm() -> mmu_notifier_unregister() while mm_users is still
+> non-zero.  Both mmu_notifier_unregister() and mn_hlist_release() invoke
+> ops->release() before unhashing the notifier and running synchronize_srcu(),
+> while memslots remain active.
+> 
+> CPU0                                  CPU1
+> kvm_destroy_vm()
+>    mmu_notifier_unregister()
+>      kvm_mmu_notifier_release()
+>        kvm_arch_flush_shadow_all()
+>          spin_lock(&kvm->mmu_lock)
+>          kvm->arch.pgd = NULL
+>          spin_unlock(&kvm->mmu_lock)
+>          kvm_ptw_top(pgd, ...)
+>                                        munmap()
+>                                          ...
+>                                          kvm_handle_hva_range()
+>                                            spin_lock(&kvm->mmu_lock)
+>                                            kvm_unmap_gfn_range()
+>                                              kvm_ptw_top(NULL, ...)
+>                                                <-- NULL pointer dereference
+> 
+> kvm_unmap_gfn_range(), kvm_age_gfn(), and kvm_test_age_gfn() (via
+> kvm_populate_gpa()) all pass kvm->arch.pgd directly without checking for
+> NULL, crashing the host kernel.  Checking for a NULL pgd under mmu_lock in
+> those paths (or in kvm_ptw_top() and kvm_populate_gpa()) would avoid this.
+will check for a NULL with pgd in other paths.
+> 
+>>   
+>> +	if (pgd) {
+>> +		ctx.ops = kvm_flush_pte;
+>> +		ctx.flag = _KVM_FLUSH_PGTABLE;
+>> +		kvm_ptw_prepare(kvm, &ctx);
+>> +		INIT_LIST_HEAD(&ctx.list);
+>> +		kvm_ptw_top(pgd, 0, kvm->arch.gpa_size, &ctx);
+>> +
+>> +		free_page((unsigned long)pgd);
+>> +	}
+>> +
+>>   	/*
+>>   	 * free pte table page after mmu_lock
+>>   	 * the pte table page is linked together with ctx.list
+> 
+> [Severity: Critical]
+> Can list_for_each_safe(pos, temp, &ctx.list) below walk an uninitialized
+> ctx.list when pgd is NULL?
+> 
+> Both mmu_notifier_unregister() and mn_hlist_release() call ops->release()
+> before unhashing subscription->hlist.  When process exit races with another
+> process closing the last VM fd, both paths can enter > kvm_arch_flush_shadow_all() concurrently.
+> 
+> The second caller sees pgd == NULL, skips INIT_LIST_HEAD(&ctx.list) inside
+> if (pgd), and passes uninitialized stack pointers to list_del() and
+> free_page(), causing a kernel oops or memory corruption.  Moving the
+> list_for_each_safe() loop inside if (pgd) (or returning early) avoids this.
+my bad, will move list_for_each_safe() loop inside if (pgd)
 
-If that commit goes in without folding this change in, this commit will 
-need a Fixes: tag. However, that commit hasn't been taken into master 
-yet. Therefore, there is no SHA I can use. If that commit gets taken 
-into master without my change, then I will add the Fixes tag at that time.
+Regards
+Bibo Mao
 
-Thanks,
-Brian
