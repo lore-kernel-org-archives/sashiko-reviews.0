@@ -1,111 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.210.91.26
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798230671;
-	b=NmEfRJsysNDvlyQsVrNnmy2SdEgiICL4r77s3C4jdxZIrSJ1JJjtZRLvM9/PlEY8EUA6
-	 JbEjBBf7x+XKOAccXfXtQ3S9HM9BEHzzWCWV3nhz0jRFnjmfeFuL5ENZUsJyRxecfrIV+
-	 WMt6/nGT2PtkTBf8c01TYhgXzERZEEQyO/zWShToMcsLEbArHAlSBirHVBRsVesTkFWqq
-	 ky6PTGT1553XudPYnqVIV+2nZo1Wr9e9GGY9X/NHbw74EkHTUFAKN1RIkFX+GzIzb7jiZ
-	 EEme29P9BsauYP2tAQIrA593p+aH/2HX6VyUftMRGu8ZjF8pQohTaf4Yl12c4utXF+w==
+	t=1798233075;
+	b=uWD6CRd/KmwAjOm04NUbhpLglZIyulILsN2e/GJHsApBntwSFrttgP/XjZHdTibZEU1H
+	 UPFpSn1cLQSQI25ZQq31uD4U/cpLIgWWdcfRAhxa4AvwCOfAByzd1vd3vF/Vu5u+3obgY
+	 lR+8c0g5La8WIO5PAS4RkVgzUZkM7Owae3ASQwPJAtz/SrONf/ohfnYvJwxyv9NGrP26W
+	 q6oj5vFlsEgOiuLrhWGj2gd2uoUp+ZfF7byxvk8UdbEYktRd19Q64NeOJlAGfthKXBrgf
+	 iSP3Yy1UaIsCb5W/ntoHuUco4YYxUzbLe3zgi7cis3UGN3IUWTkYXdLQnu2+qSKRA8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798230671;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
-	 DKIM2-Signature:MIME-Version:Date:From:To:Cc:Subject:In-Reply-To:
-	 References:Message-ID:X-Sender:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=G/7cB/MM86QyGZ7E3JyBxK8rDlMz1lAy5E5fdHVgeI8=;
-	b=ZLyd5qqSrh6P8YfvSyQIk/ci5HY+dWz0/vSk/zdnFDqaQK4k8XKBuTVnzl146nhgD0BL
-	 KGY95PzhasMKn0EjlZ0nxNgvlVNsFiNbIuir6DnkHTL80UnY+FtaVJ3bmUuAhYFsKw8kq
-	 4kJ5Gr13x8wyEyUnIGq9hZ0N0YC1Bw+OaF/u+rujijYmJDqLHwaKDrT+9M2obvU/QR6EL
-	 JhDQnSPWo3TWKC7bfsk5vfOePwkXM2W8XohcIzLeLytQyZZ5hJZ1kLDMeO5iuCOwtI/il
-	 RQbkp/lIl8tzDB5ogHiZg8D44oc0RmFpzvXvj7m8mlxgHQYN3iAeUeUSGErfSbeY4tw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798233075;
+	h=DMARC-Filter:Received:Received:Received:Received:X-OVh-ClientIp:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:x-ovh-tracer-id:X-VR-SPAMSTATE:
+	 X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
+	bh=Ml1SIhdu7anws02sftmJc+aWbHo0X6N0mcKPdaEBnko=;
+	b=n8cnLCXKHesbw+0/t8OXHGHGetsFR1Dk+Tg5s9oNuw9T4sGRADi5McbqRHwhRutQtfPH
+	 56Qdd72cKSFOraOfr04mVh/ineSX4lbnLXCZzN0ZHUTzr+N27TU6pYLmmbFxXe7Y77IwW
+	 ubt7zOlkraiCrTiFLv3AflaijdgHVLiUGE/1kYU3b9EJ1fFkPeAWNyCYnH0GVtLfG7Zln
+	 G/WgnY6SzSfof6JHshYb00wFGmekIL5VC8LyYAhSSYt6F2WVe2m82Q2dxko+cpxNle1fd
+	 4lUBTEr4BB2BXY5RyO7LwP2BTEIJJ7254MKbaObhxJWlh65PLuEkf2ANKzle/o5MJhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mainlining.org;
-	spf=pass smtp.mailfrom=mainlining.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=aaWEGHLz;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=Bdlmv1lE;
-	arc=none smtp.remote-ip=5.75.144.95
-Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
+	dmarc=none header.from=tonguechaude.fr;
+	spf=pass smtp.mailfrom=tonguechaude.fr;
+	dkim=pass header.d=tonguechaude.fr header.i=@tonguechaude.fr header.a=rsa-sha256 header.s=ovhmo-selector-1 header.b="qGR/HlLL";
+	arc=none smtp.remote-ip=51.210.91.26
+Received: from smtpout7.mo537.mail-out.ovh.net (smtpout7.mo537.mail-out.ovh.net [51.210.91.26])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68FF7606A321
-	for <sashiko-reviews@lists.linux.dev>; Fri, 25 Dec 2026 20:31:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68FF7606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70248606A31A
+	for <sashiko-reviews@lists.linux.dev>; Fri, 25 Dec 2026 21:11:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70248606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tonguechaude.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tonguechaude.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=aaWEGHLz;
-	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=Bdlmv1lE
-DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=Message-ID:Subject:To:From:Date; t=1798230659; bh=G/7cB/MM86QyGZ7E3JyBxK8
-	rDlMz1lAy5E5fdHVgeI8=; b=aaWEGHLzmTqMK2hoMjoBqkPu6bR+NN+RZphNStGh30mQLuWwHE
-	ZUjscFigikWlPtlqZwORE4Bc6DG0vAFsJ3AA==;
-DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=Message-ID:Subject:To:From:Date; t=1798230659; bh=G/7cB/MM86QyGZ7E3JyBxK8
-	rDlMz1lAy5E5fdHVgeI8=; b=Bdlmv1lEYp1IuQrB3ohpe2LfQ6iFcLoAC2zCOZboxroFvJtoMp
-	jUKZ2xYR1XXj25ZbpEI5tvSmC5tI+F1ULhxFcSBzICK5Y92Y4WgsLDawkYOg0gcPaP5XMuTEs06
-	gBW+52Lzk6zWulWJqTRm8FUy0KjxCSwzijebpTauT++THdBvG/xxs42R4x2J0OiS5AT4yEIC69E
-	BPHV2fwJDZhfoOFCbTZA4KJOnvlYy0hPT0rWUxYiN9/zxFPcCDLMDfTX+tcxgdAHXNlcM7mCvLs
-	Q5PEVTvuEXvu7/HAT5559mLetdd/21i5uWXR6ni1Iu8rXvZKFcWX1WScpjgBDO7cn5A==;
-Message-Instance: m=1; h=sha256:uVpmym8ItIZda1fPDELnXzuT2TJghM9OL36n1NBd
-	Fjg=:vN8dUvOoB7O+n5EbWcO8vDFd4iElkbrKWuQS445KuB4=;
-DKIM2-Signature: i=1; m=1; t=1798230659; d=mainlining.org; mf=PGJhcm5hYmFz
-	LmN6ZW1hbkBtYWlubGluaW5nLm9yZz4=; rt=PGNvbm9yK2R0QGtlcm5lbC5vcmc+,PHJvYmhA
-	a2VybmVsLm9yZz4=,PHNhc2hpa28tcmV2aWV3c0BsaXN0cy5saW51eC5kZXY+,PGRldmljZXRy
-	ZWVAdmdlci5rZXJuZWwub3JnPg==,PGxpbnV4LWFybS1tc21Admdlci5rZXJuZWwub3JnPg==;
-	 s=v2-ed25519-20261206:ed25519-sha256:4bvK8PBBgEqjRXNlT2A3BkmI3GBX6bM+g7sr
-	x9n6fpUzJwTVgJZEKpUsGD251Jk1Xvex6rNaJEyI5LhCynfGDQ==|v2-mldsa44-20261206:
-	mldsa44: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|
-	v2-rsa-20261206:rsa-sha256:GrOzcqmUw0Xr+mX/qBCTHfpLqP4W/NNKZnbTA7B15U+cFzZ3
-	n4scXYGsWWykR//0+GWnAhgk4gIcSWp6aIvdMdr5cYO52T6Kncc+AOsuCtv2cG233JMp7w9l
-	6CXMSyNgiOtM3mpixkwJzY6vPrYNLluqtM1Mk6LRh05zKdm8y5hCr/JjhhPvJNSFT17T4aun
-	0wdFCKusUKuvXJr4NvGvJuZzLaY/1DI/59Asqw630VJv7bp89B9YMBOCdQrzIOL6hc4CoCLS
-	hOPqmr9UOG0lNdGnpHWalkEFs7tiwHvjUq93zumaofgttvzHGQuU73TQ6wrQMjfDlSAfEMj1
-	xx6IuQ==;
+	dkim=pass (2048-bit key, unprotected) header.d=tonguechaude.fr header.i=@tonguechaude.fr header.a=rsa-sha256 header.s=ovhmo-selector-1 header.b=qGR/HlLL
+Received: from director1.derp.mail-out.ovh.net (director1.derp.mail-out.ovh.net [79.137.60.221])
+	by mo537.mail-out.ovh.net (Postfix) with ESMTPS id 4jwz152lL7z3x08;
+	Fri, 25 Dec 2026 21:11:05 +0000 (UTC)
+Received: from director1.derp.mail-out.ovh.net (director1.derp.mail-out.ovh.net. [127.0.0.1])
+        by director1.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
+        for <dmitry.torokhov@gmail.com>; Fri, 25 Dec 2026 21:11:05 +0000 (UTC)
+Received: from mta3.priv.ovhmail-u1.ea.mail.ovh.net (unknown [10.110.43.235])
+	by director1.derp.mail-out.ovh.net (Postfix) with ESMTPS id 4jwz151z5sz6MH2;
+	Fri, 25 Dec 2026 21:11:05 +0000 (UTC)
+Received: from tonguechaude.fr (unknown [10.1.6.11])
+	(Authenticated sender: evan.challias@tonguechaude.fr)
+	by mta3.priv.ovhmail-u1.ea.mail.ovh.net (Postfix) with ESMTPSA id 0E843941DBA;
+	Fri, 25 Dec 2026 21:11:05 +0000 (UTC)
+Authentication-Results:garm.ovh; auth=pass (GARM-111S00506ca2db4-9cca-4cec-bcbf-7fef13fae4bf,
+                    85049ED8BF92D05B8E0AAE6021C041AE5FEEF926) smtp.auth=evan.challias@tonguechaude.fr
+X-OVh-ClientIp:78.116.140.120
+Message-ID: <ab6a0bb8-f9af-4188-927c-b28604246536@tonguechaude.fr>
+Date: Fri, 25 Dec 2026 22:11:04 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -115,74 +62,87 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 21:30:59 +0100
-From: =?UTF-8?Q?Barnab=C3=A1s_Cz=C3=A9m=C3=A1n?=
- <barnabas.czeman@mainlining.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] HID: asus: Accept retval 1 from the Fn+F5 WMI notify
 To: sashiko-reviews@lists.linux.dev
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- robh@kernel.org, conor+dt@kernel.org
-Subject: Re: [PATCH v2 2/2] arm64: dts: qcom: sdm450: Add initial support for
- Samsung Galaxy A20s
-In-Reply-To: <sashiko-outbox-288398@kernel.org>
-References: <20261225-a20s-v2-0-bb6af1d21315@mainlining.org>
- <20261225-a20s-v2-2-bb6af1d21315@mainlining.org>
- <sashiko-outbox-288398@kernel.org>
-Message-ID: <88fbdea7ed12cab52863c9192773526d@mainlining.org>
-X-Sender: barnabas.czeman@mainlining.org
-Content-Type: text/plain; charset=UTF-8;
- format=flowed
-Content-Transfer-Encoding: 8bit
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+References: <20261224155955.111196-1-evan.challias@tonguechaude.fr>
+ <sashiko-outbox-287492@kernel.org>
+Content-Language: en-US
+From: Evan Challias <evan.challias@tonguechaude.fr>
+Autocrypt: addr=evan.challias@tonguechaude.fr; keydata=
+ xjMEakJtYBYJKwYBBAHaRw8BAQdAs1gFBbWXkLEDGPe6SGp4EQYxXkSYm/LiGCTD+5mUhtjN
+ LUV2YW4gQ2hhbGxpYXMgPGV2YW4uY2hhbGxpYXNAdG9uZ3VlY2hhdWRlLmZyPsKQBBMWCgA4
+ FiEEr3MqE5YrmJRxYYysb2ngJU4PGjgFAmpCbWACGwMFCwkIBwIGFQoJCAsCBBYCAwECHgEC
+ F4AACgkQb2ngJU4PGjjlNAD9FrHRiyGwGWkbQ6BS3zXa+aDKig6k1w/gWEckm3YsErsA/39X
+ GsZCXyKkKESTmGz2ZqywAfXjUIijbNnTS/xpQtYEzjgEakJtYBIKKwYBBAGXVQEFAQEHQPw4
+ +ZV8E8zqvXaIGR1w7BmCapA2yC4h91hrXdupSMsoAwEIB8J4BBgWCgAgFiEEr3MqE5YrmJRx
+ YYysb2ngJU4PGjgFAmpCbWACGwwACgkQb2ngJU4PGjjqVgD/TbDH5beKznDmgfc7shnA8aK7
+ j0LylZzThU5ddMwN3oQBAOABd97XCzxrwycvglFmQ2ghw1LqsuWezHIebY9a3bkM
+In-Reply-To: <sashiko-outbox-287492@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+x-ovh-tracer-id: 15846196764787370883
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: 0
+X-VR-SPAMCAUSE: dmFkZTFIrlUoNlJwHs1jgT8awN6jW4fC61CPXW/aZlu4OOKC9DWFvzTAiK7FUEzSHvPy7gCg5V5/911ixzjQTJhvGYzkCDADiMJVGM3B1uNCsIazCOVL9049qhEECZmM7IYvQNqiXbPOVC5LxDyPHXRVhcr5H8McjV/doKwbMtMvtqosTqSOgTEUwUbO98N/TSiQbHwB33QfkTNj6LbwTJaWAQSbIFhIS4ripei8oyz82UPS93+DwYqLfdIHfmE5iAA5r3azCDedD3XMWfa7wEkli8kyiQNjCB3vemRho3iVhl4MV+FvhBlYj8VgiDGAlVsvnJhJ2VfS0qwuqU+WlbzZFLojOsAv+xD5H6NxfUqJac/KOJ/kwdXObMA2QFSSN+JCzp9PPfK4ks1FhBfILYdGS/UGNcInBSL0AOtJtS+aRPjNLVvj71ikJF6K9S8JBcnVkY1EM2l5u2bwm7Q4p8sB51VsVWGsewsPAX+TIU1l8UhouBFe+snVSAKIbGkH3s8elJ7WlKJnBj8Xr6dVw3H82sKn2iO8/h3kUSHqb9RmogK38wj0dxv9pquzTVS5yLpWt3aYXxP2Pg/00+bB695HRde96yxJFcJHQ8gZFnBHi1D+6i+1dPHYdgLw+7LMx2/p65h8fGYKHg6TTZl/TC1yavjBNtx+6VaW7B1qw/T95x8sAQ
+DKIM-Signature: a=rsa-sha256; bh=Ml1SIhdu7anws02sftmJc+aWbHo0X6N0mcKPdaEBnko=;
+ c=relaxed/relaxed; d=tonguechaude.fr; h=From; s=ovhmo-selector-1;
+ t=1798233065; v=1;
+ b=qGR/HlLLZM4k9idUHKlNeY455uaYscj1J0RbHHjSB7nx6aTpRUDF9AkFq48Qj6BBBTTed1vL
+ pYYmp3PQG/19m+0Dn/ObLcoeQ75oGFAza1Hny0AWLhmXO+jOt0Pk2fq1WD+Rc6aC04AQbaGbXPo
+ FVv/iVY5wm6hdpmCTj3hMs454jL/ZzBUL2AvyWLA9G4tMgvTXv6FRLnaL+WuAYjOwLPv4SCEwCF
+ SBO7UKNhsjovVL2+NR/4W/bdR6TdzJFp4jaivCPYZc2oPfDBYt3JHK/303fTV/zS09F+lsoWoMq
+ w2BfoxPLoc2+60MnPzOOqFAgmwYdg3npq6oPQgnE+QTJg==
 
-On 2026-12-25 20:29, sashiko-bot@kernel.org wrote:
+Right, the check itself comes from c888d0bd055b; 1489a34e97ef is the
+first caller that made it reachable. Both landed in v7.0, so the stable
+range is the same either way.
+
+I will use c888d0bd055b if a v2 is needed, or the tag can be adjusted
+when applying.
+
+On 12/24/26 17:09, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Low] arm64: dts: qcom: sdm450-samsung-a20s: spurious manual
->   __symbols__ node
+> - [Low] HID: asus: Fixes trailer cites caller commit instead of
+>    c888d0bd055b
 > --
-> 
-> commit 95ac1eb289a14746c5a39ee14d6ee904ec52987a
-> Author: Barnabás Czémán <barnabas.czeman@mainlining.org>
-> 
-> arm64: dts: qcom: sdm450: Add initial support for Samsung Galaxy A20s
-> 
-> This commit adds the initial devicetree for the SDM450-based Samsung 
-> Galaxy
-> A20s and adds it to the Qualcomm arm64 dts Makefile.
-> 
->> diff --git a/arch/arm64/boot/dts/qcom/sdm450-samsung-a20s.dts 
->> b/arch/arm64/boot/dts/qcom/sdm450-samsung-a20s.dts
->> new file mode 100644
->> index 0000000000000..98b1c15ddaedc
->> --- /dev/null
->> +++ b/arch/arm64/boot/dts/qcom/sdm450-samsung-a20s.dts
->> @@ -0,0 +1,292 @@
-> 
-> [ ... ]
-> 
->> +	vph_pwr: regulator-vph-pwr {
->> +		compatible = "regulator-fixed";
->> +		regulator-name = "vph_pwr";
->> +		regulator-min-microvolt = <3700000>;
->> +		regulator-max-microvolt = <3700000>;
->> +		regulator-always-on;
->> +		regulator-boot-on;
->> +	};
->> +
->> +	__symbols__ {};
->> +};
-> 
+>
+> commit ec1ef96366354dd9a9d0e2caaf0266d6576a8965
+> Author: Evan Challias <evan.challias@tonguechaude.fr>
+>
+>> HID: asus: Accept retval 1 from the Fn+F5 WMI notify
+>>
+>> On a ROG Zephyrus G16 GU605MV, pressing Fn+F5 logs two warnings and
+>> forwards KEY_PROG4 to userspace:
+>>
+>>    Failed to notify asus-wmi (retval): 0x1
+>>    asus 0003:0B05:19B6.0002: Failed to notify asus-wmi: -5
+>>
+>> Profile switching still works. In the DSDT, WMNB/DEVS passes
+>> ASUS_WMI_METHODID_NOTIF to EC0.SKEY(), which emits WMI event 0xae (handled
+>> by asus-wmi) and returns One for known key codes, or Zero otherwise.
+>>
+>> Because asus_wmi_send_event() only accepts 0, a handled notification is
+>> turned into -EIO. asus_kbd_wmi_fan() then falls back to emitting
+>> KEY_PROG4, which can trigger a second profile change in userspace.
+>>
+>> Accept both 0 and 1 as success so existing firmware returning 0 stays
+>> working.
+>>
+>> Verified on a GU605MV (BIOS GU605MV.329) on top of v7.3: Fn+F5 cycles
+>> quiet -> balanced -> performance once per press on AC, on battery, and
+>> after resume, without the warnings or KEY_PROG4. I do not have hardware
+>> that returns 0 to test the other path.
+>>
+>> Fixes: 1489a34e97ef ("HID: asus: Implement Fn+F5 fan control key handler")
+>> Signed-off-by: Evan Challias <evan.challias@tonguechaude.fr>
 > [Severity: Low]
-> Should this empty __symbols__ node be dropped?
-
-The device is not working with erased dtbo partition, it requires a 
-minimal dtbo image with board-id
-to be able to boot, in this case vendor bootloader needs an empty 
-__symbols__ node to be able to
-apply the minimal overlay.
-> 
-> dtc generates /__symbols__ automatically with -@ and runs its checks 
-> first,
-> so a manual node triggers a W=2 node_name_chars_strict warning on the
-> underscores.  It also leaves an empty /__symbols__ node in DTBs built
-> without -@, causing fdtoverlay to suppress its missing-symbols 
-> diagnostic.
+> Commit 1489a34e97ef ("HID: asus: Implement Fn+F5 fan control key
+> handler") only added the caller in asus_raw_event(), while
+> asus_wmi_send_event() and its retval != 0 check were introduced earlier.
+> Should this instead be:
+>
+>    Fixes: c888d0bd055b ("HID: asus: Add WMI communication infrastructure")
+>
