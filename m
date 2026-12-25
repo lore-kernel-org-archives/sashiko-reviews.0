@@ -1,94 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798209955;
-	b=Ul3SdHhtngsusjFYhQmkGFJ6KCCND/3Uv2Aro0fNg6bWijoUKxI7At8MVQ0399ZB5Vz0
-	 eE+r0iZpSLTBLNo95Z3mOdjL4Qei9Z87niPWYMsW2KUjNTTJk9ovNsAZIt3+x2V7prq8o
-	 IQA6gjG6OofI5hiNByN0xo5/7T4QOa/iGv6W7EpyNRHQKFDgHdbtycZteJSPFAZ2q2LuT
-	 +u+F+rLsPDzvzvzkWN8cfe9mJCmrfJc+6BKbRwksrmYvoSj/Fr5NendqFqUpcD/G4jqg2
-	 NICNL/P7ofY6XDBsbSdr17UaxVlmVoLJD4U07XZwsLrIqTmyzmtiB0QnCpLHRWgU99w==
+	t=1798209959;
+	b=P2epu7McI6PZoJVgnvZawF03zFoGXn4bRXZuYVcNC8OtMMfUFmFaszlzfXWsSp3xBBMR
+	 hD51csevUpZJI9j8/nKqZiD9JW8o4nkmVOp23Tvb/eq7sb+4mOW7zpkAVe4x/oCDovlnF
+	 VpjsMj1Oe2je0sDP9kbj4JAw7vED0H0xOSch6x158+n9MCBSor+V9BSTO89X5uQsi+XRL
+	 sczN2AYewlGp3xfjb8HPOR/V9cw3hq91NwrFJ/oks1SjsrWcgNcX9/U+6GmodNkkEqJG/
+	 KFSdOUxDeKJyfsZxr7Osa5fPDcAejjoEiBL9l38qq+2pFT4iB4JOwLq4J19QkihCa9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798209955;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798209959;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=20xz+aa/ZxmczdKnQ6QhHpzt6AzNj8LQebSIHbrsOzM=;
-	b=VSdn2PUSPP/Gp0M/sJmH8RLAzR+CW980fDlZvm8eYVn6v2Uq2alnnlItGwgtsRz8HQgJ
-	 iXvp8BkmdDZEmBKzpN1lWiU5PhwWqM1N61nu04rUh3g0Zke4N97hfjxOnmgndHdDLqRZQ
-	 CptVunjAlSW+D0P/czlZdrCYquyhMC1k4Z3WJ9bJ9xAPR6t+OwvFQ0RGZXaDuJezVhp8l
-	 WfpfWyTpFjqS0iZ8AJ6vVp2CIZEigZvpJGi2VlQ3rnP9VFzY3n86d8/fP85cOkyQ8F3CT
-	 QK+pHdDOsLKyzdpUszHVS6QXOzst0NlSPJGewad0Qyn1KspA6uD+obEreF0eZyGlGYg==
+	bh=yO/FUjiXHw9rwI2VRT3u3hc5aBsdo7HuaOQ7fAlSb2o=;
+	b=UuwUslMwxeg5TydpaYFIbAKQAiIkCG9jDCzZ5enacSEGJliEzME/Q01boyhmw8jZ2SbG
+	 NbujsU6KP9ALp4TWf/u0hxTZvKGmo2+bdJHN2MIgROqNvdEATfTZRywG4/GDy6FeabBJv
+	 BWogKQBx/M6npoVzTdT5k9yo3gaL7ZTBDLRvSRyltdAFDKP1ACxIMqXMqcfWLF679jxGm
+	 N49z2YOxZMos6wu58BG/TTPZCBuc6zUQL21xKb0dkk52Xal1gaW5aWj/nGkZY76vDKRJS
+	 g9JqiUdwTJG9Vq4C4c73cY7YCI3ilC4RLaCnOqLL8kfFpm7BJjKKXVcOoEnTgWiXlAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=sebastiandrazsky.com;
 	spf=pass smtp.mailfrom=sebastiandrazsky.com;
-	dkim=pass header.d=sebastiandrazsky.com header.i=@sebastiandrazsky.com header.a=rsa-sha256 header.s=google header.b=y8kXI2Ns;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dkim=pass header.d=sebastiandrazsky.com header.i=@sebastiandrazsky.com header.a=rsa-sha256 header.s=google header.b="BYmNI/q7";
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAA19606A31A
-	for <sashiko-reviews@lists.linux.dev>; Fri, 25 Dec 2026 14:45:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAA19606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 811CE606A31F
+	for <sashiko-reviews@lists.linux.dev>; Fri, 25 Dec 2026 14:45:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 811CE606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sebastiandrazsky.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sebastiandrazsky.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sebastiandrazsky.com header.i=@sebastiandrazsky.com header.a=rsa-sha256 header.s=google header.b=y8kXI2Ns
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so28780425e9.2
-        for <sashiko-reviews@lists.linux.dev>; Fri, 25 Dec 2026 06:45:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=sebastiandrazsky.com header.i=@sebastiandrazsky.com header.a=rsa-sha256 header.s=google header.b=BYmNI/q7
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bdb38d83adso25850355e9.3
+        for <sashiko-reviews@lists.linux.dev>; Fri, 25 Dec 2026 06:45:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sebastiandrazsky.com; s=google; t=1798209953; x=1798814753; darn=lists.linux.dev;
+        d=sebastiandrazsky.com; s=google; t=1798209958; x=1798814758; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=20xz+aa/ZxmczdKnQ6QhHpzt6AzNj8LQebSIHbrsOzM=;
-        b=y8kXI2NsP5UF1/OAeYuv94Uf523icTjkoiSl/HWD+PdsaJLDES+U9pWU+qx6OXgcNC
-         J9jHlSB+1y6FVRjHwcKJ8Ct3UuMdZgj9mdVAQQbBAkX/539IIsxLfYis2S+qAk1OwzI4
-         4svyv2Cz/ysK95HbZ8MXvLykmRegBQv/+vEv5mWFEZ8+p/H23YEz32ypvslm7EWY5SoU
-         tD92btzqwUJ6MtIFPqyjZo9aqxZPqf4olgK9qQnnUgLJ+eVOGWmcWw7FqaBB2RpoMHQm
-         DR58gRLCcZcqhp7WmNJ8/4FX2P7nNco9musXohz26ZboqrKDlXXtCkKgE45UihIYOotT
-         bjPQ==
+        bh=yO/FUjiXHw9rwI2VRT3u3hc5aBsdo7HuaOQ7fAlSb2o=;
+        b=BYmNI/q70yqxwtcK+8J7mlPyDBuz7JkTubfwtWTsu1ZbMZ52vmBlm3vc42V+x+1Ygk
+         uWP4xkBvqjg5I07jBTbBsB9UcguQSBMD6P+odjT6jgnHsUxIcf7g/K+54GRnxZSdmmPK
+         /HFrHRRSA0mUxHhNlG2HhVE08aewzQzH2S5lMGgr7/OO7OyTA47q0HWEhk9Qc2Z21bS2
+         8ij1tz2a/vYeVxyfHCffIWTHbGqmZxeBxxAwuSS6iHXelq9SdGDMM1Zx2MDjCx5y5KGD
+         GjbIrMRdUWGEEqh1Rcwz8mTPLYFLr9hvsj1S4XHyPmTCEz6B8Wnq7bI4744Ala0bpMNZ
+         HYYw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798209953; x=1798814753;
+        d=1e100.net; s=20260707; t=1798209958; x=1798814758;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=20xz+aa/ZxmczdKnQ6QhHpzt6AzNj8LQebSIHbrsOzM=;
-        b=dh5KphcB4cVyZ7UrqRu9NBggiBPtOFsnjM3XSd1J6dspxStnK//p36CMSrimlyXoAG
-         ZDR3BdvpyScsOmyBE/KYtj3aMPfnI0TmocKRS6xh9Kb+DB/YzuCP7DvEFXKcgvUW0WG7
-         OZmt0nzlhQjqkL0UvViMgiPHPTanJqokJ5alB1GwPkRRb3Mdnj8Mlc4P9GkOY13P73yk
-         nCObyGBc1nFtO6KRfnvrPMQDBRs1XGoxq3Iw3a4C/UCeC3x0iSLo4v7Z7frdS60NnQ/+
-         xh0NMf6gRvQx+0LXwqqH6ypSCJH/dAPa/luSRFBj1t8uu3TdXfCyfScKoJiyQWRKV0Np
-         ezgg==
-X-Gm-Message-State: AB4q+uFMxCobLH1M7ZYTReDWaFN2twxssqZ0llQN7LkjwXffA7XrU8cB
-	bEmlLX+KB75TXA6wZTnYLEKsyod28iC22y2EnusyyowHPQ1dPcJoPzro6IcBd6aXcgCnU2uxJxg
-	Aj42en15lFkQ=
-X-Gm-Gg: AZFdTZccwlUDxDATPHFIsp6Rm54qz7nfnMbqjqhhpLbce7OmRKn01ky0gjrRxcewxdP
-	EeliQyKi0hwnx8OXKQ2DERC/4pEGq7GMHWUXAuUWwHfn4i0T8mCGLzESa/35C19EeJYb7uz4H1N
-	hzB8mTulqXFFY8A9Wx6UZ19JlVfLcmc5ojIe7aVMBk5WlDpPlosPAWzY8wTF+eTXecQB/dgHYx2
-	wRfPwaawKBUtAPtbzkPY0PT34XDAaXR6mP4YnXVXcjQDVd+aEKdp5FjN14jg7wOovj7Z0U5tRA4
-	dS3wy6rjU9l79Qd616WavcdVd2F0rKXU63MHzFeAE9MSG1kSQv4pSgHKPfyYgfq9z12fGOXglm5
-	gTCPW0ZfSrjsf7Y/Gk1PylTnhGcgJxZJ6+ymvgwatakA25x05h99vAo5SsU+gOPII9UiiMjaUgq
-	kuZwPs7tMj1mmFs23XRPS3hSzpCuyQiM+a71TqQ2slfPP0Y1/Yol2TOc70sY269GEGVYT9SIsck
-	jms2gx/QK6Yna+InBX9JxrP5f+/28XKbZfdz/j1uWueG8arn+/6wPYELn/Ml2KftT4bTIz4+fsL
-	Y68X/m8AAaa7PsPo+TPR0eC+qEoPnX8XHkzJHkF5ARyIPyqKPMRUKrkPhGP0UwuWSZJbwCJE191
-	eOtmD5k2ADqRbf48HFMNl9ah3PGdzUC15IF7i4bIZSJfwbp8uDulGApnNUS+zD/gGlpHyrFNwfn
-	05y+Qc7hlmKotzRpQRHQ+Pxjz9GPo9bRaDd/EEIru5NkVN7V3I7+NgUCkTNqU=
-X-Received: by 2002:a05:600c:1d01:b0:4bc:39de:955 with SMTP id 5b1f17b1804b1-4bdcf8d6685mr207086275e9.23.1798209953117;
-        Fri, 25 Dec 2026 06:45:53 -0800 (PST)
+        bh=yO/FUjiXHw9rwI2VRT3u3hc5aBsdo7HuaOQ7fAlSb2o=;
+        b=H7OMcAtANP0yo4WaARAbnGP+tPHRBuUJf923I3nmwnuqtVOe7Sq+/c3mO0C5I9LLZX
+         aLssDmrtqItU9CYDv0qXLWzwcGjNDG2brJiPFBrLt4xw5XOhHaJTLR1iBCcYxIgf3vuF
+         I4KkRwHnEB8iEGX9Z7KEpt3rG0/fSnqQi6i4faFnCOTzi/+PQEtbscOgV+MP2U/TXNdN
+         vvfUrUIDB02Q7KkC7H8jAeWPeLljHrZmKJoI5wdoeJ8IYmZNLLMFaU0I9gYnbnS9w4dV
+         xcj/EWSj796QGZFvHBXd5wrAjhBcvyo9gPPP+KqnacbLdqtV/MMU6DvgHS31kJgzoL3k
+         VSjg==
+X-Gm-Message-State: AB4q+uEan74/aFGLWrLLU6shtY5GKT7rOZXzcX7vyDlWhZDYkfLm0EKb
+	htua2h2hJLTfkRwioDISH6G1A8DTd4VBITteFqdHkz4dmFlgNj3ohuQclDDW7AmOBkjPjCEeMF+
+	82lXefP/piVY=
+X-Gm-Gg: AZFdTZfCw67jidxnR+fiG4IPddxNzWbYev29JOZw250C3+JWpesppprr2BkgOsIs7P7
+	03bPkGPrb2qQ13XvD110yA576Tzx1od7b4P+WSL8/8MxxaQ6wLICpkCIfO6oUtam/uu8pprr8VR
+	oOYXrkIqJGc7Idh/TC6YAuqeQsds57DILr2yf7KVihg16ckFLLf0/THAmwIPnR0aJ/pqJzCOggL
+	9Pqo6gBEeFiMuYy0mrf5x2+4lANDXQr8uaduJKCDyuHyugsBi6ClJOQ+MXnMxtpOxsKA9F1Y+oI
+	IEzWSmDJXX8VX5BfsU6sDrokmUVLKoOo/J/gDFIOfQeizgMIa3rOKyeeGUXbN/3kQGMq2IF1E+u
+	SXv3mDi3GoaRt5+UMIKkSdEBKXozW59Pj6rHGu6JWJdv7b/SLLB5VU9tl8OhsefXhhQb9vBs8+m
+	+O5GAJexnuPmBNY6AoFuYgTrDffNo2+inrdrhDUY4Zvis1z0snL1prxN6OokDUIVgymK1bi45Wu
+	XMffn7JYtpybvJN+k5OWftIc0WBP5GzwyTzyH1576+8aymPefl2ZWqYbhmUrN+fPz9D4SwynKo8
+	aC79NwiAxyPUkCNsQ6PGwKSTZJHWLwpqZMw720f2t2R96tzVZZpHbQKHleLY9Zz9n8lEElNShu/
+	c7oH+0xQNPcfD8khJ7Mx6Vcy0W7VkCgfRH70RsED17+PAhhUEFkfpVXxs7gVmo3ZTpt2p4eXNfP
+	CAMVm34x15F4vnQwtPV0q7u4qn93qJ1S4KiqX/7pEmpOgEdT4T8PxK+pgqNg==
+X-Received: by 2002:a05:600c:3492:b0:4a2:677:ad8e with SMTP id 5b1f17b1804b1-4bdcf8e56famr214638745e9.34.1798209957996;
+        Fri, 25 Dec 2026 06:45:57 -0800 (PST)
 Received: from localhost.localdomain (h082218055176.host.wavenet.at. [82.218.55.176])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef7e07b22fsm43109144f8f.44.2026.12.25.06.45.51
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb102afe0sm417806735e9.6.2026.12.25.06.45.57
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 25 Dec 2026 06:45:52 -0800 (PST)
+        Fri, 25 Dec 2026 06:45:57 -0800 (PST)
 From: Sebastian Drazsky <sebastian@sebastiandrazsky.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: bpf@vger.kernel.org
-Subject: Re: [PATCH bpf-next 14/15] selftests/bpf: Test sizes and loops that depend on the packet length
-Date: Fri, 25 Dec 2026 15:45:50 +0100
-Message-ID: <20261225144551.26621-1-sebastian@sebastiandrazsky.com>
+Subject: Re: [PATCH bpf-next 11/15] bpf: Track the length of the packet in the equations
+Date: Fri, 25 Dec 2026 15:45:56 +0100
+Message-ID: <20261225144556.26657-1-sebastian@sebastiandrazsky.com>
 X-Mailer: git-send-email 2.50.1
-In-Reply-To: <sashiko-outbox-288279@kernel.org>
-References: <20261225130949.55536-1-sebastian@sebastiandrazsky.com> <20261225130949.55536-15-sebastian@sebastiandrazsky.com> <sashiko-outbox-288279@kernel.org>
+In-Reply-To: <sashiko-outbox-288285@kernel.org>
+References: <20261225130949.55536-1-sebastian@sebastiandrazsky.com> <20261225130949.55536-12-sebastian@sebastiandrazsky.com> <sashiko-outbox-288285@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -101,29 +101,32 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
 On Fri, 25 Dec 2026, sashiko-bot@kernel.org wrote:
-> Do no_perfmon_no_const, no_perfmon_const, and mem_sum_no_perfmon below
-> need __prepare_priv when CONFIG_NF_CONNTRACK=m?
+> Can a KFENCE-allocated packet buffer still wrap past 2^64 within
+> MAX_PACKET_OFF on 64-bit LoongArch?
 
-With the kfuncs in a module the whole file fails, not only these three:
-RUN() drops CAP_SYS_ADMIN for all of its subtests. __prepare_priv alone did
-not help. In v2 the two kfuncs are __weak, and the file runs with
-RUN_TESTS(). I tested that with a kfunc of bpf_testmod in their place, not
-with CONFIG_NF_CONNTRACK=m itself.
+With 253 objects I get the same address as you, 24 KB below the end. That
+needs 4K pages and one of 1280 of the 65535 values that
+CONFIG_KFENCE_NUM_OBJECTS can have. With the default of 255 the last object
+is 2 MB below the end.
 
-> Should the __failure_unpriv expectations on mem_sum_no_perfmon and
-> no_perfmon_no_const be guarded by #ifdef SPEC_V1?
+On LoongArch the series keeps the limit that the verifier has today for a
+packet pointer that cannot wrap, MAX_PACKET_OFF, and relies on nothing
+beyond it. A gap at the end of the address space for such a config would be
+a change to the memory layout of LoongArch, so it is not in this series.
 
-Yes. v2 has them only with SPEC_V1.
+> Does nesting for_each_sum() inside for_each_xreg_equation() cause
+> quadratic scanning and cost billing here?
 
-> Should the tests that exceed MAX_PKT_PTR_OFF on LoongArch be listed in
-> DENYLIST.loongarch instead of failing unconditionally in test_progs?
+Yes. v2 goes through the sums once, and looks at the registers only for a
+sum that has the length of the packet.
 
-They should not fail there, but there is no DENYLIST.loongarch, and a
-denylist does not say why. v2 has a tag for them in bpf_misc.h that skips
-them on LoongArch.
+> Should this check the evaluated packet length rather than raw sym bounds?
 
-I have not run them on LoongArch. On x86 with the limit of LoongArch, 28 of
-the new subtests failed: 23 in verifier_pkt_loop.c, blocks_then_bytes and
-test_another_pointer in verifier_pkt_args.c, and offset_limit,
-offset_limit_swapped and far_end in verifier_pkt_len.c. walk, walk_step and
-options passed. With v2 nothing fails on that kernel.
+Yes, v2 does. It cost time only.
+
+> Will this BUILD_BUG_ON() break builds with a custom
+> CONFIG_ARCH_FORCE_MAX_ORDER?
+
+Yes. v2 does not have it. If KMALLOC_MAX_SIZE allows packets that are
+longer than MAX_PKT_LEN, the verifier does not track the length there, and
+programs load as they do without this patch.
