@@ -1,89 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798221959;
-	b=eb/R0yY0iCemOhu5qdGR/lwRgq1SpT/ivK1228/oE1UR+b3VuNg1CRN22vPUara4Fpay
-	 QsKk1jlHbl6yEbo2NcnR5hoY3iJAY7UcALEAh8RD4ICfgNumjWEj35QQ6xoBQCdYXbD+t
-	 gw6ZkQMNZwSNrKLEd2p9c3aJ5MLeslXhz3mtNcoX/yBNbpxf/zaaWlQ18nKUdPznf8R+q
-	 TY2SnHJiHBy/bfER+lyablMmo38sZL9bNQQLlhcjW97cH6dE1ZqUkVHORshXmaQnMf8Ig
-	 GETLRiclH3TbAa/J1Ry+FcG5e2rg4/DfbN1YPQli3hH+coZCMDRwYhwO2W070Q9TfGg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798221959;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798224158;
+	b=gYTfRz8MwAzNMh8DKn8ebW/i6R3KAhQKEUsxQOJezCnlct9uPsT1vox55Md+70XWQSkB
+	 61Mkdt2UunSbg0L9JWTNw5saCeH4ktfY8q7yKpQcfEiNOJvbJgscEN/OwCAH7QjwwoQ7n
+	 fJI3bMSZLwtd6dfyLbK1bDgO1z4BA4iJFVdiTPFTeSMM/xq6W2c6DJja0T2sRbQPkR/Oy
+	 M4F+KilSPC8a/rIsdFuk3CtunOxCAD3pb6WeWL53jSN+/RIsEIZlKoIQcKjmEpftBMx/n
+	 MSD6ncJc5IprO26NDGiDIJDjdxm3aqV69DJeqYVwFsxFPkePFfyhxzk1KsVSGdQRncA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798224158;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:References:
-	 Content-Language:Cc:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=SJylmmKgpHubQEK0s3hwr/uJJeYWL6SYXWRKJRzgeqQ=;
-	b=AKU6aPeANLZbYQJJoa99/BZ2sWuSclW/Y6EjFax6PipIqf7vZgQO13zVx0u40PRxXMlL
-	 GTOYJU1i40oMHDaLSWcfuS8mVUl4sZD9EofFENbTkTunzY/X6DpM5UuCFJ9AYwcSKseVD
-	 xW22213uHZqMJx+Y/0y+YDSvcg2xjM+RUBNBbM8xMlmy06VYyTu00jWJbCPeYDu4oOTFj
-	 0vS7EBKQq90pW/BNhNt1b1kcJTp1kQL4xkTsuMoJrcDtgnkhcW/MJzpM/LqR4gCzYS+cK
-	 L0K/3tS3I/sC08IlpM1nSZFWl6mjSosiyVLilgJEIZcDrRMlekN2YlvanlWShSmuhBg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dbHyQpB7;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=4bXluD1XbwQk6YSG6WTp9awMJyMpUpGK8CNHZqQ4ipQ=;
+	b=gL/p03AOUUlUJZloAJI4jz0XLSfk3f3x3mHm/0C9b2qjb6DLOONaSVLw1AgmWZaanPJd
+	 a8WbYn6qv4SN3MimrXm4PP6+ZxiF4XuBkj2T/jI5LXdgWsjr0eSrRjHI+yrS8qGF2vcTm
+	 5s0pVwscC7on7/cneKc0vRvtWhWtlsIl6uiaLYjBjC+oJmUqBUS59f2nPoqy6DXhkUcXX
+	 0i4Q+Dbvayj6IhkTE81a2sTXpUti6EEclUn0oCHI2x/0JIXk89fT1KWI2ByI7q21VQuC/
+	 StaTrn5kPKC5LD1GQ5DrNFRTzXhpK4D+RN3YRXilZNtI0Wfo3KfaaT3aSGPWfik0kmQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=googlemail.com;
+	spf=pass smtp.mailfrom=googlemail.com;
+	dkim=pass header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=tngCMccb;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
+Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BB7D606A320
-	for <sashiko-reviews@lists.linux.dev>; Fri, 25 Dec 2026 18:05:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BB7D606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F043C606A31A
+	for <sashiko-reviews@lists.linux.dev>; Fri, 25 Dec 2026 18:42:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F043C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=googlemail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=googlemail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dbHyQpB7
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38af265f23cso7626971eec.1
-        for <sashiko-reviews@lists.linux.dev>; Fri, 25 Dec 2026 10:05:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=tngCMccb
+Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b8fb9dcb2fso35166137b3.3
+        for <sashiko-reviews@lists.linux.dev>; Fri, 25 Dec 2026 10:42:37 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798224157; cv=none;
+        d=google.com; s=arc-20260327;
+        b=PNKltX7gYY5qeDOqURwXDwkJGybvldDxFz02h3pLDS2rzKfQalNQwvkmze7NygsngP
+         EwcpLdn6h4+/YZW0AZNnFWdvqqOG+Q36EebUPiG3oMHd1rTnWV7RYN8Chqfw1PtXA7gh
+         0izRSJrSE1B+2+nMoiOyr2/jdLvZ8CET56Lbge5YlUNyvU9peH80znsIFah3PfQEOlkf
+         4M8htDAvqpv3+cjOcRjkEqdT/vqMkx0jW9C8FPJWje4Y5GMKPRGSLi9UkThgBIgYkVlP
+         ErowNUfFpoZzQAseL6WSp4o46teFC5FHcYu1mL2Uta5IJhoQZjJyL6ZTsuziC/b0CLLE
+         zDNw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=4bXluD1XbwQk6YSG6WTp9awMJyMpUpGK8CNHZqQ4ipQ=;
+        fh=rhJWoPq0AH/NhU33sqR/cKlTmLBV4GrBNihw4jdYMW4=;
+        b=r85nywEJVZSL+x2sW1FlkfcHYetxPhkRCcFdLElQSdg8hoB/k+P+klsBB7Oc4zg4iy
+         eJ1Pzxlua3bPI9+VXImehq3LaqdNP+ixqNt7GZn9YX+1X7RIEYaYLC9ZUKZ5t/7+52Kd
+         2gFlln4gR9/BEgPmkYYWXpDI2XiubGw0deeqK/X9GMq4dhHaJ5sIMIgpJ5dPe5uWK+oa
+         6KLn57JHWbys+b+/sEqK/9n5/MtunwPktp3YniqLwO7W0YJG0LMQXEyj0zIPD8NNU4Cj
+         p8EYq4DyuEr5+k+G97qgfcXawdZJbUpkG3dWnMMB9beiLFm+1EzN66ASxxoURluLiGF3
+         w+0A==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798221958; x=1798826758; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from:cc
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SJylmmKgpHubQEK0s3hwr/uJJeYWL6SYXWRKJRzgeqQ=;
-        b=dbHyQpB7oSwIQbZ2uQlb+8ibBAuXIWU+FqjMl8S7wm8AYBf52vk22kI1IAqayWd8ai
-         xhjx+gSyPXmWrmLswhDmUDg61zL7mJi7C7RJV7o6Rae2+SQJWOfw4R15ZunVF6gnr0zL
-         kmu6BoezJcVqN16DcPO65xV+kM6dI+ioFUES7Vfn6XUwROYyPU1WIHHvhshcnfnOeZSG
-         wlchIHRD9GwZJAly8x5yegDe6mNB2vjmSrT/vzR+duWkNW0d+nq4lf7bi1RemLk0N1ft
-         Oj4mn5RMY2dOQF5wQ7J6AGaSN5EO6wTeLZAVTiZS3ELsP1lC8UhX3aptfdHV5q7ZEojc
-         oJqg==
+        d=googlemail.com; s=20260707; t=1798224157; x=1798828957; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=4bXluD1XbwQk6YSG6WTp9awMJyMpUpGK8CNHZqQ4ipQ=;
+        b=tngCMccbg0GviG7/UXP+QNteITJx1E4EuKiUXa1b96QaY26GQz6xXYySd3aR9Q1gpT
+         zYnFFOgODVSUkbDEQXTxUxSAZYfzfArc5nlOmqH7kTKjhPY8MzAsIe2K6PNpP6sEfrgp
+         hYyekea6zVyDp8+XtKPJuixpFELUJ0O7ddktt13M0qUhWxQu1Aed87+V4834dkdAJY4/
+         3Khn4IctxFxggvwOiwlJ0QZx5pf0LiVkabUnQo/950r3j6MknL3FICcEbx9ZHYWlgJdB
+         UEIsk0yx2y8waaSFL5sGfJw9Hm1GcVguvtbFF5n3SIMvXieCobqZa6m/Jhb9o1tk/8xP
+         uVxQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798221958; x=1798826758;
-        h=content-transfer-encoding:content-type:in-reply-to:from:cc
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SJylmmKgpHubQEK0s3hwr/uJJeYWL6SYXWRKJRzgeqQ=;
-        b=N2Mt3Ft/z4PQVkKjq+IPIQYKwZY8Pq64C8AAOBIq6SSP+ooN3v5Sz9Y1cWyaMiPzt3
-         KD2LVsGt1kMOknC0ORgD7yIdu69xQNZL1vjyLoj2RAf2RoLXA/Ld5THHBUwmGANKKOl9
-         JpsxDd9SRtMbgv3lyRA6UXFL/XSKTx0cH/LCkzMnR31N6idA6NPuS0LkkfDcGHPUS+45
-         gzLQI/2xPKpfDP/5fqCqutYAfIJK7v0T8ckzSj8Q8ojfgrKB/IK0ik7fnRY84fIMOlE/
-         wYbF7N/lWogFHzyIVHYVjvurYHzWssWSGoDgEaKLtE0Oidb4j7ZXIQYpLNg1CYcc0KpW
-         Ls4A==
-X-Forwarded-Encrypted: i=1; AL+hErFqB3a/W3BQhRItJPaWJuWfKejqfYy6m5QgWlRorAnPBlZ7TiWrix6qfpDUZyiNZlFOfaWnABD6BlGZ4shu7tc=@lists.linux.dev
-X-Gm-Message-State: AB4q+uG7UW+zvUZn1j5bXP89Y/FhjSXO0+jHSttOjQqDOxPKEi2EY3oL
-	q8h4TCIqFXuYbQ2hYNASLPMmvPkE11smxEpHdhDKRIzM5l9hAS2w62bb
-X-Gm-Gg: AZFdTZeR8TP1G+vwWwFbdtIoAyCffDTymqIe3q5PbYM2RhxBSoxnJ7LYGPn+aGAQ3AO
-	BGCvQEnQrAD71Iwy4ZUz2XAkfX1WuvkMV4mD7OR5I0C/1j4G1bpQxRYFSk9762mxtAAOGVWhwpe
-	xJHDRpxunmdbbHYtCZF7yutCEOvrxB5n5N7VfiAMRjJVd4wvraHJSQKHtLfeVKI4MhKLubCHq71
-	U95tzVu31TKy10S6SXS3AAhVqwdkOlmYqb7azCsJcSQs0P/RVK5feJ3UhkX5AWYz2PDtvV6BOIA
-	BGoqtJYymKLaB3UQBOdRoARSzblSMwuB7accBymuPpqtxhQwwEJ1w/S6sLujw+H91cTHuPzZU3J
-	SAdID8bG2UfHG04x0TjPcOI+AzL8uhXrTM4MEzsPYkkRFQbG/GyTEJ9XS5iINojdoX6jBL/6Zsy
-	ssFfcCnVyhgR+SHSRZRyMJ2496k/MTMnuf/VO7rlU2Tf2X8fNKhNEV3J3rV922mzU7mULC1CqPG
-	JO2irltwu/FjS4U6HujcpJ772Ib9oHIULroK+R6qpcfuTYvTJx7oWjPJ0nk2lcEKMWDRMRyzexJ
-	II7bTQsNMoSyKMOGCrfGYwOGTaAMD6Zp6QoxxrrdQ9zxp2MvPWimeywJpqyi9LN6GUVPpJL4GqN
-	Kz+2A9zzu/dNbLHvs+m96zHUYr0P+bgQxhBQcHEtFqgIKyYjf3EPkva2QEeXxknriv6b4G6k+FU
-	qvRAgM8cHuOM0a0pm7bo5Yzo2M6ypkTNVFo87mtzC06ZpFO1aP1/X7W0XjZXyicBRg3IrVug==
-X-Received: by 2002:a05:7300:504:b0:38a:b962:e61b with SMTP id 5a478bee46e88-38b1487af2bmr18621296eec.3.1798221957555;
-        Fri, 25 Dec 2026 10:05:57 -0800 (PST)
-Received: from ?IPV6:2409:40c1:1020:42c:322d:3b66:765f:8445? ([2409:40c1:1020:42c:322d:3b66:765f:8445])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38ab4b131c0sm59981802eec.4.2026.12.25.10.05.53
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 25 Dec 2026 10:05:56 -0800 (PST)
-Message-ID: <a733c8d5-408e-4502-966c-1046bfaf3f49@gmail.com>
-Date: Fri, 25 Dec 2026 23:35:52 +0530
+        d=1e100.net; s=20260707; t=1798224157; x=1798828957;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4bXluD1XbwQk6YSG6WTp9awMJyMpUpGK8CNHZqQ4ipQ=;
+        b=kgNZ+Dd0oatktBL+8I5YM2Cw8VJaUTrERnceRqKfbcxbEJrfur+MHbFrqFopb2Yr7t
+         ITsGMr5frqOg54zq5auTrAGsZIaes0kVSdWmhcFXkVZtX13baEbKQyJV7zE6Dk9PzTKL
+         OC+1zCAN2Fc8Di8L+qrnnjEpqykzas80PxbWmb8fLhZmLV6IvXoXsxQJh107hUUR9zet
+         +vMNCMANghSNli8X2ayjSbTDotwsZJ17wAhczTs4ay/0a4y7LwIa/W1i5T8e18XnadgU
+         /o4FLGQtzBN2yfnuYs79XOtsASSn1E6oYR5xdFLHvUwkzyhPG0qLlt3mbQGMcNxPN3zm
+         L1gQ==
+X-Gm-Message-State: AB4q+uFVGegCKZf7uTLCRQTQ3fZf8r3yTz8UMrl7uhFaQE4iN5+T5Nke
+	bmFIDrA0nLgJOxIevR1nFBUoeN+65TQoOa5Eq5Opu5X5QI1S1I9zXrk9HeXyCVBaRYLeTY7mm6U
+	P2fFfX2vA1pzaqryAM9EyQPuntRy5kyDt0w==
+X-Gm-Gg: AZFdTZe50cwZcGWbbAA/ziAqtTdcLr9aY2u+yjRLq1yMUaxH5H9ZeW7J7Bp3EmkOtzS
+	5mpRbCQV17hcHp4OVLOpL6raiy/gZTCjkZMIwvc3+7ncYNfGH7CRHGiAyXjfkfTiHQ+eHGCn9UZ
+	LDFElwyVFERgAoe0oPzil6RNXcIHVTcNAcmNnIZjZeJ7gOWlAdyKHY/iqjtwCh9rVJQYQcTjgBS
+	4t9GEKJ+k1ifLGukSg2kk4gi6N9WRZAq4qKv6dW1mB68q61hVt3H8+arTh6oFh8VNT7In8Y1jBA
+	2uu+y6faPWAJO3X1uY2wCj7RXC0cC05/+aXEM1dc9KTOhG+QlqflZcj1ZDlHZUerM/TpzLKJzTF
+	IF/fS+0mvqhb3m8W5UM+t9q3ZjYXvmxTo6sl8JO/ZG6bhpMF2ap+mb0BOCtczD9VuEaOX1vLNbR
+	f97n360spbMvV7D3E=
+X-Received: by 2002:a05:690c:ec5:b0:8b9:421:793e with SMTP id
+ 00721157ae682-8b919217930mr41912307b3.18.1798224157030; Fri, 25 Dec 2026
+ 10:42:37 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -93,83 +104,22 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH wireless-next] wifi: brcmfmac: add BCM43756 SDIO support
-To: linux-wireless@vger.kernel.org
-References: <20261220171539.53547-1-surajsonawane0215@gmail.com>
- <sashiko-outbox-280565@kernel.org>
-Content-Language: en-US
-Cc: Arend van Spriel <arend.vanspriel@broadcom.com>,
- Ulf Hansson <ulfh@kernel.org>, brcm80211@lists.linux.dev,
- brcm80211-dev-list.pdl@broadcom.com, linux-mmc@vger.kernel.org,
- Suraj Sonawane <surajsonawane0215@gmail.com>, sashiko-reviews@lists.linux.dev
-From: Suraj Sonawane <surajsonawane0215@gmail.com>
-In-Reply-To: <sashiko-outbox-280565@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261212093203.2754918-1-haojiang@stu.pku.edu.cn> <sashiko-outbox-265340@kernel.org>
+In-Reply-To: <sashiko-outbox-265340@kernel.org>
+From: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Date: Fri, 25 Dec 2026 19:42:26 +0100
+X-Gm-Features: Aa3M54rGzD9xci4s9Or-T0wRT8gWXEUpPP4uBza2F5tBGlLtzyeVLY6ItXb_w8w
+Message-ID: <CAFBinCA46ojkow=c9i_hbrZFa1D5wx11wVTELCOuMohEGzdTqQ@mail.gmail.com>
+Subject: Re: [PATCH] mmc: meson-mx-sdhc: disable the IRQ before disabling the clocks
+To: sashiko-reviews@lists.linux.dev
+Cc: Hao Jiang <haojiang@stu.pku.edu.cn>, linux-amlogic@lists.infradead.org, 
+	neil.armstrong@linaro.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-
-
-On 20/12/26 23:00, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] wifi: brcmfmac: missing 256B F2 blocksize for BCM43756 in
->    brcmf_sdiod_probe()
-> --
-> 
-> commit 203334500e273acedac3ec75afaf16aa11e78c18
-> Author: Suraj Sonawane <surajsonawane0215@gmail.com>
-> 
-> wifi: brcmfmac: add BCM43756 SDIO support
-> 
-> This commit adds SDIO support for the Broadcom BCM43756 wireless chip by
-> registering its chip and SDIO device IDs, firmware mapping, and chip
-> quirks alongside the BCM43751/BCM43752 family.
-> 
-> [ ... ]
-> 
->> diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
->> index 72dd43b6fe44d..fdbdcbc838535 100644
->> --- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
->> +++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
-> 
-> [ ... ]
-> 
->> @@ -4292,6 +4295,7 @@ static void brcmf_sdio_firmware_callback(struct device *dev, int err,
->>   		switch (sdiod->func1->device) {
->>   		case SDIO_DEVICE_ID_BROADCOM_43751:
->>   		case SDIO_DEVICE_ID_BROADCOM_43752:
->> +		case SDIO_DEVICE_ID_BROADCOM_43756:
->>   		case SDIO_DEVICE_ID_BROADCOM_CYPRESS_4373:
->>   			brcmf_dbg(INFO, "set F2 watermark to 0x%x*4 bytes\n",
->>   				  CY_4373_F2_WATERMARK);
-> 
-> [Severity: Medium]
-> Should SDIO_DEVICE_ID_BROADCOM_43756 also be added to the 256-byte
-> SDIO_4373_FUNC2_BLOCKSIZE case in brcmf_sdiod_probe()?
-> 
-> This hunk sets the 256-byte CY_4373_F2_WATERMARK for BCM43756, matching
-> BCM43752 and CYW4373.  However, brcmf_sdiod_probe() leaves f2_blksz at
-> SDIO_FUNC2_BLOCKSIZE (512 bytes), which brcmf_sdio_probe() propagates into
-> bus->blocksize and bus->roundup.
-> 
-> On the sibling BCM43752, this same 512-byte blocksize versus 256-byte
-> watermark mismatch caused CMD53 scatter-gather block write failures (-84)
-> and halted SDIO backplane access under sustained SDR104 TX load, fixed in
-> 29ab31f3f271 ("wifi: brcmfmac: set F2 blocksize to 256 for BCM43752").
-> 
-Hi Arend,
-
-Sashiko pointed out that BCM43752 uses a 256 byte F2 block size in
-brcmf_sdiod_probe(), and my patch doesn't set it for BCM43756.
-
-Since 43756 is a sibling of 43752 and already uses the same F2
-watermark, I'd like to add it there too for consistency. I tested it
-on my board (AP6276S over SDIO) and Wi-Fi works fine with it, no SDIO
-errors.
-
-If that's okay with you, I'll add it and send v2.
-
-Best Regards,
-Suraj Sonawane
-
+On Sat, Dec 12, 2026 at 10:57=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
+[...]
+> Would switching host->pclk to devm_clk_get_enabled() fix the root cause
+> more cleanly?
+Yes, that's the way to go. Please re-send using the approach suggested
+by Sashiko.
