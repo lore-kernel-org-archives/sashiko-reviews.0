@@ -1,99 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798201616;
-	b=4UEcFlhfvnG7b1B2OE6yP6e4SNmAd1DNHkZ+Ohw4dK4KVQiTZ5/Fi/LXjsmB0qGS6yk6
-	 gUjtjrWXQWdG+SX+xSWaK5R2ZqfHOFDSKG59aXD0e+MzuIxXTiP1ymjTr051SxnUkBZhR
-	 JHieMM8QVEA0pOXHHPAjLO7O7cmYUmS2X6JF6EFn1JTqsxnC5prfqbATu/sOxJEE02axq
-	 GP5MZO9bpysKniABEp+6+JFQ1xW4jClZrFH+K7yNBEPtwD3XMpe0OH7DHtSPd6LqNco0e
-	 YWZHROhmsXOFq1UB9tE5IJRR/GWlH5blheD1ovHQH+luU697ud4dYFEgOhWKWOXf7/A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798201616;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798209922;
+	b=pGmx9U3i7URCqi+yLm7YTFRtfwWC48z+Vn4rybVc7fhWAUIKFMM7GQn9IQs2xcR87zYu
+	 Wl4cnpGU++QxmGWTQfEvTD2SyVedBQ0R/Lao5VSR/BJ9c1O9bN6snCpc0pZa7qk5Ien6k
+	 zYhKdzqMogKP86EePkklOHPD672uRbL0YN7YinOwcH5e/EZaQfnUfZ5rer2bjb1Qn8dfu
+	 49Q/UII7514I+7x/X+MRs9qnlp9QpIFIN9Jq/FWqQfA/6mRNcrnKB3HibU/EErETIUquE
+	 QdvCd/TTldRqerSYFOzogr46eanSJ8D0klb7Xvt9UsldLVr7+RA7Bg/jCPbKkJjWlIQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798209922;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=s3QHxbnvWLghJLaP3GcHmiLqnil1NgStD2QYFblEY6s=;
-	b=wZWvV5t4W7JQk5Zl3jbyEQun1BYw2srqEbKvYtP+DAXOSY+qEotyxb3ZfNF5yQmPc+1s
-	 VR5YWFdkLFa/pJGLFxLNxuNtgkrsbKaN0X3WQ7V6Syz2atSULcVfhYkN7qqc3Ix5SmfEg
-	 jcY5B7Q2vjCJ5ivbli3kAZLEmKudZSFWJcV0ydmv+SVvMR+IImm4eOAlqcCpEYpPg0QXT
-	 J67nUoZTgDnJ4lm3R4gLixJRFykuJ+UPF/y4letRl/QcddoRXV8qGaXa9DfYyU4Hrs8yi
-	 xG5pVS2i+HpjMg1QM/WNW63vzDLvqK6F/JPVE9UVKlvSQ3GdzR/nS2zF0a0jnlm3qNg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZKOgdl+q;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.45
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=p7l51wHUKOAyXlpCHUuUHCJfvq0XXM34TSG5/3MamrQ=;
+	b=VEX+GG5SApfIt6kXxkwYBRHNdz9mbTnJcBNR5ixye8yZu65Ffrodm7K2batsDq5VblS2
+	 PllEz2JCEe0YjYdaRuPaGh+a+YDvHOu8/hWCFsXOlB/uUkmJG2WCY5plwNYyqhvH1+1de
+	 ovUNwQJCWCRYqRoX7T5oLpPH/Mq4QGtsN1LGHq0g17WYaU0/z/8Ze6p/22+2p9pRFnQ3W
+	 DMIzdjaoPfMkD9bCLSCh4J6uObfeFGFdLZ2r7Ff1VUL/fgRAnvSz/xWPdgjXmzGadCxqk
+	 6deAj5p0zTNBJycAvxiJp5Ljh+orwS62E0onqTNj01hsi8WlBesRt5SoXkwBhT2xUow==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=sebastiandrazsky.com;
+	spf=pass smtp.mailfrom=sebastiandrazsky.com;
+	dkim=pass header.d=sebastiandrazsky.com header.i=@sebastiandrazsky.com header.a=rsa-sha256 header.s=google header.b=Fq15uSiT;
+	arc=none smtp.remote-ip=209.85.221.45
 Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 625AE606A329
-	for <sashiko-reviews@lists.linux.dev>; Fri, 25 Dec 2026 12:26:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 625AE606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E4DE606A31A
+	for <sashiko-reviews@lists.linux.dev>; Fri, 25 Dec 2026 14:45:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E4DE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sebastiandrazsky.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sebastiandrazsky.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZKOgdl+q
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4f13ac1b5e1so2202642f8f.2
-        for <sashiko-reviews@lists.linux.dev>; Fri, 25 Dec 2026 04:26:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798201615; cv=none;
-        d=google.com; s=arc-20260327;
-        b=EqLPzY1aIxI4MMcV0Ijak0IJmN6beRW5eExU4HgNX43bdlj8HTqOXWEdRGyxyAvfjQ
-         2BK/wN7455QWin07oaJvYlMHkPMJjRguYKHRlbwHRVyk2onlw992BnM1A7fTLNuJpcvq
-         VDSyoLRXTQMSFXcXhUSFjaDHj3uVFN7gprWi+XvPLL/Pc67B5W+lrdUHitTFGB+g17VJ
-         JC5hoiDWfpxIIgL//RHEI9sI2zp2tSiE6i/bEbzvWMhV90Wbl+6fmxkk+ObEiZbGfya5
-         gbPdn6lrpgPh8/89L4nZ2YlAAcC6M8Ba75LGxyq3s40t4y5aiCXJhkj31PUDebtyu7jE
-         X9gA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=s3QHxbnvWLghJLaP3GcHmiLqnil1NgStD2QYFblEY6s=;
-        fh=tQf3f0en9ZB8KhXb8NoCLotfdVr+hy2jN4SeZTjc0oM=;
-        b=k6S3R5t3a+w2f1RZfuol9aUlGJDdyC8ngKvsWzCJAaM0vBb8ybRks9Jbz4IP6n65Vg
-         cFVcjT2FE4h3qcv0UcIcsC7kNMY6E9Azii6Dnl6qWebDH0eHi2oeTKS7gq2o27v5EJQl
-         +HWfFQ2DOoaNB0JML6PuQqn3jaYdOWx6DXQ2BQtk5s73mj+yQJTaqlIgiL2PTecH5E7h
-         sBxG+r4kF/X3ESHIvRnphwA/hZPXhPLSxw7DxLaFen9m+/yH8w0mMw/OslgOSz78QNSd
-         1hQJDJeBTcK6oQeTGvZNn1wtS05/O0crGPGUBIppckNyb1gTPiaidtaf0mwVR5YW5GIk
-         ALcg==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=sebastiandrazsky.com header.i=@sebastiandrazsky.com header.a=rsa-sha256 header.s=google header.b=Fq15uSiT
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4f156d4b91cso386845f8f.3
+        for <sashiko-reviews@lists.linux.dev>; Fri, 25 Dec 2026 06:45:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798201615; x=1798806415; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=s3QHxbnvWLghJLaP3GcHmiLqnil1NgStD2QYFblEY6s=;
-        b=ZKOgdl+qG6GQyqm1uUEE1zPWDfzgujIeKs+LOob6LgRxTpNhSPGksmMnQ9QLfSSIw7
-         LgQfAuDa5umCBvDEOcLegufZHQ6FOREKU/x1ZnmPKwitYjAIIEQYgPwWmTL3Yp9aY68Y
-         1/378iqOGnw11XborSGkmO5uj5x+fFodnnOIKYfIDchIyLb7Dx0FeSV077iCMwtNXrpk
-         dBEyTTsErdn0BkL2LZYADjS6q7HLjagg9u2UcljAHW51KAZVmM+CUeHCZVY5n6ydML1a
-         R/A4EKr+/nba3+B4KJU/tTyPGjF5P3Qv4g8PCzDfYsBPFAHnpnIEK+Z4RbKGGP5XKXea
-         nvqw==
+        d=sebastiandrazsky.com; s=google; t=1798209921; x=1798814721; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=p7l51wHUKOAyXlpCHUuUHCJfvq0XXM34TSG5/3MamrQ=;
+        b=Fq15uSiT05Y53dgeRL/kTPCLVhqQPBsBIlGkY3mTc2aGimKUC+GthpAXG/zYBOHPNY
+         c0O0YF9thF1g0+Dd0xGGC6whRHRCWN842iGoNIafs3gDihDwt5jzQCCLSYMVKDWQnc65
+         KVUHVR2lKwk6XgryklUOhF+g/OvLiHHuW0Z0e+ZdDHkd0x1xTqbVCZ4NTN4FBD5ajU9n
+         5urpHVQiwh5BQfSTlqeNPu1he7DtjZnu1+2iQsAsDrRwRd6zeylM8F0nC0mfSwek0qE6
+         UetXEgRraHWlgAv+SWKysjYtio9vYIc3ick+0NLGXr3sjZWoYwcPsXB4RQgCI72sZB8+
+         SCLw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798201615; x=1798806415;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=s3QHxbnvWLghJLaP3GcHmiLqnil1NgStD2QYFblEY6s=;
-        b=goTXPaGQ6t5WWRlquaUwgIOAXu8VKZmWKAIP2c8KL8GonVPywHtj1qyhWWhCemhSGN
-         jxAJNHf9JI7mg+5G8VenB4FcU2BnIHkRJ5686jir/OyLx3b9bWeujHqLZs7NmCcxVsP0
-         A9aChtXw9TeCno4i49nPRVOwV45mtaO6LFlnbjHIYzJocOECo7QTifW0aPhTkLYDMC7N
-         sjBDi7E4PxH9I0mVSIK6L7F+fwGhbgMF5/pBH4/gUchfzsgUbfgnb+EiJjJfUp3VmCET
-         QuJ/ZklLn71/5NBSbA9xXnRffx44df4JQvVWXVD6N3tHYG0zPFtH77Mtzxy5h1fGtCcb
-         v1/w==
-X-Gm-Message-State: AB4q+uHxPTWD7llc5ETGJTs01EzU8kC2MQyv5q4h8bgwglro+frllcM4
-	DyO50cUYYuxAhO7plRTYKzGbpFRp4h3bH6Ah2SpRrVI57U+4seSRGpUkxkIb7/aBdFAcB7A1RW+
-	Kpvj+0erp60+KSEMLspfkUMLhpHm7kBt4OW+6ufs=
-X-Gm-Gg: AZFdTZfwg4dc9u7yT7C6x5nV157NbBtR9sCNX6QBw0xz5pFwVz8YXeujpEVYyhfMBQd
-	KvnfdNK4by8CGFy8oAvKwR1qRLOXG1AofL8IL3bJaQ9LscN8Qs2m+BB+8MuxpdZUtuCwtFqXjPj
-	XJ5AOGlZtRZ6OddB+KV56Gdb567Hhci1FdOFuOxR5OqbMjhreG44++sd4rSZbVyr7PCgTV7Hfkr
-	vU8tBElmpxCRTkJXLAQotXpBxntJ0q9PitPIgiOf6EX0l1m7OSAxuo434myjnOs/sGO96Zo7Adw
-	Cy50u1ahLyKM1hsva1i2RR0dAotbAUlWhrA3LJIQdLNPQl0Rx0NM0DK1c7acu38EpEdwMpzlFvk
-	JvzHM+Ph7CObECZHCr7E+aVkjuBAm/o6VE1qyPLo6F8CLB4Vl1lkEhbjJ925ayAMVOlHPLV5dfr
-	ifTON7Gej163aL0Ic=
-X-Received: by 2002:a05:6000:240f:b0:4f1:5b83:6e2e with SMTP id
- ffacd0b85a97d-4f15b8370e1mr2107162f8f.6.1798201614528; Fri, 25 Dec 2026
- 04:26:54 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798209921; x=1798814721;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=p7l51wHUKOAyXlpCHUuUHCJfvq0XXM34TSG5/3MamrQ=;
+        b=0XjWzobhnJIMuYAL3lt6EzCeXZiVs+s8jtTU/9rl25LPOK01mPavLFmTtIIRCaXM2Z
+         BkIV5K6/uhaHbg7wQ9kC8DKtlSi8CymNSY/Hb4nPoDjnzFFVFj49YZHyDAHzJWkuaiBz
+         jN4gCeD/HrF2qHDL4UTQCxF2zFxfLZjq/iMfL7sZ7kakDXTAS4if6IsSo3ZAzsWHdXuI
+         2853uCPKHOVIfHRDGiteHe0EQC5TbiN3EueXyDVA11XB/QG6puBmsi04o53WWiSOmtBd
+         s5lkFehoSf60KdHi+nNgdWiGBcqO2YQarOKiG5xeD35bafaA7iPeLM2mPiFNqeoL5Bvy
+         fPow==
+X-Gm-Message-State: AB4q+uFZ60mXk86QdOc5oAnD1KhPhYthzhA9cqiI4c+yjQOYJwhDH3U0
+	0ADUzTBdb7P3+olRiqS88QdsIFE1WV3rjwmkrqO9tLtWbZqFY0HgqOHIJWipb4rQM1u4o97RFQK
+	RGcIo00sNT8U=
+X-Gm-Gg: AZFdTZcT0U/kFV6w88xDEtCbQXQPP10cPTYquQ0uXFTFjQRa8Pbe4rQB+HRMzT46Usp
+	4YcPNao+qkesV0ZsLg9z3e8FYTd0JqUK/mv/DbS4BqhUsEiMH22hr6uSnRpJxztqOY33qYHGqLM
+	FAFbZ+9yyOiSyr7MlIEV02iU+T2ddegkuPMVpKZ116jKluNCrkLTvsIe+Yo7Tiplzcr3BLlTJSP
+	GwXAzY/qw7AKE/Ff04CBQojZC05acfEhfqBjXXyV4U3U1c0Qtxg+CxvTEN6cqZFLJ6wwX2remk4
+	jgxfWvQL9HGbHIaUHKXtfG4CtT6ExY65ZU6Ncj0V5R3YRk5xb43ZJD5+nLggGIQ74KFw7IINi39
+	C4BshR7lys1cCmCjW0FjW+kmFfFtHB/KV5ZrkuqAiPLTauSa09GqdavsuQ/1YKvFELqcScJgCP9
+	omzP1XKr3lAfHU010TZSrCvri+K9IqW37OWwgmSk+wM7MuYYyE+Y/okQxAfZ/il69mfvbKOWnJx
+	tqILhrQE/0HfXkyKyBqHazid4HaIggyNKP0oFNc18yTR43XOUlThkjMKR4qRs/aHWREIvyJek8i
+	OyNNwotQkms33cIHv4CmQqFiuY6ibcHhWyKtci4VzG2a9cBdui1gAxQFUdK0Pb/3955vOO1OhJi
+	jWwM/TxOyK3m68/qjwJMRalEOiSn7s2Iowz92m7bhnYUti6DkqSPZxV9g7LR0uretHK3/jEqmQ5
+	/WYoiExlj3Rc1nmGNSDXbqEwaDcFWBJmxTV6BlZgGan/fdMoGDRpk1dKyTMEGjaYPO9R6utcEyQ
+	d8ZpdY=
+X-Received: by 2002:a05:6000:41d1:b0:4ef:df7b:223e with SMTP id ffacd0b85a97d-4f00e1d6275mr20953232f8f.48.1798209920646;
+        Fri, 25 Dec 2026 06:45:20 -0800 (PST)
+Received: from localhost.localdomain (h082218055176.host.wavenet.at. [82.218.55.176])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa439c8b8sm41191380f8f.19.2026.12.25.06.45.19
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 25 Dec 2026 06:45:20 -0800 (PST)
+From: Sebastian Drazsky <sebastian@sebastiandrazsky.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: bpf@vger.kernel.org
+Subject: Re: [PATCH bpf-next 07/15] bpf: Relate two numbers that a jump compares
+Date: Fri, 25 Dec 2026 15:45:18 +0100
+Message-ID: <20261225144518.26434-1-sebastian@sebastiandrazsky.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <sashiko-outbox-288273@kernel.org>
+References: <20261225130949.55536-1-sebastian@sebastiandrazsky.com> <20261225130949.55536-8-sebastian@sebastiandrazsky.com> <sashiko-outbox-288273@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -103,22 +99,28 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261225032700.373286-1-gyula.sbk@gmail.com> <sashiko-outbox-288127@kernel.org>
-In-Reply-To: <sashiko-outbox-288127@kernel.org>
-From: =?UTF-8?B?R3l1bGEgU2VixZFr?= <gyula.sbk@gmail.com>
-Date: Fri, 25 Dec 2026 13:26:43 +0100
-X-Gm-Features: Aa3M54qFvWRvUJzXyVt1P9h_oK-H7XH5MQVo4GBzeo8cNUDM3bDHySw16nY2BtY
-Message-ID: <CADpv5=3ZCLmo-R=w346VB3Cu2Fz0d=OdjKS7ZrsST=8_t_Xmpg@mail.gmail.com>
-Subject: Re: [PATCH] drm/amdgpu: bring back the bo list mutex
-To: sashiko-reviews@lists.linux.dev
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
-	Alex Deucher <alexander.deucher@amd.com>, =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-> Should list->bo_list_mutex be acquired interruptibly here?
+On Fri, 25 Dec 2026, sashiko-bot@kernel.org wrote:
+> Can this loop-invariant filter reject valid programs that tests_rest()
+> previously accepted when the remaining-space operand is tied to other
+> registers through sym_equations?
 
-Right, the wait was interruptible before this patch. I'll use
-mutex_lock_interruptible() in v2.
+Yes, and plain C is enough for it:
 
-I'll wait for other comments before sending it, moving the fields into
-the parser would make the mutex unnecessary.
+	hdr = bpf_ktime_get_ns() & 15;
+	opt = bpf_ktime_get_ns() & 15;
+	rest = sizeof(struct val) - (hdr + opt);
+	for (i = 0; i < 16; i++) {
+		key = i;
+		v = bpf_map_lookup_elem(&vals, &key);
+		if (!v || len > rest)
+			break;
+		bpf_probe_read_kernel(v->data + hdr + opt, len, ctx);
+	}
+
+clang keeps hdr and opt in registers and drops their sum. bpf-next loads
+this program, v1 refused it. v2 has your second proposal: the filter does
+not apply if one of the two numbers is a constant minus a number, as in the
+check for a binary search above it. The new selftests are fixed_rest and
+fixed_rest_bad.
