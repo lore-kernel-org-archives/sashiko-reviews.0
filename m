@@ -1,100 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798224158;
-	b=gYTfRz8MwAzNMh8DKn8ebW/i6R3KAhQKEUsxQOJezCnlct9uPsT1vox55Md+70XWQSkB
-	 61Mkdt2UunSbg0L9JWTNw5saCeH4ktfY8q7yKpQcfEiNOJvbJgscEN/OwCAH7QjwwoQ7n
-	 fJI3bMSZLwtd6dfyLbK1bDgO1z4BA4iJFVdiTPFTeSMM/xq6W2c6DJja0T2sRbQPkR/Oy
-	 M4F+KilSPC8a/rIsdFuk3CtunOxCAD3pb6WeWL53jSN+/RIsEIZlKoIQcKjmEpftBMx/n
-	 MSD6ncJc5IprO26NDGiDIJDjdxm3aqV69DJeqYVwFsxFPkePFfyhxzk1KsVSGdQRncA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798224158;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=4bXluD1XbwQk6YSG6WTp9awMJyMpUpGK8CNHZqQ4ipQ=;
-	b=gL/p03AOUUlUJZloAJI4jz0XLSfk3f3x3mHm/0C9b2qjb6DLOONaSVLw1AgmWZaanPJd
-	 a8WbYn6qv4SN3MimrXm4PP6+ZxiF4XuBkj2T/jI5LXdgWsjr0eSrRjHI+yrS8qGF2vcTm
-	 5s0pVwscC7on7/cneKc0vRvtWhWtlsIl6uiaLYjBjC+oJmUqBUS59f2nPoqy6DXhkUcXX
-	 0i4Q+Dbvayj6IhkTE81a2sTXpUti6EEclUn0oCHI2x/0JIXk89fT1KWI2ByI7q21VQuC/
-	 StaTrn5kPKC5LD1GQ5DrNFRTzXhpK4D+RN3YRXilZNtI0Wfo3KfaaT3aSGPWfik0kmQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=googlemail.com;
-	spf=pass smtp.mailfrom=googlemail.com;
-	dkim=pass header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=tngCMccb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
-Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798230671;
+	b=NmEfRJsysNDvlyQsVrNnmy2SdEgiICL4r77s3C4jdxZIrSJ1JJjtZRLvM9/PlEY8EUA6
+	 JbEjBBf7x+XKOAccXfXtQ3S9HM9BEHzzWCWV3nhz0jRFnjmfeFuL5ENZUsJyRxecfrIV+
+	 WMt6/nGT2PtkTBf8c01TYhgXzERZEEQyO/zWShToMcsLEbArHAlSBirHVBRsVesTkFWqq
+	 ky6PTGT1553XudPYnqVIV+2nZo1Wr9e9GGY9X/NHbw74EkHTUFAKN1RIkFX+GzIzb7jiZ
+	 EEme29P9BsauYP2tAQIrA593p+aH/2HX6VyUftMRGu8ZjF8pQohTaf4Yl12c4utXF+w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798230671;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
+	 DKIM2-Signature:MIME-Version:Date:From:To:Cc:Subject:In-Reply-To:
+	 References:Message-ID:X-Sender:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=G/7cB/MM86QyGZ7E3JyBxK8rDlMz1lAy5E5fdHVgeI8=;
+	b=ZLyd5qqSrh6P8YfvSyQIk/ci5HY+dWz0/vSk/zdnFDqaQK4k8XKBuTVnzl146nhgD0BL
+	 KGY95PzhasMKn0EjlZ0nxNgvlVNsFiNbIuir6DnkHTL80UnY+FtaVJ3bmUuAhYFsKw8kq
+	 4kJ5Gr13x8wyEyUnIGq9hZ0N0YC1Bw+OaF/u+rujijYmJDqLHwaKDrT+9M2obvU/QR6EL
+	 JhDQnSPWo3TWKC7bfsk5vfOePwkXM2W8XohcIzLeLytQyZZ5hJZ1kLDMeO5iuCOwtI/il
+	 RQbkp/lIl8tzDB5ogHiZg8D44oc0RmFpzvXvj7m8mlxgHQYN3iAeUeUSGErfSbeY4tw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=mainlining.org;
+	spf=pass smtp.mailfrom=mainlining.org;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=aaWEGHLz;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=Bdlmv1lE;
+	arc=none smtp.remote-ip=5.75.144.95
+Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F043C606A31A
-	for <sashiko-reviews@lists.linux.dev>; Fri, 25 Dec 2026 18:42:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F043C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=googlemail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=googlemail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68FF7606A321
+	for <sashiko-reviews@lists.linux.dev>; Fri, 25 Dec 2026 20:31:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68FF7606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=tngCMccb
-Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b8fb9dcb2fso35166137b3.3
-        for <sashiko-reviews@lists.linux.dev>; Fri, 25 Dec 2026 10:42:37 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798224157; cv=none;
-        d=google.com; s=arc-20260327;
-        b=PNKltX7gYY5qeDOqURwXDwkJGybvldDxFz02h3pLDS2rzKfQalNQwvkmze7NygsngP
-         EwcpLdn6h4+/YZW0AZNnFWdvqqOG+Q36EebUPiG3oMHd1rTnWV7RYN8Chqfw1PtXA7gh
-         0izRSJrSE1B+2+nMoiOyr2/jdLvZ8CET56Lbge5YlUNyvU9peH80znsIFah3PfQEOlkf
-         4M8htDAvqpv3+cjOcRjkEqdT/vqMkx0jW9C8FPJWje4Y5GMKPRGSLi9UkThgBIgYkVlP
-         ErowNUfFpoZzQAseL6WSp4o46teFC5FHcYu1mL2Uta5IJhoQZjJyL6ZTsuziC/b0CLLE
-         zDNw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=4bXluD1XbwQk6YSG6WTp9awMJyMpUpGK8CNHZqQ4ipQ=;
-        fh=rhJWoPq0AH/NhU33sqR/cKlTmLBV4GrBNihw4jdYMW4=;
-        b=r85nywEJVZSL+x2sW1FlkfcHYetxPhkRCcFdLElQSdg8hoB/k+P+klsBB7Oc4zg4iy
-         eJ1Pzxlua3bPI9+VXImehq3LaqdNP+ixqNt7GZn9YX+1X7RIEYaYLC9ZUKZ5t/7+52Kd
-         2gFlln4gR9/BEgPmkYYWXpDI2XiubGw0deeqK/X9GMq4dhHaJ5sIMIgpJ5dPe5uWK+oa
-         6KLn57JHWbys+b+/sEqK/9n5/MtunwPktp3YniqLwO7W0YJG0LMQXEyj0zIPD8NNU4Cj
-         p8EYq4DyuEr5+k+G97qgfcXawdZJbUpkG3dWnMMB9beiLFm+1EzN66ASxxoURluLiGF3
-         w+0A==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=googlemail.com; s=20260707; t=1798224157; x=1798828957; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=4bXluD1XbwQk6YSG6WTp9awMJyMpUpGK8CNHZqQ4ipQ=;
-        b=tngCMccbg0GviG7/UXP+QNteITJx1E4EuKiUXa1b96QaY26GQz6xXYySd3aR9Q1gpT
-         zYnFFOgODVSUkbDEQXTxUxSAZYfzfArc5nlOmqH7kTKjhPY8MzAsIe2K6PNpP6sEfrgp
-         hYyekea6zVyDp8+XtKPJuixpFELUJ0O7ddktt13M0qUhWxQu1Aed87+V4834dkdAJY4/
-         3Khn4IctxFxggvwOiwlJ0QZx5pf0LiVkabUnQo/950r3j6MknL3FICcEbx9ZHYWlgJdB
-         UEIsk0yx2y8waaSFL5sGfJw9Hm1GcVguvtbFF5n3SIMvXieCobqZa6m/Jhb9o1tk/8xP
-         uVxQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798224157; x=1798828957;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4bXluD1XbwQk6YSG6WTp9awMJyMpUpGK8CNHZqQ4ipQ=;
-        b=kgNZ+Dd0oatktBL+8I5YM2Cw8VJaUTrERnceRqKfbcxbEJrfur+MHbFrqFopb2Yr7t
-         ITsGMr5frqOg54zq5auTrAGsZIaes0kVSdWmhcFXkVZtX13baEbKQyJV7zE6Dk9PzTKL
-         OC+1zCAN2Fc8Di8L+qrnnjEpqykzas80PxbWmb8fLhZmLV6IvXoXsxQJh107hUUR9zet
-         +vMNCMANghSNli8X2ayjSbTDotwsZJ17wAhczTs4ay/0a4y7LwIa/W1i5T8e18XnadgU
-         /o4FLGQtzBN2yfnuYs79XOtsASSn1E6oYR5xdFLHvUwkzyhPG0qLlt3mbQGMcNxPN3zm
-         L1gQ==
-X-Gm-Message-State: AB4q+uFVGegCKZf7uTLCRQTQ3fZf8r3yTz8UMrl7uhFaQE4iN5+T5Nke
-	bmFIDrA0nLgJOxIevR1nFBUoeN+65TQoOa5Eq5Opu5X5QI1S1I9zXrk9HeXyCVBaRYLeTY7mm6U
-	P2fFfX2vA1pzaqryAM9EyQPuntRy5kyDt0w==
-X-Gm-Gg: AZFdTZe50cwZcGWbbAA/ziAqtTdcLr9aY2u+yjRLq1yMUaxH5H9ZeW7J7Bp3EmkOtzS
-	5mpRbCQV17hcHp4OVLOpL6raiy/gZTCjkZMIwvc3+7ncYNfGH7CRHGiAyXjfkfTiHQ+eHGCn9UZ
-	LDFElwyVFERgAoe0oPzil6RNXcIHVTcNAcmNnIZjZeJ7gOWlAdyKHY/iqjtwCh9rVJQYQcTjgBS
-	4t9GEKJ+k1ifLGukSg2kk4gi6N9WRZAq4qKv6dW1mB68q61hVt3H8+arTh6oFh8VNT7In8Y1jBA
-	2uu+y6faPWAJO3X1uY2wCj7RXC0cC05/+aXEM1dc9KTOhG+QlqflZcj1ZDlHZUerM/TpzLKJzTF
-	IF/fS+0mvqhb3m8W5UM+t9q3ZjYXvmxTo6sl8JO/ZG6bhpMF2ap+mb0BOCtczD9VuEaOX1vLNbR
-	f97n360spbMvV7D3E=
-X-Received: by 2002:a05:690c:ec5:b0:8b9:421:793e with SMTP id
- 00721157ae682-8b919217930mr41912307b3.18.1798224157030; Fri, 25 Dec 2026
- 10:42:37 -0800 (PST)
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=aaWEGHLz;
+	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=Bdlmv1lE
+DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
+	h=Message-ID:Subject:To:From:Date; t=1798230659; bh=G/7cB/MM86QyGZ7E3JyBxK8
+	rDlMz1lAy5E5fdHVgeI8=; b=aaWEGHLzmTqMK2hoMjoBqkPu6bR+NN+RZphNStGh30mQLuWwHE
+	ZUjscFigikWlPtlqZwORE4Bc6DG0vAFsJ3AA==;
+DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
+	h=Message-ID:Subject:To:From:Date; t=1798230659; bh=G/7cB/MM86QyGZ7E3JyBxK8
+	rDlMz1lAy5E5fdHVgeI8=; b=Bdlmv1lEYp1IuQrB3ohpe2LfQ6iFcLoAC2zCOZboxroFvJtoMp
+	jUKZ2xYR1XXj25ZbpEI5tvSmC5tI+F1ULhxFcSBzICK5Y92Y4WgsLDawkYOg0gcPaP5XMuTEs06
+	gBW+52Lzk6zWulWJqTRm8FUy0KjxCSwzijebpTauT++THdBvG/xxs42R4x2J0OiS5AT4yEIC69E
+	BPHV2fwJDZhfoOFCbTZA4KJOnvlYy0hPT0rWUxYiN9/zxFPcCDLMDfTX+tcxgdAHXNlcM7mCvLs
+	Q5PEVTvuEXvu7/HAT5559mLetdd/21i5uWXR6ni1Iu8rXvZKFcWX1WScpjgBDO7cn5A==;
+Message-Instance: m=1; h=sha256:uVpmym8ItIZda1fPDELnXzuT2TJghM9OL36n1NBd
+	Fjg=:vN8dUvOoB7O+n5EbWcO8vDFd4iElkbrKWuQS445KuB4=;
+DKIM2-Signature: i=1; m=1; t=1798230659; d=mainlining.org; mf=PGJhcm5hYmFz
+	LmN6ZW1hbkBtYWlubGluaW5nLm9yZz4=; rt=PGNvbm9yK2R0QGtlcm5lbC5vcmc+,PHJvYmhA
+	a2VybmVsLm9yZz4=,PHNhc2hpa28tcmV2aWV3c0BsaXN0cy5saW51eC5kZXY+,PGRldmljZXRy
+	ZWVAdmdlci5rZXJuZWwub3JnPg==,PGxpbnV4LWFybS1tc21Admdlci5rZXJuZWwub3JnPg==;
+	 s=v2-ed25519-20261206:ed25519-sha256:4bvK8PBBgEqjRXNlT2A3BkmI3GBX6bM+g7sr
+	x9n6fpUzJwTVgJZEKpUsGD251Jk1Xvex6rNaJEyI5LhCynfGDQ==|v2-mldsa44-20261206:
+	mldsa44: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|
+	v2-rsa-20261206:rsa-sha256:GrOzcqmUw0Xr+mX/qBCTHfpLqP4W/NNKZnbTA7B15U+cFzZ3
+	n4scXYGsWWykR//0+GWnAhgk4gIcSWp6aIvdMdr5cYO52T6Kncc+AOsuCtv2cG233JMp7w9l
+	6CXMSyNgiOtM3mpixkwJzY6vPrYNLluqtM1Mk6LRh05zKdm8y5hCr/JjhhPvJNSFT17T4aun
+	0wdFCKusUKuvXJr4NvGvJuZzLaY/1DI/59Asqw630VJv7bp89B9YMBOCdQrzIOL6hc4CoCLS
+	hOPqmr9UOG0lNdGnpHWalkEFs7tiwHvjUq93zumaofgttvzHGQuU73TQ6wrQMjfDlSAfEMj1
+	xx6IuQ==;
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -104,22 +115,74 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261212093203.2754918-1-haojiang@stu.pku.edu.cn> <sashiko-outbox-265340@kernel.org>
-In-Reply-To: <sashiko-outbox-265340@kernel.org>
-From: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Date: Fri, 25 Dec 2026 19:42:26 +0100
-X-Gm-Features: Aa3M54rGzD9xci4s9Or-T0wRT8gWXEUpPP4uBza2F5tBGlLtzyeVLY6ItXb_w8w
-Message-ID: <CAFBinCA46ojkow=c9i_hbrZFa1D5wx11wVTELCOuMohEGzdTqQ@mail.gmail.com>
-Subject: Re: [PATCH] mmc: meson-mx-sdhc: disable the IRQ before disabling the clocks
+Date: Fri, 25 Dec 2026 21:30:59 +0100
+From: =?UTF-8?Q?Barnab=C3=A1s_Cz=C3=A9m=C3=A1n?=
+ <barnabas.czeman@mainlining.org>
 To: sashiko-reviews@lists.linux.dev
-Cc: Hao Jiang <haojiang@stu.pku.edu.cn>, linux-amlogic@lists.infradead.org, 
-	neil.armstrong@linaro.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+ robh@kernel.org, conor+dt@kernel.org
+Subject: Re: [PATCH v2 2/2] arm64: dts: qcom: sdm450: Add initial support for
+ Samsung Galaxy A20s
+In-Reply-To: <sashiko-outbox-288398@kernel.org>
+References: <20261225-a20s-v2-0-bb6af1d21315@mainlining.org>
+ <20261225-a20s-v2-2-bb6af1d21315@mainlining.org>
+ <sashiko-outbox-288398@kernel.org>
+Message-ID: <88fbdea7ed12cab52863c9192773526d@mainlining.org>
+X-Sender: barnabas.czeman@mainlining.org
+Content-Type: text/plain; charset=UTF-8;
+ format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 12, 2026 at 10:57=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
-[...]
-> Would switching host->pclk to devm_clk_get_enabled() fix the root cause
-> more cleanly?
-Yes, that's the way to go. Please re-send using the approach suggested
-by Sashiko.
+On 2026-12-25 20:29, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] arm64: dts: qcom: sdm450-samsung-a20s: spurious manual
+>   __symbols__ node
+> --
+> 
+> commit 95ac1eb289a14746c5a39ee14d6ee904ec52987a
+> Author: Barnabás Czémán <barnabas.czeman@mainlining.org>
+> 
+> arm64: dts: qcom: sdm450: Add initial support for Samsung Galaxy A20s
+> 
+> This commit adds the initial devicetree for the SDM450-based Samsung 
+> Galaxy
+> A20s and adds it to the Qualcomm arm64 dts Makefile.
+> 
+>> diff --git a/arch/arm64/boot/dts/qcom/sdm450-samsung-a20s.dts 
+>> b/arch/arm64/boot/dts/qcom/sdm450-samsung-a20s.dts
+>> new file mode 100644
+>> index 0000000000000..98b1c15ddaedc
+>> --- /dev/null
+>> +++ b/arch/arm64/boot/dts/qcom/sdm450-samsung-a20s.dts
+>> @@ -0,0 +1,292 @@
+> 
+> [ ... ]
+> 
+>> +	vph_pwr: regulator-vph-pwr {
+>> +		compatible = "regulator-fixed";
+>> +		regulator-name = "vph_pwr";
+>> +		regulator-min-microvolt = <3700000>;
+>> +		regulator-max-microvolt = <3700000>;
+>> +		regulator-always-on;
+>> +		regulator-boot-on;
+>> +	};
+>> +
+>> +	__symbols__ {};
+>> +};
+> 
+> [Severity: Low]
+> Should this empty __symbols__ node be dropped?
+
+The device is not working with erased dtbo partition, it requires a 
+minimal dtbo image with board-id
+to be able to boot, in this case vendor bootloader needs an empty 
+__symbols__ node to be able to
+apply the minimal overlay.
+> 
+> dtc generates /__symbols__ automatically with -@ and runs its checks 
+> first,
+> so a manual node triggers a W=2 node_name_chars_strict warning on the
+> underscores.  It also leaves an empty /__symbols__ node in DTBs built
+> without -@, causing fdtoverlay to suppress its missing-symbols 
+> diagnostic.
