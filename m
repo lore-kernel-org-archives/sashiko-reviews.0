@@ -1,90 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798308291;
-	b=zaHfmcoSXli+bzEvsgySMTaB7CTVSJ0tRa2Itej21S0ZGzZkTr0kk3Fl958pbQq1Wyxk
-	 EYtA/P+Ke+ZWYdm4uh/4p++aIqhBlAwWjmC0fWU7rLVtUmYsJA7m0IjUrZ6VlHi8kZKvE
-	 si+31rcTQHmz6ObpQdaMWlo0+iG73sV54PK0sZUy2W3Q/c3maNWPXDqsaaK+Mt5dwAZ5K
-	 5aDDu3jRY6iLsBX/HOl1PsUfE0nl1+V2eJS2zh4g1gWOp+l/Axf8uuyRlikj60SCJZaXt
-	 rP6eHpHOnQlOZlXvgIpnd/j5WAdTMu/itP8oP2pzmrPZw/W/H1Ef3M8FoOPB4XeuKnA==
+	t=1798308510;
+	b=Xk/bTQkOBnDxqFRR+ohHEqtgc+aiDHPthuumIxRPxBeGGaXqqYVfGxW9GXoSr2jEHUJL
+	 Bj7x8qPItdnXvuJ/xIPrTOCj5khGYFko81eZwo9NZzU0xzlh0vNGhgqR+bs78iPBfLGo5
+	 1e3BdPEuWmuKK9NoiRvwDsKyR5/A2IADRPVj9cT0hL27+4TuLRfwia6VMJ9Z2k8ugH/fs
+	 gmCLAPYVtuPbhxMBwx9cF1JxbL10YPCwaSOIz8Vo0Na6n3O9fhJDpT5jSHo4VlG05HUOQ
+	 VSNbZaYW6GE2ZkMxVJ0Y+YHjFAFpfZS89PVH0SBwRovqdyxM2BMgj9A1QjqnPQeWovA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798308291;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:Sender:Date:X-OQ-MSGID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798308510;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
+	 References:Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=KtbY2vRFIFpBKAgrG1gu57OHERNcUQOy6Gd4y2eK/5U=;
-	b=HvaeEkhi1By760IzFdK8qln3OKbMFacD7OxyucyWPgkqxcWiri7WaGUSg9ndhPUabcNn
-	 7Typ+XVi+N+9weK8mdUikv3JPu/Z1tSdIZtD6eKqcNxGOYWkUIlxAjsZkYnY2i0o6WAlk
-	 RH58PjF0LyHBlyd6oUoCxk5Ts9RQJQrT9qIDcGNnwC09nbZgG/0ucXsuYCvHnkZzoZSyV
-	 bmKXxvpLI5tieGOvd+Wtlcal0dCtD0hljnKubhT4BkScZtrgeKcE05mJ6P3niXWIb36mN
-	 0NNsieSdanXki5+6PlPexhYoP26JF9656ps8hny09dPVXYN7sLt2qe70v6VfXWlzDYg==
+	bh=01gJXVnyPl+CFSmMWg8kRshd5iJg0hiiIpHuUGzc9Gk=;
+	b=bUh+n6g/3U7vUDb6u4bdG+/Oe+nxjXItHSOmiDolIi/9qBYeRGg+9P1sfDx/9oHGBhbu
+	 WhMWCw61wHS6qNmunYA6nZIufws0bIwBNsg+2b70yE2ThEGR3eYYt8n16X1ue7C37pvrV
+	 +xQ7Cmxrw4juqFh6jhIgz3dKUmD3xpWTTsJ/ry5lRhHH/Z55BEzJYXLS0e3CIwkGc989C
+	 EpXR3mNzoNtprpww8RVCKveRC73R3ri5U5Wz7rlZFUjD8mc7okpQaXocOyS58/iBRN5ys
+	 ohh3rnczjYm1LgBny+7Uw0wMZors5a6QZahxDcfywbJvpktIa1o33Votlv4rNbuyILw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vip.qq.com;
-	spf=pass smtp.mailfrom=vip.qq.com;
-	dkim=pass header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=jsc72sTc;
-	arc=none smtp.remote-ip=43.163.128.44
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.44])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qMCzD4fV;
+	arc=none smtp.remote-ip=95.215.58.101
+Received: from out-101.mta1.migadu.com (out-101.mta1.migadu.com [95.215.58.101])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91DF1606A32C
-	for <sashiko-reviews@lists.linux.dev>; Sat, 26 Dec 2026 18:04:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91DF1606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=vip.qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vip.qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA12E606A31F
+	for <sashiko-reviews@lists.linux.dev>; Sat, 26 Dec 2026 18:08:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA12E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=jsc72sTc
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vip.qq.com;
-	s=s201512; t=1798308282;
-	bh=KtbY2vRFIFpBKAgrG1gu57OHERNcUQOy6Gd4y2eK/5U=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=jsc72sTcocd71g7DSFo5bZAwLket6hHA8vRtll0xhiXQ8QBIo5LH0yTdH+LJAkLfn
-	 8iKxErqvbnzh8KUNndG/rLSeEbU/SeFqcVVin2QzE0P0g7lrssCcyKHMfFJtRxOIuX
-	 mRuKM6PE+BiNI0brAhDd9Ihgs7rpDEzqs/Y/IL9U=
-Received: from localhost ([122.4.102.198])
-	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
-	id 1270FE1B; Sun, 27 Dec 2026 02:04:39 +0800
-X-QQ-mid: xmsmtpt1798308279tgznuueg3
-Message-ID: <tencent_EAB2C2B5B07B9D4EF34D2E115911624A4708@qq.com>
-X-QQ-XMAILINFO: NGbyafB8LluuMsOUsih0ln49quFVLKsMnezssAfJTlpRi2dFaK95Rq7LB6wLo2
-	 KwuhW+sAOKa0o6zdrFuzs4jxIszmYh++zQ8Bx46NXhJ60gesbyG6O7Pzcb7lxFukGklp6VIgNziY
-	 SiFi2yfci8lwTDvzNpOdU8HG9desAQXTtP7+q/Ct4Lf3ozJMX+6VDMxlhX391dvti+k73QH81QN1
-	 F5/EehIwlQBOCqa2cJwcUxVuKcM2PAKZnTgnyfO7+9ifw3Kps31uB2VWJ8+Wk7ACLyrJSUJXhief
-	 0OYO65PWe3yBZqAoH94PbzQnJgaFzJT308wNNdA+IHNjUu33r8MqryD0Wtr5xLtSG3xsb/tAhQ3m
-	 6GoZ+I0CqsN8JXknjcGDleVa7U/ce7PaJ652uu0aKtAgcCCdOOIVgZAGfEYfXLWDQdztX/FWmHRq
-	 l1gg/6mtrKWBmfPR/uDMfdlB46t0Xz27NJo5VDv+9etbozAHNAq9IY3U+tuFzls0HcHIjhdhCI5V
-	 jxIDdECu2rjDjQ5kfqZ4IyCVXa8EIfT2aSpMXEUccjyhN48JTcvFYddDBxUA9RgwDB6OwlPUTzxo
-	 3vChgUDA07Ez7RJSwe9w8cEmUfe43M019x3zaFgRJehxUu2f+kca3vvz8KX3BRLubFutGtYgqPa0
-	 hVIaiXlEKirJoDypYPGeQR9lgLrZx71/agri/nxGZlEajV7rDmZUmhu0jJ+bIF7y3h0jIh3t9Naf
-	 3JpBQ3teiIgLBGebYSpqbnHt0Ky2wMQN5F77SSTL8mf6ep4qmgSEY+EfbiaqkXIjuG7Z/OQF6UPz
-	 ZsFQs48zgrOslcd4LSpgr0tsvVrZPUrsnNzz7qPsnJ77zlvwDBhdGFu/8IpbGxu08RbKAy6MkWVy
-	 1p5wN5qKDpgcG32rOGoJbXmCXHq/u8Syh/sspKgBNTkbXcQs5BY0NXkCerUthKnPHhKxJKcs77VO
-	 wDhwoY4hjhVDrKjl5CCsw1mnkcvEXlK8scSaWBYadAR/Gb5+nOXY8mO74Db6Jv7jzVnGvfbsnp5J
-	 1CXYs7GGNa7DHF8QqHQD5WhLaZVyxWwtKFlqnUUw==
-X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
-Sender: pnut@vip.qq.com
-Date: Sun, 27 Dec 2026 02:04:39 +0800
-X-OQ-MSGID: <9d4788e1e3ff59feda5836cdc8cabc5d@vip.qq.com>
-From: Ruiqi Liu <Pnut@vip.qq.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Sandy Huang <hjc@rock-chips.com>,
-    Heiko Stuebner <heiko@sntech.de>,
-    Andy Yan <andyshrk@163.com>,
-    Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-    Maxime Ripard <mripard@kernel.org>,
-    Thomas Zimmermann <tzimmermann@suse.de>,
-    David Airlie <airlied@gmail.com>,
-    Simona Vetter <simona@ffwll.ch>,
-    Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-    Damon Ding <damon.ding@rock-chips.com>,
-    Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
-    dri-devel@lists.freedesktop.org,
-    linux-rockchip@lists.infradead.org,
-    linux-arm-kernel@lists.infradead.org,
-    linux-kernel@vger.kernel.org,
-    stable@vger.kernel.org
-Subject: Re: [PATCH] drm/rockchip: vop2: Preserve LAYERSEL_REGDONE_SEL on unchanged VPs
-In-Reply-To: <sashiko-outbox-288376@kernel.org>
-References: <20261226-b4-vop2-layersel-regdone-sel-v1-1-da94304db9cb@vip.qq.com> <sashiko-outbox-288376@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qMCzD4fV
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=F7FYvMXMdqxOjex2p2Lc2xAxo7ipOS5Vml2tB0Ih+AU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798308506; v=1; x=1798913306;
+ b=qMCzD4fVs4yumiFJL7TMzFL1KTcSWxz/ZqGS6rf5701o/6ZhghzFriOWrSdln1dW7nQfqbui
+ XP6VeA9o8NuTaxC+p/mjnA+Ex276R0H0bIS93WUeQkmHC2XPkeerJ7ibO1JV26xvx/XOqeHkRie
+ ThDir52nzWXY7QGTxis3aqSo=
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 02ef26a5e8d8962e;
+	Sat, 26 Dec 2026 18:08:26 +0000
+X-Mizu-Trace-ID: 02ef26a5e8d8962e
+X-Migadu-Flow: FLOW_OUT
+Date: Sat, 26 Dec 2026 19:08:24 +0100
+From: Luka Gejak <luka.gejak@linux.dev>
+To: sashiko-reviews@lists.linux.dev, sashiko-bot@kernel.org,
+ Trijal Saha <trijalsaha2012@gmail.com>
+CC: devicetree@vger.kernel.org, linux-gpio@vger.kernel.org, robh@kernel.org,
+ conor+dt@kernel.org
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_1/5=5D_dt-bindings=3A_pinctrl=3A_samsu?=
+ =?US-ASCII?Q?ng=3A_Add_zuma_and_zumapro_pinctrl_compatibles?=
+In-Reply-To: <sashiko-outbox-289107@kernel.org>
+References: <20261226165841.95848-1-trijalsaha2012@gmail.com> <20261226165841.95848-2-trijalsaha2012@gmail.com> <sashiko-outbox-289107@kernel.org>
+Message-ID: <A0B3A0FF-F1FD-42D3-BD93-A82ACE4BEE0E@linux.dev>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -94,33 +67,72 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-> Can widening this check to ovl_sel_changed cause a guaranteed 50 ms
-> busy-wait timeout on port_sel-only updates when three or more VPs are
-> active?
+On December 26, 2026 6:04:54 PM GMT+01:00, sashiko-bot@kernel.org wrote:
+>Thank you for your contribution! Sashiko AI review found 1 potential
+>issue to consider:
+>- [Low] dt-bindings: pinctrl: samsung: inverted fallback order for zuma
+>  and zumapro
+>--
+>
+>commit 4d700fe730aee4c86ceab5a41e3c836d5a962dc1
+>Author: Trijal Saha <trijalsaha2012@gmail.com>
+>
+>dt-bindings: pinctrl: samsung: Add zuma and zumapro pinctrl compatibles
+>
+>This commit adds the google,zumapro-pinctrl and google,zuma-pinctrl
+>compatibles to the Samsung pinctrl DT binding schema, with
+>google,zumapro-pinctrl as a fallback for google,zuma-pinctrl and with
+>clocks required for google,zumapro-pinctrl.
+>
+>> diff --git
+>a/Documentation/devicetree/bindings/pinctrl/samsung,pinctrl.yaml
+>b/Documentation/devicetree/bindings/pinctrl/samsung,pinctrl.yaml
+>> index 7e49ca7b560a9..b2c2587d5971b 100644
+>> --- a/Documentation/devicetree/bindings/pinctrl/samsung,pinctrl.yaml
+>> +++ b/Documentation/devicetree/bindings/pinctrl/samsung,pinctrl.yaml
+>> @@ -34,35 +34,40 @@ properties:
+>>      pattern: "^pinctrl(@.*)?"
+>>  
+>>    compatible:
+>
+>[ ... ]
+>
+>> +          - google,gs101-pinctrl
+>> +          - google,zumapro-pinctrl
+>> +          - samsung,s3c64xx-pinctrl
+>
+>[ ... ]
+>
+>> +          - tesla,fsd-pinctrl
+>> +      - items:
+>> +          - const: google,zuma-pinctrl
+>> +          - const: google,zumapro-pinctrl
+>
+>[Severity: Low]
+>Should the fallback direction between google,zuma-pinctrl and
+>google,zumapro-pinctrl be reversed?
+>
+>zuma (Google Tensor G3) is the older SoC and zumapro (Google Tensor G4)
+>is its successor, and neither compatible exists upstream yet.  Per
+>Documentation/devicetree/bindings/writing-bindings.rst, fallback
+>compatibles should refer to prior implementations rather than newer ones.
+>
+>Having the older SoC fall back to the newer one locks in an inverted DT
+>ABI: if zumapro-specific features or quirks are later added to the driver,
+>they cannot safely match google,zumapro-pinctrl without explicitly
+>excluding google,zuma-pinctrl.
+>
+>Making google,zuma-pinctrl the standalone compatible (and matching it in
+>the allOf clocks rule) with google,zumapro-pinctrl falling back to
+>google,zuma-pinctrl would avoid this.
+>
+>-- 
 
-Yes. I reproduced the extra wait in v1 with mocked register reads.
-VP0 changed only the layer mapping (0x76542130 to 0x76543120), so it
-had not set CFG_DONE yet. VP1 then changed only the Esmart1 route.
-With only BIT(2) pending, VP1 entered the layer poll. The same commit
-thread cannot reach VP0's atomic_flush() until that poll returns,
-so it can burn the full 50 ms. I haven't observed this on hardware.
+Makes sense, will fix in v2.
 
-For v2 I propose reading the previous LAYERSEL_REGDONE_SEL from
-ovl_ctrl before updating it. After excluding the current VP, I would
-wait only for the previous owner's CFG_DONE bit. With this change the
-replay skips the wait and a pending update on another owning VP still
-waits.
-
-On RK3566/RK3568 the two-bit selector can encode 3, but there are
-only three VPs. I'd check prev_vp < nr_vps and keep the old check of
-all other valid VPs for an out-of-range value.
-
-Would the maintainers be comfortable with this fallback before I send
-v2?
-
-Thanks,
-Ruiqi
-
+Best regards,
+Luka Gejak
