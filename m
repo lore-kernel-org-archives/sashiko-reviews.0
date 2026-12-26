@@ -1,63 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798308620;
-	b=GlmhSOYSDL6EKL1VO3idVlwnzVuuSjsYdtdXiEOVb/U6WvTlFBKivNjC9zB9rqrC9puC
-	 vKq3TXm21cdNtji7bB80Jj2+k18aNtz0rSFH7bxvBCYhkzmK+hkqfGDqWg48XioLweKBT
-	 fMocwevTGAiPetvONweJy5yQO+gkIDY6dYSQHGNMjU8YjihceNg+7JFUiFlXzfOW9POeQ
-	 clp23ifLldLMlCVosyc2f8g7vfdPj1qFUstmiMmz2YxbcUw9WsRmoZtL02EpXKz1JBt87
-	 vvfNiwP4dQLu/YGnGzB6Y1IuR5P5Z7QdSlxJ4wb03l/1OWyQS2o3EuxQ5LHVBjTQFew==
+	t=1798309194;
+	b=p6fVRsl9iYX4IUKvsCG0A+mKfefoEpeoMPVVAIJWkXTYsHs7XS7JyWAzN7mKVJcrfzUu
+	 0vMng3hjOKz7n86xDvqeAPpGxu0b4cmOQjAPc2UMFw/OwnYlB2X82cf2lWz1/W3KTcQZo
+	 NWZVeJMBwj/Y9y3kvyiRYTBncvOVGtVpuoW5rckuMvBTSfZC7VIDyO5nSQ7Sk+8sKwnDp
+	 tDGIE47tNNyvjQsvROUg4THkfeqpQ66FZu0h1oG1Um0lqyX4C56k51cDsvPgf+KCAMtSK
+	 ibRimR2DVYgrJsAwWOj+trRZs2ykToeUoZZuOEz7gxGK4puZ+OYCl1zMgUTNs2tYpyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798308620;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=jdMrnHsreztcKvcH/LLSUmaXAx4vYkHdTlbBGYV9w2A=;
-	b=4LyZMoVjf2XRWl+SneGjSUP5StSxefAiXmK727DHq/AEDOUud0X0eZ6wMNbburYn+JSw
-	 dlIXZvFljOfLljJbjurtUrnb5zW+pBjYbxhY80P2yWZTToxxXsTrUYTc6FOOou34wXTR9
-	 oHkmu0yeebhydZi5jbGHQ/A1YA2Hbt6kZi7ajdGR/9JcEUKktrbFPoObKYH1nlauyTbnI
-	 vNZg71fUfrw2zt89jwMY11LMQeumNwLvcxB3JfazdD3tsUcDRC5K9/hNrTFImmp8EarOD
-	 TyBiGZKaTy2EugtxGuVEvyejeWrazsqGJvRRsHZbvrjWFZUpHakyepjzAdAtX5k+hTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798309194;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
+	 References:Date:Message-Id:X-Mailer;
+	bh=PLVBsRmzwNfMNFmkxVqwgHQtLE6nxguvs7l3Skh0dbI=;
+	b=iNf2NwuTzqO5n+oS6ellKaWH+oPDofYQYbpPdXJHwqFgEPZiKmG99HOwUEseu8LeXUuT
+	 SJVBh+TQqq1MDYTuZvYuJWi75rUEOxIFdhDgx8fRo7c8Og/QjtRFp0we6sRgZzVzXR/1S
+	 TZO+PvG1CN7tAZMIWF536uJLbKHEGZSl736oYs6oOb6lCftxy19mMsQP5fL+nkoYClAp6
+	 +zuYiJl4qvSoyFWFskdmp96BXwporH9LhYsz5wcC93eYLNTOfit9xVT38xwTkNuQMW87W
+	 z298AcbnP5GHiIFKUGtM6c66hmjCM6ZlhH1tdHyRs3qd79gJ6blo7FNBXTN8KFVJzeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=M3h69PNw;
-	arc=none smtp.remote-ip=95.215.58.111
-Received: from out-111.mta1.migadu.com (out-111.mta1.migadu.com [95.215.58.111])
+	dmarc=none header.from=gourry.net;
+	spf=pass smtp.mailfrom=gourry.net;
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=CXKG5XGw;
+	arc=none smtp.remote-ip=209.85.222.170
+Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C45A606A31A
-	for <sashiko-reviews@lists.linux.dev>; Sat, 26 Dec 2026 18:10:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C45A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0754606A324
+	for <sashiko-reviews@lists.linux.dev>; Sat, 26 Dec 2026 18:19:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0754606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=M3h69PNw
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=UkxACvoLHrqnSenns5HxBma6gKGrq9IcQLfZnrz5UUg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798308617; v=1; x=1798913417;
- b=M3h69PNwPWmWqaiusmhieT9QFXuzRsmFawqEF/WeD2S+mObPPeiThnLK2HNGIPKPVso2HSzs
- YQAE72Hlaf15QOiLMkuVexCKKYeQuq/MZLNd8+MSGnH5ft6/6wHa+P83ctaN1C4tq2bKjJdHicF
- poM1OWxYWJibC2WiYkNsgpmw=
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 9a6ff0a51718e8e2;
-	Sat, 26 Dec 2026 18:10:17 +0000
-X-Mizu-Trace-ID: 9a6ff0a51718e8e2
-X-Migadu-Flow: FLOW_OUT
-Date: Sat, 26 Dec 2026 19:10:12 +0100
-From: Luka Gejak <luka.gejak@linux.dev>
-To: sashiko-reviews@lists.linux.dev, sashiko-bot@kernel.org,
- Trijal Saha <trijalsaha2012@gmail.com>
-CC: devicetree@vger.kernel.org, linux-gpio@vger.kernel.org, robh@kernel.org,
- conor+dt@kernel.org
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_5/5=5D_pinctrl=3A_samsung=3A_A?=
- =?US-ASCII?Q?dd_zumapro_SoC_pinctrl_configuration?=
-In-Reply-To: <sashiko-outbox-289115@kernel.org>
-References: <20261226165841.95848-1-trijalsaha2012@gmail.com> <20261226165841.95848-6-trijalsaha2012@gmail.com> <sashiko-outbox-289115@kernel.org>
-Message-ID: <913799B8-953D-4C38-8476-6C1016CECB98@linux.dev>
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=CXKG5XGw
+Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-94b098d8ce5so319174685a.3
+        for <sashiko-reviews@lists.linux.dev>; Sat, 26 Dec 2026 10:19:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gourry.net; s=google; t=1798309193; x=1798913993; darn=lists.linux.dev;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=PLVBsRmzwNfMNFmkxVqwgHQtLE6nxguvs7l3Skh0dbI=;
+        b=CXKG5XGweNE1oTtzYbsQBuotKG+GV4DpIKQ6LuNHIjyH0qv0NppQDWSYEg0JDjceAx
+         0oBr+qG4W+ym7I+YZwNUuGiL4tEbuzL9malsQ/TCf97OI+GDx3d1LUJ72bUw9nNqs644
+         zRWjJInnYi0AlJm1fhYcV+9jMRcHUC+UN4N121WsHt3jyoWafgEy8apaxna7u1jbmsYB
+         8RfK2VbtRALfoEYAAjRIFE19xHbQ11815Wc6NOrAjPRKjVBbHzOCgGdiSlXQD0BXoLQi
+         g5vbOx+E1Q4MeYAM04HurnccCn7XV//zLfRS4FEWhA/MvEn06Gl/XDg6u7YONERvfazQ
+         KwWQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798309193; x=1798913993;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PLVBsRmzwNfMNFmkxVqwgHQtLE6nxguvs7l3Skh0dbI=;
+        b=c0k0LXzCB5rlEctRzsYczOBCuWXLJObvc0JI60QozvhS255odIOIQmPScgHO8YNgNm
+         Tu056zePfdQYrl6FlPuOJwmxnwsUy3+3XR2iNWU3jahV4qmGvarIRFdg4iQeKaCAqe7T
+         WHGDxM142d51jE4QGNu4vEm9DA+Y24gdRQ2/5w+fKkjXRQVlnQWBQ0FldSbTyEOxY81T
+         nYbEZaq2D7kGDWVbsH+ViIHK12uN28A4jsvFsbuBrQpA2FaWVHSeO5NxEDcg+Mus1H5S
+         xAMlAAFK6wG6e4ucTEcRhtWriwi9QCYoXI9U0YAj5WXbA8ofvB7ZILGYPkaFkJmOQvcz
+         2T/w==
+X-Gm-Message-State: AB4q+uHyQA2PzzU/p0R3Cr9dTK7xEQjqUrM4Ec9T0c2JJGN3o7DqT2v6
+	2jxMD5Pfdco+vWQ1Tc60eMAlw41mIVTLLVPbxLRQNNIuLyIsaObAaUw/Bxlzox+rdHc=
+X-Gm-Gg: AZFdTZfUSaBpFjNYe3tY6R+3pQmzImxDPqEblEGHK596DgOPkK7pOA0vnGoHhpa9WUe
+	tdTEvuT7rVsTIeT+2h4Qv/CfDEtoaKblOn+ACQb75vtrayisBaHutvQuMecLFC9LRriy0M16zdY
+	YSW5A/H4NC9bEt/lrGVJ6cbzJ4ZxBy0oZy8UcuMChEYDetvkj1GSjWPUMDLqO8ZP/tjIR07vluj
+	dQ+0jvgbmKgS0VuxJpxv6yKvzNcO4P9hsGuzF51VD8brg6AyCcAkFy9RWiRe8K3zIMggpklQCPb
+	XZ3WcXbHxdOv4WrByUbzVPldLGnIoeHBB0z/gMYZMTnj5aGeN+gJggMuMffGTHMSt3JNrQKcA1N
+	1cDeMsSrJZTDzHRtUAZVlGLgHyDNI1XnSLRNeumhKtUJ207gFt5CsYk5uZc0vkOni2qWHvpbAuE
+	YUuvXJ4hWB4LHAeBgrhzu9hIWfb5Dms1Vd2S+uIcpALYLVCIQfvamRdl6EGo16SdCtWVHZLWAf7
+	qNApK7vF1udaUlQaMvgeFEB0cZTWplcvdp/+Bw0wOExOcMdFj248zXNbkp9Ijn8o+3QQXH59L0U
+	mYwTAbHINvPGQ/pS9sMtqqr3EjPl0USjUe8aMQf7IO9xYRkXpRXM718nOf1KmZF87gsreoWHxaq
+	OowTOl3GiDttDczoMVSHB/v2d+0M=
+X-Received: by 2002:a05:620a:1a24:b0:954:834e:3d15 with SMTP id af79cd13be357-9562e6c48camr2846605385a.65.1798309192725;
+        Sat, 26 Dec 2026 10:19:52 -0800 (PST)
+Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-9545394e5dfsm1440236285a.4.2026.12.26.10.19.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 10:19:52 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -67,126 +88,88 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v7 6/9] sched/numa: scan PID-inactive VMAs for
+ promotion in tiering mode
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: sashiko-reviews@lists.linux.dev
+Cc: "Gregory Price (Meta)" <gourry@gourry.net>, 
+ David Hildenbrand <david@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
+ Juri Lelli <juri.lelli@redhat.com>, 
+ Vincent Guittot <vincent.guittot@linaro.org>, 
+ Dietmar Eggemann <dietmar.eggemann@arm.com>, 
+ Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, 
+ Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, 
+ K Prateek Nayak <kprateek.nayak@amd.com>, Zi Yan <ziy@nvidia.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+ Kiryl Shutsemau <kas@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, Lorenzo Stoakes <ljs@kernel.org>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
+ Johannes Weiner <hannes@cmpxchg.org>, 
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
+ Alistair Popple <apopple@nvidia.com>, Yujie Liu <yujie.liu@intel.com>, 
+ Chen Yu <yu.c.chen@intel.com>, Raghavendra K T <raghavendra.kt@amd.com>, 
+ Oscar Salvador <osalvador@suse.de>, linux-mm@kvack.org
+In-Reply-To: <sashiko-outbox-278738@kernel.org>
+References: <20261217-sched-numa-stop-vma-scan-filters-from-ga-v7-0-73f0f321026d@gourry.net>
+ <20261217-sched-numa-stop-vma-scan-filters-from-ga-v7-6-73f0f321026d@gourry.net>
+ <sashiko-outbox-278738@kernel.org>
+Date: Sat, 26 Dec 2026 13:19:51 -0500
+Message-Id: <179830919135.3888756.18392777809700547165.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-On December 26, 2026 6:14:22 PM GMT+01:00, sashiko-bot@kernel.org wrote:
->Thank you for your contribution! Sashiko AI review found 1 potential
->issue to consider:
->- [High] pinctrl: samsung: active dev_pm_ops alongside syscore_pm breaks
->  sleep/resume
->--
->
->commit d8e9fcc25c0c6df24c45406df43414eba97bc33b
->Author: Trijal Saha <trijalsaha2012@gmail.com>
->
->pinctrl: samsung: Add zumapro SoC pinctrl configuration
->
->This commit adds pinctrl bank tables and wakeup IRQ chip configuration for
->the Google Tensor G4 (zumapro) SoC, along with optional syscore callbacks
->to save and restore bank registers around the noirq sleep phase.
->
->> diff --git a/drivers/pinctrl/samsung/pinctrl-samsung.c
->b/drivers/pinctrl/samsung/pinctrl-samsung.c
->> index 05d7abd75af27..6124fa184530a 100644
->> --- a/drivers/pinctrl/samsung/pinctrl-samsung.c
->> +++ b/drivers/pinctrl/samsung/pinctrl-samsung.c
->
->[ ... ]
->
->> @@ -1256,6 +1261,12 @@ static int samsung_pinctrl_probe(struct
->platform_device *pdev)
->>  
->>  	platform_set_drvdata(pdev, drvdata);
->>  
->> +	if (of_data->syscore_pm) {
->> +		drvdata->syscore.ops = &samsung_pinctrl_syscore_ops;
->> +		drvdata->syscore.data = drvdata;
->> +		register_syscore(&drvdata->syscore);
->> +	}
->> +
->>  	return 0;
->>  
->>  err_unregister:
->> @@ -1276,6 +1287,8 @@ static int __maybe_unused
->samsung_pinctrl_suspend(struct device *dev)
->>  	struct samsung_pin_bank *bank;
->>  	int i;
->>  
->> +	drvdata->syscore_resumed = false;
->> +
->>  	for (i = 0; i < drvdata->nr_banks; i++) {
->>  		bank = &drvdata->pin_banks[i];
->>  		const void __iomem *reg = bank->pctl_base + bank->pctl_offset;
->> @@ -1331,6 +1344,9 @@ static int __maybe_unused
->samsung_pinctrl_resume(struct device *dev)
->>  	struct samsung_pin_bank *bank;
->>  	int i;
->>  
->> +	if (drvdata->syscore_resumed)
->> +		return 0;
->> +
->>  	for (i = 0; i < drvdata->nr_banks; i++) {
->>  		bank = &drvdata->pin_banks[i];
->>  		if (drvdata->resume)
->> @@ -1374,6 +1390,30 @@ static int __maybe_unused
->samsung_pinctrl_resume(struct device *dev)
->>  	return 0;
->>  }
->>  
->> +/*
->> + * For firmware that resets the banks in system sleep. This runs after
->the noirq
->> + * callbacks of the consumers in suspend, and before them in resume.
->> + */
->> +static int samsung_pinctrl_syscore_suspend(void *data)
->> +{
->> +	struct samsung_pinctrl_drv_data *drvdata = data;
->> +
->> +	return samsung_pinctrl_suspend(drvdata->dev);
->> +}
->> +
->> +static void samsung_pinctrl_syscore_resume(void *data)
->> +{
->> +	struct samsung_pinctrl_drv_data *drvdata = data;
->> +
->> +	samsung_pinctrl_resume(drvdata->dev);
->> +	drvdata->syscore_resumed = true;
->> +}
->
->[Severity: High]
->Should the dev_pm_ops suspend_late and resume_early callbacks be skipped
->when syscore_pm is enabled?
->
->Because samsung_pinctrl_pm_ops still wires samsung_pinctrl_suspend() and
->samsung_pinctrl_resume(), zumapro runs samsung_pinctrl_suspend() both in
->dpm_suspend_late() (before consumer suspend_noirq()) and again in
->syscore_suspend().
->
->On s2idle, syscore callbacks do not run and drvdata->syscore_resumed stays
->false.  dpm_resume_early() then runs samsung_pinctrl_resume() after
->consumer resume_noirq() and overwrites consumer pin and EINT state with
->the
->stale dpm_suspend_late() snapshot.
->
->The early dpm_suspend_late() pass also calls gs101_pinctrl_suspend()
->before
->consumer suspend_noirq() arms wakeup interrupts, prematurely switching
->wakeup EINT filters to analog and writing a stale wakeup mask.
->
->On suspend-to-RAM, samsung_pinctrl_suspend() runs twice while
->syscore_resumed skips the second resume.  That calls
->exynos_retention_enable() twice per wakeup controller for one disable,
->leaking exynos_shared_retention_refcnt and duplicating register saves.
->
->Skipping the dev_pm_ops suspend_late and resume_early paths when
->syscore_pm
->is set would avoid both issues.
->
->-- 
+On 2026-12-18 22:31 +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] sched/numa: task_numa_work() gates PID-filter bypass on
+>   tiering-only mode
+> --
+> 
+> commit b8c18a8a2d8b57412aa5043c32d614d7fdd27f55
+> Author: Gregory Price (Meta) <gourry@gourry.net>
+> 
+> sched/numa: scan PID-inactive VMAs for promotion in tiering mode
+> 
+> This commit bypasses the PID-activity filter in task_numa_work() when
+> memory tiering is enabled without normal NUMA balancing, so promotion-only
+> scans do not skip PID-inactive VMAs.
+> 
+> > diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+> > index 35819f566534e..b097772ab6799 100644
+> > --- a/kernel/sched/fair.c
+> > +++ b/kernel/sched/fair.c
+> > @@ -4482,9 +4482,13 @@ static void task_numa_work(struct callback_head *work)
+> >  		 * Do not scan the VMA if a task has not accessed it, unless no other
+> >  		 * VMA candidate exists. If a scan is already in-progress, finish it,
+> >  		 * but track continuation separately from starting a new one.
+> > +		 *
+> > +		 * The PID filter must not gate promotion. Tiering-only scans are
+> > +		 * promotion-only, so do not apply it to them.
+> >  		 */
+> >  		placement_due = vma_needs_placement_scan(vma);
+> > -		pid_scan_allowed = vma_pids_forced || placement_due;
+> > +		pid_scan_allowed = (tiering && !balancing) || vma_pids_forced ||
+> > +				   placement_due;
+> >  
+> >  		if (!pid_scan_allowed) {
+> >  			if (scan_started) {
+> 
+> [Severity: Low]
+> Should pid_scan_allowed check !placement_scan instead of
+> (tiering && !balancing)?
+> 
 
-Will do in v2, alongside any additional comments from maintainers.
+this'll get changed in next version to address issues on patch 6 and 7
 
-Best regards,
-Luka Gejak
+-- 
+Gregory Price (Meta) <gourry@gourry.net>
