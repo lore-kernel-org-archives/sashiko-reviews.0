@@ -1,60 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.20
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798382417;
-	b=Ww7g9rVz5kyP+Bd0AExosFgasb4SuqAnrtKKi39JxfsWJVfCAFEEr4m8PR1XMoFgUEin
-	 JVhaxtuxa+Gakdc4Q803sirSIVVL4P+Ga1Lg21KJdXfvqRfRfA8+hQAbpV4sRIcvtrOFo
-	 a/3gTVrNH+ArQ5ZxLnuMlXl6Phsp0I3H7S666TaBWgaY/9Xvt8J1OuEi+f5ZL9kz4WfHN
-	 6iYsB2AHfl7XduddZkjLPu70xafeIymXv4gxCnGHfihbCE5cTeZpxF7IXHzJufIDGts6x
-	 10oEnc6ujsAlUMzJdxcH7TQ5HOC+V/EOIIdAEHqyRkI8M/Cj+n4c/iS1I97kXniEhvw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798382417;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=NQhjSEyt8Y/2w/OT4svkCpXAdgmo76jxKd2poiphdjc=;
-	b=IBC2RqgWq4JBGGZqxla03cjpoQhoGRgfpvSlsKjzIRJDbvMvmFB5WtD4EyQ4/XVgXtIR
-	 jdyAE62bR8xMTaFu1lBoj28+2KQX4SUoWWuCL3m8Lz22ReVoZdDIcOEZX5UsaBz7hAf67
-	 behQrMoB3NTuxr5j214+cbxPk4oH5jErC5dGocgaEzIiqffjDYeSh3iegnFT5kMdYKxSf
-	 wr3StBF7bOHOxpcJmKe4pbbucsobLF9B4zYWkGAbGKp+CTu2+71MHNCXmIZ1DFGMlr4M8
-	 vL5kJDc663selPAJml85Ou3EMezjeaVw5DTxDiWajiVrm1V8znrnUnPmEVDPOPFZvLw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=raidlab.org;
-	spf=pass smtp.mailfrom=raidlab.org;
-	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=tOR1Byo0;
-	arc=none smtp.remote-ip=185.70.43.20
-Received: from mail-4320.protonmail.ch (mail-4320.protonmail.ch [185.70.43.20])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798387867;
+	b=Y9oqwTU/fNHycvxLyLIXdLLPTo/Bwl+Aun5QuA7cxzO8/2W/YiDTOvnr+jvn0xO2zA//
+	 OSBisB2hbcikj10rAc1Fq8ubeFI5KzqmNLFAGPBY4rivLjtjccYOddb6A0HSECqI5VskG
+	 MF+z+RXEenP9IyPifZfpOtwoEwwGC7exGf1cy+KwbhQVox4R3DKgvsaL7A8XhFi2pc87o
+	 gTe0cbLFg6SnLThqYRszue3ohZ/JohhC9jMUvQdJjEhrBBXm2H3ruqI59vjxW2r4puLLl
+	 LxxJ21Bw5xYdFwyKOEUiyosKwgeMl3joH7URNExRwX9Tv4W4L2hNgtwn7e26tHRkSeA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798387867;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:MIME-Version:References:In-Reply-To:Reply-To:From:
+	 Date:X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=g+KkOiOaXLGMy7AwfgBeeOxgvkOd+v0R1NC8SXbh6J0=;
+	b=k4YAeJmBqKgHyFpzofvtCnbt02Bs7jxU+R8DWnRoIwYdImo3JhZEab85SRNQnSgUh0TA
+	 BtTLADZbA3lWvU4NBbiBzHe7CpS2yJIdOcHzbRd3Ulu+unThEOoH47C+3rdhCLk3IULYJ
+	 QAdsWGcutS98dbLnHRYUvk4yJ9gd5UAMhavePIzAk9XeT6sIaPSqe9DsTmSixYqGvtY7D
+	 UTEHGbnxM2gR3z6kGoau+cykRErQe0Jw8hWPqR2A/YICFhReiBRPUexoDf41H3GLE9WYn
+	 ZijJCmjSEi+Od+IaakP6nxl/rL3qoEKXAPBb740svOcwj9kg3ZYSwE4i3B72p1SE4ww==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=danga.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.41
+Received: from mail-yx1-f41.google.com (mail-yx1-f41.google.com [74.125.224.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADEAB606A31F
-	for <sashiko-reviews@lists.linux.dev>; Sun, 27 Dec 2026 14:40:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADEAB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=tOR1Byo0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
-	s=protonmail; t=1798382413; x=1798641613;
-	bh=NQhjSEyt8Y/2w/OT4svkCpXAdgmo76jxKd2poiphdjc=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=tOR1Byo0Bl+VkgiO7ANU3N8l0ybKJc4jt1YMoSb73GbdTJ3QT4QhukRtfMkNQfIDH
-	 K6UG0pJwNIgnFi7Z043a3350tmKEFxBZVTYrvl1aMQIzIyXc1OLJND+jgY9SCVlDL8
-	 wt3GasxRd5X68qmvMUTQXT26tcgGD3B6kBe7JjGitggDEoN057swq/GPKvfm4oTyIP
-	 uRL3s8b67kbFBizgYdsMwKRSUAll/RvLNpn2IL7MlU04itGMSBQzJyjjX5HmsWe9XQ
-	 G5o3hIo0FFJfrfOlFSZnXscRVuFvKaivVZxk8/4PFSqr2+da13GWla1+QT5eOv54Tu
-	 O0fDvv0Z6KC6A==
-Date: Sun, 27 Dec 2026 14:40:08 +0000
-To: sashiko-reviews@lists.linux.dev
-From: Miroslav Cimerman <mc@raidlab.org>
-Cc: linux-ext4@vger.kernel.org, tytso@mit.edu, Jan Kara <jack@suse.cz>
-Subject: Re: [PATCH 1/2] jbd2: drop an incomplete last transaction with async commit
-Message-ID: <f-fM8keSeKx7rRbIfVxmnAfZ7Ph9-JQmoz9ugOLEdellmOFHDZcL5xkAUmX1wfCQ3wC5OWWdcKZZt8z26KhK-7dgeyjJJADCGiDjVD92bhQ=@raidlab.org>
-In-Reply-To: <sashiko-outbox-288988@kernel.org>
-References: <20261226132951.290114-1-mc@raidlab.org> <20261226132951.290114-2-mc@raidlab.org> <sashiko-outbox-288988@kernel.org>
-Feedback-ID: 232820807:user:proton
-X-Pm-Message-ID: 8c1334e53092003b01f5cae8c9bdcda22c7f2de1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45178606A31A
+	for <sashiko-reviews@lists.linux.dev>; Sun, 27 Dec 2026 16:11:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45178606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=danga.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-yx1-f41.google.com with SMTP id 956f58d0204a3-681e3bfaee2so4049010d50.0
+        for <sashiko-reviews@lists.linux.dev>; Sun, 27 Dec 2026 08:11:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798387866; cv=none;
+        d=google.com; s=arc-20260327;
+        b=rFFuts82zDRstCzz2bDhtAhua5idad3BhvUCFaM2THV+MZBIePH7UKTdXWo04RRtJW
+         pwampi/tBuBj9mEwU5YOw4Js3bXC414hTxwD2tUVswOFfSHi9aBeZ4l98+79iGI3FIlI
+         mPHbTSFQzOErq2xQK70zaW+zQwyQ6ail+4axvdUONhkTRp9FuBMDjWZ7E5rsWvzcANbB
+         FWcPwalRdSixqy+A9/80v7RnlZ5wSz2dTdCi/fojYE/h5drCMzczS7EfdxzckvCPW103
+         w4eAeI0qVuCXTLc8l/26zQIZ+MovSNVjdrq0DcxGcOLlpVcWoI1T7fjBO2OT7ZUPt6Kr
+         THKQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :reply-to:in-reply-to:references:mime-version;
+        bh=g+KkOiOaXLGMy7AwfgBeeOxgvkOd+v0R1NC8SXbh6J0=;
+        fh=Je5kR1NTo06qX7nR1XixkCUPJHMVSJVWU42vj/FymPA=;
+        b=ZgmQN1CrKd1LcYja3QTLmiotUFODkcx6uHMGiPoR5vBr453wpKq8Y0AdaJBubZnSg7
+         HUAtF40WYi4YTUKqSr3yaqyPpoJNvPi037a46+ou/TG2Sx9n2u81DiM/jw9C6LR5kZb3
+         6xf+aVzuFnp3fBb+KJt5GYd5gW2p152eHQmQuWdQjqS9IcSGrrAOx7O0+6MUH2IHMBzX
+         BEuSwfuA/wK/8+MY9z/JEQALC2EzF0RgxtjNRvTuQNRWxkLUiu0M51zRzlxbNx6zlF9s
+         x8MLQk3rgbWWwyBp9fUc7FdMLU1GGzbIeUD3Egdsn4CTLVz/FMsugFh2kfAqc+HQxvhE
+         IX/g==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798387866; x=1798992666;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:reply-to:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=g+KkOiOaXLGMy7AwfgBeeOxgvkOd+v0R1NC8SXbh6J0=;
+        b=cluwV/Nd43m0tCqOs0mxroyyxNvFyXvNssxR/mUPHcJueSgPO7NqlpcpuhQQ6MK4rN
+         JlmT0rY8VWHJNPDcJ37an0NL+zu27cfN7NdmfoIycupcmspM3xqCKEu1sjpJnCNMJOEZ
+         4QDxruwGG6I5uzKT7Y0QmVOUHubBh3qBHHaltVUV2rTqHn8n6+LUQFaoRalpc36fITtv
+         F7nz9vfaQAbbcVE0tJgvK+M4IDknhfNV2eTfZbRP7cIZS9m866rHWytsrlajwcAwcKTY
+         c15PXbV2gqv8+z7RgSHsskK4O2mMXQ7d5BSwsi8IwSlKbffmnbLcZgPxbnUDUbY0OZA3
+         +lGg==
+X-Gm-Message-State: AB4q+uE+1wiplJ8v+21EJqARJwRxWDjkSEKyOvT+q4H0L2FA++1kOcqh
+	EQNt1sGRcGhIsrzbZms2WhhBy/oRleVLPRRiAeArQsf8UieyGj7N1PR8hzfL3Rc31RT4GeiRc/P
+	PFzplEWh66++SGhzSZ/bUtNRGyx0Femo0gQRC
+X-Gm-Gg: AZFdTZe59q6qJ0uEpqS5zl6Ayv3bwpThWK+8qfIiizqSEgJfnxPt9SJBfJBCKFPqW34
+	5lx3uZFB5C5gS36vtZba4c558AvZ8YC/igmuLrDNWl/JIOg7N9jDbW3r9X3477ZVffDHMEo+HX9
+	9IQUI0HgkEaWeupc72eN+9mEaYCIaMF6GaD7keCuXEjWIFwz3fe12P42jPwC7+N9VExZ7zenUbQ
+	p0AKKc7uUSx50Zm1+aIluyXnkhBKlu7GQn2ZNkmhfsQ+hjQavM4Ub6Vjk3X+BwUDJkHImSvNiqY
+	LJLFAIHQYGFJguXE1b5sGld/WyE0pw6pTImkMlAEg5acOmVCn04/YJdXNack6+9Kj2VGV9EtFZM
+	fXgKh5rYSulIxoHHGEl2ZQ0NydFa+b5/ARHrjBX2YaJyGMEZKxptueGOpnLjc7QnwX1RHcGxs90
+	8EvIXzl+ud4f4LqyU7W3/m2m+svZsjM6J/loyahElv0JfJ7A==
+X-Received: by 2002:a53:ee5b:0:b0:681:de00:849b with SMTP id
+ 956f58d0204a3-68208c1883amr4707742d50.34.1798387866237; Sun, 27 Dec 2026
+ 08:11:06 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -64,72 +89,31 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+References: <20261227-bradfitz-vop2-endpoint-interface-id-v1-0-e8f250e11f17@danga.com>
+ <20261227-bradfitz-vop2-endpoint-interface-id-v1-2-e8f250e11f17@danga.com> <sashiko-outbox-289654@kernel.org>
+In-Reply-To: <sashiko-outbox-289654@kernel.org>
+Reply-To: brad@danga.com
+From: Brad Fitzpatrick <brad@danga.com>
+Date: Sun, 27 Dec 2026 08:10:53 -0800
+X-Gm-Features: Aa3M54pCb55-CZ-n0BcdxhKtqw42mRqiRu1Jw2MZNuJmeL-OfH8YV6a1zADRcHw
+Message-ID: <CAKPOmqNPHzrbcEyZgcbA_0WYfO2xgawy1UMFWT4kDHBU7joYPg@mail.gmail.com>
+Subject: Re: [PATCH 2/2] arm64: dts: rockchip: enable HDMI on rk3566-nanopi-r3s
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	robh@kernel.org, conor+dt@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-sashiko-bot@kernel.org <sashiko-bot@kernel.org> wrote:
+On Sun, Dec 27, 2026 at 7:38=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [High] arm64: dts: rockchip: enables nonexistent HDMI on NanoPi R3S
 
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issues to consider:
-> - [Medium] jbd2: read or allocation failures in jbd2_trans_incomplete()
->   fail open
-> - [Medium] jbd2: unbounded loop without header checks in
->   jbd2_trans_incomplete()
-> - [Low] jbd2: jbd2_data_block_in_place() skips magic check on escaped
->   blocks
-> - [Low] jbd2: missing inner loop break in jbd2_trans_incomplete() wastes
->   disk reads
-> --
+Good bot. Indeed:
+https://wiki.friendlyelec.com/wiki/index.php/File:R3S_compared_to_R3SLTS.jp=
+g
 
-Sashiko is right on these, and its one comment on 2/2.
+I have the R3S-LTS.
 
-But its point about infinite loop is an issue that is pre-existing, and
-I think that it should be taken care of elsewhere, not in this patch's
-v2.
-
-> > +again:
-> > +=09while (!not_in_place && !jread(&bh, journal, next_log_block)) {
-> > +=09=09cond_resched();
-> > +=09=09next_log_block++;
-> > +=09=09wrap(journal, next_log_block);
-> > +
-> > +=09=09header =3D (journal_header_t *)bh->b_data;
-> > +=09=09if (header->h_blocktype =3D=3D cpu_to_be32(JBD2_DESCRIPTOR_BLOCK=
-)) {
-> > +=09=09=09nr =3D count_tags(journal, bh);
-> > +=09=09} else if (header->h_blocktype =3D=3D cpu_to_be32(JBD2_REVOKE_BL=
-OCK)) {
-> > +=09=09=09nr =3D 0;
-> > +=09=09} else {
-> > +=09=09=09brelse(bh);
-> > +=09=09=09break;
-> > +=09=09}
->=20
-> [Severity: Medium]
-> Can this loop run forever on a crafted journal image?
->=20
-> The loop has no stopping bound and checks only header->h_blocktype, not
-> h_magic or h_sequence.
->=20
-> With FAST_COMMIT (j_last < j_total_len), PASS_SCAN skips data blocks with
-> a single wrap() after adding count_tags(), so a descriptor with more than
-> j_last - j_first tags can land on a commit block in the fast-commit area.
-> Wrapping per tag here then lands back on that descriptor and loops foreve=
-r.
->=20
-> Stopping the scan at head_block (or bounding the block count) and
-> verifying h_magic and h_sequence would prevent walking past the
-> transaction.
-
-SCAN and REPLAY without this series would also hang in this case where
-descriptor tags fill the whole log. The best way I see for handling this
-is putting the check for this case in the first pass, which should take
-care of all the other places where it could hang on such image.
-
-Before I send a v2 that addresses Sashiko's points, do you have any
-comments on v1 that I should also change in v2? Also, what about the
-infinite loop? Is it worth fixing?
-
-I will send v2 in ~2 weeks from now, in mid January.
-
-Miroslav
+I can send a different board dts file for that in v2.
