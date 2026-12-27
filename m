@@ -1,99 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.182
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.180
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798370404;
-	b=hkFgQYiCZo7KiTg0cZlwnkgATEPgIDoE5tdzkaEM+dwf592rI+2j3LhKeqZYgFPWf/RJ
-	 lbiD8beJdeWfd8N+sacIDV/KwKQdm38EENrwAOBfZ3+uBBBNLVgaF2K1h3igXSQBZI/lw
-	 bR4JdkvpA8cCMOBKdrUJ+hQpB/z0mk60f9AJPtAlhHfLBr4+MI8Zgvx1mqhh6RVArfSdP
-	 Rl70lwJx2UDC68LV/I4UnHmhgUfqyjZiAq5G+FpohD/1NHUMJGmCzAdtPtZHzpniWPAWl
-	 DSHw/35Fz9KHQsEwNYHzcptxyzxRzyMA444RzNTskeiLuW3JhMrbcZLuOQSmvJevJsA==
+	t=1798370416;
+	b=w3QHleWXQWqsDLhMeS/wbUFB9FPT/NCqeP/5OCjsNW2I60faBIw+fuHY+fhYNzeZo7YL
+	 kT1IMkYhutBJOoJUZviq9AHJyU+jaTLl8IabXoDntozB1sES5afJwhon/4NYwWfLiLWlC
+	 uZe+F4WEnqVI+CHfhkbVjlSPkHmdS4VsbZaw9vCYFl8ApJBI/sR8JHxA6czkGqhp7fI1Q
+	 o/mG6tng4fsWaOPeIudiFw+0On5HEAG3BGytzMqPqkgoLyNLo03mlfc7Ki/fKlOdLTsC5
+	 8ovHTeBAO/E+eGV3Yq4mF3+w9hxtWUjjztfExqkWwUHwYCXMucqUbCcWSMOzLcaxu4A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798370404;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798370416;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
 	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=aGFDw4KyYdhQuxmvE61EOZkM7GsJjAB8DHzAJKsgJAM=;
-	b=sZ/ayeisAdeRkkKWkirOJQ/ZFoNs2xmUNu0C0C6UBrPoW5NUTnETLaB5V5Mz2C/V6SCN
-	 j5vQgKCcCG1s5/LWnYpvflMUNYxlf5zJat6raXKCseVdiLH0zIVFNJtg8+PKIaKxs5umq
-	 zSaL1Tzrydr5oqULh4HjnxzPUv56C8Ajlix8Stn8lgYBqq4X8lU3Ha/TcvBXL/3xVb4VA
-	 WsEVjlteoO1eLfPRz9d9AHDDfiqETrOhyRwiIYGbMn7X6Sw7elG1mh/jQGTH5PEVj5EyE
-	 WPh+iVrJ3bXa8cb7cqc5+tonZV9C6Uq3Cd2nQlFSKxR9IDn45VC5I9bWSBSG3vgLBWA==
+	bh=Otsp1X+UZf7sOQSMsSIVl1ghi/+cqebhYami9ZvP/lk=;
+	b=rYefA9UjqQlPVOJQYzEaJWjFz/BjU+zlgMCyhlbdfc3eMyVz6tGautxEOn28FKa7EWSv
+	 54yP4Nl1PXjSt3O+taBPygmIGAfxYq5NA1DWGBDfy++s5OOj5YhOPC6sQah9x2J2hgBW/
+	 cno00GO6smvXwnem2qYYwJyC1MGKZyjEL1PxXsbDZlwoo9EkNuQ2ITA+rY4JcSYC7nMy3
+	 jMsqr73+CGhsnePRMKvDCdOFfWnr3N0K7hzz+H1F96iS4ob4lyANdGa0DHC0n5F0LyFWi
+	 sSP56VyRsC2sir+Mj8anrd99z61QRTob5bcXEiycGUo1E4xQrlhdp0Xc83gEAcdqyfw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v81ZyEFe;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.182
-Received: from mail-lj1-f182.google.com (mail-lj1-f182.google.com [209.85.208.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I+Lwfytp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.180
+Received: from mail-lj1-f180.google.com (mail-lj1-f180.google.com [209.85.208.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22F39606A31F
-	for <sashiko-reviews@lists.linux.dev>; Sun, 27 Dec 2026 11:20:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22F39606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D79F3606A323
+	for <sashiko-reviews@lists.linux.dev>; Sun, 27 Dec 2026 11:20:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D79F3606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v81ZyEFe
-Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3c344338b16so39735781fa.0
-        for <sashiko-reviews@lists.linux.dev>; Sun, 27 Dec 2026 03:20:03 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798370402; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I+Lwfytp
+Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3c3d6b90f8eso20030921fa.2
+        for <sashiko-reviews@lists.linux.dev>; Sun, 27 Dec 2026 03:20:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798370414; cv=none;
         d=google.com; s=arc-20260327;
-        b=cIQEXOE5AQNVmBE6UfYUJEVH6xxnMoE7QAs28qSJlikDW4Gl7ssCGwh+OrMeLzdMd7
-         fJ2hvm0tgqHItwzCwTG1Pq3l6MLJCHnPUX5GzdNIUHjnesKaONN1qn+HY9DfIin2umZr
-         kJGsI7bWws16St6BGCoEmZJ6YopuTYRJ184HOWofZN2+lG8JJ8VFleRvNjMeRmE8b8Lz
-         1+evOxmET5mDsXYJCWJ7fga5siyxLWY9DGpZfs9C2aULBHHqpM4JUb7y1+u4cYIZHsiS
-         mqj3e6sY1KFJatwT/lSxMWCljpNLqmOusq+MDjdxoVRQkjxVz0emr9lhQ1mwzCQ7+01/
-         MtjA==
+        b=i8HAeGu5J6m2+ZSI7e85wxaAhjdHVqs6XN1QtjGbTAhd7pgr/t3zo6UPsloz7qWobO
+         fCtXuJdv3Ud4vG+mccDmV2g4BJOJEFz1ud5Uw3XJe1wDXBjV7ckZ+lYyVuu6iqzmdo9t
+         KwojkeMdxETTHwvyQaqgsUHJYuaUxKEHdjIwuTLU8EGSueEsHBoX9gdQqvQotb4LPCF8
+         WihB5k+L9V7P7ANUgWuUpi9OcMofBYYGP6CWngep8gNUFO3DYFMAO2h7YL//X5Aw2LTW
+         Ft++xI+SE32/zZYGqfAJY+02xiXhUz7NRkEPeVIxae+X/ZprEP5tXRUSYY1+Whgetrc7
+         UXPg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=aGFDw4KyYdhQuxmvE61EOZkM7GsJjAB8DHzAJKsgJAM=;
+        bh=Otsp1X+UZf7sOQSMsSIVl1ghi/+cqebhYami9ZvP/lk=;
         fh=BlPML3uaBKdsqQxAmXnrqLTSAIzQXe5WryXnoYQRL40=;
-        b=IlyrUOA9ez8HArWLOvH+AxHdgcfeDgXQtxU7Qr52jEd1jO8T0ob+tEEChaSHJH1p0H
-         x7yBHEAMCntOUyrShSgfydWGFFuozPglv5g/PimBGDefNxKZlmA+g3ALHVD1C//6KkK4
-         QYqsWLyILPPqWKo7KlldEsFno+t+tnj3nc9qu64BVg+9v92QR1BnwDrOBionjIAC8tRE
-         9zTux3Nu5OQyWPIMAUhar6Z1RBVBJQC4iYHGK0otJLxNjNkitVevYgMlcJWa7EIpFbNJ
-         MvT0vJR3V8BRMSXnWmhIuZb4UZ3yYv5UFGuszdwfdn0N/GYDU8OPwC1GlG3uNMMmMITu
-         JVog==;
+        b=myjGeKMy6raMU2praVuzP1OP7l0iVXxFv3t6KLFafiTMclNzlxQzmSQnhdukxSV0le
+         MnomPTVCjPqtMZbmRvGknr/FPVEyFv/30S33Rccpw2J46l0T6XolAfSEVAKaBqcI9QqI
+         IV+N7Zvd9Ru0mkSIrxi7PYWR0zGDktafhN1LVPGLV/VxYkj8A6Wki1uAwzTwBidHo08/
+         2cPZPr++DCnKKVGEhpM97jq+A389eR9md+vYLEHU6vQ0xmaOLByroedFrbK6KvOehYeU
+         VNBoAEbHCt4sAOKUXdW/TiyVI+A2yokUrIQSDvzctD8g/BBeOz9MsSr3yeL5Byx+sr0T
+         qtOQ==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798370402; x=1798975202; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1798370414; x=1798975214; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=aGFDw4KyYdhQuxmvE61EOZkM7GsJjAB8DHzAJKsgJAM=;
-        b=v81ZyEFeYVAxy+P4cC1FCBDmrMI1rMTEk6FLGGZ0YFDBfXOU2lckNLC+Qyw7Xw6zAN
-         NT7zvq2cX7S+qan/FR/So8PgUSmMhbzz9cbJGUBS7tqCh61//B4Y7CTRLBfSUXE+wwW0
-         mC1eiUpCYBSbXhwmFO0N1dHUhaFYUE4oUCC5LEolDuTn3HF2OlwVnytw2sdaScSjH/zP
-         FvGiZuIZyybCfCL/5w4BUYoJjCaC+T2FIGcJU0x/rrnA9cGHXon4kmc0D492ReIyQrF7
-         JUJOR2X4Ayay6oUqRTQKWWZp6JZlWEM6u0yHXwjYeZLu+VA1TGBZn29Q1EN/+fl9PRSk
-         gFVg==
+        bh=Otsp1X+UZf7sOQSMsSIVl1ghi/+cqebhYami9ZvP/lk=;
+        b=I+Lwfytp65Nx2d9HPenhn/V7+b6BGuSdsubxLge2Zy3QSC0F9qvpaMKLhzs9Tdj1Y9
+         IEIYvTYlsHlo3mclsPdNzyfTulkdDQ8yfZgPKDWM4WhmZeY1nG/gfyYly4sBepp3bW/s
+         iRbVaEW8FBa0paxo/KwsBO9qJ6etowraGgmgp0NwHBRFo0uUn4LUaO6KCAUe9VNHkse8
+         J4qdQ726JQVrrNiLKr/rGz7Ormpb8iWQuoi50gXdaCM3Ej2X/oaGekpH1zHJ3B2bUv0h
+         db7jca35Wp0MUrd8dVvVjGM1apq7RoMcKc1fpjC56E9lP8fhiMqPGkTrKlKhgYO8p1Ay
+         F2rA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798370402; x=1798975202;
+        d=1e100.net; s=20260707; t=1798370414; x=1798975214;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=aGFDw4KyYdhQuxmvE61EOZkM7GsJjAB8DHzAJKsgJAM=;
-        b=Qh/jKSZ1ZLGsixkbSiRtP/+7e3qwnAnDJ4LncOb1nr7LmcH/xLzW1o06126qs2bbjU
-         X4RRGMelxwYcAAhwD56k/+Rjmib5sw+2KNNMBi67ex4CLL/y8jucRhbpt+zdQ1r+OmNI
-         O4dn9+g/mUAMkfGo05R/C2vqYtX1rRErH209rISs+6m8awmypL4lfAbz0BjV9qSuoN+u
-         RzNb+TdrsfNAN/TmqkhdsDitL8PpqU2DWecpjxld0eucBOUglshsxtDAZGTslotb9S82
-         P3eAdeyKyt+i4Ygz6MTxnk8VCS0hPDAlwdcxu7RQlCglgkzhVF+tl0bSAkU0OFmBG8Ta
-         lh6Q==
-X-Gm-Message-State: AB4q+uHwOIc2FXf0RjQDcEllAW2FiyMAsoSzb6bLZ8Vffby7symxQkdl
-	pC28fbhVXkDP06uV+uZHgh2hLVktPo9lYasqY02GSg0KDdVohkVeNXD55V3aEpNMAm6IBWImgg7
-	W6Khxe5xFChSPUx4MM7ZkO7Nd4RGJvfa57w==
-X-Gm-Gg: AZFdTZf197CZOLzTfJwIynqNCVUclaVKAOwQ9Q+ded0elaOlRVdkRyDX3qKC3vQ6XD/
-	s/QYo0esB7uTfPXv01Td6L3CFxqrvbeaW9cMT4JMv1FGxdDRES7rXj6Emk/3/pVz9w52P2SNGlo
-	J+BnBWcZNtnKhUC7qp4YDRTeEr8mu9+FQs36tf87WNaaubcAY0BS/w69ytBLWFraFL3f5NBOXQR
-	PLmlGSdpBfJZWYqCmOvcZiBnmZdfNptMUHhb34U6rymPBzRbgPG8LaEaMjBJUTXxDHhv5RIK3v1
-	rksH43bGnmDC6rC7cJ8usRyQTLcgrRhTOj2RvJNB/JbAdHV6RfJslwZYCAYSlLMb9rJKrpgJEW9
-	mOQ1Ohwx5fzaQNWK9mUFtvFOUnG3aE09IzDCoQkTfX0hU1BqfGCIGYsG5Aw==
-X-Received: by 2002:a2e:bc1e:0:b0:3c7:c3ee:f199 with SMTP id
- 38308e7fff4ca-3c7c3eef2e2mr8731211fa.7.1798370401926; Sun, 27 Dec 2026
- 03:20:01 -0800 (PST)
+        bh=Otsp1X+UZf7sOQSMsSIVl1ghi/+cqebhYami9ZvP/lk=;
+        b=b0hHJAh/2GRicw23fXuDHEhrXQwM4xmrSQsxbfVNoYDvCZsHNLXlyfqZ/FK7FuWFJ6
+         PBXdhWpvs+6BHMwfnJMgraTTqRhxOHImC+LMicKCRt8Cd5LK6UsqRni/ALVt1mXEFiZK
+         8/+tXYxUBNKt9zEgDvcsuZ55nZ34rA4t/k4gMXKrmpAk3rB2uqojJnhDJDtjY/OMJ3HG
+         xvLND/ukrRJBz/cO2ZfzeccZs5JPpXNu6lIetsHKe5y1/ZwGmGWnFAEfepmR+oww+OTv
+         oyuQj1FKoZf1ph8DOiOpXh8b2FHMsseWudwJrHfqvzvapmvNw8hi3co5aZiTcXzVoCHG
+         JOEQ==
+X-Gm-Message-State: AB4q+uHFrAQv/yAthUFpv1UmoCzKAZvCBgZy6l79l4ixVE/FVUPY1C3D
+	H35B/UFrb9sc6qX3cIgU68fOfsQ/6HjtAWw3aH7Q+shLPMwoXn1dmHO6oSLEmcM6QkohIr/WEYi
+	dWPwPCZbGIbff9C2l524YiF+FUFGQJ1cOyw==
+X-Gm-Gg: AZFdTZeQ+wOvnzWLrR7Xk2K3YAAmwHooFLtl5ehZQCtuYrpZlCQ2Fh5vMDeZi//DwL0
+	kEIfDX1DbPW3kBsPvt3K0iRsUNKH72vm+dGZxBntlSv2vJjCSdyqae7NMD6TSsZlk++UrcMeZ3/
+	5Ly9vJtz3fjhVdr30dk4nF0kEC/7C5Gi7OYNjSXdWG3qGGAigHmS9aH7yiT8OxsKL9oalgu5R5X
+	6f0lvcbgkFLI5wtjqf+EEG4PwjaPBHVgUJnKS/Kvj/yPz/mwRhCDEIEbkz60RKnwMAbnJnrazcl
+	MQ/g+0zas+YgaW5Mo0Cjwm6HRJi2DZKu3eJHt0IoVgrP2FC1z2Rh7WvZr2yArVwsNvgpBN3joE+
+	GArmXzVYb7kNyQ1TENrRfRUlnIvfbpp76qv08WviwtBFmWmsA1bF/nV3PKeVDgAvHXJjjiOa2eL
+	lCNwM=
+X-Received: by 2002:a05:6512:10ca:b0:5c5:8575:6e45 with SMTP id
+ 2adb3069b0e04-5c5a3cfed20mr3618378e87.33.1798370413831; Sun, 27 Dec 2026
+ 03:20:13 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -104,13 +105,14 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 References: <20261221064238.7333-1-kanchanapsridhar2026@gmail.com>
- <20261221064238.7333-4-kanchanapsridhar2026@gmail.com> <sashiko-outbox-283875@kernel.org>
-In-Reply-To: <sashiko-outbox-283875@kernel.org>
+ <20261221064238.7333-5-kanchanapsridhar2026@gmail.com> <sashiko-outbox-283876@kernel.org>
+In-Reply-To: <sashiko-outbox-283876@kernel.org>
 From: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
-Date: Sun, 27 Dec 2026 03:19:48 -0800
-X-Gm-Features: Aa3M54oMBDGEEtGUnKkp2HxeGjIVgOhCl8_EhFX37vDNUUS3f1ksLUTKJN5iSN4
-Message-ID: <CACpmpodZbMeXzUo5h9BkpCDX69s19q-s5t_jep=BJ=kne7bBYg@mail.gmail.com>
-Subject: Re: [PATCH v8 03/10] mm: zswap: Store large folios in batches
+Date: Sun, 27 Dec 2026 03:20:01 -0800
+X-Gm-Features: Aa3M54pE67CKlbsOLuxFp4ZU1r-lb2rliokqJHU7szUrdH7SVgxn_Z_foH7eNSg
+Message-ID: <CACpmpoeq=sSPxGYeig11cxRkYwXKh2ZAdmdw8F4LLgBcvQk4wQ@mail.gmail.com>
+Subject: Re: [PATCH v8 04/10] mm: zswap: Batched objcg charging/referencing
+ and pool referencing
 To: sashiko-reviews@lists.linux.dev
 Cc: hannes@cmpxchg.org, yosry@kernel.org, nphamcs@gmail.com, 
 	chengming.zhou@linux.dev, akpm@linux-foundation.org, linux-mm@kvack.org, 
@@ -125,56 +127,110 @@ On Mon, Dec 21, 2026 at 10:43=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
 >
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Low] mm: zswap: drop or fix struct zswap_store_context in
->   zswap_store()
+> - [Medium] mm: memcg: obj_cgroup_charge_zswap_many() splits batch into
+>   two page charges
 > --
 >
-> commit 88eb352381b6dc22b532ed96116f60ef055281be
+> commit 3fc2617b940ffc283bc5ad70bf59401fb6ec9be0
 > Author: Kanchana P. Sridhar <kanchanapsridhar2026@gmail.com>
 >
-> mm: zswap: Store large folios in batches
+> mm: zswap: Batched objcg charging/referencing and pool referencing
 >
-> This commit replaces zswap_store_page() with zswap_store_pages() to store
-> large folios in batches of up to 4 pages, and introduces struct
-> zswap_store_context to hold store state across batches.
+> This commit batches pool referencing, objcg referencing, zswap atomic
+> counters, and objcg zswap charging in zswap_store_pages() by introducing
+> obj_cgroup_charge_zswap_many().
 >
-> > diff --git a/mm/zswap.c b/mm/zswap.c
-> > index b3d83b932caa4..87613267985b6 100644
-> > --- a/mm/zswap.c
-> > +++ b/mm/zswap.c
+> > diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+> > index f077e59a339fb..13bbbaf5b75f9 100644
+> > --- a/mm/memcontrol.c
+> > +++ b/mm/memcontrol.c
 >
 > [ ... ]
 >
-> > @@ -225,9 +230,17 @@ struct zswap_entry {
+> > @@ -6367,16 +6373,26 @@ void obj_cgroup_charge_zswap(struct obj_cgroup =
+*objcg, size_t size)
 > >
-> >  static_assert(MAX_NUMNODES <=3D S16_MAX);
+> >       VM_WARN_ON_ONCE(!(current->flags & PF_MEMALLOC));
 > >
-> > +struct zswap_store_context {
-> > +     struct folio *folio;
-> > +     unsigned long folio_start;
-> > +     int nid;
-> > +     u8 nr_pages;
-> > +     struct zswap_entry *entries[ZSWAP_MAX_BATCH_SIZE];
-> > +};
+> > -     /* PF_MEMALLOC context, charging must succeed */
+> > -     if (obj_cgroup_charge(objcg, GFP_KERNEL, size))
+> > +     /*
+> > +      * PF_MEMALLOC context, charging must succeed. Charge whole pages
+> > +      * directly and pass only the sub-page remainder to obj_cgroup_ch=
+arge()
+> > +      * to preserve the per-CPU obj_stock byte cache (which is u16-bou=
+nded
+> > +      * on 64KiB base-page kernels).
+> > +      */
+> > +     nr_whole_pages =3D size >> PAGE_SHIFT;
+> > +     rem =3D size & (PAGE_SIZE - 1);
+> > +     if (nr_whole_pages &&
+> > +         obj_cgroup_charge_pages(objcg, GFP_KERNEL, nr_whole_pages))
+> > +             VM_WARN_ON_ONCE(1);
+> > +     if (rem && obj_cgroup_charge(objcg, GFP_KERNEL, rem))
+> >               VM_WARN_ON_ONCE(1);
 >
-> [Severity: Low]
-> As reported by Yosry Ahmed on v5 [1], can struct zswap_store_context be
-> dropped?  The commit message says it caches batch-invariant state and
-> keeps parameter lists concise, but it mixes two folio-wide fields
-> (folio, nid) with three per-batch fields (folio_start, nr_pages, entries[=
-]).
+> [Severity: Medium]
+> Does splitting the batch into separate obj_cgroup_charge_pages() and
+> obj_cgroup_charge() calls defeat the charging batching here?
 >
-> Batch-invariant pool and objcg are still passed separately, giving
-> zswap_store_pages() five parameters instead of four.  Declaring and
-> zero-initializing zc at the top of zswap_store() also keeps the 56-byte
-> struct live on the reclaim stack across shrink_memcg() writeback I/O.
+> When nr_whole_pages >=3D 1 and rem > 0, obj_cgroup_charge() misses
+> consume_obj_stock() with probability rem / PAGE_SIZE and issues a second
+> obj_cgroup_charge_pages() call.  Under PF_MEMALLOC reclaim,
+> try_charge_memcg() skips restocking memcg_stock.
+>
+> For 4-page batches in the 2:1 to 4:1 compression range
+> (nr_whole_pages =3D=3D 1), that averages 1 + rem / PAGE_SIZE hierarchical
+> page_counter_charge() calls per batch, matching the unbatched baseline
+> and leaving atomic contention on memcg->memory.usage unchanged.
+>
+> In addition, on 4KiB base-page kernels, incompressible order-0 pages
+> (size =3D=3D PAGE_SIZE, rem =3D=3D 0) now bypass consume_obj_stock() comp=
+letely
+> instead of consuming cached bytes on-CPU when obj_stock holds at least
+> PAGE_SIZE bytes.
+>
+> Checking consume_obj_stock(objcg, rem) first and, on a miss, charging
+> nr_whole_pages + 1 pages in one obj_cgroup_charge_pages() call followed b=
+y
+> refill_obj_stock(objcg, PAGE_SIZE - rem, false) would cap each batch to a=
+t
+> most one page charge while keeping obj_stock within u16 on 64KiB kernels.
+>
 
-Resolved, as suggested.
+Good catch - thank you for the detailed analysis!
+
+You're right on both counts: splitting the batch into separate
+obj_cgroup_charge_pages() and obj_cgroup_charge() calls could still
+trigger two hierarchical page_counter_charge() calls when rem misses
+obj_stock, and it caused order-0 incompressible pages (size =3D=3D PAGE_SIZ=
+E)
+to bypass consume_obj_stock() on 4KiB kernels.
+
+In the next version, I'll drop the split in obj_cgroup_charge_zswap_many()
+and call obj_cgroup_charge(objcg, GFP_KERNEL, size) directly, while
+guarding the consume_obj_stock() fast path inside obj_cgroup_charge()
+against the stock->nr_bytes[] bound (OBJ_STOCK_MAX_BYTES: U16_MAX for
+PAGE_SHIFT <=3D 16, UINT_MAX otherwise), which is more along the lines
+of what Yosry suggested (I think):
+
+  - On 4KiB kernels, batches up to U16_MAX (including order-0
+    incompressible pages and typical multi-page batches) hit
+    consume_obj_stock() first, and on a miss __obj_cgroup_charge()
+    issues a single PAGE_ALIGN(size) page charge and refills the
+    sub-page remainder into obj_stock.
+  - When size > OBJ_STOCK_MAX_BYTES (e.g. multi-page batches on 64KiB
+    kernels), obj_cgroup_charge() skips the guaranteed-miss stock
+    lookup, issues a single obj_cgroup_charge_pages() call via
+    __obj_cgroup_charge(), and refills remainder <=3D PAGE_SIZE - 1
+    (within u16) into obj_stock.
+
+This caps every batch to at most one obj_cgroup_charge_pages() call
+while keeping obj_cgroup_charge() simple for generic callers (avoiding a
+rem-consumption rollback path on -ENOMEM) and keeping the handling
+centralized in obj_cgroup_charge() as also suggested.
 
 
->
-> [1] https://lore.kernel.org/r/axb-okm7HaiQK6N2@google.com
->
 > --
 > Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221064238.73=
-33-1-kanchanapsridhar2026@gmail.com?part=3D3
+33-1-kanchanapsridhar2026@gmail.com?part=3D4
