@@ -1,54 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798342216;
-	b=34IrUhx27DF8h1n/l+MGXvk4bJrEYGgl3mEsxeWLmzP7Mtjb5Zxz5DWRj0wGL3oeBhGz
-	 RlKpv2oe054XXZy7LsGLf/5+Rauy8xx44KVI2euORy/Hz3CfO+Gz+X3+Hb4puxnQ5NTaC
-	 ZiqsvsV+1uC8BekBrLzrIzRJbDjBrbrRlGmn90rFrz/hr1BWkp8AfC22Hi5hGXuC0gh5s
-	 nX4FHnCjni9sMuHiNa4zfmStUFUyEgGa4SjACzFxRrtRTz8d5i7AP/cthZEmkt0KUyQ/3
-	 qx3W1m0773VMiwBmlbcTvAqUQ/313d17muqLsNUgGsMG6Xib4BIB/s1heG2DxetCMyg==
+	t=1798367955;
+	b=wCCgBaQSUkpz2wKhzdmaVImudE5UOvc4pPXjNjVtZT9/VHHFKyg+yYuweHNi2cicGKNq
+	 FdLLYeBCC2RF99JaJI3j5VMnKUU11TxgBsHu8qX/s2Q4vclx+y6hwn31zCVquOVqadXCq
+	 JcIkQKq2n8YWqVoHdhH4ySiEK2G+1HoEwabwS80Dbk7vylXmX+QelLTCkyxOw3XtI2w9K
+	 jfHHueL3AaDsfrIUOZM75vEBOiiPLUMgFXmaG/+3PN25TcRGaBujjZT1s/DIHXhvydYaQ
+	 CG0ZZpkh0w58E/3H1PhzMtjpN/KpGNBTkJ+eoO/pF4/oH8P8FctQlnJJw/Vdqy9lTJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798342216;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=UQ4TQpwVzyYE0IPHg4MUkZz8hzUkrWCwiMCbom3QtXk=;
-	b=vB0LFb/zarFQGWTzrCsfcjKzGuDRgQwcAl4YtX8LjXExdYL95oCU1Y0Ac/HrkxC6Q8ax
-	 +cBDSgEOVoLjGvYj2eYRlAQQ3BocODebdnQiLVk7Sw2kiw4Hf/atblq1T01vnOppgCrkI
-	 diZNiaWskka8+81zmFTSKRzhhFRohivhqsngQ/wpUaVOp60VGjtCPtaY1HIsp/uq+8QLl
-	 RTn81sbgS5gmgef2Gc7/yz6/vOhQxYx/Spz8WFvz925DpaEA9xBPHh6/qqWoNBRXIk/MU
-	 sBWNo8cYxu0ZTVJo2HGzVq5A6mBM0FsrhS8XSCBB+04eZQTA339RMs6Z3cdvHyPyXww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798367955;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Subject:
+	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=FFAz+KaaGGtKWuObP+Te9KY3D0j8rJ1QwmkMz9KstzM=;
+	b=B6z8ruNm0xpzIn2XJqZ4x5FJbzCOgrmGSWiBmPEeq4xV+feAYSpr5OU6oCyFoWqa0+AX
+	 sOqWTjbZUtzelAlW/4HpveMUjBDpZc0PtmdvWJGViVPmsSSYuNTfnaWfwGK0FKID3ARRi
+	 Ci/Ss7Btxy5fC5ZLnKFX+QvZcIzzuLwCvV0oUENVCB1uJLORAYWeHwNyidsdRS+DrmVQq
+	 VPgzJmjMMvYMcgmigOBbbyZf1mO7JUvsgAJQ5a2P1CcDXxzlWsAZjZUCgi6s8nwu3rMn6
+	 0N02JJeQ/oYr9hKYT8OMUuxuBmbDzUaxY4kD7ZbYvGcR8mLba7o9f8fsluSJtC2z3hA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jmxtO2rx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UotFw+8a;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39C39606A31F
-	for <sashiko-reviews@lists.linux.dev>; Sun, 27 Dec 2026 03:30:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EF4B606A31A
+	for <sashiko-reviews@lists.linux.dev>; Sun, 27 Dec 2026 10:39:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EF4B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jmxtO2rx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD79A1F000DA
-	for <sashiko-reviews@lists.linux.dev>; Sun, 27 Dec 2026 03:30:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798342215;
-	bh=UQ4TQpwVzyYE0IPHg4MUkZz8hzUkrWCwiMCbom3QtXk=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=jmxtO2rxSJbjwnXjvXjgLNgOLt9FTO9PrcPq85rRqegX/nLoje3gs002iqspFl8Zo
-	 /o0POB3rLFHSRVJhdfk1RV299SL0vUYBCY12aFzivs7hMiNdOC0vp8s2o0I/AE5Jpk
-	 TWIOnGXz6KvnZ6KmVm6VOGEEZWH93mHFntSr0I+Ud2Jn8cfbfwdvvX5rxA1BZKs/fj
-	 rXXoiXiRYw7aSqNP+ZKfwtaxYWHOcZ5ZC3V7/0bqblx22Gb/DlFnTbXO79IK3XErOU
-	 tK3XJlDBYiPR8ReHGmG5M7ERk5g5jvk4r0ywx1Nh7JqUnriXaBdI1u03cIO63bT0kP
-	 5hrs7vUJot/4A==
-Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c59f95a796eso484616866b.1
-        for <sashiko-reviews@lists.linux.dev>; Sat, 26 Dec 2026 19:30:15 -0800 (PST)
-X-Gm-Message-State: AB4q+uGIu6L491bAgB0pmhQSWagjd75KPLGNyP6LNNfw98rFPtOaN2bw
-	bUVerB/ULggWsmW0TgHzAmRgwzNfmqMa27Eji/1doWUh9n7nNAuV8JU1NHthmNQe48+rMWsiGQP
-	0nQ+QDmca+xTPOqUQPJVHDUwmRZPNzEk=
-X-Received: by 2002:a17:907:2d86:b0:c56:81ad:3103 with SMTP id
- a640c23a62f3a-c59ea82a1aemr927984766b.34.1798342214423; Sat, 26 Dec 2026
- 19:30:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UotFw+8a
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4eff3b8cf92so2508029f8f.0
+        for <sashiko-reviews@lists.linux.dev>; Sun, 27 Dec 2026 02:39:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798367954; x=1798972754; darn=lists.linux.dev;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=FFAz+KaaGGtKWuObP+Te9KY3D0j8rJ1QwmkMz9KstzM=;
+        b=UotFw+8a30BRfJARJz9nFPAAiGRNUMHa52H4GuG7gVmGeWnxBiPzgOrL3gtE4NqfaM
+         k+6kaNy6rZkaTWUrPQx8W9uTHJGfIrCj0QwrG+tZmSDsO1NBtC6B4Izkw9hDLllRz4QP
+         f1l01LUU0CsxnU+h4q2mGRu1hPBv0d4ubo+gON30+7IrtgCWSaotuAyLanmqNqIPFsb/
+         J6zQXQ4Sxb/R68mdApgw76atD9a05T68l2wKkZjsCI4CKZYXVbAXkdbwOoT6X6j2lntB
+         lohgJ39SQaAy8Nml+w6vWeHRp93CtEe83y0dlZ5e4kFxENU7nvAhSsFW1bfuElglk+oY
+         dV8A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798367954; x=1798972754;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FFAz+KaaGGtKWuObP+Te9KY3D0j8rJ1QwmkMz9KstzM=;
+        b=QmVeSKe5xsJUcslyzueCET8M6KXAsfePgEWer3IbOtxvlE3S+31PRrhPOQVBbrDyO5
+         dYqZT2iYzS2yTub3N8LjTvNJjqzTw3GlPSDlt0IXPSDBkznEG/n0jLQIeubdHT0ujhdf
+         IqqIJaHCSC74HN2sjnFA4wxKsTPNNt+GG6fIY9Butukt6CCe5N/uvk0CSpa8btoG3PY2
+         +fU7jHnPRoxk0GSlLhmV+qeLPjhTD3uPh2PCmTLIkanqw1eDLQfM2ajNfotCcuUo9RGJ
+         XT8815ITeI1foMlqJEPNbPQFYdOql9I1tjJEXuoknb35DkVVKKVNviRWp5kIQ46FDvIn
+         M+BA==
+X-Gm-Message-State: AB4q+uHsOILfxalcnI6wYMTj7lmKm09057QvfYt2/mHzRO7zXz8gAnhF
+	Obta0qmqrWbE5osqh2QuFo6ErshVQsp3EuRE7W8Z7osi0E5HmSdT4qQKi+QaN4xP
+X-Gm-Gg: AZFdTZe/AqUhNF8Y1tTE9k9yPMkVpqFJRJdTfqBg3sFBKSdAP2bZhN4jKU8coetNxqX
+	LqzlzN9gBkVidwPlFVN7lKUTFYKuREkgFn0rfD25NgjNEAaMfZPurwaWBBwl/bfTN2BAw7meLei
+	/776llmQwpukrRtMlov+lakjJhivBOqLR8AAgxMBXdxHC8KHRWt1jrjMBOc8BJczvoeFEVMFJng
+	kNtrZq79ehw9cDENLpbX7l3niBbYBa8wHcSUi985AcETUQejQKOvQyqe5yIjRBF8LZ18Es1i+Ov
+	7xgAznZLXq53Cs82clhvq4h5VTW6qwE73bVPlcZRhJuMBLPpZAmstHUPQ6e6x5vv+KuB6F3/rxr
+	scU94qpU8ExpFxeUG367Hm/VtgWzREgt8q8McHSopMCE9EVLE9TTHRAJbpYJKOdV0HhVRA8u+GD
+	9SBUWh/3BUSezojEpJ8Z8uKK5PqTjcLACBFXU+wDbegj5YitT3md0pWNUydfthZVB5ECKe4N2kN
+	qYUe6a+xzM5HjvaiOEqQy2jLScIbbmPlva/jyjCgj4+SR8uqBgoz7VxY1n8A76uvUDxcjoCMr1V
+	a8qQ3fd024NiiCt9ub9YdH2gvqSV+ZcyvwEmWnIZl4B+nsHcYiqv66FcRxSwQu0qvMU6+r+3L+X
+	j3he5Q3ofytILixD1N2rEj/+JLSTU/BqgxxPR3w==
+X-Received: by 2002:a05:6000:420a:b0:4f1:580e:4506 with SMTP id ffacd0b85a97d-4f1580e487fmr9185799f8f.20.1798367953548;
+        Sun, 27 Dec 2026 02:39:13 -0800 (PST)
+Received: from [192.168.1.11] (a109-51-194-97.cpe.netcabo.pt. [109.51.194.97])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0e76c8086sm30930325f8f.55.2026.12.27.02.39.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 02:39:13 -0800 (PST)
+Message-ID: <d34d0fa81a6214de8351ca947982111280a04d99.camel@gmail.com>
+Subject: Re: [PATCH] remoteproc: qcom: Report a running remoteproc to new
+ SSR notifiers
+From: Vladlen Grachev <webholt@gmail.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org, Bjorn
+ Andersson <andersson@kernel.org>, Mathieu Poirier
+ <mathieu.poirier@linaro.org>, Srinivas Kandagatla	 <srini@kernel.org>
+Date: Sun, 27 Dec 2026 10:39:12 +0000
+In-Reply-To: <sashiko-outbox-289246@kernel.org>
+References: <20261226-op3t-ssr-replay-v1-1-7e0496107225@gmail.com>
+	 <sashiko-outbox-289246@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.58.3 (3.58.3-2.fc43) 
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -58,74 +103,34 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261225222027.74138-1-mike.michalo@gmail.com>
- <sashiko-outbox-288497@kernel.org> <CAO+rqLgxNuVaxspuvexHpqmr-u-nn=HRtXCUD6TZKU9j3bb2hg@mail.gmail.com>
-In-Reply-To: <CAO+rqLgxNuVaxspuvexHpqmr-u-nn=HRtXCUD6TZKU9j3bb2hg@mail.gmail.com>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Sun, 27 Dec 2026 12:30:01 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd-LjDQD9JJK2NyEXP3tynjuBSE6kf=K940nLf0R8huS4A@mail.gmail.com>
-X-Gm-Features: Aa3M54ovBQ70qd5VOll8xLrYhNnXIchT9IZsKKRwVA3ucTQw-UuqD7zmiv6p70Q
-Message-ID: <CAKYAXd-LjDQD9JJK2NyEXP3tynjuBSE6kf=K940nLf0R8huS4A@mail.gmail.com>
-Subject: Re: [PATCH v4 1/2] ksmbd: do not turn the ACL mask into group permissions
-To: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
-Cc: sashiko-reviews@lists.linux.dev, linux-cifs@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Sat, Dec 26, 2026 at 8:24=E2=80=AFAM Michail Andreas Michalopoulos
-<mike.michalo@gmail.com> wrote:
->
-> Hi Namjae!
->
-> I checked the Sashiko comments on v4 against the old code, on tmpfs.
->
-> - An allow ACE followed by a deny ACE for the same user: this is real. On=
- a
->   0640 file, "allow bob: Delete, deny bob: Read" still gives bob read. Th=
-e
->   old code does the same. I will fix it in v5.
->
-> - The owner and group bits of i_mode, and the ACL mask, are not updated f=
-rom
->   the DACL: also real, but the old code does the same. On a 0606 file,
->   "deny bob: Write" has no effect, because the mask stays empty. The patc=
-h
->   does not grant anything new here. Changing this also changes what allow
->   ACEs do, so I would prefer a separate patch.
->
-> - set_posix_acl() skips the hooks of vfs_remove_acl(): this is new in v4.
->   From reading the code, SELinux and Smack make the same check in
->   notify_change(), which now runs just before it. nfsd also calls
->   set_posix_acl() directly. I can add a line about it to the commit messa=
-ge.
->
-> - A chmod at the same time as the SD is set can be overwritten. The windo=
-w
->   is small and the old code has it too.
->
-> There are also two regressions in v4. Please do not apply v4:
->
-> - Setting an SD fails with STATUS_FILE_LOCK_CONFLICT if the file has a PO=
-SIX
->   ACL and an NFS client holds a delegation. The old code waited for it.
-> - On a directory, a DACL with an ACE for the group but none for the owner=
-,
->   sent without a group SID, gives a default ACL with "user::---". The own=
-er
->   then cannot open new files in it.
->
-> I have a v5 that fixes both, and the first point above. Shall I send it, =
-or
-> do you have other comments first?
-Thanks for checking these. I found one more case in patch 1/2.
+> [Severity: High]
+> Can replaying QCOM_SSR_AFTER_POWERUP here cause qcom-ngd-ctrl to
+enable the
+> SLIMbus controller twice on PDR-enabled platforms?
 
-> + if (pa->e_tag =3D=3D ACL_GROUP_OBJ)
-> + *mode &=3D pa->e_perm << 3;
-What if an ACL_GROUP entry has the same gid as the file? If the file's
-gid is 1000, an ACL with group::---, group:1000:rw-, and mask::rw-
-still lets other members of group 1000 read and write. Here,
-get_group_mode() returns 000. If no new POSIX ACL is added, those
-members lose access when the old ACL is removed.
->
-> Best,
-> Michalis
+I don't think so, but please correct me if I'm missing something.
+
+As far as I can see, qcom_slim_ngd_up_worker() waits for ctrl->qmi_up
+before it enables anything. This completion is signalled once when the
+SLIMbus QMI service shows up, and reset when it goes away. So if the
+work runs twice, the first run enables the controller, and the second
+one just times out with "QMI wait timeout" and returns.
+
+Also, if I read the code right, the driver can already get both events
+today without this patch: when it probes before the ADSP starts, it
+gets
+QCOM_SSR_AFTER_POWERUP from SSR and SERVREG_SERVICE_STATE_UP from PDR.
+
+I only have an MSM8996 device, which has no PDR for audio, so I could
+not check this on SDM845.
+
+> [Severity: Low]
+> Does info->running stay true if the remoteproc crashes with
+> rproc->recovery_disabled set?
+
+Yes, it does. But in that case the notifiers that are already
+registered don't get QCOM_SSR_BEFORE_SHUTDOWN either, so a new notifier
+just sees the same state as the others. running is cleared once the
+crashed remoteproc is stopped. I'm not sure it's worth handling
+separately, but I can look into it if needed.
