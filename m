@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.50
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.44
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798394057;
-	b=p5FY7XNZt6Hr63y3oCpfcV99YqbYpcmT3ubPNlxLtZt+D2ORMHonHzkvsf+377FCEzOw
-	 LhiCrNtSrcAG0PD9kN1q9QhZZuhogxEN031JcMRQqkiTNTfIfp/Jobl87aXCaedePADfv
-	 NHAq4f83srip45jVm6Ut6Eki4Kwi6266DgHsPq0ygfZSd4sKVQzyqXqxQb/wse10f7itC
-	 VQHEP7kx1BbxKGRykjWpfAiRYFmptck6TJSkmvtIi25nW4mdFkQ20N2RiBdUOcwUXGMpt
-	 H/RtT3DU/cBq/CVqGDXOco39Q6Km+R+OKYxegm9pPPWVrJot4JuzxTAfSwS1ql4xB0A==
+	t=1798395312;
+	b=yT+R0wLvjHO6dnSCSkxKwCPDkjPd3PNJuvIF5FWoRG3U2jzFf1gJCrIW8KyvBCl49IK/
+	 WIyji+kZu8Hx6i0YxCA6Fg0Bpr5ePoWBSCPK73CGFylPZf+fIzhB5CrBRFT+tRFx0VXMP
+	 p8l2txTxHj5292T/8ZHv97AkwYKlDSTx7XcEdiE6DGHtMweKFhOZaLKUHPpkGZXsyGBbJ
+	 gaW/6TkMpaqtB/JlxEBRw6kUB01uEDB28WQbM3GdQE1StmTdJcrkZQz2pHlUgBLIT+dKz
+	 ydtpqxnKQGf2p4BugfMBJr2hvMJr5ix2oAjTqBYvHF7BRuQjH41oLv6ds/WZS00BdEw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798394057;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798395312;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:
-	 In-Reply-To:References:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding;
-	bh=dRp38V/rWCuDNRTNp0RUPkEBlNyntN5myDypIn0JED8=;
-	b=Qu2iCMynP6VsgrLetUJNAS5d1ChO8qCdmvAbqdI+nLSfrEFZhdmBPaU6QLPKy1KaOtJl
-	 tUnX6G8gE8kahmNnZL6TG0T0kYNDG4wJ0UQAmiR4Pl6qOQMTHwNeDVLNwzvT2FitxCBnq
-	 KkiReKul5bNbDGqF0abBxtlaosN1e5NyoXRTDg6zAYGzXMEmMQ6KTQNEKpqOwuZBWs2/Z
-	 cOrA8hJtzpCK9huy8yAX9J6xhnFjFfCDuU7e4QjCXcf0aDa0xnTAXlJj3b34vgmcAVekf
-	 WoIur7r22wEfsnCyRR3Z9gw/8oHLkwVRE+Z8XxTDJQgJX/25kaXRdpVDVj3uYYXblMA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=EgZ5JF+m1KCTVDeuleLweQIQm0TrJbTxlk8kvCcP2HQ=;
+	b=mapyo5nhl0C9ymJV6mSRMDKdj5dboa+JUFOQNZ0/JGBu647igy3pNeJkTgAkfVBT2Aw/
+	 71DLw+rI2+0Ox/f5crA23eA9SIg5j/URkZPIHFzHrLikFbSLO88hxDAH89FWJWjTQ4JWF
+	 chNNzTfzEJXzKSfgWmWlb3qwKSVDMO7eeO+le8KY9NfzWSp58kIrYl7lSFID7V3lVcGMd
+	 xbN1ug52ccAiCHBCKFbbfyL48U9e1TfJpR48+e+l7diUQWqZubhJ2TpUbczWDVwd8Oj/P
+	 Kb/Vt56m0cta8SjXYB9GvKNFZNfGkybMoznhgfz2mg6RKGg52tDMl9ugpLu9TLclk2Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HHVJcjbR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.50
-Received: from mail-qv1-f50.google.com (mail-qv1-f50.google.com [209.85.219.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VsV9AMN4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E16D8606A31A
-	for <sashiko-reviews@lists.linux.dev>; Sun, 27 Dec 2026 17:54:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E16D8606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82C1B606A320
+	for <sashiko-reviews@lists.linux.dev>; Sun, 27 Dec 2026 18:15:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82C1B606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HHVJcjbR
-Received: by mail-qv1-f50.google.com with SMTP id 6a1803df08f44-924848e9a9dso54436626d6.0
-        for <sashiko-reviews@lists.linux.dev>; Sun, 27 Dec 2026 09:54:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798394056; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VsV9AMN4
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so31106155e9.3
+        for <sashiko-reviews@lists.linux.dev>; Sun, 27 Dec 2026 10:15:12 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798395311; cv=none;
         d=google.com; s=arc-20260327;
-        b=LIfA4oE10h34e4KR/U5kFr4r2rDK9gj5iESVYgSOxN6QseezHjjBX86kZaxH+aznux
-         1t/dN/YumRxV6qRAJRpTHetnKvK68hz+on/5z5eGJ0VcGa7MVIbeoT5fzwK8+4kyNjLF
-         4pG4RG2twsstJEEssvKlrAR9rDFAQYhcjVw204umvBJvFFld9m8rGZ2N1W+gRytKz3ON
-         7d+I+eFpbRJ9JjIAmCnS2pJFWdCkWPQh+k4ye2ktJWLRWWvfV+6l+wMw6AQV3WDRxrBi
-         pwpFJZyPYPJPExEdXSDiZV3yINSo27bPMyup/RLqfstVEJoOxUTsk/uagCjMzpWtb3YI
-         JRIg==
+        b=jBaEF7kJDq5mnxpo5fJXlzuD+OUiSNeZVFv8iz2i20OLvnYL8Z1daRLa9byPPeNQkQ
+         VLq+OAHn86jXm5KWr2ypp6GTn3yQk7gnlmS0lGpEvytcM5Vg6fklw8qszlLOFxn83EqH
+         xEp9cKREyMuTQVg4+95ArYDGcqOiQ1n9mopgjBtBw6jIdI1s1oAhoLOYCapJRsHUSwgw
+         otmMInqM72Cq9HHYJpZcYWGPjgJCKy41X6v9VG/fXPSaoK7AyySHxy4IE1gt+tkGyiRm
+         hnsb7a1ZXoOJ56y6EqIu32Ijw5mSFqRQJaaOGxUyO9Q5xJQgaxYV6I1huMloq3VylhiH
+         QFCA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :references:in-reply-to:mime-version:dkim-signature;
-        bh=dRp38V/rWCuDNRTNp0RUPkEBlNyntN5myDypIn0JED8=;
-        fh=MoEyDYoSm6Soq++dNN4LaKrgLkAwUzn3HaEzx+Myfc4=;
-        b=K4BJHEE+vKtztjdWWvderS4uvbHxnhi76n3pUtdGU+TnnJzY4ChdQW3A2aDP9hn2Hs
-         SfzDXCRcGKv4C0ytgj2BI1eiO9am3cZXNR8K4B8oLyq7F72kFeSgeqc0d8rJyNhfGAXP
-         8rDFg/iiqmWVcXz7g/vHEg0u6R7b3T8B+kf/Od4qOeIOhaT+JUMXl3lNOyGK934QfGna
-         /IDIbWfJlRYgU8eKi+0S3k9FB9Q2dFt/+qOeLYDZmSqEpfkXVCPE7MQE2MRoExBvvoqi
-         WO0OrnTxaucFnjqAO1DxQMW49g/P/SgpdGUWYG9zq6Y2d1NDv9wO0K2kXOr6pI9IKXRY
-         eTiA==;
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=EgZ5JF+m1KCTVDeuleLweQIQm0TrJbTxlk8kvCcP2HQ=;
+        fh=RU8nSI2EijC2y8B6rypEW77WbkjZMPjN4LQs4UIPXKo=;
+        b=speWPgSy3a2lSyOkzpJBIWdFNs4GUefaSR58KYOBulM78hZVS4JRX7EpXX8DSMHnLw
+         gvQYH3uyRJRsGZVLYiUe/t4mATSyhzJTHNM1AcogCeYjk4nhjXBDJacR2kQpbfyozWOt
+         I6P5njiTSS/ZD9ESAQ1HUdormWT3LS/4eY8vsGw54x8DzKbwNAAr1Iqi36aQzXozizyT
+         8+tqRMXYZ3Vwixp1EfIsddDrZolP5lQbMYufKJ9X2lOYG1/I91n3WJdOLZg9jyRUvT3b
+         cqHhJ4G+QhCHyHZON2GG1+NJW7HRjb4nNLFrcedOaYZTCBQiY2NCZX6VZ76bra60VW/6
+         BR/w==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798394056; x=1798998856; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1798395311; x=1799000111; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:references:in-reply-to:mime-version:from:to:cc:subject
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=dRp38V/rWCuDNRTNp0RUPkEBlNyntN5myDypIn0JED8=;
-        b=HHVJcjbRzOsTyM2knxmUwdiFjZlbbeelvOiESAakKnFbZkMaoOo6NYCwlEFhacz1j8
-         s2JkbxLEWCQFGzr7oilNWXWvohntCIKRPQXMbbUtQTy/EASQiV8fo2+H1hw+qN1ZHaS7
-         L8diQpeHSF7+rVUCZ8vpnIlr1jaMPcy7aOgiqt3/U4D0GD6Si+1bu2IZZ6SU0VYFCSxb
-         TeXrfwgH9OOFuOdTxc+QotrP2CX47kstXr5i1bXwrPY2O3us6KM+KoCSZXkOPyxQ7dHd
-         DJiE78eVqOILOkJTSTTi5WmSQib/2+zhGfJxMewMt3eVfAVeB47COHVA3Mc9VKSHmYM1
-         4aDg==
+        bh=EgZ5JF+m1KCTVDeuleLweQIQm0TrJbTxlk8kvCcP2HQ=;
+        b=VsV9AMN4cUXQJW6oWqAWHA0ep5EqaTcdSFoYLU9EgHzqMjjLRrRroLL5swmjRZNDrJ
+         IsP/eMEIkmIsZbOLKIddn3ruhh2nhbkykTP2caRism2/Wo698UFrLwAnH7JeKR+qZk/A
+         sIr7KU8jc1n0x1yFj+Zt/r3ilXEbFvk+j9LwaAstTzkwcKkXlc2NOu9MIgyxjMR3vd3W
+         ZSLtJA2K4hiN6xAbnf+RtqdxjpucgC9AXBrhoYg9ESlDp9SgHx4mQzBuulfevYl3kPih
+         KUEa3rCjTxlSajqhkGRUxxN4oJ0IISCnr34Y8i35JurnxT/jtd+FAHKk9G0S1X4zLAIY
+         T8mg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798394056; x=1798998856;
+        d=1e100.net; s=20260707; t=1798395311; x=1799000111;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:references:in-reply-to:mime-version:x-gm-gg
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=dRp38V/rWCuDNRTNp0RUPkEBlNyntN5myDypIn0JED8=;
-        b=oTfIO+aQy2fxGvR37//LOjfBFWlDVaPhYPIvkQaojLwmUiXy1lhWImIT7SJ5gjK1R3
-         T7qxQGT6A/l7Seh2dCfUPFKSbtsnbJImelvJM9Sddv2MOmKGzNzHPcuQn/2AhiYFdWgi
-         mKhlYfJ5bmv89dEwDIL6WAVwswZ57hi0PoTLnXKZHwk/Cs5PhU5oW2IPycWT7QfTWTJC
-         8XMgFW/Z1maJXIR5WKoERKYcBvqGQjLPd6PhRc9ce+Yd6rq9zzpWLnrurFKmyUVgoKSF
-         BwV2KJX2VR1bpaLOh9f5yOKKpqBOwSYGs6z8QEccL9c3FM3pU/2r4y4CPOoBYJuom2dD
-         ca6w==
-X-Gm-Message-State: AB4q+uELqP38rphanSnwMe+Dlqy1Y3ZnhFFttHiWbCpmjilkGMtkbGhO
-	EO//DPKd6LBttTF0J3tK0sglgySPkKU47sQSXjiofpE/UzNljhoxDIGFTO5qdU9/YfagCEsxa28
-	+c3xcUmbgDlqqIIU/EDbhu98QrDuVkeno9N1Q
-X-Gm-Gg: AZFdTZfWhqSs3P+Lsz5YGis1D9LDelbWQBScEihDHvNp7JCDH+92uKgYA6b1GJ7PZEv
-	Bx47OcLP/vLDZoB3m9pBG2Io8crkmnocqT0Uyl9YCyy59y0JXTPnXy6FHqBh+bXb/RwxNDd1DU+
-	Q4+7qcWdk8JL4z8AZC44GH68+EXVwU1U8uckyGYaaR4376azAmGq6I5djA8THdlaV4sX3uWIn+C
-	DysxJ7SOpopUk17VXIkGFBbjapQ4k0BIIHPJA6UG0RnnW+1rNELArgfZN8ldfQrczdDY3yttQzO
-	i97sfd8yS2RGKZJDtzCHfl9e5WNpZvRfkXV1WE1qoVBxX+1UUKTvNhXqibq7vXgIcqEKAmBb9qQ
-	N/gqz7KJmbF7jmjtun84o8MD4cRn7cbiOs4CYN2XtDKqR9CnotEgcp7sZj/M=
-X-Received: by 2002:ad4:5d48:0:b0:921:d99b:d94a with SMTP id
- 6a1803df08f44-9249fe5dc59mr311801016d6.44.1798394055896; Sun, 27 Dec 2026
- 09:54:15 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Sun, 27 Dec 2026 09:54:12 -0800
+        bh=EgZ5JF+m1KCTVDeuleLweQIQm0TrJbTxlk8kvCcP2HQ=;
+        b=x1reqg/kcwvf9tlmQNMMMdNqJbYY/s5rcu0dKZ0rDWRy2YDOdT5/PwH28zzVIKkEIg
+         ZkohBU40BJlqDIsDKmiflcx7RBtso+1epexNLy2C0yB4ShXiYtMhqvbA0pfPd6BB9sF/
+         owRGvrS/Aie/yNHmPo/rzmcIDYGTXlbb780EKg4Vu9GjsMy36GKFG06d2BmnLFoFSL2s
+         f3gtnWZfoefAbJhi09kDAPkFUvUCN56DBOApqDX9qt3ownPlcIKONl43fp9xC2jg3hRQ
+         Cf5qjk2g7TC2pLugnoMKPM6kPbOZIYo9LT3YoGLo0CpnjnyeHHmCGfFbu3yZZVu1FpCu
+         w9vw==
+X-Gm-Message-State: AB4q+uEKR2CkYbQUBc4672/v2Kfg1h3dcAbzAOwr4Of7m+L+Nlu1iIkq
+	ed8AOMj9Wy5eBVp6bhOKsVb6udD0MSj+99N0j9Uk8Q031mVBC4m/a+Qt8r4PagEcCzn9WES4xWj
+	tI5l96shV07/vGE+VEO5vwlKA3k8oszJTD+uX
+X-Gm-Gg: AZFdTZc/wcJeihJG7D2fCO4rD06xQvCt6IlD30VpKGMCnKtei8uVwiFzkzrUXTDq6wH
+	sy+mB2f4LE/4MUN/H9N/+cNCDTYpIKvALzHAFo2ROIyP/q+5bIbDPe+VRo8E6gy90xHLxe+74gH
+	r4bfp0/9bPk6nwJT2WGP50jJjyUXc5yz7L7Q+QYz05TH3zt1vfnVKmIyu/dLPWPS79S9yCg582x
+	ZohoQiotyVL8vTUrf5HzopOKuHGin2KQ03RzOyAOTEXUJttMXhddn8GO+bAYDcnS++yVkKP9VWZ
+	pzF6U7gRlDUH8Nfl0NiivYK0M+JFUyIljaxpZJO4TSBb7GiwTfjMucFtKM7JrgE21zsomkqBUj6
+	MSbWx1DlkpKuO1IVlIuAa26im7KMbgGV8nxCCODKu4YhE6s7hUJC6yUVQIeHQZkh1bQ4DPG0SW9
+	dUphDlu1+9nvzZEvakTPsY8+8781kQ3EL0sL3EV6V9u8+Wtns6e7q+aYQX/thYadP3+iuYMsbxX
+	EWejF5Lym9Dy1TtO9uEyCFPzVAl+q1Ih0KmtVkM2g==
+X-Received: by 2002:a05:600c:4f4c:b0:4bf:341a:a8 with SMTP id
+ 5b1f17b1804b1-4bf341a0169mr33177765e9.28.1798395310723; Sun, 27 Dec 2026
+ 10:15:10 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -105,84 +105,77 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <sashiko-outbox-289684@kernel.org>
-References: <20261227165941.197050-1-raunak1234singh827@gmail.com> <sashiko-outbox-289684@kernel.org>
-From: Raunak Singh <raunak1234singh827@gmail.com>
-Date: Sun, 27 Dec 2026 09:54:12 -0800
-X-Gm-Features: Aa3M54ozVL6anzRpGHcRRGYcSSE1jNCSCCbxBxDja0SzshJhKrbgjdpbBUHsYMA
-Message-ID: <CAM7m0msmQogR8A45QVPQSiYOW8xsbx5nkMrXDtaYoB5inCfDGg@mail.gmail.com>
-Subject: Re: [PATCH v2] ASoC: amd: yc: Add DMI quirk for HP Laptop 15-fc1xxx
+References: <20261223220709.169970-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
+ <20261223220709.169970-3-prabhakar.mahadev-lad.rj@bp.renesas.com> <sashiko-outbox-286612@kernel.org>
+In-Reply-To: <sashiko-outbox-286612@kernel.org>
+From: "Lad, Prabhakar" <prabhakar.csengg@gmail.com>
+Date: Sun, 27 Dec 2026 18:14:44 +0000
+X-Gm-Features: Aa3M54oXNvbNbJWxbN1aJjvFOLTQUY7a4NfMR1WmI09FL3SAEaepqf-Cra9lRak
+Message-ID: <CA+V-a8t4TVxcUMfuA=m6yOGxVcym0GzU8ttczkHm9Sj_1BOUSQ@mail.gmail.com>
+Subject: Re: [PATCH 2/7] arm64: dts: renesas: rzt2h-n2h-evk: Separate ETHSS
+ mode 6 setup
 To: sashiko-reviews@lists.linux.dev
-Cc: linux-sound@vger.kernel.org, broonie@kernel.org, lgirdwood@gmail.com, 
-	Vijendar.Mukunda@amd.com, venkataprasad.potturu@amd.com, perex@perex.cz, 
-	tiwai@suse.com
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, 
+	wsa+renesas@sang-engineering.com
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
 Hi,
 
-Thanks for the review. I checked my system and its DMI board name is
-indeed 8CFA, which is already covered by commit c3b376ca7fea
-("ASoC: amd: yc: Add DMI quirk for HP Laptop 15-fc1xxx") in the newer
-tree (my local shallow clone didn't have it yet).
-
-Please disregard both v1 and v2 of my patch.
-
-Thanks,
-Raunak
-
-On Sun, 27 Dec 2026 17:04:24 +0000, sashiko-bot@kernel.org wrote:
+On Wed, Dec 23, 2026 at 10:12=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+>
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Low] ASoC: amd: yc: redundant HP 15-fc1xxx DMI quirk shadows existing
->   8CFA entry
+> - [Low] dts: renesas: unused pinctrl header in
+>   rzt2h-n2h-evk-ethss-mode6.dtsi
 > --
 >
-> commit fa490d137b69e58468db319f0b31f4bfbab6491e
-> Author: Raunak Singh <raunak1234singh827@gmail.com>
+> commit c008276176fe0ecf6f077156df37bb61688d5610
+> Author: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 >
-> ASoC: amd: yc: Add DMI quirk for HP Laptop 15-fc1xxx
+> arm64: dts: renesas: rzt2h-n2h-evk: Separate ETHSS mode 6 setup
 >
-> This commit adds a DMI quirk entry to yc_acp_quirk_table matching HP
-> Laptop 15-fc1xxx by product name to enable the internal microphone.
+> This patch moves the shared ETHSS mode 6 Ethernet configuration out of
+> rzt2h-n2h-evk-common.dtsi into a new rzt2h-n2h-evk-ethss-mode6.dtsi and
+> includes it from both the RZ/T2H and RZ/N2H EVK board DTS files.
 >
-> > diff --git a/sound/soc/amd/yc/acp6x-mach.c b/sound/soc/amd/yc/acp6x-mac=
-h.c
-> > index 26a1e481121f7..2c9cbba185d65 100644
-> > --- a/sound/soc/amd/yc/acp6x-mach.c
-> > +++ b/sound/soc/amd/yc/acp6x-mach.c
-> > @@ -80,6 +80,13 @@ static const struct dmi_system_id yc_acp_quirk_table=
-[] =3D {
-> >  			DMI_MATCH(DMI_PRODUCT_NAME, "HP Laptop 15-fc0xxx"),
-> >  		}
-> >  	},
-> > +	{
-> > +		.driver_data =3D &acp6x_card,
-> > +		.matches =3D {
-> > +			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
-> > +			DMI_MATCH(DMI_PRODUCT_NAME, "HP Laptop 15-fc1xxx"),
-> > +		}
-> > +	},
-> >  	{
-> >  		.driver_data =3D &acp6x_card,
-> >  		.matches =3D {
+> > diff --git a/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethss-mode6.dtsi=
+ b/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethss-mode6.dtsi
+> > new file mode 100644
+> > index 0000000000000..3a66b7d95de20
+> > --- /dev/null
+> > +++ b/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethss-mode6.dtsi
+> > @@ -0,0 +1,85 @@
+> > +// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> > +/*
+> > + * Ethernet configuration of the RZ/T2H and RZ/N2H EVK boards with ETH=
+SS in
+> > + * mode 6 (default): GMAC0 is the CPU port of the Ethernet switch, whi=
+ch
+> > + * controls ETH0 and ETH1, GMAC2 controls ETH2 and GMAC1 controls ETH3=
+.
+> > + *
+> > + * Copyright (C) 2026 Renesas Electronics Corp.
+> > + */
+> > +
+> > +#include <dt-bindings/net/mscc-phy-vsc8531.h>
+> > +#include <dt-bindings/net/renesas,r9a09g077-pcs-miic.h>
+> > +#include <dt-bindings/pinctrl/renesas,r9a09g077-pinctrl.h>
 >
 > [Severity: Low]
-> Does this entry shadow the existing HP Laptop 15-fc1xxx quirk in
-> yc_acp_quirk_table?
+> Is the dt-bindings/pinctrl/renesas,r9a09g077-pinctrl.h include needed her=
+e?
 >
-> Commit c3b376ca7fea ("ASoC: amd: yc: Add DMI quirk for HP Laptop
-> 15-fc1xxx") already added a board-specific entry for DMI_BOARD_NAME "8CFA=
-"
-> later in yc_acp_quirk_table.  Because acp6x_probe() uses
-> dmi_first_match(), this entry matches first and shadows the 8CFA entry.
->
-> Matching DMI_PRODUCT_NAME also forces ACP6x DMIC registration across all
-> 15-fc1xxx board variants regardless of ACPI _WOV and AcpDmicConnected.  I=
+> This file only references pinctrl nodes by phandle and does not use any o=
 f
-> this is for a different board than 8CFA, matching its DMI_BOARD_NAME
-> avoids shadowing; otherwise the shadowed 8CFA entry should be removed.
+> the RZT2H_* pinctrl macros.  The GMAC pinctrl definitions stay in
+> rzt2h-n2h-evk-common.dtsi, which already includes this header.
 >
+Agreed I will drop it.
+
+Cheers,
+Prabhakar
+
 > --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227165941.19=
-7050-1-raunak1234singh827@gmail.com?part=3D1
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223220709.16=
+9970-1-prabhakar.mahadev-lad.rj@bp.renesas.com?part=3D2
