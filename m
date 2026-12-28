@@ -1,145 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.98
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798469446;
-	b=0JRkQh2tT5QC+x4k5Jl8J5tYY7wSRCMxrT+jHubZEOPQbmGQmNzKf5R68kbhfsWffouW
-	 o5YXUeo/kjRo3jzABESEqM+AzReJQ8/S0l9vmYwdt6icASl7RTMWz8ByLgBHRo1WzpCxu
-	 qYca2VkYqkE+zDmTS6Es2wIqndRy54zjFhWF6mIzS+kbrxrbxQphRyZgBM9vHGsngREBi
-	 HTntu7elrk/BXU7ELosbKqUXCazmxKeh2VWlN7KrvTn9GGq+e8GvzriwDgeI5PUoltvUM
-	 YFIOwoUy9llqQw4TZ+lIItUFzFYbmrNKpr3se5vC0pOb15CKQh7xv7WWcrziWciI+Xg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798469446;
-	h=DMARC-Filter:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:msip_labels:
-	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
-	 request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:
-	 x-ms-exchange-antispam-messagedata-1:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=lv31lwgRxgrdx34f+b6fghVnUvPFMW2/NkxEg5XKwUQ=;
-	b=mRbo7pHMSJEdgOKnRfDTMCrsGN8XeLX1S4FDDWPmmh/X6fQ5GdwZLxRH5URciLIoHa6k
-	 cOZY6ZlDQYXWzcI9c9IXuorqdqk+w5TNBjhvSf1jAjnNmRMQj1uXUvOOQadnng/TSQOF2
-	 QYGKKszRRNn6MwUct/mawdDp8JZQMcDQR/01KXMy6rDDrBi1YVICXH7YzDlhKnrHDzN7x
-	 uUmmW/b0Ua7T0f/I1fNldkoZ9LyaBYCJnOzSRPG6NTsxtv7T3WspXHFvbKzc5K5EcZot0
-	 PJVUmLA4GrCPs5b0VaxrWjnfT9E0bqVoTOq1Q6RgIEJEoZQaj8fGN3Al4ZXm8twGGLg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=atlr-engineering.com;
-	spf=pass smtp.mailfrom=atlr-engineering.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.98
-Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11023098.outbound.protection.outlook.com [52.101.72.98])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798471422;
+	b=3ZRf5kqWNTbQGyxtVHExo/ayvBFwhmA+V59w64t4kskoYU84XnVF52NlzVP03WUA5X6y
+	 zaFa4ItfCJJOEGZMnqUZdEzaeQl2/353Zd3uJzFbGSX6AKWf+xAn6gYuMmFXVDaBFPVug
+	 lB0LS0hn+D64Bc1BWgsnU3HKrQ0LZC7Mq/7kFk/OnNwrSIMv4EhALFpIyTanoe3+KxS/s
+	 58JplOTiDo6epd+Z+4H5qgi9kpgF6M7qwm8p5QHKwT8Cj3GsQDyodZb/DPGoQF0QQaHIV
+	 D3ge+YXKGvHamVrUNRi+liDQ/aIYzY+qGy8HR75jslMEKE9KFGgcUhtsebqHcEHKabw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798471422;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=vnSgq3Z5h8C6SKMkMHIZKlpzYn3H9wf7l/+t5he+Q8Q=;
+	b=d3bcVE2/vXNel53jZEyhZo99SxL6d/wqRvFIXyx9N5RPCcdWHEp0oKGxpN53LeA53IRO
+	 HlooeEykk9A3ysBM0G0b0GzDNqOMA5K+OuMVPX0sD3C6Hv3CXE6821tD1E12kwFaEVCv4
+	 Mi06K5mhxeIL7E9n2weKn7ivN8Nbj42MWFdavc0ioANReq+CweKxTtPVdir5UgVj2HnQ9
+	 d6w+x2zWFLa3i1QArzwLSJ1HFn/pKywXxxEWzSZX/mUa2suZ1mPpLXnEQAtNRQptiZt5Y
+	 lBDOmNPg7AyiaxaDyCKaDhAE/5ErFyzeunTT3Y4BRk9D5JjaAtvJAr3WM7i1tHzac/Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="vq/GU3xd";
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC007606A682
-	for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 14:50:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC007606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=atlr-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atlr-engineering.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=SWwQ4AL3fAHNi1UPwcJz/HDSHnlkvORDqPyt2OqIELNmecBkPYGGlwh/QRKQToBcJCDtG/6XO9i5JCjCUeToKn7RqMEn7vK/ok+S1RVMEEB8y5jFwFv14IYiR3nxZAD9Qy8ej6P8Shxq4Gyvuy+1ihoefLsgSuo7ps8cPtJOBCsiPmAy+Sid1qlz40XdPk6Yrrn1/AsBowgxv13EUYNYn/FORAt8PjHg95qlJWPIeD41wJt5k7p3BiUhyi5xl6dtF8Z/ELvXhDPumqfNpWD0BhfytN7qR7GQCxZRjuuKJwczfHPrEacRIKWvm4QIgou0ibVMXn3Zd6wLlmciAbA29w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=lv31lwgRxgrdx34f+b6fghVnUvPFMW2/NkxEg5XKwUQ=;
- b=d4IplHBpXXqPlSagVr4k9Oi160IIJQEW3B1H7gth7TkKIaFpfg/1c7jFqS550yDA+52ii5cIJmKfl9GLsovL26P/Ungliv4WxIeRWznf0Xi5uOOw32SNJmaX/up9JJpF3FJe27ct7bwZjGXv+lxHPondPFoupkv2oc6+KgcKFv5ba4uRqJ7iMxOk8u31i/b4U+WSbwHn+/K7fFRIAhrwUg8OhSaDMHqe4U4i0AHqN08g79f7PxnVdo2RjQcA+r+lz1hZbaRjDt339sQ9GqnbMRWScvNVPpkhcCNJPxKxgQGGiOHmUrz++B91G/wCZrHTtYiZAnDT8hjoXNxWvSTFxQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=atlr-engineering.com; dmarc=pass action=none
- header.from=atlr-engineering.com; dkim=pass header.d=atlr-engineering.com;
- arc=none
-Received: from VE1PR06MB7086.eurprd06.prod.outlook.com (2603:10a6:800:1b1::24)
- by AS8PR06MB8242.eurprd06.prod.outlook.com with HTTP via P2P; Mon, 28 Dec
- 2026 14:50:41 +0000
-Received: from VE1PR06MB7086.eurprd06.prod.outlook.com
- ([fe80::a84:ce4c:fbd1:4704]) by VE1PR06MB7086.eurprd06.prod.outlook.com
- ([fe80::a84:ce4c:fbd1:4704%5]) with mapi id 15.21.0755.012; Mon, 28 Dec 2026
- 14:50:41 +0000
-From: Alexandre Rapaille <arapaille@atlr-engineering.com>
-To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>
-CC: "linux-remoteproc@vger.kernel.org" <linux-remoteproc@vger.kernel.org>,
-	"linux-arm-msm@vger.kernel.org" <linux-arm-msm@vger.kernel.org>, Bjorn
- Andersson <andersson@kernel.org>, "mathieu.poirier@linaro.org"
-	<mathieu.poirier@linaro.org>
-Subject: RE: [PATCH 4/4] rpmsg: qcom_smd: Receive packets larger than the fifo
-Thread-Topic: [PATCH 4/4] rpmsg: qcom_smd: Receive packets larger than the
- fifo
-Thread-Index: AQHdltbuv8wrVfUMAkmOpk5glHbs+bdyg9wAgAADuTU=
-Date: Mon, 28 Dec 2026 14:50:40 +0000
-Message-ID:
- <VE1PR06MB7086B45A5C50B215E59D3F548522A@VE1PR06MB7086.eurprd06.prod.outlook.com>
-References:
- <20261228-smd-rx-fixes-send-v1-0-fe09cb9bc14d@atlr-engineering.com>
- <20261228-smd-rx-fixes-send-v1-4-fe09cb9bc14d@atlr-engineering.com>
- <sashiko-outbox-290540@kernel.org>
-In-Reply-To: <sashiko-outbox-290540@kernel.org>
-Accept-Language: fr-FR, en-US
-Content-Language: fr-FR
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=atlr-engineering.com;
-x-ms-traffictypediagnostic: VE1PR06MB7086:EE_|AS8PR06MB8242:EE_
-x-ms-publictraffictype: Email
-client-request-id: ed444481-8b3e-40cc-b8de-5402348f1649
-request-id: 38f74d01-f368-420f-9be3-08df64f1f161
-x-ms-office365-filtering-correlation-id: 38f74d01-f368-420f-9be3-08df64f1f161
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|10070799003|1800799024|376014|366016|23010399003|261223233116899003|22082099003|18002099003|38070700021|10067099003|261022105027099003|261009223027099003|261026140227099003|261028144727099003|261026121527099003|56012099006|4143699003;
-x-microsoft-antispam-message-info:
- fSqSMk5oLpSl+tf8R05vSR1zMg+u/hVaxbhlG11VQhFGIwU4KHpQtgDTOiWbxm21rxreaFl0fweEf93kkLlwKQYKP7YGvPxNfrCdtQv7IVxFkgK/7TfPrLEYkwc2zyjRcda314fx4ob9iRDNvCd5AOBChAYcnUllvXYjPn29k4cylB0XpAICnzaeum+gx4YRGLkZZQYmqNsBLaFpJPNt1Y3iT3IYbfxuuQytuCS+D8RepvlT9kc9POO0pu1RrI31KAsagggBk4ijTRHHB0QsRnUsoZadKXqZU1YREk3DS8O13w8RReDAUdN4Gc1zHRukQmuR2mf+NGoWYggK9BUpNIzV3vjJKP427zdevhwHu7YjbEJHd/+aQzZ6SfCM8tnAEHdXlg4HBwK/1MrbO7/OQregp5qXWXN9vFMazV6RlRR+/JbG2EIKWeN1sTopgnZGLKiNog4SoCRYKOR29Jo9xE6LqWAiepCECb9/AR/HI3scV82WZ+II9+9Mup5UFxWAB2SyMHnfDGfNgGmPMemSW19sd+qKywiiY+ubU8kLSa/DTLuQM4/nFsOfUpnBBYnRpxrxgQMD6O3JiKRwYcPGeIEIQG0VncLUBgRqQ3kr9u/016GyKU2QXjzzpiMxlQeC/Xx61NwmKRT7ZrS0JeLTH0+hFWu0LO7eHHLjqjulpFdAVh2ipEuQ/dA7YUVrbfajd6PGIBEy9gU6CBRiKDqBwczGAeUn1I4wOmGbuygvwt0=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(1800799024)(376014)(366016)(23010399003)(261223233116899003)(22082099003)(18002099003)(38070700021)(10067099003)(261022105027099003)(261009223027099003)(261026140227099003)(261028144727099003)(261026121527099003)(56012099006)(4143699003);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 2
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?K6guatZEl4Ct9rk66q3CplAlz4JQiQf29q7I1aIn6Pr2ZrrMXZZbe7An9D?=
- =?iso-8859-1?Q?S9F1kewAx/OFPtIXsS9I0rI9oT52VgXomMAxk+9yWn4ZJe90ZEhb0dgyoS?=
- =?iso-8859-1?Q?jfm/hY2QGUpUELJB5JRzhVZxth4R5ouxMRkQuO93TQhhs8N/HJpBot39Uc?=
- =?iso-8859-1?Q?NVAlC+BHJNXxuBRSG6wAj+HbgkFeJDseHTAlSGBlsYIT7q5Rx6o+PY3618?=
- =?iso-8859-1?Q?/OXN5E81ofJFxBT2XLpdIifqSeSi0kTS7Nc/oZjxGHBv0gjhbHSLqiM1/7?=
- =?iso-8859-1?Q?hNI0qvIYngqzEZT2Szh3CgMnMc/7gadsApD67DGs4+wCiNOQEdylpm1MOV?=
- =?iso-8859-1?Q?bSB1mIGjWFyov219W/ryfOYS6T/aIZQfimFX/u9JzOmiZ2Fj0t0abZ8Uoh?=
- =?iso-8859-1?Q?uNqmPSew0D7G24teEgrNlB/AgxVfK+QG9YOZ3whUG9G9ZyxHrdVyPKetM+?=
- =?iso-8859-1?Q?CNXQa9cCDQ5l6lJ7XVaqxY37l3a3Pt3H0/tVRLIavj9VNF1YUo1OFWXQgF?=
- =?iso-8859-1?Q?jBn9RZYS3Zmp4YIsyB8O/XPn7hwRGhFGOS9HdX8YAn4n3Eg1DsMAUsqFhk?=
- =?iso-8859-1?Q?zBVyOMGFGISuUMX+T1pPz0tys5R7co/SJE+23I/CFV17r7yafwmpqcQ5Qc?=
- =?iso-8859-1?Q?+jxtYr5D6pHcRF/276Ohn/YG/N3BxEk4RHHK+X0c275MghtIVB9JtkuLc7?=
- =?iso-8859-1?Q?oysp357udh6enKkXYwvra63IjFmi27ouUfDe3n+Oi5hwQWsYXlcvW/R7mb?=
- =?iso-8859-1?Q?jRTktVwho02KBBIy9p1AHc6pPFIAyDuhTg1O0zOw0liG10OrvWjkMdiJ34?=
- =?iso-8859-1?Q?DFJ8de9qbv69s55GWTXTaqYrAoAnCGaMWiujsOdTLGugrOS5KDN3A7TbKn?=
- =?iso-8859-1?Q?DsiWDKW93vMDNErvexip8wDL/W/5OThGa2CePwwY4f1iewMjRWXWnf1aYw?=
- =?iso-8859-1?Q?dAuw7hfG+Om0EQfyYEY9qo028sg50bGPmfQIUAujDC9DuIEMYF7r+bNTk/?=
- =?iso-8859-1?Q?MWlJgl709WCweLKGqG1rv9XWdrbUw17yLKwQ2Dqug8NdLQ8TjC5Gpyu2lU?=
- =?iso-8859-1?Q?+30mryfYgsCZtqnTwdn1cKl8mk1D0RRKb6oGgR26yMK/+QIUhZTevXbKpQ?=
- =?iso-8859-1?Q?xi+VPW7s2xiPQP2Pmkg3LSCDRt7lndM4/ncuPh8/LVnOm0km0rDokYb5sq?=
- =?iso-8859-1?Q?GDLoyzn+YkS6RQeR1TKC7VlAZh9BXdIZPmxfe8ZEJdTPe84Lht8cYrY14J?=
- =?iso-8859-1?Q?WvfVluGaG/ZTQshDflku+ytY7AfYu+tNODhpqjt4ZRAzI8AfBtL8pAjyWa?=
- =?iso-8859-1?Q?w4GEEWg7sLIE/PrXGNpzi4zaRVCIDLcvZRaKRz0gthhTrPJkRdYtqd0HGT?=
- =?iso-8859-1?Q?hud8LW+tzYBuLUIEIleVHrJoCH8q+nQoZ14W1pkIyMsfgOZ+Ml4ci+uqgG?=
- =?iso-8859-1?Q?u5JtUc1SwE1YGtRESxHDolgoqVsoA4ynAMO4yl297ctL6ioh1s8KBlBbFs?=
- =?iso-8859-1?Q?8LVjGDprIIRDNE/TbdlD113bwR3wCEo+SoXfUPCarUWd8UKGPAEsVmQMlQ?=
- =?iso-8859-1?Q?C0JO5gqPeD2osRD4LSN3scvbMDFjQ4dwcJyvUR1YeEm27LVEdwYM+f/wUl?=
- =?iso-8859-1?Q?rOoY2/DX1Niy+mxaVRzRBwE8ic1TCcJuz/3iIPdTcIZSIWgY4vgNuxT9Ut?=
- =?iso-8859-1?Q?cQpEgNiDOshibw8NyeGA+VlCnfNicMHKYiqK40AFDR5Xpkw8qdbLzw3cgZ?=
- =?iso-8859-1?Q?76sGCbAizM+10m/4vLnt46eCAjI90PVOIt4wg757BmMGGl4VUYeXdfukuq?=
- =?iso-8859-1?Q?okuACsbzNQvwgY8SM5ppMGqnVAyvHwvCshsCy7pv88QZ707nswDp7Revto?=
- =?iso-8859-1?Q?rF?=
-x-ms-exchange-antispam-messagedata-1:
- DK+jUmXEOwxIyd0lbKUC4ybw3AJ/Zz9qjrUA0ZUyaMig92KjGfDBGg3o
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24C8E606A682
+	for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 15:23:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24C8E606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=vq/GU3xd
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4f10ba7c9beso4004651f8f.0
+        for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 07:23:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1798471420; x=1799076220; darn=lists.linux.dev;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vnSgq3Z5h8C6SKMkMHIZKlpzYn3H9wf7l/+t5he+Q8Q=;
+        b=vq/GU3xdpYc6uqypmPj2qHDONtV/r5SiNTUedYLrwGpY4A0MQG8JWtNZdHRIRG48Rc
+         P8vXlFuFhphAQj2tuCHjnz2wfH/qzHyBlCaSvF8XzZk5nIYxok5e5feftVRHrSYhthUb
+         1YvyZmeI6q+9MbswCeBlHSzmTupal12IvUHNVHQZMJyC7okuEwLwezLm0wg2EhxyNRrp
+         WRRFcucKVU8zXyBmAQ3/q2E1gm6ARhuH+LBZxpk4VGZwwucQJsIbvzh4P1ekj3+XQ7+6
+         29wk+XvBhnS6Dsgo8qydWQQqnrjz9/mbuRO6wxlpLKPxyMb6h1TEbAiWmsye1tu8ePwQ
+         gUrQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798471420; x=1799076220;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=vnSgq3Z5h8C6SKMkMHIZKlpzYn3H9wf7l/+t5he+Q8Q=;
+        b=FHJzgvK6WV526cvh8gSGHMrkNIkmFjiwX1NCy60xgO2Ud6RwAdJ3/GPvZNssC7Ealx
+         0q6gEXHxI64er99YhpISvpC8vOjMq4jW5Tgi0RomzVS2DOBZUL0LpUWktAQI0yj918/c
+         m0N1efn+eCwkLyEdQALTUgTle1aDki82XhEjtxFdHNYhRm4xymKyXokB7jGHn1E973AN
+         rua8xqVgsUCHwnUeLmSj83mDQaKvzTWcqojwIzAJzwsv4j6k2dMszW7kiBRwRAFFbi3k
+         GWzFQj551OnxcOCiwSMYHUJN1QAx8f20D7PJYmQIXvjvPZ9amIPgJRFUcSIYZ4BT7B+2
+         f3pA==
+X-Gm-Message-State: AB4q+uHcgaQ06xoRQ+lxMzDcTLhvZ0yo/ajFN2s0Nd9YL2pLsolZTD6W
+	JpuUZM6JjkbnA5ScKgmDp0LIj9/bibdG2JZPGU+4STR13EjbCHEQZBPPEmOjnsqCPLWGuyusghn
+	dkbnge0Y=
+X-Gm-Gg: AZFdTZdCEDIp/odlDvbNW5Us+OzUTL8+1Rja0FrQ2KoELnKon/9JtO6a/cFfa9d3ka0
+	E0yuQRYqsj1abW2MWmecGS38EpZwCcw5cTFHCymNE9GCbX55ep6kx+JS8PYSVJMVGOq9xfan6MC
+	I1JPVZIe+wNAQrkn5Zq3OL2J5VU+YYUt/gEP0v/eQJU3l11a5BAZjs7zxlpxxAYHYaIgRfv44zI
+	X6UY0laED1IWUyun6dwOpQ14+M0O10448GlT1ljM36Pj/pbQK2REnNBMYdzpQlkaNr9OlEn9BTo
+	HOEWz4w44TrHFEW8vMA+QzvQx1y6CIU/niknZBk4SQiX/knBP13lfctDlAZUZ9vqxAorCcuYIKx
+	jGBbnGwDYk3tFH253mJN4seF+t90QtKmme0xDs3aV7lpHEv57FDepAmNmTvitksUmtC2/s2JgPG
+	T+yzZ7NdsHcHq+QiQZdBUUztNRHThNvhn1M4ORxxkzwCUo4F9D4WWPJUjjZmihq1pk3n6Gq59Zd
+	f9ywmqwBbMHMivG6/mdsfhZ4UXov7E1U1SkODC+2f4LMhUNTUkztXzm2GqPlTXTBqO1h7/P7jSE
+	0sm+xlZWZgI7II4xtLGCEh7vnJrt9L+C7hSA4AIjAr9rlZVTWDcaqlMVuNU=
+X-Received: by 2002:a05:6000:2284:b0:4ef:ec52:5206 with SMTP id ffacd0b85a97d-4f00dbffbbbmr34290493f8f.26.1798471420481;
+        Mon, 28 Dec 2026 07:23:40 -0800 (PST)
+Received: from linaro.org ([2a02:2454:ff25:4f10:b72d:660:bf6:9ca6])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1392ffdd5sm38961567f8f.51.2026.12.28.07.23.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 07:23:40 -0800 (PST)
+Date: Mon, 28 Dec 2026 16:23:35 +0100
+From: Stephan Gerhold <stephan.gerhold@linaro.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-arm-msm@vger.kernel.org, linux-sound@vger.kernel.org,
+	devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+Subject: Re: [PATCH 2/7] ASoC: qcom: qdsp6: q6afe: Add support for PCM ports
+Message-ID: <azJ-9xxRmaFxjQW7@linaro.org>
+References: <20261228-qdsp6-pcm-v1-0-27884c52e380@linaro.org>
+ <20261228-qdsp6-pcm-v1-2-27884c52e380@linaro.org>
+ <sashiko-outbox-290562@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -149,44 +98,81 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: atlr-engineering.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: VE1PR06MB7086.eurprd06.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 38f74d01-f368-420f-9be3-08df64f1f161
-X-MS-Exchange-CrossTenant-originalarrivaltime: 28 Dec 2026 14:50:40.9441
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: ba695f87-644d-4185-a9a0-94d2dfd2f6c9
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: b5l+cZrUnUTeq3Zbd8QTuCGbCfh4d13xlmdxvX8KJO3MgBwczaMupidpQ9heaAMztDjG7BRDmBRo+WYxXgFhasHr4yH7DhSQ9F0gsA1sUZo=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR06MB8242
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-290562@kernel.org>
 
-> Can channel->fifo_size - sizeof(u32) underflow here?=0A=
-=0A=
-The remote sets the fifo size, I don't see this happen in practice.=0A=
-=0A=
-> Should channel->pkt_size be bounded before passing it to kmalloc() here?=
-=0A=
-=0A=
-Only a corrupt size gets that large. With the size forced to 2 GiB the=0A=
-allocation fails and the packet is dropped.=0A=
-=0A=
-> Can an unaligned len corrupt the stream and leak uninitialized heap bytes=
-=0A=
-> on word-aligned channels?=0A=
-=0A=
-qcom_smd_channel_recv_single() has the same problem today when a packet=0A=
-wraps. I have not tested this one.=0A=
-=0A=
-> Can a negative return from ept->cb() pin pkt_buf and stall the channel?=
-=0A=
-=0A=
-Tested on the Fairphone 2 by returning -ENOMEM for up to 200 packets in=0A=
-the middle of a stream. All packets still arrive. A refused packet is=0A=
-passed on at the next interrupt, as in qcom_smd_channel_recv_single().=0A=
-=0A=
-> Does checking qcom_smd_channel_pkt_is_large() before avail >=3D=0A=
-> channel->pkt_size unnecessarily demote near-FIFO packets off the fast=0A=
-> path?=0A=
-=0A=
-Right, I'll change that in v2.=0A=
+On Mon, Dec 28, 2026 at 03:00:36PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] ASoC: qcom: q6afe: order-4 allocation for struct
+>   q6afe_dai_data
+> --
+> 
+> commit 2b9cd95f841b67bd7e9cb6795ce2316044b34a6b
+> Author: Stephan Gerhold <stephan.gerhold@linaro.org>
+> 
+> ASoC: qcom: qdsp6: q6afe: Add support for PCM ports
+> 
+> This commit adds Q6AFE port definitions, configuration handling, and clock
+> IDs for the primary through senary PCM ports.
+> 
+> > diff --git a/sound/soc/qcom/common.h b/sound/soc/qcom/common.h
+> > index 4d489db393565..76b101ecec6d3 100644
+> > --- a/sound/soc/qcom/common.h
+> > +++ b/sound/soc/qcom/common.h
+> > @@ -7,7 +7,7 @@
+> >  #include <dt-bindings/sound/qcom,q6afe.h>
+> >  #include <sound/soc.h>
+> >  
+> > -#define LPASS_MAX_PORT			(AIF_TDM_TX_12 + 1)
+> > +#define LPASS_MAX_PORT			(SENARY_PCM_TX + 1)
+> >  
+> >  struct qcom_snd_tdm_slot_cfg {
+> >  	unsigned int tx_mask;
+> 
+> [ ... ]
+> 
+> > diff --git a/sound/soc/qcom/qdsp6/q6afe.h b/sound/soc/qcom/qdsp6/q6afe.h
+> > index 1ac70eb628574..846bbbd1635b1 100644
+> > --- a/sound/soc/qcom/qdsp6/q6afe.h
+> > +++ b/sound/soc/qcom/qdsp6/q6afe.h
+> 
+> [ ... ]
+> 
+> > @@ -239,6 +252,7 @@ struct q6afe_port_config {
+> >  	struct q6afe_hdmi_cfg hdmi;
+> >  	struct q6afe_slim_cfg slim;
+> >  	struct q6afe_i2s_cfg i2s_cfg;
+> > +	struct q6afe_pcm_cfg pcm_cfg;
+> >  	struct q6afe_tdm_cfg tdm;
+> >  	struct q6afe_cdc_dma_cfg dma_cfg;
+> >  	struct q6afe_usb_cfg usb_audio;
+> 
+> [Severity: Medium]
+> Does expanding LPASS_MAX_PORT and struct q6afe_port_config push struct
+> q6afe_dai_data over 32 KB into an order-4 allocation?
+> 
+> In sound/soc/qcom/qdsp6/q6afe-dai.c, q6afe_dai_dev_probe() allocates struct
+> q6afe_dai_data (which embeds port_config[AFE_PORT_MAX]) via
+> devm_kzalloc_obj().  Bumping LPASS_MAX_PORT from 205 to 217 and growing
+> q6afe_port_config from 120 to 140 bytes pushes it from ~32 KB to ~38 KB.
+> 
+> On 4 KB-page kernels, kmalloc rounds that up to 64 KB (order 4), exceeding
+> PAGE_ALLOC_COSTLY_ORDER.  This wastes ~26 KB and makes probe susceptible to
+> compaction stalls or -ENOMEM under fragmentation, including during ADSP
+> subsystem restart on memory-constrained platforms like MDM9607.
+> 
+> Converting struct q6afe_port_config to a union, matching union
+> afe_port_config in q6afe.c, would shrink it to 44 bytes and reduce struct
+> q6afe_dai_data to ~18 KB since each DAI ID uses only one protocol config.
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261228-qdsp6-pcm-v1-0-27884c52e380@linaro.org?part=2
+
+This is the same comment as in my other patch, the fix is submitted in
+https://lore.kernel.org/r/20261228-b4-q6afe-port-config-union-v1-1-08e126e4103b@linaro.org/
+
+Thanks,
+Stephan
