@@ -1,67 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798499556;
-	b=ROADwDAug2q1KDA0aX0zfiX7KLXCecAeAW7s1kFC+D7hfwDMlUXtuVpQ2AMKSF2JyfQ9
-	 5D6CrIw5digVvvofwrwvPeBWAKCdoLrx6UuYbGJYGVH+VAhvFm5bL7S6jgybSKBSjbYLg
-	 YEkTOQUHIUc2UrH2qCbqC/8+fNW/0SL6RiEAqxYdiR8/0sHPCGUvTXR9chbHWNNP75+Pa
-	 wEY1F9m/gKkZSic72jtKC2pQe3t/3GADvyDC9L7RI6TK1AF+uirk07K6fT+e+yH9tmnlX
-	 VvWPOIGxT6xCFLmIUcLikHNVHIfy89f7tKWjVqw/Ne6POURIQXLX+iGVcIS2Wu5nz+w==
+	t=1798500448;
+	b=5IxeTotfYF6F9of8WYBTmIBnwKVSrnJHBmp3ZmN2eyntbdrO4HUB3YwzrLrBzoWU33b1
+	 f1kdLgbsY6jnQmR+Ueq0CyF/bXSvtgvPIoExuP4h5pc2SjendfTLlSr6lznRtHXAyrLCd
+	 TXIGZBzYQxwz4U32mD9OaRpv1+zDfTCnvHfDBEOewQUp7btEmDOOZd5nq4dNGbdnWyQs9
+	 tfAtQ2tM+dQT0MFynVGu2heqCkTGzqf3z1ciKTYo43IFLUlsSh/H/Kklct5CoaA2usfyG
+	 Cb26Y+SKSHdAjMwn1M0WNbZodpSb5E6R/AqJLvX1eIOpisvzwtc0ohg1Gibf2TJtKig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798499556;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xas/TH0po9sctbBobOJZ+lZ53WFkBsoo26+cBNhrWug=;
-	b=wCyaKs6eBUkWc28yjgi/s5P+D2ozFZOO/xNXQOWButRbklaZBW2iHYT06O88CKoM4yRZ
-	 FnmKfAb3AfIjspxuWXbI07sCaeRBTQEN+h+Aq4QnjlB1sc/VtfEsi4jVqbSO+p7ILjAmy
-	 s/tWNO2qtCN38G3RdoEQEc8AOdAE/5/1DuPXxO1ZsdCpb7wcPv0Kt2AGUzMZZkNlj93iI
-	 /nnUpG7UZJ8v6KNseGbBFurKoObMe8WJe959q/vm+E9va+qIZ9CodoNih4R6g4UlAR2hr
-	 lwc54KOxIy5a24yztWnp3zeQh1lrJkkzTRB4tMc3ctVCjNkXVJ1DwcFzgbHo322ysOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798500448;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=nQqDbtqDYX7yEZNkH2/P/6y5Mf2JZF4Qg+3Sr+irhHk=;
+	b=HWS9n4ByDGjV0H5SrigYd/hJT2toleg/MlJL8S0P+/ceqn6lo7fZ4ElP6GP7Mq7kRkDi
+	 MygK3N6PBYxreRs3vf8P8XAfb3iHt4ErGgBV0zutenR5SUJpfoFFCEHuYjBQt3x4TL7yp
+	 9rw448/xbdxDX0PypNytZF0U2xUc7O0TgdNfxs1BdRPR2tZDKFgniDhzrv8Mox6VhCwdt
+	 uVIwUh2dKAs6LmESNkEpRbhlPjOVs7Ny6yWJNTmkSj7mhP0aUARNRKCdVWVI8vhyszO8x
+	 UGFJdw9qI5w2TBzk0X86VCBhMVpP5xeh7heyBS376ve/4zkVfKAXn8vNhoufhEBMDVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OTc2ux8T;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rew2rjz3;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3626D606A31F;
-	Mon, 28 Dec 2026 23:12:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CFC3606A31F
+	for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 23:27:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CFC3606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OTc2ux8T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46C5B1F000DA;
-	Mon, 28 Dec 2026 23:12:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798499555;
-	bh=xas/TH0po9sctbBobOJZ+lZ53WFkBsoo26+cBNhrWug=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OTc2ux8T94xtTYXoYBIoMnQKfD7xdfGnjjzH4tgpSgKQeNBYLBbFXIiwyxl9KAZ7B
-	 oP4mfVnaR3MlpLENwPYUnkBMOzf7jnAXUTPcP7gf7hBADE2u583n2/GmvydZ5kP9sU
-	 de6hRtxyrFeoPodlXn2VxtBSXO4FlmaDWfN9AfcLaaSvVeF/uAGejdC3xLTdFP0nT7
-	 JAuDTWHkqoDrwiPFQJ06cWzwQKBRcvDe7UVe1oGQlucgbIlRxxDqnrY05g4F34e0RY
-	 dwKqS3z4plvtrIJHar/30vW3fwdiCxbkvmkAbX+muCq4wl1iLcoV9ZRqptUus8DMG1
-	 FD28CGIhMNKdQ==
-Date: Mon, 28 Dec 2026 15:12:28 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-s390@vger.kernel.org, Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Ard Biesheuvel <ardb@kernel.org>,
-	"Jason A . Donenfeld" <Jason@zx2c4.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
-	linux-crypto@vger.kernel.org,
-	=?us-ascii?B?PT9VVEYtOD9xP0JyZW5vPTIwTGVpdD1DMz1BM28/PQ==?= <leitao@debian.org>,
-	Nayna Jain <nayna@linux.ibm.com>,
-	Paulo Flabiano Smorigo <pfsmorigo@gmail.com>,
-	Harald Freudenberger <freude@linux.ibm.com>,
-	Holger Dengler <dengler@linux.ibm.com>,
-	Eric Biggers <ebiggers@kernel.org>
-Subject: Re: [PATCH 00/40] Migrate remaining arch-optimized AES modes into
- lib/crypto/
-Message-ID: <20261228231228.GL2550@sol>
-References: <20261228222145.1157409-1-ebiggers@kernel.org>
- <sashiko-outbox-290954@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rew2rjz3
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4eff4679153so4856976f8f.2
+        for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 15:27:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798500446; x=1799105246; darn=lists.linux.dev;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=nQqDbtqDYX7yEZNkH2/P/6y5Mf2JZF4Qg+3Sr+irhHk=;
+        b=Rew2rjz3CSfn/N9SjnzGhGW2AG2XorOGmDRQe73mGXgyRR8ws3XJz1gnVncAkxnPDX
+         iFhg7d8ARkzmM/cToPGbw4lqKO0hyIMBc7EiDsMAx8D+WUncBkadyb3l5/iLljsV2aMX
+         +ULVAKTix3+oULkXY0lu2DkP+fJaZblZkJh2HZFpB/8WsMjb1djzTPtgwDBCqPRvAN3x
+         u1Rmw22idgoOOyYuXvHpuDojxr+TDJguogrZxyJL8c4bMev1JDDdypcU1nkTrI9MYir3
+         Rgsa1fYG+jiZ29VR95cNEEgeUyg/1uWXWtQmlInumHilPL+KiG5eZK9/TYXolbnx1u8f
+         Yn9Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798500446; x=1799105246;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nQqDbtqDYX7yEZNkH2/P/6y5Mf2JZF4Qg+3Sr+irhHk=;
+        b=p3iTJqXPCJlHEoYS1aAq9onqyVnFegEiZdRYO0yOxJ87acHAOe7w1HLcmepOYBA77/
+         57cdAxSW9ntsQFsLjkS6mpREtyPhDFJXJpOfB/t5bZDn/HM12T0DOroBK6w7+n87tW7v
+         +o937g1deHvfPzl7pde8IQ/tCIabAw4DQuXr8QnTyiBXuMs4RhTnEF9I/a/i6/67RRne
+         AQTbS9WpOewK17iYUe49UuDce/LpEGzLx7iG/vbzo+46RL/H1Jcz9Weo5k0WP1yRVOgO
+         TDGYIOrk0CSX+X8HCqnxuPTc+wp4z3bVQi/XGEt+CfbwsrUfGhjyipQKzbofisvoFVBg
+         65mg==
+X-Forwarded-Encrypted: i=1; AL+hErGeLuddIn2+3FIeI1myKt/eZ96A+WMAuAwb4QF6yovhPdmP1lMbPNqWb1SSvNATQnv46K6wFpqU8fT28WEJ5EU=@lists.linux.dev
+X-Gm-Message-State: AB4q+uH7f5Le0kNy/pXTK2C9hs0T2lcn2AK8ALBXZ6i0ViTNpoYzuDG3
+	SovkV/0iVVex0k+cgIjEBnJ6IAPJZwA7PrDIxVnTSr/yaGmdgh8Fb3XS
+X-Gm-Gg: AZFdTZeKdh73bl2rluTu5Xrp6nsTpNJDiNfUgqpK1SmhoeXFQI+21BsCuOCm+kdXXcD
+	6eL8j/4Za6VvZ8w/JNg1gjjGIZeaye7paa1YRul6YXD3Hhwbex1+4uTcfBoaBtX437V5c3g0ujN
+	3Fum6OgnXJzZ+QGUzc2gTF4wMg2jtEJdDevM/77bb4ZYQxKmhffw9HeGSuqtLfxXRKafvexfYf5
+	Fiiu3TLG+0L1d1dutxXvppLoD0KssWFonHASpqG/tUYRL2iYOupePHGvPQPs7vZD1VTrtlje76z
+	Ppn87nhKFqImSaHKEQmTgJsHC0lXvCAcUzDGPKZklhON+q8acpIdutm6iP+1cu1nHK26QRpkQzW
+	DITm+OrXugHsIKGMupjW37bBMkCVxPHi35Tr61C0N0iSN16+Pd/IUbg/BV4JXCwat8nm2CDwPAw
+	bsTH4wOiPzpKLFXA6MW3myoppoM9szQxlWSiNWLO1hZk0LImZsghBYktQucsvSC+6CJzC71ZbFA
+	obUbnk7JrXgFU8gxMoUoRa8JcRH5K7DhmZsWFcBUAVs1KFIAHV1pWO+bw76bRpg9GxRiqgyWYsw
+	AVvqdMgtpRScaV2Qnzhja3zVgjl2sVz0Ynswkuloh5GA6Tj6tSKhvd+nDEjxDA==
+X-Received: by 2002:a05:6000:144f:b0:4f1:4fab:1c62 with SMTP id ffacd0b85a97d-4f14fab1eedmr19394451f8f.21.1798500446205;
+        Mon, 28 Dec 2026 15:27:26 -0800 (PST)
+Received: from [192.168.1.131] ([79.117.174.140])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff6109d84sm45625154f8f.48.2026.12.28.15.27.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 15:27:24 -0800 (PST)
+Message-ID: <a6315c6f3d306731f64393526805851cb92be0f1.camel@gmail.com>
+Subject: Re: [PATCH 2/2] drm/amdgpu: don't set the valid bit for doorbell
+ PTEs
+From: Timur =?ISO-8859-1?Q?Krist=F3f?= <timur.kristof@gmail.com>
+To: Gyula =?UTF-8?Q?Seb=C5=91k?= <gyula.sbk@gmail.com>, 
+	sashiko-reviews@lists.linux.dev
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, Alex
+ Deucher <alexander.deucher@amd.com>, Christian =?ISO-8859-1?Q?K=F6nig?=
+ <christian.koenig@amd.com>
+Date: Tue, 29 Dec 2026 00:27:22 +0100
+In-Reply-To: <CADpv5=0UUbrhQKH7Y=ckc_4PTDe4gV4UoqHB4YCW8HtP94mScw@mail.gmail.com>
+References: <20261227190710.877490-1-gyula.sbk@gmail.com>
+	 <20261227190710.877490-3-gyula.sbk@gmail.com>
+	 <sashiko-outbox-289771@kernel.org>
+	 <CADpv5=0UUbrhQKH7Y=ckc_4PTDe4gV4UoqHB4YCW8HtP94mScw@mail.gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -71,66 +106,46 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-290954@kernel.org>
 
-On Mon, Dec 28, 2026 at 10:43:19PM +0000, sashiko-bot@kernel.org wrote:
-> Sashiko has finished reviewing this 40-patch series:
-> 
-> - Patches 2-7, 10-12, 14, 17-20, 27-32, and 36-39: no issues found.
-> - Patch 1 ("crypto: aes - Prioritize library modes over template..."): 2
->   potential issues (1 Medium, 1 Low)
-> - Patch 8 ("crypto: arm64/aes-neonbs - Use 32-bit registers for..."): 1
->   potential issue (1 Low)
-> - Patch 9 ("crypto: arm64/ghash-ce - Use 32-bit register for 'in..."): 1
->   potential issue (1 Low)
-> - Patch 13 ("lib/crypto: arm64/aes-cbc: Migrate optimized code in..."):
->   2 potential issues (1 Medium, 1 Low)
-> - Patch 15 ("lib/crypto: arm64/aes-xts: Migrate optimized code in..."):
->   1 potential issue (1 Medium)
-> - Patch 16 ("lib/crypto: arm64/aes-ccm: Migrate optimized code in..."):
->   1 potential issue (1 Medium)
-> - Patch 21 ("lib/crypto: arm/aes-ecb: Migrate optimized code into..."):
->   1 potential issue (1 Medium)
-> - Patch 22 ("lib/crypto: arm/aes-cbc: Migrate optimized code into..."):
->   1 potential issue (1 Medium)
-> - Patch 23 ("lib/crypto: arm/aes-ctr: Migrate optimized code into..."):
->   1 potential issue (1 Medium)
-> - Patch 24 ("lib/crypto: arm/aes-xts: Migrate optimized code into..."):
->   2 potential issues (1 Medium, 1 Low)
-> - Patch 25 ("lib/crypto: arm/gf128hash: Add 64-bit PMULL accelera..."):
->   1 potential issue (1 Low)
-> - Patch 26 ("lib/crypto: arm/aes-gcm: Migrate optimized code into..."):
->   2 potential issues (1 Medium, 1 Low)
-> - Patch 33 ("lib/crypto: powerpc/aes-ecb: Migrate optimized code..."): 1
->   potential issue (1 Medium)
-> - Patch 34 ("lib/crypto: powerpc/aes-cbc: Migrate optimized code..."): 3
->   potential issues (1 High, 2 Medium)
-> - Patch 35 ("lib/crypto: powerpc/aes-ctr: Migrate optimized code..."): 1
->   potential issue (1 Medium)
-> - Patch 40 ("crypto: aes - Drop obsolete per-architecture priorit..."):
->   1 potential issue (1 Medium)
-> 
-> Detailed reviews have been sent as separate replies to patches 1, 8, 9,
-> 13, 15, 16, 21-26, 33-35, and 40.
+On Sun, 2026-12-27 at 21:52 +0100, Gyula Seb=C5=91k wrote:
+> > Should AMDGPU_PL_DOORBELL also be removed from the
+> > AMDGPU_PTE_SYSTEM check
+> > immediately below?
+> >=20
+> > With AMDGPU_PTE_VALID cleared and AMDGPU_PTE_SYSTEM still set, a 2
+> > MiB
+> > doorbell mapping passes AMDGPU_PTE_SYSTEM into
+> > amdgpu_gmc_get_vm_pde().
+> > gmc_v12_1_get_vm_pde() expects invalid PDEs to leave
+> > AMDGPU_PTE_SYSTEM
+> > clear and adds AMDGPU_PTE_SNOOPED, producing
+> > AMDGPU_VM_NORETRY_FLAGS_GFX12.
+>=20
+> The system bit does stay set, but without the valid bit an access
+> through the entry still faults. On GFX12.1 the PDE then matches the
+> no-retry encoding, which only picks the kind of fault, and GFX12.1
+> always runs with noretry=3D1 anyway.
 
-11 of the 21 findings are for the static algorithm priorities, which are
-intentional and fix a lot of cases where drivers/crypto/ was incorrectly
-overriding working and faster code.  It can be revisited if needed, but
-for the already-migrated code it's been working well so far.  Sashiko
-also often overlooks cases where drivers/crypto/ couldn't have been used
-anyway, for various reasons like incompatible flags or algorithms.
+Can you give more details why? As far as I remember, retry faults used
+to be enabled by default on GFX12.1 a while ago. They seem to be
+working fine on GFX12.0 at least, so I'm very surprised to hear they
+are broken on 12.1.
 
-The rest is mostly a combination of known low-impact tradeoffs and some
-minor things that are worth fixing (though some belong as follow-ups).
+>=20
+> > On pre-Vega10 GPUs, clearing AMDGPU_PTE_VALID also skips the huge-
+> > page
+> > descent in amdgpu_vm_ptes_update(), writing AMDGPU_PTE_SYSTEM into
+> > a PDE
+> > bit that must remain 0.
+>=20
+> With the default module parameters those chips use a 10-bit block
+> size
+> and a 9-bit fragment size, so the doorbell PTE is still written at
+> the
+> PTB level and never into a PDE.
+>=20
+> If you'd rather have the entry look like a cleared one, I can drop
+> AMDGPU_PL_DOORBELL from the system check as well in a v2.
 
-powerpc not supporting VSX in softirq context is a pre-existing issue in
-the kernel's powerpc support.
+Unfortunately the bot can't reply to your response.
 
-The powerpc AES-CBC alignment finding, which was the only High finding,
-is the only really interesting one.  It looks to be a pre-existing bug
-that affects OpenSSL too, and it's well-hidden from the tests...  If it
-needs fixing, which it probably does, it will be a separate bugfix.
-
-- Eric
