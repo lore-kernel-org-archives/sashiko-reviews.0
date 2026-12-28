@@ -1,94 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798495979;
-	b=UJa06AEChaKovv8g3rYm7JkHggGcrTz4HGD7iQIA9rtjz9zzlNROdVFycsC7TPBoqqbQ
-	 NTOqrA+gYlqBaiBVKOZV+gWjxFbuFOaMqu5McmungTGzmlfJXerEsEijhKSezXWPU3ixX
-	 9ivkNYcohbhrsp09VsKIxQdpKrHgkTbUq4Ds3oC5fzDTxO7fEgOVyQKf8vj4U8RJRF/jm
-	 HkY7oXXg2cNBujp5RMjqkpMbxzWy7mNJRL9WKw/pWKC7nIpjORpSQBCUVyd8GXPV6N9AU
-	 7cZk5MaR++4kH3ANFGzEBKWgcmkNQR2iJJ66xAspoly5rv9jZoVIwH4x64R+aG0whIw==
+	t=1798497698;
+	b=1a39qqWzWKViBmCPRoY8zNpaJj65fIeTnRXJnWX6JSEX6fSkIyeyO7OYcYg/on/Gh5IR
+	 C5WJEAhTjNy+E0dQZfbwJXRCy0mH1Oj8axdx1f0iSml8/AVdqGpOIVCjE63HhZ91Vq9J7
+	 RvVlG3iXxtVq5FvmMsZwR+zf858t456fmNhJT4x1g8MgV3fJK20cHd8nYpf0RQNvhFWSz
+	 YWiyI+vbvH1MxIJc3nj51xTEBWL6dHXmzpkzrUzwKj/8BwYLHqsNIe6qgvZTJHnIriGEz
+	 zsqPhlsgSSBM/7soh35IyCG/5WuV7Xrf5DxjdnouCsy0eu7dtfNoa3A0kPOg6IvYrnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798495979;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798497698;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=fVKfLuUmm7kkoC//4srPFZl5jcMMQIK4tR+Pv4ssvRk=;
-	b=iaQk7pKn2hTGzkS0cmTaub8fODF5ODa2Ert+tIi+fTxrN+ojZmH2vzGueVSw8LXtflTl
-	 B77rJZgN8x7gjQ57WE2nPxDNn+ogNMVymfgbVIXPh/oPWjoZjwAmI4CbdSGEXCVRl0bFH
-	 XEJAOokQY4JSb5oyR7qTuH2Fvrw1E6uznhfEAMYuJMs89u0k2PQEc7WRlS0eFhbfksUea
-	 FMWjamt8DsrvmstOEa6o2Dn8XxWBdfbBVtwpQh4YTNPcFaMdr5ybnigUZ4zYE7p1Zj++N
-	 mGj/X9H06rtBxQ2gxqkADEvlDAHEMGIaZp+NS0aRf9i/+O8qbBoi5LBhw5tkfLTLCQQ==
+	bh=K2sGoSgPiQ4QVIblzRQwvinNO1rKXgTPf85XdrfkGSA=;
+	b=n0D2bpy+ZBMcfmxRcQpeLwd7Ng3iSgf3RiU9VWF0YYk8cCFuSBRvz2HqDeOzyTRFnQ5R
+	 vvBpjnisN4NnQBac8rnvvdEYGIR3rzW4qnEcJT55oceV2Hgwz2/fp7QNfw0rItxrQJCmV
+	 Fqvv2kr+pR+of6B7XbpU3aI9IIGq/NdQ+ukM2z023T0TdpUq7KFGKRl0rkenqaKjQp3bo
+	 QxTx1FqXlIJCI8IaeZ7TyNYy70rDPyApg4eTtFIDvoHi4ZGhS5qzCAOt8E1U5UGXXatYl
+	 dbBP7TICaZ/+SeAavu//khViQikCAwpQKRzwueotT7KMZn++VbQnGvWU4mA+J4y4eRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=purestorage.com;
 	spf=pass smtp.mailfrom=purestorage.com;
-	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=BnQ3wk5y;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=E504n6Bs;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93B71606A31F
-	for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 22:12:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93B71606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BA1F606A31F
+	for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 22:41:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BA1F606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=BnQ3wk5y
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-387486ad5abso10750613eec.0
-        for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 14:12:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=E504n6Bs
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38abd922fc3so8831289eec.0
+        for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 14:41:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=purestorage.com; s=google2022; t=1798495978; x=1799100778; darn=lists.linux.dev;
+        d=purestorage.com; s=google2022; t=1798497697; x=1799102497; darn=lists.linux.dev;
         h=in-reply-to:content-transfer-encoding:content-disposition
          :content-type:mime-version:references:message-id:subject:cc:to:from
          :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fVKfLuUmm7kkoC//4srPFZl5jcMMQIK4tR+Pv4ssvRk=;
-        b=BnQ3wk5yRvgyTx+cdaSsj7t0cPZ2h+qo+aLR6yyCoYLXf3gzIkn+sQ2mLwdUVuHAqN
-         uLErMLSFYpT+Y04pSnRHNM/Eibby7BbZY5loE1Lx2R7MGd34+/ytLw2UikUc3Hs7SwL/
-         jeutrxw8f+5TYlpyiN9lWQWJLu/BcIWDZS2WBKpGPnH1Z+zMLEC/R+FOk9Qw45IQ+x1P
-         zuFqOAddbKDYHnsjuBuShY1V2D4sBjDV4fmJHV+Io2YG9VWb/PtkfUHJ5PwVcnvCWHZR
-         aSKJb4z4CeByTMT4CXicw6G+xDWwqVGCmAiVeBPlbOQK0fZUDMkn0xXFY/rfQ9tlO82C
-         Udxg==
+        bh=K2sGoSgPiQ4QVIblzRQwvinNO1rKXgTPf85XdrfkGSA=;
+        b=E504n6BsP6/Xd2txMUuLBCdc0TVTTqEHgfZEIuX8KilJDs2IsQAg0YpqsCodzO//gI
+         89sfcRslxA8O4Hc7y1EX3upKqe+HhrR+Yx9+uUND3DumcLySY+pIR+8x08G1Ee/BZqWu
+         FDkuMcSytqPE57VE79DYyjIM3KvMDBAp+gNaqrIIjTvNk60MX2gJWvfL9MxrAGalz6hq
+         PRPULUkQGGb3ZC/PoqH7y0NS4o0B6Jvm3DgVmOmJwT7WVIyyHiObEDYU6+6q8QVdmfnV
+         BuF0vZLCKOCkvWIHjuTyOPIZiY+LXMtDAFC8DfAhL8kK1BH1QP6EqhfaNfbyDxmMKx6f
+         lHOw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798495978; x=1799100778;
+        d=1e100.net; s=20260707; t=1798497697; x=1799102497;
         h=in-reply-to:content-transfer-encoding:content-disposition
          :content-type:mime-version:references:message-id:subject:cc:to:from
          :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=fVKfLuUmm7kkoC//4srPFZl5jcMMQIK4tR+Pv4ssvRk=;
-        b=ZFIUFx/KdWFYNZFwUYRwk9HaKxPZIRPGXEgbYi6OAvzYXULOQPRYg3wZvk/hjoBfiR
-         2razR4OrE53Gnqc0jT0byG8sraLcBGUexMG/tiiNm1EiRVQl/KLQAvx2iXjlen3akmr5
-         jyyfOU+CWcJQEq8HcTBvJLAgAe8TagL8QlkQABdsLknFewH2Uv9hfYRxrDXb/Hb7feBr
-         XzWvZXzRO4UiG9aQPjdJ8fawAL4aXyNluf+Kja0p7cWu6Uu171tbfg/o5vJEE47+XwRb
-         osmgb6tY1QpNyLcdli7fpKTCkvAav0K9oCLyAscelsQDSFo591M1IPYaqi1XgHCUu1Sq
-         5h1w==
-X-Gm-Message-State: AB4q+uH4XjKhKJmOP7ChiuUPlEAAW9m6n0RlN2PVVUrzjitSD7/ldDkR
-	CYqSFhFS+bgrFBYqX3u2Fi74TPU7Elghyct/HgY45n0JKVVFenp4ULKRmoj/94QZ+Lcm2UXl0rl
-	ar3KSDPqYndLgQFbHqLqgk5JQpDLYRt6lWRehQnpQTLlFrEnEcSFhosCZn7A3M+6JcjZXRogM/i
-	UVIuc1bq93wWKwunZTYYmzYGsL5A8bLg58VZ0ZEAS81ogWxkZq5RGLNxU1Qq1V
-X-Gm-Gg: AZFdTZcSnuen2J3iovJFeyUVRScrWwyI0i/RfIY59yai+ex6acTlruPxtNiHEeeHXB3
-	SIUalfi8h7KxH2aZ/MkYdi3gNhdyWS2ZUSDcVlULjGRZJ2r/AcNmefkT7joFglLInOl/DvcpdIl
-	Cxf/zIGOHtrv3RtpUpWw04cyF8wrhFmSieQRrX2Z4PfmK7SF00ewXU8cOXhETEEFPVAgZY1tMjU
-	tzOe9+fqbDVkhBxIMcdUtKAJD0FiyvEwwb7P7/SJcCAV+1EYA8bZOwDlQ1JoaHb2JgO459Nordp
-	MKO/7HBD/luulQHmAicqjS7rOuo3Ev7lnQjM8tRCJbW4lzSReUUcRGgvmu766637RBYL88rnHFD
-	/x5ecoJ9fY2svwoh1lv2ryDhDiSLw7MsJ29Wpw/3Ft2z42wwaZLGYL5Qn/qYTijAqtbY3ggM7LB
-	Mz3Ivu6Rs7UJH3GD58Tihx5ayErGAbWn/XMPOmKOx3v/HeiuYuXXuzibbLZD7SGgPLD/BGP+ubV
-	diBgxk3H6Th78iSxvA2Wo1DDDHEI3VD5rkRSdHsyHcSECWPYMEELc31rN4giPpk5sgyW4cEzOBl
-	ZNEhw8N/mSeLiJka/tdKgdrlInZ4m8x0f+DoBQ3nvl5ovU3ACbbPzZbHCAjwd5COoc1LaNA=
-X-Received: by 2002:a05:7300:434b:b0:386:b745:ac60 with SMTP id 5a478bee46e88-38b27831528mr30134418eec.18.1798495977070;
-        Mon, 28 Dec 2026 14:12:57 -0800 (PST)
+        bh=K2sGoSgPiQ4QVIblzRQwvinNO1rKXgTPf85XdrfkGSA=;
+        b=A31ZRzsN5Iq/SdGvhWTjiMTTd3qxWenBaWAsQMI6vGgepH4WixehFhksE601FGV3We
+         pl57+V4oF+clUWp3RSxhSBPcnWcXflIbRzMoAwnqpEc7AkCPuHM6qn60EsQpHrEzl9x4
+         zTOmEWXE43ViWk12bLVfibWltmZN6d01rJJmto0w45eDd2q0E0ar6KMbnx2OA1clW+bT
+         Y4/6VqKklWNO8+DUcvdHbo+STWl7ir2AMDc/5Sof5FNaRWmnSVTXG8QMuAHQUoMu7qI4
+         ftec+tPpu+W6SA+tBAwbTq5NGuj9ViMo6GeE/xJiziMQYK6Z6xfl+ZcV6LSXewPV0eel
+         KwZA==
+X-Gm-Message-State: AB4q+uHIFkDH4CjY80q/zjT5W6MymE2kXC4M9qrTM9W+rLIbdCHBuvDG
+	5oRs+JW0FAcXa4r0UsRgxGxjh7vOsuKY62WObej0Z8t02Kle25wMbeEIzYmyCCeWSvgk0tD+ghN
+	R/CT+14bCeub0ftUmrg5U20eKSg5nQgGfnrOIaLD6xRycfYmDFgvYFKtJS9OtOigpnriL9eIoCi
+	7+Clu0aZoCJMQymeINHE4z2ItFDz6HURwISw5zUuVgNYi7oD9FpgW+RZa+pvBh
+X-Gm-Gg: AZFdTZfkfhQ78RpCligrOwEg15aKIA5rSECIdIVA0GU3AvZetMNUYeK7arPa4RA4bPi
+	MvF8sq+PlONWoGZT43kdi/DrnoSuZgSS4ToB8fRQD2d8Jj89+3xeAkVNzybiLY/+yIOhC95Kdhn
+	fUgpBFMSwc1aK33U8gXREDotWzoeZUb+bBD7i+BMjynlqg6d/6LvBLeOGkB4PiEeD36UyiFFtsc
+	XnD6OIgTR2sViXC8SZh+4GzvyYwX0VxiMUSZhORF06fG6nPLbpdAdAo0M0vUu4b6QyiE7370m4V
+	n3TSDGOa19cKfWTjFtp/29ueIwIuY/Q+nBCOMwsL8HY6o0JCw+r7ggS5ZgC72eOnwJ5ES1zV1Ox
+	D3eQNwvfl+eLUT6ogRTsYEcr6LiEVIwaRnpKuqhrVAJNEHV+11RwTrnDZWs5+7B3WK684uf9UsB
+	fdBVt7DtYBvSKDDNz0hCGzAx7LanevoIZBnj/px0RMBPISdUNJLs/o08MrtVOSka1S8a1baZrXp
+	7gLEn3b8FnRdmUqE0hwDfMdyIEyn/WSlGdaih5h9Q1FzQBcZpAG/PnJ8nuyBCdCugXi9AaZBQFi
+	yM18ph9yyAnUtnt1uQ1LqFd14b1MKLKikdwf3LmTneOJCyR2yT7ozgKwdexN3PUC0DANZejL5nD
+	GjoZFo1nQCRwEFgwq
+X-Received: by 2002:a05:7300:72c3:b0:38a:b324:3aa8 with SMTP id 5a478bee46e88-38b27839c19mr29930966eec.11.1798497696254;
+        Mon, 28 Dec 2026 14:41:36 -0800 (PST)
 Received: from medusa.lab.kspace.sh ([208.88.152.253])
-        by smtp.googlemail.com with ESMTPSA id 5a478bee46e88-38d3c078a3dsm34817976eec.26.2026.12.28.14.12.56
+        by smtp.googlemail.com with ESMTPSA id 5a478bee46e88-38d047cd103sm66850911eec.0.2026.12.28.14.41.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 14:12:56 -0800 (PST)
-Date: Mon, 28 Dec 2026 14:12:55 -0800
+        Mon, 28 Dec 2026 14:41:35 -0800 (PST)
+Date: Mon, 28 Dec 2026 14:41:34 -0800
 From: Mohamed Khalfella <mkhalfella@purestorage.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: linux-nvme@lists.infradead.org
-Subject: Re: [PATCH v8 04/17] nvmet: Implement CCR logpage
-Message-ID: <20261228221255.GD1047190-mkhalfella@purestorage.com>
+Subject: Re: [PATCH v8 05/17] nvmet: Send an AEN on CCR completion
+Message-ID: <20261228224134.GE1047190-mkhalfella@purestorage.com>
 References: <20261224041350.4091690-1-mkhalfella@purestorage.com>
- <20261224041350.4091690-5-mkhalfella@purestorage.com>
- <sashiko-outbox-286857@kernel.org>
+ <20261224041350.4091690-6-mkhalfella@purestorage.com>
+ <sashiko-outbox-286858@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -101,98 +102,164 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-286857@kernel.org>
+In-Reply-To: <sashiko-outbox-286858@kernel.org>
 
-On Thu 2026-12-24 04:27:12 +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] nvmet: nvmet_execute_get_log_page_ccr() rejects valid
->   lengths, ignores LPO
+On Thu 2026-12-24 04:28:08 +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+> - [High] nvmet: unbounded ctrl->async_events growth via repeated CCR
+>   completions
+> - [Medium] nvmet: stuck CCR AEN mask bit on
+>   nvmet_add_async_event_locked() OOM
+> - [Low] nvmet: missing NVME_AER_NOTICE_CCR_COMPLETED in
+>   nvmet_async_event tracepoint
+> - [Low] nvmet: passthru controllers do not mask CCR AEN in oaes or AEN
+>   features
 > --
 > 
-> commit 91951935cbaea3b295aa9ff37ff0fc45c61cd89f
+> commit ce66398147e7dcc4cef135f7fff8d100573b6363
 > Author: Mohamed Khalfella <mkhalfella@purestorage.com>
 > 
-> nvmet: Implement CCR logpage
+> nvmet: Send an AEN on CCR completion
 > 
-> This commit adds support for the Cross-Controller Reset (CCR) log page
-> (LID 0x1e) in the NVMe target, reporting pending and completed CCR entries
-> for a controller and optionally clearing completed ones.
+> This commit splits nvmet_add_async_event() into a locked helper and queues a
+> CCR completion AEN to source controllers when a targeted controller is torn
+> down.  It also enables NVME_AEN_CFG_CCR_COMPLETE in NVMET_AEN_CFG_OPTIONAL
+> and clears the CCR AEN mask bit when the CCR log page is read.
 > 
 > > diff --git a/drivers/nvme/target/admin-cmd.c b/drivers/nvme/target/admin-cmd.c
-> > index e383fc63ece64..b18a49a962b45 100644
+> > index b18a49a962b45..1917e93d1726a 100644
 > > --- a/drivers/nvme/target/admin-cmd.c
 > > +++ b/drivers/nvme/target/admin-cmd.c
+> > @@ -654,6 +654,7 @@ static void nvmet_execute_get_log_page_ccr(struct nvmet_req *req)
+> >  	/* Cleanup completed CCRs if requested */
+> >  	if (req->cmd->get_log_page.lsp & 0x1)
+> >  		nvmet_ctrl_cleanup_ccrs(ctrl, false);
+> > +	nvmet_clear_aen_bit(req, NVME_AEN_BIT_CCR_COMPLETE);
+> >  	mutex_unlock(&ctrl->lock);
+> 
+> [Severity: High]
+> Can repeated CCR completions cause unbounded growth of ctrl->async_events?
+> 
+> If a remote host connects a source controller without submitting any
+> Asynchronous Event Request commands, each CCR completion allocates a
+> struct nvmet_async_event in nvmet_add_async_event_locked() and leaves it
+> queued on ctrl->async_events.  Issuing Get Log Page for NVME_LOG_CCR with
+> lsp bit 0 set and RAE=0 cleans up completed CCRs and clears
+> NVME_AEN_BIT_CCR_COMPLETE in ctrl->aen_masked without removing or
+> deduplicating the already-queued CCR AEN.
+> 
+> Repeating controller connect, CCR, and Get Log Page cycles lets a remote
+> NVMe-oF peer accumulate an unbounded number of struct nvmet_async_event
+> allocations on ctrl->async_events for the lifetime of the source controller,
+> eventually exhausting target memory.
+
+A CCR completion AEN is only queued when an impacted controller is
+freed, and NVME_AEN_BIT_CCR_COMPLETE suppresses further ones until the
+host reads the CCR log page with RAE=0. Each additional queued AEN
+therefore costs the host a connect of a new controller, a CCR that
+tears it down, and a Get Log Page. That is far more work for the host
+than the small event it leaves behind on the target, and the events
+are freed when the source controller goes away.
+
+> 
+> > diff --git a/drivers/nvme/target/core.c b/drivers/nvme/target/core.c
+> > index dff94e625597e..b313009182bb1 100644
+> > --- a/drivers/nvme/target/core.c
+> > +++ b/drivers/nvme/target/core.c
+> 
 > [ ... ]
-> > @@ -617,6 +618,51 @@ static void nvmet_execute_get_log_page_features(struct nvmet_req *req)
-> >  	nvmet_req_complete(req, status);
+> 
+> > @@ -2034,6 +2042,18 @@ struct nvmet_ctrl *nvmet_alloc_ctrl(struct nvmet_alloc_ctrl_args *args)
 > >  }
+> >  EXPORT_SYMBOL_GPL(nvmet_alloc_ctrl);
 > >  
-> > +static void nvmet_execute_get_log_page_ccr(struct nvmet_req *req)
+> > +static void nvmet_ctrl_notify_ccr(struct nvmet_ctrl *ctrl)
 > > +{
-> > +	struct nvmet_ctrl *ctrl = req->sq->ctrl;
-> > +	struct nvmet_ccr *ccr;
-> > +	struct nvme_ccr_log *log;
-> > +	int index = 0;
-> > +	u16 status;
+> > +	lockdep_assert_held(&ctrl->lock);
 > > +
-> > +	if (req->transfer_len != sizeof(*log)) {
-> > +		status = NVME_SC_SGL_INVALID_DATA | NVME_STATUS_DNR;
-> > +		goto out;
-> > +	}
-> [ ... ]
-> > +	/* Cleanup completed CCRs if requested */
-> > +	if (req->cmd->get_log_page.lsp & 0x1)
-> > +		nvmet_ctrl_cleanup_ccrs(ctrl, false);
-> > +	mutex_unlock(&ctrl->lock);
+> > +	if (nvmet_aen_bit_disabled(ctrl, NVME_AEN_BIT_CCR_COMPLETE))
+> > +		return;
 > > +
-> > +	log->ne = cpu_to_le16(index);
-> > +	status = nvmet_copy_to_sgl(req, 0, log, sizeof(*log));
-> > +	kfree(log);
-> > +out:
-> > +	nvmet_req_complete(req, status);
+> > +	nvmet_add_async_event_locked(ctrl, NVME_AER_NOTICE,
+> > +				     NVME_AER_NOTICE_CCR_COMPLETED,
+> > +				     NVME_LOG_CCR);
 > > +}
 > 
 > [Severity: Medium]
-> Should nvmet_execute_get_log_page_ccr() reject transfer lengths other than
-> sizeof(*log)?
+> Does this leave NVME_AEN_BIT_CCR_COMPLETE stuck in ctrl->aen_masked if
+> nvmet_add_async_event_locked() fails to allocate?
 > 
-> Under TP8028, the CCR log page is variable-length (an 8-byte header plus
-> ne 8-byte entries), while sizeof(*log) reflects nvmet's internal 4096-byte
-> NVMF_CCR_PER_PAGE cap.  A spec-compliant host or tool such as nvme-cli that
-> reads the 8-byte header first or requests 8 + 8 * ne bytes will fail.
+> nvmet_aen_bit_disabled() sets NVME_AEN_BIT_CCR_COMPLETE in ctrl->aen_masked
+> via test_and_set_bit() before nvmet_add_async_event_locked() runs.  If
+> kmalloc_obj(*aen) fails, nvmet_add_async_event_locked() silently returns
+> void, so no AEN is delivered and all future CCR completion AENs on that
+> controller are suppressed until the host independently reads NVME_LOG_CCR
+> with RAE=0.
 
-This follows what the existing fixed size log pages in nvmet do.
-nvmet_execute_get_log_page_rmi() uses the same length check,
-nvmet_execute_get_log_page_smart() and
-nvmet_execute_get_log_changed_ns() also require the full log page
-length. The host side of this series reads the whole CCR log page in
-one command, and a host that asks for a shorter length gets an error
-with DNR set rather than partial data.
-
-> 
-> This also ignores nvmet_get_log_page_offset(req->cmd) even though
-> nvmet_execute_identify_ctrl() advertises Log Page Offset support in id->lpa;
-> a non-zero offset request silently receives offset-0 data while still
-> clearing completed entries if lsp bit 0 is set.
-
-The same applies to the log page offset. Only the discovery log page
-uses nvmet_get_log_page_offset() today. None of the log pages in
-admin-cmd.c use it, even though id->lpa advertises it. If nvmet should
-support partial reads at an offset, that should be done for all of
-these log pages in a separate change rather than only for the CCR log
-page.
-
+This is the same as the namespace attribute and ANA change AENs.
+nvmet_ns_changed() and nvmet_send_ana_event() also set the mask bit
+with nvmet_aen_bit_disabled() before nvmet_add_async_event(), which
+does not report an allocation failure. If nvmet should unmask the event
+on allocation failure, that should be done for all AEN types.
 
 > 
-> Finally, returning NVME_SC_SGL_INVALID_DATA without checking
-> NVME_CMD_SGL_ALL or setting req->error_loc is invalid on PRP-only PCIe EPF
-> admin queues, where nvmet_parse_admin_cmd() forbids SGLs.
+> [ ... ]
+> 
+> > diff --git a/drivers/nvme/target/nvmet.h b/drivers/nvme/target/nvmet.h
+> > index 46e88811e0d57..108bf65860c81 100644
+> > --- a/drivers/nvme/target/nvmet.h
+> > +++ b/drivers/nvme/target/nvmet.h
+> > @@ -45,7 +45,8 @@
+> >   * Supported optional AENs:
+> >   */
+> >  #define NVMET_AEN_CFG_OPTIONAL \
+> > -	(NVME_AEN_CFG_NS_ATTR | NVME_AEN_CFG_ANA_CHANGE)
+> > +	(NVME_AEN_CFG_NS_ATTR | NVME_AEN_CFG_ANA_CHANGE | \
+> > +	 NVME_AEN_CFG_CCR_COMPLETE)
+> 
+> [Severity: Low]
+> Should passthru controllers mask NVME_AEN_CFG_CCR_COMPLETE in AEN features
+> and id->oaes?
+> 
+> Passthru controllers do not support CCR: nvmet_passthru_override_id_ctrl()
+> zeroes id->cirn, id->ciu, and id->ccrl, and nvmet_parse_passthru_admin_cmd()
+> rejects nvme_admin_cross_ctrl_reset.  Because nvmet_alloc_ctrl() initializes
+> ctrl->aen_enabled from NVMET_AEN_CFG_OPTIONAL and passthru handles
+> NVME_FEAT_ASYNC_EVENT Get/Set Features locally via NVMET_AEN_CFG_ALL,
+> passthru controllers now report NVME_AEN_CFG_CCR_COMPLETE enabled by default
+> and accept setting it.
+> 
+> nvmet_passthru_override_id_ctrl() also does not clear
+> NVME_AEN_CFG_CCR_COMPLETE from id->oaes when the underlying controller
+> supports CCR, exposing contradictory capability reporting to hosts.
 
-Agreed. I will use nvmet_check_transfer_len() which returns
-NVME_SC_INVALID_FIELD for a PRP command, NVME_SC_SGL_INVALID_DATA for
-an SGL command, and sets req->error_loc.
+Agreed, I will clear NVME_AEN_CFG_CCR_COMPLETE in
+nvmet_passthru_override_id_ctrl(), like CIU, CIRN, and CCRL.
+
+> 
+> > diff --git a/include/linux/nvme.h b/include/linux/nvme.h
+> > index 898d7464e8538..d1736668c5f4f 100644
+> > --- a/include/linux/nvme.h
+> > +++ b/include/linux/nvme.h
+> > @@ -873,12 +873,14 @@ enum {
+> >  	NVME_AER_NOTICE_FW_ACT_STARTING = 0x01,
+> >  	NVME_AER_NOTICE_ANA		= 0x03,
+> >  	NVME_AER_NOTICE_DISC_CHANGED	= 0xf0,
+> > +	NVME_AER_NOTICE_CCR_COMPLETED	= 0xf4,
+> >  };
+> 
+> [Severity: Low]
+> Should aer_name(NVME_AER_NOTICE_CCR_COMPLETED) also be added to
+> TRACE_EVENT(nvmet_async_event) in drivers/nvme/target/trace.h?
+> 
+> nvmet_async_events_process() logs delivered AENs through
+> trace_nvmet_async_event(), where __print_symbolic() maps every other
+> NVME_AER_NOTICE_* value; without this entry it prints the raw 0xf4 hex value
+> instead.
+
+Good point. I will add NVME_AER_NOTICE_CCR_COMPLETED to the tracepoint.
 
 > 
 > -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261224041350.4091690-1-mkhalfella@purestorage.com?part=4
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261224041350.4091690-1-mkhalfella@purestorage.com?part=5
