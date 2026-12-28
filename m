@@ -1,111 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=42.62.85.75
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798449045;
-	b=3eNx+tEPWDY7Zpc68nxR3EUB2nXzZHqDHQvUOzWuh/dgwkhs2P5b424Jwr8SygIqqllK
-	 p/PIJ/onuxbs0O/BWrkS22M2RSdFNfcK7712VKHbaW58yK+a8psWEK4+zv740USE42ttY
-	 KfoEuuJ/3W9UW85OFm340ZCGh6uRSv8Ra+tuC/Dyv7SpuuR4MQcUp7iRf+5JOhI6Pzq9U
-	 8M0OlJizyRBgiYdayYeO5iB2UxPsxk4iT1UAgeOPfb220iOqIiHpLM74y3BXd7hjBcOWj
-	 ykhfDpTLxbUM9bDTH+KkvgZ16HRKXX4hko54a10m+bxkOvLY7NGslDvx/RiyVcNe2pQ==
+	t=1798452534;
+	b=cRHCl0g3dXXkbljYUKzHXI4TnlAh8a6/dXqzaSPDHWj83LISlX9QBQPx/UBZzBH27lPi
+	 rwwhGXjKw3JpSjxUDc2JV6gfjLJbQBw5pSWKf1kcoQcQzEowJ78cLB25gojdsIe/Kyt11
+	 cnx1UsKtgtoZThoBX0b3G6uiSARJrYjz3m8mhV09gdPGD4U/DwmxENrICsrnboLuF+D7v
+	 tqcCHBHIQ6A2iwHvp7rAtzaB9u5b2x8S6D2FKyvwlQ5dsD0WkUscdKKhaWJP1B304Jx7K
+	 OX1i5JjbH3ONqctaoJ6roEGjxFf3joPkpcMd9Xza+fGLYuIWcbMyZteU/6C8VUICh/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798449045;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
-	 DKIM2-Signature:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=T12aOEMuRk9vfyyZPLJT67BE0CcBq4UThqUYKldiSvo=;
-	b=YvDrGs32xxxyplNsYxQACtogUooEQFZSiyxuAniI4rpeFeXziOGBqIc2eZYNzByplBx0
-	 mwyNAa9Skp0S5e6zBKuXsM7JSOMogqPDOhzySXIupZ4fk9qImdp2xY6kQpfWRQlI/+Kwo
-	 /24tmw2lUut2po7dc6zegsT9rO6krYjKWVL1tQMTACxBRo/SbT+cMp0DxGSGSGFXc6nNj
-	 pV8XxTj//OWogRjtQ1pFWrkLynRbgDqS1GowZkIN+pa3zD1kzL0HFl/HADMAdN+GgkZHK
-	 jnI71kt4NIOCDZpm/9yQSJHCcFgbHa0aosSykuZIGwgyDeJA4EYMXc0hB1+Iph7wYcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798452534;
+	h=DMARC-Filter:Received:Received:MIME-Version:Subject:Message-ID:From:
+	 In-Reply-To:To:CC:X-Original-From:References:Content-Type:Date:
+	 Content-Transfer-Encoding:Received:X-Lms-Return-Path:X-Originating-IP:
+	 X-ClientProxiedBy:X-DKIM-Results:X-DNSRBL:X-SPAM-SOURCE-CHECK:X-MAIL:
+	 DKIM-Signature;
+	bh=3OsY+PGqaw1RzRTU1drBkf16X8buegVFjcpqADkNtCg=;
+	b=QNkDU4EYkF87CvUb1xvT7FQWOcqoU8MV8QrVO9pPn5UIoDEyyTkfNhg37cXjpK79FpJL
+	 mh4WUpOB8jC0/KckEovO+sKl1ezo4tdTlHTb2hrD0RjYTpMtwNLzrXdN1fOlq61AAgcqv
+	 xAQngCV1riV2NQvWMVAwp8qV96+s1LDzcIsRVUBp0X4wlDOPU1OXxYcOEXf7f/3V6u4ES
+	 abj+gIaGpz+d2cip7/C8F67mToq/TBzoT3Nh8F7849sQm7cj7Sa51prGfKpZAh48JHqwG
+	 SIq6X6lxBzhfZCmYP6N+M591s2ZUc3R7o/scNpPyAaWK4sbMUmePZeJiRsrMrT7VNaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mainlining.org;
-	spf=pass smtp.mailfrom=mainlining.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=u9diEmhv;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=PUgZj4wJ;
-	arc=none smtp.remote-ip=5.75.144.95
-Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
+	dmarc=none header.from=d-robotics.cc;
+	spf=pass smtp.mailfrom=d-robotics.cc;
+	dkim=pass header.d=d-robotics.cc header.i=@d-robotics.cc header.a=rsa-sha256 header.s=d-robotics header.b=QZ3SiK3+;
+	arc=none smtp.remote-ip=42.62.85.75
+Received: from spam01.horizon.auto (spam01.horizon.auto [42.62.85.75])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3720606A686
-	for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 09:10:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3720606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5517F606A31F
+	for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 10:08:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5517F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=d-robotics.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-robotics.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=u9diEmhv;
-	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=PUgZj4wJ
-DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=From:To:Subject:Date:Message-ID; t=1798449026; bh=T12aOEMuRk9vfyyZPLJT67B
-	E0CcBq4UThqUYKldiSvo=; b=u9diEmhvxkgTBztWt2Rt1Uu6Twmmw4H5fIaS04c+ExZau6MQJX
-	RAlQaOtM+dOGaqNqEGqAtO7P2YEuGeSkGvCg==;
-DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=From:To:Subject:Date:Message-ID; t=1798449026; bh=T12aOEMuRk9vfyyZPLJT67B
-	E0CcBq4UThqUYKldiSvo=; b=PUgZj4wJcf2iakDxWXOu5JpUz/2rrAnT7TqIV7pzA6vu0Xrf0/
-	inqjU40NBVMN8NDQioTD+fZ6U+ifMQv6IAhYCR/aBY6GRZoQHn9bPpnUVZMVf3OBoUhnyh+HzlP
-	g6FUcJldj8OPQVrMk4ij5X41zvEB+1lLh8WNRx4qF5LSAYz2BCNwmZw8QG/djEgYeVYuBn83glk
-	NRXjiUuBcoFA7mg73C+am/Npm/d31jfK/xR6NbFN17ogsRKEQ2AgwFb4L6ofWDx1WWHWyX9VvCL
-	KD7H1ewuZROTI6v2AhqkAO7buyyo5vL4jtK0LA1YQQ6P4Bmz6eOshtee4twZGkM2qMw==;
-Message-Instance: m=1; h=sha256:BfnymhNtWVdoLYxaW4aVcN26r/Y2MBQjxMKBgDup
-	n7s=:aEFtV0fonJToP4KQ0NzP1jN2E1DOkK29MMtTOKL2LOc=;
-DKIM2-Signature: i=1; m=1; t=1798449026; d=mainlining.org; mf=PHNldG90YXVA
-	bWFpbmxpbmluZy5vcmc+; rt=PHNhc2hpa28tcmV2aWV3c0BsaXN0cy5saW51eC5kZXY+,PGxp
-	bnV4LWFybS1tc21Admdlci5rZXJuZWwub3JnPg==; s=v2-ed25519-20261206:
-	ed25519-sha256:10Hhs+rlnzuybUIA4ET22QMKDQHXa9rWt9ipPO8XG3QHitSXU+XihE98b5cK
-	cokMMGCplqesa26pf1GfcFBVBQ==|v2-mldsa44-20261206:mldsa44:tdqfEJOoQEPE4s9v
-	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|v2-rsa-20261206:rsa-sha256:
-	NDxBlcMjt+vudUA872F1uu5HEfLaUk9n7EUVYzYkoXbAScexgXZdBObfUdQdWNpy0BPRC1Pk
-	QBRVKg0O421mONlg6XULHSUVRCeRieY1Od08buznmaulwMn4CyLlag3JbeUB8AHx21pErC54
-	XaqtiHmiGw1HiXEz5nxb9jR7yedPEaJwPZI10yLLiSQLdggkmoorji8j80mi3J5Xc91HcyhC
-	nl5PRbv3wf3RDryOYGUkXORbQdi4R98tl5QbBCqOWhDFUHLnrOIGyi2Pfc1o0CzeguFk0Htg
-	3dlgovcxSwMGTd3D/erGeUkXgSHse8gRuLLGS/ZS0lF97Yj/ejTTsg==;
-Message-ID: <1e152e5a-b9ec-4130-92f1-ff4417605e6b@mainlining.org>
-Date: Mon, 28 Dec 2026 12:10:25 +0300
+	dkim=pass (2048-bit key) header.d=d-robotics.cc header.i=@d-robotics.cc header.a=rsa-sha256 header.s=d-robotics header.b=QZ3SiK3+
+Received: from spam01.horizon.auto ([10.9.15.111])
+	by spam01.horizon.auto with ESMTPS id 6BSA7Yf1075722
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-SHA384 bits=256 verify=NO);
+	Mon, 28 Dec 2026 18:07:34 +0800 (+08)
+	(envelope-from tao.lan@d-robotics.cc)
+Received: from localhost (10.9.0.252) by exchange002.hobot.cc (10.9.15.111)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_RSA_WITH_AES_128_CBC_SHA256) id 15.1.2308.27; Mon, 28 Dec 2026
+ 18:07:32 +0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -115,103 +53,58 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/3] arch: export arch_dma_prep_coherent
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-arm-msm@vger.kernel.org
-References: <20261227-qcom-iommu-dma-for-ipa2-v1-0-43b3a124f7bd@mainlining.org>
- <20261227-qcom-iommu-dma-for-ipa2-v1-1-43b3a124f7bd@mainlining.org>
- <sashiko-outbox-289607@kernel.org>
-Content-Language: ru-RU, en-US
-From: Nickolay Goppen <setotau@mainlining.org>
-In-Reply-To: <sashiko-outbox-289607@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH] mtd: spinand: Avoid encoding the plane select bit twice
+Message-ID: <179845244632.3623109.5948255416208487766@d-robotics.cc>
+From: Tao Lan <tao.lan@d-robotics.cc>
+In-Reply-To: <202612070254.6B72saxv089903@spam01.horizon.auto>
+To: <sashiko-reviews@lists.linux.dev>, <miquel.raynal@bootlin.com>,
+        <linux-mtd@lists.infradead.org>
+CC: <richard@nod.at>, <vigneshr@ti.com>, <broonie@kernel.org>,
+        <vikrantyadav4802@gmail.com>
+X-Original-From: Tao Lan <tao.lan@d-robotics.cc>
+References: <20261204074839.3822300-1-tao.lan@d-robotics.cc> <202612070254.6B72saxv089903@spam01.horizon.auto>
+Content-Type: text/plain; charset="UTF-8"
+Date: Mon, 28 Dec 2026 18:07:26 +0800
+Content-Transfer-Encoding: 7bit
+Received: from [127.0.0.1] ([183.238.180.139]) by smtp.feishu.cn with ESMTPS; Mon, 28 Dec 2026 18:07:26 +0800
+X-Lms-Return-Path: <lba+26b3234df+db6171+bootlin.com+tao.lan@d-robotics.cc>
+X-ClientProxiedBy: exchange004.hobot.cc (10.9.15.112) To exchange002.hobot.cc
+ (10.9.15.111)
+X-DKIM-Results: [10.9.15.111]; dkim=none;
+X-DNSRBL: 
+X-SPAM-SOURCE-CHECK: pass
+X-MAIL:spam01.horizon.auto 6BSA7Yf1075722
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-robotics.cc;
+	s=d-robotics; t=1798452471;
+	bh=3OsY+PGqaw1RzRTU1drBkf16X8buegVFjcpqADkNtCg=;
+	h=Subject:From:In-Reply-To:To:CC:References:Date;
+	b=QZ3SiK3+LjrNlsieDHBp023OgqNeQmI2KNSLtclYmwuW5y0MUnwYy+msGh1Ux5C1M
+	 uvCtULqckKikogNTmibZ2dLOba9VWAPNY7LV+yphPVRq1CtrKFlUEgBI8hZMawQHUr
+	 X4SOOHzVuDFHZoRLQnOyOS2fTdAhezZQccylAGQaL7NWu1nolTx3vjtlYrLCm57hPm
+	 mptWr1qcNSQvqsGXL6w5plZnI5Gy4WJDEt6J2gCRA5a85Dv3GjPxBiw3PuoZJFaLY6
+	 iO6qbZgqHm6La3jLL/Wjf8jVnPBD2CdcLH2PQyjlAIvKs0/1CjswBkOXJIHj93zy3d
+	 H5UxAJOshUwTg==
 
+Hi Miquel,
 
-27.12.2026 17:52, sashiko-bot@kernel.org пишет:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [Medium] dma-mapping: exporting internal arch_dma_prep_coherent()
->    violates DMA API
-Dropped this patch entirely and it won't appear in the next respin
-> - [Medium] arch: missing EXPORT_SYMBOL_GPL(arch_dma_prep_coherent) on
->    m68k, sh, xtensa
-> - [Low] arch: missing linux/export.h include in files exporting
->    arch_dma_prep_coherent
-> --
->
-> commit edacc766ca3cb27a277cfcf6f39822a1a92dcb7f
-> Author: Nickolay Goppen <setotau@mainlining.org>
->
-> arch: export arch_dma_prep_coherent
->
-> This commit adds EXPORT_SYMBOL_GPL(arch_dma_prep_coherent) to eight
-> architecture DMA implementations under arch/*/mm/.
->
->> ipa.ko calls arch_dma_prep_coherent() for non-coherent DMA pages,
->> but the symbol was not exported, so modpost fails for modular
->> drivers, so add an export for this symbol.
-> [Severity: Medium]
-> Should arch_dma_prep_coherent() be exported to loadable modules at all?
->
-> Neither drivers/net/ipa/ nor any other in-tree module calls
-> arch_dma_prep_coherent(); all current callers are built-in DMA core or
-> architecture code.  The function is declared in include/linux/dma-map-ops.h,
-> which is internal to DMA mapping implementations and not meant for drivers
-> that should use the public DMA API instead.
->
-> Exposing it to drivers is also unsafe across architectures: it compiles to a
-> silent no-op on non-coherent architectures that do not select
-> CONFIG_ARCH_HAS_DMA_PREP_COHERENT (such as 32-bit ARM), zeroes the buffer
-> with memset() on C-SKY, and only cleans without invalidating on arm64.
->
->> diff --git a/arch/arc/mm/dma.c b/arch/arc/mm/dma.c
->> index 9b9adb02b4c5a..c728b5b886439 100644
->> --- a/arch/arc/mm/dma.c
->> +++ b/arch/arc/mm/dma.c
->> @@ -29,6 +29,7 @@ void arch_dma_prep_coherent(struct page *page, size_t size)
->>   	 */
->>   	dma_cache_wback_inv(page_to_phys(page), size);
->>   }
->> +EXPORT_SYMBOL_GPL(arch_dma_prep_coherent);
->>   
->>   /*
->>    * Cache operations depending on function and direction argument, inspired by
-> [Severity: Low]
-> None of the eight modified files directly include linux/export.h, relying on
-> transitive headers and triggering W=2 scripts/misc-check warnings across all
-> of them (seven newly introduced, plus an existing one in
-> arch/riscv/mm/dma-noncoherent.c).
->
-> [ ... ]
->
->> diff --git a/arch/riscv/mm/dma-noncoherent.c b/arch/riscv/mm/dma-noncoherent.c
->> index a1ec2d71d1c92..d5d658e51611b 100644
->> --- a/arch/riscv/mm/dma-noncoherent.c
->> +++ b/arch/riscv/mm/dma-noncoherent.c
->> @@ -127,6 +127,7 @@ void arch_dma_prep_coherent(struct page *page, size_t size)
->>   
->>   	ALT_CMO_OP(FLUSH, flush_addr, size, riscv_cbom_block_size);
->>   }
->> +EXPORT_SYMBOL_GPL(arch_dma_prep_coherent);
->>   
->>   void arch_setup_dma_ops(struct device *dev, bool coherent)
->>   {
-> [Severity: Medium]
-> If arch_dma_prep_coherent() is exported, won't modular builds still fail
-> modpost on m68k, sh, and xtensa?
->
-> Those three architectures also select CONFIG_ARCH_HAS_DMA_PREP_COHERENT and
-> define arch_dma_prep_coherent() under arch/*/kernel/
-> (arch/m68k/kernel/dma.c, arch/sh/kernel/dma-coherent.c, and
-> arch/xtensa/kernel/pci-dma.c).
->
-> Because those files are omitted, a modular caller such as ipa.ko built under
-> COMPILE_TEST on any of those architectures will fail with an undefined
-> symbol error.
->
--- 
-Best regards,
-Nickolay
+> Should SPINAND_HAS_READ_PLANE_SELECT_BIT and SPINAND_HAS_PROG_PLANE_SELECT_BIT
+> also be removed from include/linux/mtd/spinand.h and
+> drivers/mtd/nand/spi/macronix.c?
 
+Thanks for the review. I checked the remaining references and agree
+that this patch leaves both flags unused.
+
+On the MX35UF4G24AD, programming odd eraseblocks appeared to succeed,
+but they read back as erased. Removing the duplicate plane encoding
+fixed this on our FPGA with the vendor kernel. I could only test the
+program path on hardware, as this part does not set the read flag.
+
+To keep the fix small for stable backports, I propose removing the
+unused flags and their entries in the Macronix table in a separate
+patch in v2.
+
+Miquel, would you prefer that split or a single patch covering both
+the fix and the cleanup?
+
+Thanks,
+Tao
