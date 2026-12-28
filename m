@@ -1,102 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798500448;
-	b=5IxeTotfYF6F9of8WYBTmIBnwKVSrnJHBmp3ZmN2eyntbdrO4HUB3YwzrLrBzoWU33b1
-	 f1kdLgbsY6jnQmR+Ueq0CyF/bXSvtgvPIoExuP4h5pc2SjendfTLlSr6lznRtHXAyrLCd
-	 TXIGZBzYQxwz4U32mD9OaRpv1+zDfTCnvHfDBEOewQUp7btEmDOOZd5nq4dNGbdnWyQs9
-	 tfAtQ2tM+dQT0MFynVGu2heqCkTGzqf3z1ciKTYo43IFLUlsSh/H/Kklct5CoaA2usfyG
-	 Cb26Y+SKSHdAjMwn1M0WNbZodpSb5E6R/AqJLvX1eIOpisvzwtc0ohg1Gibf2TJtKig==
+	t=1798500775;
+	b=BoDnMVtOAJC4gIddnZwB+k3pizcjUwU8okizWPkYXviyZPlP6HZE3/O5c2vzLfI9kjSQ
+	 OZ4KqK7qHx+oJ/kypeXwSDFcZzZ5PvrUE7y7fS6aAcpAl9rr/GRymdR9S7we0ytajMW61
+	 DsJuOoPdCBrhup/2Ynx9qU/VTaRje7LcXGwoCa3zQlSGzgZTOfSKvZ4QUxGCDfVeVx/9v
+	 dO10duQS9PSt5ItGLF96mUWo8+8FIMl7GigpKUywTJmTcy6ndM1KcinwUi+Wd9BKSzVrp
+	 SLb/dSzmhDnoqjd/wjnSH6nsWFHCWz7s4G6IJ+Vnu8E6eOXE67t/S7DRQnaIbq/NwOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798500448;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=nQqDbtqDYX7yEZNkH2/P/6y5Mf2JZF4Qg+3Sr+irhHk=;
-	b=HWS9n4ByDGjV0H5SrigYd/hJT2toleg/MlJL8S0P+/ceqn6lo7fZ4ElP6GP7Mq7kRkDi
-	 MygK3N6PBYxreRs3vf8P8XAfb3iHt4ErGgBV0zutenR5SUJpfoFFCEHuYjBQt3x4TL7yp
-	 9rw448/xbdxDX0PypNytZF0U2xUc7O0TgdNfxs1BdRPR2tZDKFgniDhzrv8Mox6VhCwdt
-	 uVIwUh2dKAs6LmESNkEpRbhlPjOVs7Ny6yWJNTmkSj7mhP0aUARNRKCdVWVI8vhyszO8x
-	 UGFJdw9qI5w2TBzk0X86VCBhMVpP5xeh7heyBS376ve/4zkVfKAXn8vNhoufhEBMDVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798500775;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 User-Agent:Date:Message-ID:MIME-Version:Content-Type;
+	bh=Ti9VQdxr/BfOSQiWcwBzsDVvlHmng1co0/tYFnAcv3A=;
+	b=KsVMv9lHjp2FVJbdWXZvpHQR40xq6CYDay13tDjKVmz0bfeKLbg1ODLCA5E9YhzGOQmE
+	 4a11h5Xf1ataF5j4lVhOlYxzZmgske5Hd1FUIY7YtQrqg1zT04S0LvSH9Ka0/6y8VdhVQ
+	 X9OKfFM93e4482G1AH6G16Lz4c687akNShPsGuDqFmdTzi3CjgCWZacEV0MBVIM+D2sNF
+	 yCY6KpRCEmswMa3sRLzG1GEGrrhA1ZR/YIV2nN0ndBR+Z1XpGbdtPDySFKsbRHEG+VsVS
+	 gsqDFrHwcdQoEzZFNqXFDH7fA9MSunF+fRCDD1yECjVGtQihT4yEbitePVUeTm3pFtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rew2rjz3;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UEncaUbd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CFC3606A31F
-	for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 23:27:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CFC3606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 640D4606A31F
+	for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 23:32:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rew2rjz3
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4eff4679153so4856976f8f.2
-        for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 15:27:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798500446; x=1799105246; darn=lists.linux.dev;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=nQqDbtqDYX7yEZNkH2/P/6y5Mf2JZF4Qg+3Sr+irhHk=;
-        b=Rew2rjz3CSfn/N9SjnzGhGW2AG2XorOGmDRQe73mGXgyRR8ws3XJz1gnVncAkxnPDX
-         iFhg7d8ARkzmM/cToPGbw4lqKO0hyIMBc7EiDsMAx8D+WUncBkadyb3l5/iLljsV2aMX
-         +ULVAKTix3+oULkXY0lu2DkP+fJaZblZkJh2HZFpB/8WsMjb1djzTPtgwDBCqPRvAN3x
-         u1Rmw22idgoOOyYuXvHpuDojxr+TDJguogrZxyJL8c4bMev1JDDdypcU1nkTrI9MYir3
-         Rgsa1fYG+jiZ29VR95cNEEgeUyg/1uWXWtQmlInumHilPL+KiG5eZK9/TYXolbnx1u8f
-         Yn9Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798500446; x=1799105246;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nQqDbtqDYX7yEZNkH2/P/6y5Mf2JZF4Qg+3Sr+irhHk=;
-        b=p3iTJqXPCJlHEoYS1aAq9onqyVnFegEiZdRYO0yOxJ87acHAOe7w1HLcmepOYBA77/
-         57cdAxSW9ntsQFsLjkS6mpREtyPhDFJXJpOfB/t5bZDn/HM12T0DOroBK6w7+n87tW7v
-         +o937g1deHvfPzl7pde8IQ/tCIabAw4DQuXr8QnTyiBXuMs4RhTnEF9I/a/i6/67RRne
-         AQTbS9WpOewK17iYUe49UuDce/LpEGzLx7iG/vbzo+46RL/H1Jcz9Weo5k0WP1yRVOgO
-         TDGYIOrk0CSX+X8HCqnxuPTc+wp4z3bVQi/XGEt+CfbwsrUfGhjyipQKzbofisvoFVBg
-         65mg==
-X-Forwarded-Encrypted: i=1; AL+hErGeLuddIn2+3FIeI1myKt/eZ96A+WMAuAwb4QF6yovhPdmP1lMbPNqWb1SSvNATQnv46K6wFpqU8fT28WEJ5EU=@lists.linux.dev
-X-Gm-Message-State: AB4q+uH7f5Le0kNy/pXTK2C9hs0T2lcn2AK8ALBXZ6i0ViTNpoYzuDG3
-	SovkV/0iVVex0k+cgIjEBnJ6IAPJZwA7PrDIxVnTSr/yaGmdgh8Fb3XS
-X-Gm-Gg: AZFdTZeKdh73bl2rluTu5Xrp6nsTpNJDiNfUgqpK1SmhoeXFQI+21BsCuOCm+kdXXcD
-	6eL8j/4Za6VvZ8w/JNg1gjjGIZeaye7paa1YRul6YXD3Hhwbex1+4uTcfBoaBtX437V5c3g0ujN
-	3Fum6OgnXJzZ+QGUzc2gTF4wMg2jtEJdDevM/77bb4ZYQxKmhffw9HeGSuqtLfxXRKafvexfYf5
-	Fiiu3TLG+0L1d1dutxXvppLoD0KssWFonHASpqG/tUYRL2iYOupePHGvPQPs7vZD1VTrtlje76z
-	Ppn87nhKFqImSaHKEQmTgJsHC0lXvCAcUzDGPKZklhON+q8acpIdutm6iP+1cu1nHK26QRpkQzW
-	DITm+OrXugHsIKGMupjW37bBMkCVxPHi35Tr61C0N0iSN16+Pd/IUbg/BV4JXCwat8nm2CDwPAw
-	bsTH4wOiPzpKLFXA6MW3myoppoM9szQxlWSiNWLO1hZk0LImZsghBYktQucsvSC+6CJzC71ZbFA
-	obUbnk7JrXgFU8gxMoUoRa8JcRH5K7DhmZsWFcBUAVs1KFIAHV1pWO+bw76bRpg9GxRiqgyWYsw
-	AVvqdMgtpRScaV2Qnzhja3zVgjl2sVz0Ynswkuloh5GA6Tj6tSKhvd+nDEjxDA==
-X-Received: by 2002:a05:6000:144f:b0:4f1:4fab:1c62 with SMTP id ffacd0b85a97d-4f14fab1eedmr19394451f8f.21.1798500446205;
-        Mon, 28 Dec 2026 15:27:26 -0800 (PST)
-Received: from [192.168.1.131] ([79.117.174.140])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff6109d84sm45625154f8f.48.2026.12.28.15.27.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 15:27:24 -0800 (PST)
-Message-ID: <a6315c6f3d306731f64393526805851cb92be0f1.camel@gmail.com>
-Subject: Re: [PATCH 2/2] drm/amdgpu: don't set the valid bit for doorbell
- PTEs
-From: Timur =?ISO-8859-1?Q?Krist=F3f?= <timur.kristof@gmail.com>
-To: Gyula =?UTF-8?Q?Seb=C5=91k?= <gyula.sbk@gmail.com>, 
-	sashiko-reviews@lists.linux.dev
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, Alex
- Deucher <alexander.deucher@amd.com>, Christian =?ISO-8859-1?Q?K=F6nig?=
- <christian.koenig@amd.com>
-Date: Tue, 29 Dec 2026 00:27:22 +0100
-In-Reply-To: <CADpv5=0UUbrhQKH7Y=ckc_4PTDe4gV4UoqHB4YCW8HtP94mScw@mail.gmail.com>
-References: <20261227190710.877490-1-gyula.sbk@gmail.com>
-	 <20261227190710.877490-3-gyula.sbk@gmail.com>
-	 <sashiko-outbox-289771@kernel.org>
-	 <CADpv5=0UUbrhQKH7Y=ckc_4PTDe4gV4UoqHB4YCW8HtP94mScw@mail.gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UEncaUbd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 134931F000D9;
+	Mon, 28 Dec 2026 23:32:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798500775;
+	bh=Ti9VQdxr/BfOSQiWcwBzsDVvlHmng1co0/tYFnAcv3A=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=UEncaUbd+LyVU39+xJ0CiMc5DOeL3ibwbw8ynmPAlrbky+wgvfbvST8rACPHcfeoc
+	 59MC1Vi0XOPxFrc9PrZ0ebmKqUTihJI0x8/ebfJSmRDnGAgWie8ofmzr2TMaOuNZUQ
+	 QgMhY2iZky1B4+CknZmG2sws4xlZq5aKXn+5HZtu93vz6P/s87Dy5x8e1+vixYSpTv
+	 bfCAB8ZdIxP9yHG5Pkyiw0sF44fSmY5iLDvWu1UHT2HN+K3kjTN36LGsbZWtFLhMpa
+	 kMSsYwmw64bxoa/xaLm5Wd9EtqRXkwSgBRqZqG3/R6E2MzyFQs4aUCAqTVbfo8nEcq
+	 xCJmYTZs7YHFg==
+From: Roman Gushchin <roman@kernel.org>
+To: sashiko-bot@kernel.org
+Cc: "Andrew Morton" <akpm@linux-foundation.org>,  "Michal Hocko"
+ <mhocko@suse.com>,  sashiko-reviews@lists.linux.dev,  "David Hildenbrand"
+ <david@kernel.org>,  "David Rientjes" <rientjes@google.com>,  "Shakeel
+ Butt" <shakeel.butt@linux.dev>,  linux-mm@kvack.org
+Subject: Re: [PATCH] mm/oom_kill: avoid truncating oom_score_adj to zero in
+ small memcgs
+In-Reply-To: <sashiko-outbox-290723@kernel.org> (sashiko-bot@kernel.org's
+	message of "Mon, 28 Dec 2026 18:59:40 +0000")
+References: <20261227185917.2872668-1-roman@kernel.org>
+	<sashiko-outbox-290723@kernel.org>
+User-Agent: mu4e 1.14.2; emacs 30.2
+Date: Mon, 28 Dec 2026 23:32:54 +0000
+Message-ID: <7ia45wwd3rrt.fsf@castle.c.googlers.com>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -106,46 +63,70 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain
 
-On Sun, 2026-12-27 at 21:52 +0100, Gyula Seb=C5=91k wrote:
-> > Should AMDGPU_PL_DOORBELL also be removed from the
-> > AMDGPU_PTE_SYSTEM check
-> > immediately below?
-> >=20
-> > With AMDGPU_PTE_VALID cleared and AMDGPU_PTE_SYSTEM still set, a 2
-> > MiB
-> > doorbell mapping passes AMDGPU_PTE_SYSTEM into
-> > amdgpu_gmc_get_vm_pde().
-> > gmc_v12_1_get_vm_pde() expects invalid PDEs to leave
-> > AMDGPU_PTE_SYSTEM
-> > clear and adds AMDGPU_PTE_SNOOPED, producing
-> > AMDGPU_VM_NORETRY_FLAGS_GFX12.
->=20
-> The system bit does stay set, but without the valid bit an access
-> through the entry still faults. On GFX12.1 the PDE then matches the
-> no-retry encoding, which only picks the kind of fault, and GFX12.1
-> always runs with noretry=3D1 anyway.
+sashiko-bot@kernel.org writes:
 
-Can you give more details why? As far as I remember, retry faults used
-to be enabled by default on GFX12.1 a while ago. They seem to be
-working fine on GFX12.0 at least, so I'm very surprised to hear they
-are broken on 12.1.
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] mm: signed wrap and overflow for large totalpages in
+>   oom_badness()
+> --
+>
+> commit 607cda0760ddbbdfd49bc5a6cfcdad6bccd6d7a6
+> Author: Roman Gushchin <roman@kernel.org>
+>
+> mm/oom_kill: avoid truncating oom_score_adj to zero in small memcgs
+>
+> This commit switches oom_badness() from dividing totalpages by
+> OOM_SCORE_ADJ_MAX before multiplying by adj to using mult_frac(),
+> preserving oom_score_adj precision when totalpages is small.
+>
+>> diff --git a/mm/oom_kill.c b/mm/oom_kill.c
+>> index e025efb35e5f8..0f17153a5b1f2 100644
+>> --- a/mm/oom_kill.c
+>> +++ b/mm/oom_kill.c
+>> @@ -246,7 +246,7 @@ long oom_badness(struct task_struct *p, unsigned long totalpages)
+>>  	task_unlock(p);
+>>  
+>>  	/* Normalize to oom_score_adj units */
+>> -	adj *= totalpages / OOM_SCORE_ADJ_MAX;
+>> +	adj = mult_frac((long)totalpages, adj, OOM_SCORE_ADJ_MAX);
+>>  	points += adj;
+>>  
+>>  	return points;
+>
+> [Severity: Medium]
+> Can casting totalpages to signed long wrap negative here and invert
+> oom_score_adj?
+>
+> On 32-bit kernels, PAGE_COUNTER_MAX is LONG_MAX, and mem_cgroup_get_max()
+> adds swap capacity to memcg->memory.max without clamping to LONG_MAX.
+> Because memory_max_write() updates memory.max without oom_lock, a
+> concurrent write during a memcg OOM can pass totalpages > LONG_MAX:
+>
+> CPU0                                CPU1
+> mem_cgroup_out_of_memory()
+>   mem_cgroup_margin()
+>                                     memory_max_write()
+>                                       xchg(&memcg->memory.max,
+>                                            PAGE_COUNTER_MAX)
+>   constrained_alloc()
+>     oc->totalpages =
+>       mem_cgroup_get_max(oc->memcg)
+>   oom_badness(..., oc->totalpages)  <-- (long)totalpages < 0
+>
+> When (long)totalpages wraps negative, mult_frac() flips the sign of adj
+> for every non-zero oom_score_adj.  Protected tasks with negative
+> oom_score_adj get large positive scores and are killed first, while
+> preferred victims with positive oom_score_adj are protected.
+>
+> Even when totalpages equals LONG_MAX with no swap, mult_frac() with
+> adj == OOM_SCORE_ADJ_MAX returns LONG_MAX, so points += adj overflows
+> signed long for any task with points >= 1.  When points is 1, wrapping
+> to LONG_MIN makes oom_evaluate_task() skip the task as unkillable.
 
->=20
-> > On pre-Vega10 GPUs, clearing AMDGPU_PTE_VALID also skips the huge-
-> > page
-> > descent in amdgpu_vm_ptes_update(), writing AMDGPU_PTE_SYSTEM into
-> > a PDE
-> > bit that must remain 0.
->=20
-> With the default module parameters those chips use a 10-bit block
-> size
-> and a 9-bit fragment size, so the doorbell PTE is still written at
-> the
-> PTB level and never into a PDE.
->=20
-> If you'd rather have the entry look like a cleared one, I can drop
-> AMDGPU_PL_DOORBELL from the system check as well in a v2.
+Sashiko is right, but it's a tiny race on 32 bit systems. Anyway, I just
+sent a standalone patch closing this race.
 
-Unfortunately the bot can't reply to your response.
-
+Thanks
