@@ -1,96 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798455085;
-	b=L6ih014r5ug2Q7xCtAGOX6dOVQiS7uOnUPcnKNLF32xcdhV6aI1k8ydBYE36oGrSx0Og
-	 J0ZT+3GcEjQof+Y9g61FoFMofO67Uo6CP2GgPer0PW50Sx3dmBq3uneZPPK7lSsvw2c/a
-	 nPHlW26+ILns9rj0NF60b69GLtmLpg9Cjvp1TgZjGqEhljNnM6IJULUz3IsmFPAPdlJC/
-	 zQpdLzspkx/25xG5HGQHfkA0AcJ9m7ocrdGMFke/ggPOmw7WbSeoiaWEi0lnXPm+Gbhhj
-	 o3V4vwczLVVi89s/yddKeVg3CiGjlORHap2WPn4wl3zqMLUem01qGBhuckiMprbMa3A==
+	t=1798455368;
+	b=kSL6KfQb0TjMS+PYgdwUq2xe0hvaIoVC+2r+uTlE2MR58PmOOqfXVbgdPkoWxhvrtP8a
+	 IqQy6tePUzl2bDXJo3kXiBm0eT1csB2kM31xErVyBmcD7LsD2kwD21+nAUrMxwA7TzgZT
+	 0ZszQ1Gl+oXRvhbNpR41F5N069R0BIPNvZBNiLkmye/sI4a3EsgI7uCayXw4RUaoJJ+wi
+	 HuRA7EfFyEkMSrIZCefEgXMycqp3HMPiweeeJvlihbhVS94MsyVQCq+z3uwCBLXFSDxc4
+	 GiewADAzAuo8yYOEviT4UzQnQj1pWxYJ+CTozntmog5UtjhaLs4235D/Q401tWyiMWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798455085;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798455368;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=X1Kkfa7GxaXKWYwOI3VtzZ2F8tUsaq0eO1yzXbAcfbE=;
-	b=uwq27BcYlA2zE8/034ioMA8pIRDuxpw9CDYNZKSiNDt8hDgmk67vWEpFRbzCZuGXb54U
-	 KSKSnEBDs23SHh96dU0aN7M28WPFenRjJvy4WaUOFZO2nwu6c4Ym8xr85ANNi8Y811pcP
-	 2HIhb0Lb2nSALj5brmOvocPG8s93fct9K84jg85VLoUviw31wQyROIy/qodouVQdEXcPM
-	 79xhaOoSQrr7Cn6J607a3ZZLEmpiRxa76MKpz4Si4n2Kl74s7XisiHEbxJ1+n+nFTNqIF
-	 hb2BKQ49fxVVcIIylEG8na6+nOJsCdWbMXntoxcRYrjrOSA151t9IogUzPmdfO7KdpA==
+	bh=X6sQqrS1zoPALFnRi6ZW9SUNHMJ6p3YSZAkjm5SWSkY=;
+	b=QBy2Sf5paaaZtQeauUJBRkdop/Sb20eVJXQ4eHsYkPIn6fAstlAwY68WQHktbVww8snd
+	 IwDQRwwj0QNQASNB/t+1xwq/Lu8PddnXFU8MZhxVC0i6d6bw+WsVEDHGXivOJhPkVy88h
+	 NKA2iv4FMq553SYqlPRU9pYKLF0JJYGstuL7oTRJw+Fk0/HT0Hr5n62psnE+M8aYzl14f
+	 RThaZJZoRCNlgqzEYghHwuQ9okjhLXb7uALtHAtO7gCuFY+CNw8cjf7MUz0S0uiYUqCGv
+	 yTYOWmiJCAyDFAlkIKS5eJNO5DeeohUY+TmDfOqQrVsChwOklSX722gGLXCo3Pb6dew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=zub7yuIX;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=yaxuDwws;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9E09606A683
-	for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 10:51:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9E09606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F092606A682
+	for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 10:56:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F092606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=zub7yuIX
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bdc46187d0so35480475e9.3
-        for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 02:51:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=yaxuDwws
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4efdb556955so2800342f8f.3
+        for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 02:56:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798455083; x=1799059883; darn=lists.linux.dev;
+        d=linaro.org; s=google; t=1798455366; x=1799060166; darn=lists.linux.dev;
         h=in-reply-to:content-transfer-encoding:content-disposition
          :content-type:mime-version:references:message-id:subject:cc:to:from
          :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=X1Kkfa7GxaXKWYwOI3VtzZ2F8tUsaq0eO1yzXbAcfbE=;
-        b=zub7yuIXbCL6NXxAZIbUq//P131KOLTJjdheHnFanzuSzyBFSDLjCgGRh2IlAgWklR
-         sJ/5Qe6UKV6Zg9cNuXJVrB0+vBgHwQdY+yPkC/DlVUqC1zunO8VzVq/t8BbTWzmNeZt5
-         99+T6Covkflwl/nekyvfXV03uE38fKc/APi62Wh69lid4bqZUJubSCw/kxr/pC8ymFvT
-         UYQl7XWSSc3t8plnUCIIYPrt5rNdL3qGD2oU3UsYZez6f240zXD4W2OKIvMInCfMXQoJ
-         oqTbEqHhCYUntN8qe0lnoZuhi4l9K5SleWbSb3OYnpQvMQpNZlkUTiYxuG277atgU7AS
-         CNFw==
+        bh=X6sQqrS1zoPALFnRi6ZW9SUNHMJ6p3YSZAkjm5SWSkY=;
+        b=yaxuDwwsWW6x8K4mqSC+SuY/IqRTQ3Q5D3XuPHVCySKmC68aGqpw3UcjVhNn2B+OKK
+         kjitWDKdLwXZ5zvwaNyyggenVUFLZ5D+Rzo2G24bvv49b1ezZG9ZMXiMuzniyyX3QRwk
+         PfIZNXTTW+q8eHxmEOQDlXLX9eR6aothaSNOVKRZSX6aZd1jaHwk1YmKvu4Qtp0MkaXc
+         Ufa2lV0+bBuRB6n8fYAJtJy7XaB+AwmdpRtIkslT3/v8WqSII1oMD6mOfgPo29U/SEnW
+         +Ml+90+nH1sNcSqD6XBtGcUIWSl9AdCkDzpErDK/ndOg0CuTSSFvZNCQ8CwYrO6CpuFJ
+         kT6Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798455083; x=1799059883;
+        d=1e100.net; s=20260707; t=1798455366; x=1799060166;
         h=in-reply-to:content-transfer-encoding:content-disposition
          :content-type:mime-version:references:message-id:subject:cc:to:from
          :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=X1Kkfa7GxaXKWYwOI3VtzZ2F8tUsaq0eO1yzXbAcfbE=;
-        b=x3n6EnS+Rdx1yoOO6Cjavr1PWqo0fk8fhbCqKV8lnrXEfJGJOB3JS3D8mAW6gt0uaE
-         B+oD4VA8Pvt74THiAS6YSAxvvlzflfMC7AbTYbKPrulk78IXymnaWSqU1TLvcw436h/4
-         48xIi2BgwKQsKRe5DrCdy3b7SdCkFC2HKVoukN5cdwDoV9VfLpjGZ7kLPM+lnsmN74Gh
-         TxNwGNe1gN0m/LtcySQq/f8AJIce8PL8v2vNw848aBO4f/uvHy7I2SDPu80qOjhNwFV6
-         8unscp0Uhks1OfopKrL4XUqAXPa8ga7rl1AUqB5heN9CZmaxP2L1OV000eOk80dDAhMl
-         IBng==
-X-Gm-Message-State: AB4q+uE42rrgrgyXYjnCjOrdVYyFFu63rwlL4kzTXGZxl/PDntr9Xk8Z
-	dXIClyv7LrcQOH7x/fJEcnSPbanVj5XuWzgRhI+V99U087HspSmpH5IPlc0vAdG4cSQY8PNi17F
-	E8k0YUAY=
-X-Gm-Gg: AZFdTZfR4bgwoYjwrtPn1cWzp9B6shZGlmvZi4xtzDT0sijLAkdeQbFPCSJuJFW4kwv
-	ZtXRMAq/TovGM/hAK+khDQJ5YLz4IFU83mfZku+CrXPxk2tswVPJqUOZuvxpFrPYRTiBKjj5XQl
-	OmbnEDs0tc2rGnNU8hpN87eyDtRp7ZspCgvM5sNViROs0TCX/r60DKaIXdjEg9qAMU4gqH/1Xh6
-	cz/d6hMH5ICwKbUQgKxsIeB0xPEe/OE1jiD8c7Hm4yUpwULEkSlRo+HviK8l1cMFhxEK2Napr02
-	+OnMlyXC38fd6mm3FNqWMYn7O3x9AS7V+80oXbJrIJOKW3X5ALtbC6E5pmWYc30OYsxm+aTuEFW
-	V6pnkL/iJdTGQv9+JvLygZ3rDgXt8uny/+uqHFKDL72CZY86wYPu2TR9acIxPsJB6PBn+NDelmQ
-	gBU+7+qdu4SwCsEjiusKvowfiU/LRMjG4N8YMSECJrkKeQYhRllQRLXA298r24tikY3dHKWiIvD
-	x2MhpnZPZxojFrxhcl4BLBVyN/IA4IyGJtEdYPBM15MQcvq7LZuKnvH5a/aJSxkOBQKQVkMP+WO
-	pHP+2n0kAxfSa1lmb8JzQ9jaXjmG4p5vo0HTPybTpwCwlsqHBrBqOZdhvTWTUN6X3oRbUk99Dhs
-	w9HiC
-X-Received: by 2002:a05:600c:83c4:b0:4bb:b6a5:3747 with SMTP id 5b1f17b1804b1-4bdcf8a0addmr284838865e9.18.1798455083205;
-        Mon, 28 Dec 2026 02:51:23 -0800 (PST)
+        bh=X6sQqrS1zoPALFnRi6ZW9SUNHMJ6p3YSZAkjm5SWSkY=;
+        b=0wFbr5qyVg61xl7SQZvooyG+CU/lQHtpQLyIhZsLrbExWEo5sxlbwTQ30ZvSRy14ja
+         lW/81wvXJC4JYO+m8gNs1QKL4rfnhFgDIib3k4P/sQ2DNW/IEJeicuD3ATY8SSt4kpnC
+         mcMQ62Rxx7FAUpsMGuXpz0nYF7Fn86gA6h4zootie7y5gvMDL2aFLOK6VrEc70N4LnI1
+         wv2eUhnY1yiSWEeLLjD7PhFDFcH5gJ114lndrKDAXC9VtbbDAqzk+dKCGslTiYxpKoTk
+         02YIUqkxBhLm5OXPPn4mWbUDPoyNn57zP+MlbXP0eLufuEf+Yt4lL1RX68hyHPtE1zRJ
+         DORg==
+X-Gm-Message-State: AB4q+uGsINUOFdxvdxwkphohlj4kq/POlygrof5GZPkwxyssyK0jIjrA
+	iScBcVk+aqvs0kvNakKiklq0h7XAvsKFDjWqZV1Ebf/tzAED0CG1klW06ajOr+Pn1sQ8aSCwCgK
+	96kD2Iy4=
+X-Gm-Gg: AZFdTZfiKCfaNZX3thjMpq9qHFJYq8R24qaFmpmz9ejgtcqXHHjXYrVoyvRhrVOooir
+	acJnyMmKAkLqhaaGrJeysecnm7qamzEn1eqQX6Y3XefgjvB55NVGNtf9jmk/QkCu+McVoPOWyJ3
+	lXa8iPOlCwdRgFhBWUnslQq9EHq+xIq8Ihw8EPEaEGhaK5SkUCqlx4Apevw5qUcoLF/nYE0usLH
+	B9oCSLtye2W+W5e7iQrLE6/6S6danA2zAwDlyY8kaRyJNv6bb63+dCjS9t2UbNYVoftebpa5CHe
+	EHIJzNocYUNtb4LFSShb9ktDNAx1qkSKrRB8LZjl2xxHReqFoeS8V1mbSjQbHpw9CV+LfdWn/JV
+	MAqX/Enj2tLpY9IELT2DSq2w0IZq8lJmpYNdmob/1Wacno0H3qUDq2CjIZ4/TFSAscwa3Xul5+g
+	ynaRjCdY1Kv2q0nOPvdo9pQkW76+eToYAqD+pw5aKaWKVopngBeFYbyMuctdV2zxh0CHcJhlbd0
+	/XbwjRQdSVM2x32fNEpLUxLv67b2LPdXY8sc7OQ4xcBt6jcGKa3uzm9i8aTKNxSdLvMuWb622Sl
+	bnjA7PaktwJ8FOctYfIHE9Xd+j0fRD44a6JBFX7NilM1Gbbqr0Ofti6lHHg=
+X-Received: by 2002:a05:600c:a47:b0:4bb:e7e2:ad1b with SMTP id 5b1f17b1804b1-4bdcf8b79d0mr332208365e9.6.1798455365968;
+        Mon, 28 Dec 2026 02:56:05 -0800 (PST)
 Received: from linaro.org ([2a02:2454:ff25:4f10:b72d:660:bf6:9ca6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdadf61d5esm722133815e9.0.2026.12.28.02.51.22
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5598671sm687494795e9.9.2026.12.28.02.56.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 02:51:22 -0800 (PST)
-Date: Mon, 28 Dec 2026 11:51:18 +0100
+        Mon, 28 Dec 2026 02:56:05 -0800 (PST)
+Date: Mon, 28 Dec 2026 11:56:03 +0100
 From: Stephan Gerhold <stephan.gerhold@linaro.org>
 To: sashiko-reviews@lists.linux.dev
 Cc: linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org,
 	devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-Subject: Re: [PATCH 2/9] pinctrl: qcom: spmi-mpp: Make direction changes
- exclusive
-Message-ID: <azI_JgUpNsJhPkEb@linaro.org>
+Subject: Re: [PATCH 4/9] pinctrl: qcom: spmi-mpp: Don't cache new config
+ until it is applied
+Message-ID: <azJAQ1HKVrLDufm6@linaro.org>
 References: <20261228-spmi-mpp-fixes-v1-0-6892b3a73c69@linaro.org>
- <20261228-spmi-mpp-fixes-v1-2-6892b3a73c69@linaro.org>
- <sashiko-outbox-290226@kernel.org>
+ <20261228-spmi-mpp-fixes-v1-4-6892b3a73c69@linaro.org>
+ <sashiko-outbox-290224@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -103,108 +102,103 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-290226@kernel.org>
+In-Reply-To: <sashiko-outbox-290224@kernel.org>
 
-On Mon, Dec 28, 2026 at 10:30:27AM +0000, sashiko-bot@kernel.org wrote:
+On Mon, Dec 28, 2026 at 10:29:10AM +0000, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 2 potential
 > issues to consider:
-> - [Low] pinctrl: spmi-mpp: pmic_mpp_config_set() output-disable drives
->   OUTPUT
-> - [Low] pinctrl: spmi-mpp: missing PIN_CONFIG_OUTPUT_ENABLE in
->   pmic_mpp_config_get()
+> - [Medium] pinctrl: qcom: spmi-mpp: unlocked whole-pad RMW races in
+>   pmic_mpp_config_set()
+> - [Low] pinctrl: qcom: spmi-mpp: mid-sequence write failure desyncs pad
+>   cache
 > --
 > 
-> commit d67827d4c2615e021c9988ab0aa77801ebcd34ce
+> commit 3427966c725a2db281d9ed06f89cba8e03f09821
 > Author: Stephan Gerhold <stephan.gerhold@linaro.org>
 > 
-> pinctrl: qcom: spmi-mpp: Make direction changes exclusive
+> pinctrl: qcom: spmi-mpp: Don't cache new config until it is applied
 > 
-> This commit updates pmic_mpp_direction_input() and
-> pmic_mpp_direction_output() to disable the opposite direction when
-> switching GPIO direction, and adds PIN_CONFIG_OUTPUT_ENABLE handling to
-> pmic_mpp_config_set().
+> This commit changes pmic_mpp_config_set() to modify a local copy of
+> struct pmic_mpp_pad and write it back to the cached pad only after all
+> register writes succeed.
 > 
 > > diff --git a/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c b/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c
-> > index b429957c2ce99..e91fe10db9b31 100644
+> > index 98bc53f472c4d..bf13689ce77f5 100644
 > > --- a/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c
 > > +++ b/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c
-> > @@ -450,6 +450,9 @@ static int pmic_mpp_config_set(struct pinctrl_dev *pctldev, unsigned int pin,
-> >  		case PIN_CONFIG_INPUT_ENABLE:
-> >  			pad->input_enabled = arg ? true : false;
-> >  			break;
-> > +		case PIN_CONFIG_OUTPUT_ENABLE:
-> > +			pad->output_enabled = arg ? true : false;
-> > +			break;
-> >  		case PIN_CONFIG_LEVEL:
-> >  			pad->output_enabled = true;
-> >  			pad->out_value = arg;
+> > @@ -406,12 +406,14 @@ static int pmic_mpp_config_set(struct pinctrl_dev *pctldev, unsigned int pin,
+> >  			       unsigned long *configs, unsigned nconfs)
+> >  {
+> >  	struct pmic_mpp_state *state = pinctrl_dev_get_drvdata(pctldev);
+> > -	struct pmic_mpp_pad *pad;
+> > +	struct pmic_mpp_pad *old, *pad, cpy;
+> >  	unsigned param, arg;
+> >  	unsigned int val;
+> >  	int i, ret;
+> >  
+> > -	pad = pctldev->desc->pins[pin].drv_data;
+> > +	old = pctldev->desc->pins[pin].drv_data;
+> > +	cpy = *old;
+> > +	pad = &cpy;
+> >  
+> >  	/* Make it possible to enable the pin, by not setting high impedance */
+> >  	pad->is_enabled = true;
+> > @@ -514,7 +516,12 @@ static int pmic_mpp_config_set(struct pinctrl_dev *pctldev, unsigned int pin,
+> >  
+> >  	val = pad->is_enabled << PMIC_MPP_REG_MASTER_EN_SHIFT;
+> >  
+> > -	return pmic_mpp_write(state, pad, PMIC_MPP_REG_EN_CTL, val);
+> > +	ret = pmic_mpp_write(state, pad, PMIC_MPP_REG_EN_CTL, val);
+> > +	if (ret < 0)
+> > +		return ret;
 > 
 > [Severity: Low]
-> What happens if a pinconf caller passes PIN_CONFIG_OUTPUT_ENABLE with
-> arg 0 (such as output-disable) when pad->input_enabled is false?
+> Can a mid-sequence register write failure leave *old out of sync with
+> hardware?
 > 
-
-This cannot really happen in practice because the DT bindings do not
-allow it. It's only for internal use here.
-
-> Because pmic_mpp_config_set() is the public pin_config_group_set
-> callback, this now succeeds instead of returning -EINVAL and sets
-> pad->output_enabled = false with pad->is_enabled = true.  In
-> pmic_mpp_write_mode_ctl(), when both input_enabled and output_enabled
-> are false, the else branch still programs PMIC_MPP_MODE_DIGITAL_OUTPUT
-> (or PMIC_MPP_MODE_ANALOG_OUTPUT), so hardware actively drives the pin
-> while pmic_mpp_config_dbg_show() reports it as an input.
+> By the time pmic_mpp_config_set() writes PMIC_MPP_REG_EN_CTL, up to six
+> earlier register writes (including PMIC_MPP_REG_MODE_CTL) have already
+> taken effect.  Returning early leaves *old stale, so pmic_mpp_get() and
+> pmic_mpp_set_mux() act on outdated fields until another call succeeds.
 > 
-> Handling (!pad->input_enabled && !pad->output_enabled) in
-> pmic_mpp_write_mode_ctl() or keeping the direction change in an internal
-> helper would avoid exposing that mismatched state.
+> Updating the corresponding fields in *old right after each register write
+> succeeds, once parameter validation on cpy finishes, would keep the cache
+> consistent on partial write failures too.
 > 
-> [Severity: Low]
-> Should pmic_mpp_config_get() also handle PIN_CONFIG_OUTPUT_ENABLE to
-> match pmic_mpp_config_set()?
+> > +
+> > +	*old = cpy;
+> > +	return 0;
+> >  }
 > 
-> Because pmic_mpp_pinconf_ops.is_generic is true, debugfs pinconf-groups
-> queries PIN_CONFIG_OUTPUT_ENABLE through pin_config_group_get(), which
-> falls through to -EINVAL and omits the output enabled state.  Matching
-> the PIN_CONFIG_INPUT_ENABLE case in pmic_mpp_config_get() would keep
-> get/set symmetric.
+> [Severity: Medium]
+> Can this unlocked copy-and-writeback clobber concurrent updates to other
+> fields of *old?
+> 
+> struct pmic_mpp_pad has no lock, and pinctrl_commit_state() invokes
+> pmic_mpp_config_set() and pmic_mpp_set_mux() without holding
+> pctldev->mutex:
+> 
+> CPU0                                CPU1
+> pmic_mpp_config_set()
+>   cpy = *old (PMIC_MPP_DIGITAL)
+>   pmic_mpp_write(...)
+>                                     pmic_mpp_set_mux()
+>                                       old->function = PMIC_MPP_ANALOG
+>                                       pmic_mpp_write_mode_ctl(...)
+>   *old = cpy  <-- clobbers old->function
+> 
+> Previously pmic_mpp_config_set() never wrote old->function, so this
+> whole-struct overwrite is a regression.  An IRQ-context pmic_mpp_set()
+> (allowed since chip.can_sleep is false) can also lose out_value updates,
+> and *old = cpy creates a multi-word data race with pmic_mpp_get().
 > 
 > -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261228-spmi-mpp-fixes-v1-0-6892b3a73c69@linaro.org?part=2
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261228-spmi-mpp-fixes-v1-0-6892b3a73c69@linaro.org?part=4
 
-Anyway, I added the following fixup locally for v2 that should fix
-those.
+Both of these seem correct in principle, but not really straightforward
+to fix from within the MPP driver. I just aligned the SPMI MPP driver
+with the SPMI GPIO driver here, so I would leave this as-is for now. Or
+we can skip this commit if you prefer, either way works for me.
 
 Thanks,
 Stephan
-
-diff --git a/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c b/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c
-index 4611b95bdedf..ac30c0552f92 100644
---- a/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c
-+++ b/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c
-@@ -379,6 +379,11 @@ static int pmic_mpp_config_get(struct pinctrl_dev *pctldev,
- 			return -EINVAL;
- 		arg = 1;
- 		break;
-+	case PIN_CONFIG_OUTPUT_ENABLE:
-+		if (!pad->output_enabled)
-+			return -EINVAL;
-+		arg = 1;
-+		break;
- 	case PIN_CONFIG_LEVEL:
- 		arg = pad->out_value;
- 		break;
-@@ -494,6 +499,13 @@ static int pmic_mpp_config_set(struct pinctrl_dev *pctldev, unsigned int pin,
- 		}
- 	}
- 
-+	/*
-+	 * Neither direction would be enabled, which the mode encoder turns
-+	 * into digital output. Reject it before any register is written.
-+	 */
-+	if (!pad->input_enabled && !pad->output_enabled)
-+		return -EINVAL;
-+
- 	val = pad->power_source << PMIC_MPP_REG_VIN_SHIFT;
- 
- 	ret = pmic_mpp_write(state, pad, PMIC_MPP_REG_DIG_VIN_CTL, val);
