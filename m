@@ -1,95 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798484898;
-	b=Bv6BjMUWdKXHTDSPfYFYmraCcFhxaugWr1/NoXvUOV+VYs3C+mXqGm/PKXzc+CYmlpm3
-	 cU5bWr1Nfx1raOquSYHfWrUPHOWFTVKWz36dav0Cc8qs7I43iCbQay9Kw7k6+/UCJqB42
-	 sHATRZ6E32tez3Qe3Ao9PyGE5qRvYv9tKGYp0fXR9YTJumaqjvXbFpDW3GXJ4eNeW5PIz
-	 vIaivZ3Hiz3cer0NYHONUtf6bUukTU9MYfSjU0Na/V3fRskzEp8Isufh2ATkSm6+IfdJy
-	 e2KDG7tHFX44HD6bgbzvxx4M6Wp5KEltKvSyCdTeosP27eWtnf8f1awK3v2IXZ3s1rQ==
+	t=1798486277;
+	b=3QazveTdA8dtQDarPpP9EjGSSkMvWNaaDGaYEBtNV+HUlv4xIzNC9D029nWeYr98JLAR
+	 qYJa6zoaU00ziP6SFTalEGOQCkYXgsWKdITXAFhkbfu7cXj+wTFpXxKPJYIICOebWNtxh
+	 //PBip+Gb9AAkuQMD88bSM1NeOBS4eWqQs31EOH2tEwTKQ3aQUDbDnqG/QFF7dnWK9wgT
+	 jZ2Fc10kAoaW8fm5J465FMxY533eYc+v4p7KD3FKUSv6Su0mzN7qpUr9kiBkd7uYaS+/O
+	 M0l7WK9J+BDFwzE5ixQU8MrzZ57zh0e0ioYSuV1qpYwzSG6oIJkqk3bQ4+YkryBuwuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798484898;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798486277;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=OmS+supGx8BgON31InfRxlSFw+DCMcoOhcI8TgM/IFM=;
-	b=nmhaM20Aav/JxBtDGWoxF0qweq+SrnOtCQwosgQYd4a7sCN7esKe65XPFOjhhIHnMhau
-	 R6yKnd2lTy4i2OBZWND12OcDAQBfOiwbbWuPvHDtUpBqd3M0JiEMj6+eQCTeMvkocwSjI
-	 Qs4iKtD9Nu1+qYEpCtgCUFIL5ojZv7jPx3I2A0VNfpXaUgj0PKW4CQl3nnhNQmxAc9gxa
-	 ik7JV2BOydG4tPP49prYlDAUwPsqxfPPrmgpqn/sKN8QMW94JHgMzPWW3hSpPyhJQoVmc
-	 5LLwNF5WWtqunL3lCohBsdblTqIvzEK/ml6BTAI5p5h8pXpsICIv1F7AUm0g+O6mWXg==
+	bh=gKVNOTHICaueO88hXQ+VPyL+6C+I+ZzoDjqDKnM97dc=;
+	b=rJFRzaHjZ3EUtPYrAa+3eB9/p5VF1eext9z3loYWKlHmNMnZkB1ljQKE2Meff2+CS9gy
+	 x/bGOX9Yq8x+jAn34cVRFzPOokca+8/W1yCUu18+PvS/XG9wx5uKzfiJJ6tfCZz8auGRs
+	 rHZD3m1K5gSvq611kWwPjcpMssK2Hzy5IGklbqZ9QvXQoBk2rHa5CvTBV14YnHRfGSB9I
+	 oYf7Bpk3QT25uByUH/xgpSYpHzjnaebQt0cGlG0C7abgo3FkcXHmcbo35aOcCMWtZL/BQ
+	 GJmnP6/wRuqT5iCPkaDUk/rp2WdzvX48DTxx9Woj6wfkfz5+aG/l29MHf+R1Gy60AsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=purestorage.com;
 	spf=pass smtp.mailfrom=purestorage.com;
-	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=R0kOczOY;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=QAFdLrtK;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF509606A31F
-	for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 19:08:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF509606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9139C606A31F
+	for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 19:31:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9139C606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=R0kOczOY
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38a2a394335so7389433eec.1
-        for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 11:08:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=QAFdLrtK
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38d03109f4cso3120545eec.0
+        for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 11:31:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=purestorage.com; s=google2022; t=1798484897; x=1799089697; darn=lists.linux.dev;
+        d=purestorage.com; s=google2022; t=1798486276; x=1799091076; darn=lists.linux.dev;
         h=in-reply-to:content-transfer-encoding:content-disposition
          :content-type:mime-version:references:message-id:subject:cc:to:from
          :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OmS+supGx8BgON31InfRxlSFw+DCMcoOhcI8TgM/IFM=;
-        b=R0kOczOY3GczodAC1MBonWf2S9OtAQp+L5YBO44tvmS9Ihs0ZMtnsE75sYesi4MCNI
-         dvMMJvrO67WjKlhw4XzObpJwWJe7nHGCLpsmhFZimUwi98ouu5c2OpzxUdU5pN4ylFSW
-         EFlGB0ty4y/+qXgw4ars0qwNPp84Ui1Myx8zR0v7FMNOc0Zo0m9kiZ3c52p2+jzdIk6o
-         2YEvw36BlcwypyaOEjpkVT+TxXGP7lRitHTaQl4B4k5tIjEIpirfWsU8/wdN5pFFXikN
-         xG8LXJkCsLp+Sllg+vvnyMdQ/ZY3YN/PvOc55OaIsH58ch/7gfZD/StZ06ijEzGGJzTA
-         fDIQ==
+        bh=gKVNOTHICaueO88hXQ+VPyL+6C+I+ZzoDjqDKnM97dc=;
+        b=QAFdLrtKj9n95majBclnUPpZSm7MsTQqy41iIqDMI6j5ZFyrFO7sQF/qLkLEp1RFrI
+         +hz5NkIq9+tP2RamR/ddSBCiyE2qg9HletW2OkN327uW27pHc2PuTX0aeBWTzHmIBvGF
+         wwDT7GCyzR6bjLPJ2QI14ySmKbr29CQP0DzBzjlRLSrh7tC/jiPdU6bOYcMG1CrWIbU6
+         x/KMcfFFkjG2mFy/AweCvS4rm55v1KI4qvf7pXYz0lwx/D2gNCsR8ce/kIiO/sYuHtXa
+         szqbDFQuYiMZT+QHTN2OZ4dJ3rwbMJbWGvET7H+14SnQ58EuH2QjTOInTv+kHd9MSGD8
+         WwSw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798484897; x=1799089697;
+        d=1e100.net; s=20260707; t=1798486276; x=1799091076;
         h=in-reply-to:content-transfer-encoding:content-disposition
          :content-type:mime-version:references:message-id:subject:cc:to:from
          :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=OmS+supGx8BgON31InfRxlSFw+DCMcoOhcI8TgM/IFM=;
-        b=1QfmVL/a4ut8xyjvnQwsJbYu56pAJhCXbLrn6WDQtYT7OrsvT8hZHqFKKOGXm0Vcd3
-         PMGKzJG4VZyB+zvYRHNu98co3OtIVUAVdGUxBLdgYCd8d8APDX+m2AYAKh9GCoL0W0PJ
-         6SPOQ2+PcduULnJE48yNhhN44zPA+pn9QsnCr/UrXP6FwwzbQvV73I7+aZF/Rt7zV407
-         QscYN+zrUxyr/AuBfsQXi/ByeFfItFZaxxxugqd38Gh7IfYdKJxvb1BDR/seLYwI1uoV
-         z+BOHKk45jBj4QYU6xvMyuhyQgil/BapsMzRBCIktpA6bVgsYCpAh+gIt+AWKEQ8l9wE
-         KmHw==
-X-Gm-Message-State: AB4q+uFrK7LS20Q5kpbhye3K8K3PComUmjzlIFoAeBVW0+NjZAkNhEon
-	Z/IRCKD/4xzcTQ/yqdmTCK84A8xLF6xJLHf23+HX1CUEXnWKi0yR3AuazmB+c59xx3FYcUH79FK
-	oumYMz5f9ppLPwykep+h+EHDElfEKZQxEcs9OAv6AbB1YlAs5UNVtBpze3k39iJz+mfrRLl/HVY
-	1y5HU4halVs2w/1SEH5vc0TJgYgRZVFhsHytN33cUHWTat1ROcICMOPLxtDtCJ
-X-Gm-Gg: AZFdTZdJUYHmTFKP/2YuEnmEAu2u3oIfu3U0FxwuqVXub5NLgQB9zr++E4khwW/6NAG
-	bEqQ6ykGhFPwkkrR5weKdqMOTugiCG6jJHU7wdAXzKml2PmfslerhL4xpZQcE4TN28H3LE6LIlB
-	7BUB/bCHtR3Ib0ad5CliCdwYsIEmcVlMsQ8oxZmscezzCdaG+VL9MoQbHM8loCsIOM74tNSpTNX
-	eArJpO5SP8IgR2Qi0pF7Up62AbBLlZJj7TfqmCMPR1SL6lW4lfo2WwY4cQRuDGLa7WdGtpQEiIe
-	mdshOAlXdi7Z87bJbdRnMhM5cpBHu8xzlQVIT4wb4cHtLThZpMWIdBPh2tXP0NwUiS6NDS/im+Y
-	HpO5/nZh8R/66uDB0Yiqf5X6H3fh7KV5t0NmZlGwo0/lpFgilEgy3KlSsWoHPxYGnAg32TTDSMo
-	0DI3QNuH1cXuuSrMOf5zVWVm2de8N+3bGPJuTkOZ+dqhUX+/V3k7FKzfD9/ZKPIgby/j45PHl9U
-	RdyblrXgu3JoMJ7URku5x7HCsfTDkC+ulS9p4ekBS4ZiXRkCwlY9FwVEXJSfVy7++kBYnwjfG0V
-	Y7jZhL9vu2aUgIaIeVbsdMyZqEmW9ZqiJSL2ni8AK0UG7I2hD5P4si9SV1GWu/EKc07DRIo=
-X-Received: by 2002:a05:7300:434b:b0:383:1bfc:f1c0 with SMTP id 5a478bee46e88-38b277f529amr30165478eec.32.1798484896471;
-        Mon, 28 Dec 2026 11:08:16 -0800 (PST)
+        bh=gKVNOTHICaueO88hXQ+VPyL+6C+I+ZzoDjqDKnM97dc=;
+        b=V32ZGwG2HrIFnWAVAOUdUZJipDrsrWcznGte5hRZDAas3s3XXSDewNl+ajafpAY4fQ
+         UewRaqa1ScMExv7xqP3TaTESt/L2Xtnt1sER2COKpGpP3ETWvOsY0rhHNq793NtUIAIO
+         G9Jk/BhCvwWdz+dUCwAZdxyJed2E+wFKMSh/sMck8bf92vPDXj46hX+D+eTbd9YTzl2O
+         efYEmlYDGevma1DqsDkjreiYoGBrH9tKpv0m77Ii0ov47vtrgqBP1QoAVgn1xcWJeXe+
+         1S49mQKXRUHYjS1R1b9Dwnq3/zCoZ+97WCcGLdH95N7Genx5VBgnG4npykxTWlLlCUuy
+         EAnQ==
+X-Gm-Message-State: AB4q+uFrvJwfW+d9U22yGDU2MKW1gYIKyNu8daiy+lgL8sKSwiFTHp93
+	ySusXk9PWxitM8268DfvG3QWWbd1NIbSort4wsDyP6xsQcucOP09C0hZOymwTwo/jSiEyW/cWD0
+	HwzKWx4RF8QMoElO0iY1LKR0SWjYLbAaS2z23CbCCjguXO3EmIRorWiXulPkWG7Egzp1pRtSThO
+	AoKyS34suuP1E906JWii4cNq5vpCoWoSSrQ9xszpw68rFo/M5mm3Y7Fm1uGTj/
+X-Gm-Gg: AZFdTZdI+qtaZN9TPZOxBJ5V1s1EsLkmjerDBF5pfNAadH144PP2Yv8WCQCUg2eE2ie
+	TRtSeQy352J0+Qlq+qB6emQznzjcrTqXGdi0G7pATNtXxJx0tLigAT/KpbAQc/YAV868h8tiDSm
+	O8tKIhvJtz2n+Opt2ZjWDV0sYtfnGQzHeLBYDfoW4UZ4RH/Ky/a6tWlcf9+lPPWZ4sMLrB1lo7G
+	rIAyYzKuv46cnNx0YMHnVWWCOotYBLc64uT0hm1EoVU0UvNO0Tv7AgxsyccOyUGEDY9XRDb/jSo
+	KDvTn/seLnb5pv8oCDvtOO5VDTPOjrkpR8GJW7d/uPv7mHVxuLfBAyXday48rZgH7azV7BBjiwK
+	P08s8kBEZ4EKQqg/Z6Aaiay/l6xbb4788zCoUt39kTBsmQJ753VVwKGiTjLZv/MMUAFw+2afupn
+	mEbu+1a8uDKIrWlyBlCtqy1mXf5fvg3QsQ+0NK3jMjrprnuY4fz7OdaRdjHbMBwrOHtuy3kynOE
+	++GOLk2sVk3eKAepnJypqDxKUt88JDeSK6ArCcFhcgyXcakDZ84yc4W0oAZkt5zqmjjIf66WQor
+	i6X2EucakS8aKE+zUYT5sbiMtxrShwhQjwP72FH75n6WerGjDLKmKgydDfEyjxEljWtU2l8=
+X-Received: by 2002:a05:7300:2d06:b0:35d:4185:5395 with SMTP id 5a478bee46e88-38b182a1962mr34889980eec.16.1798486275156;
+        Mon, 28 Dec 2026 11:31:15 -0800 (PST)
 Received: from medusa.lab.kspace.sh ([208.88.152.253])
-        by smtp.googlemail.com with ESMTPSA id 5a478bee46e88-38d1f6b7ad0sm54887780eec.12.2026.12.28.11.08.15
+        by smtp.googlemail.com with ESMTPSA id 5a478bee46e88-38a9a393391sm109111335eec.24.2026.12.28.11.31.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 11:08:15 -0800 (PST)
-Date: Mon, 28 Dec 2026 11:08:14 -0800
+        Mon, 28 Dec 2026 11:31:14 -0800 (PST)
+Date: Mon, 28 Dec 2026 11:31:13 -0800
 From: Mohamed Khalfella <mkhalfella@purestorage.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: linux-nvme@lists.infradead.org
-Subject: Re: [PATCH v8 01/17] nvmet: Rapid Path Failure Recovery set
- controller identify fields
-Message-ID: <20261228190814.GA1047190-mkhalfella@purestorage.com>
+Subject: Re: [PATCH v8 02/17] nvmet/debugfs: Export controller CIU and CIRN
+ via debugfs
+Message-ID: <20261228193113.GB1047190-mkhalfella@purestorage.com>
 References: <20261224041350.4091690-1-mkhalfella@purestorage.com>
- <20261224041350.4091690-2-mkhalfella@purestorage.com>
- <sashiko-outbox-286856@kernel.org>
+ <20261224041350.4091690-3-mkhalfella@purestorage.com>
+ <sashiko-outbox-286854@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -102,123 +102,147 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-286856@kernel.org>
+In-Reply-To: <sashiko-outbox-286854@kernel.org>
 
-On Thu 2026-12-24 04:24:06 +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
+On Thu 2026-12-24 04:23:15 +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
 > issues to consider:
-> - [Medium] nvmet: unlocked reads of ctrl->ciu and ctrl->cirn race with
->   nvmet_start_ctrl()
-> - [Low] nvmet: sparse bitwise type mismatch in chained assignment to
->   id->cirn
+> - [Low] nvmet: passthru controllers expose non-zero CIU and CIRN in
+>   debugfs
+> - [Low] nvmet: unlocked debugfs reads of ctrl->ciu and ctrl->cirn race
+>   with start
+> - [Low] nvmet: unlocked reads of ctrl->ciu and ctrl->cirn in identify
+>   ctrl
 > --
 > 
-> commit 2833076d25a5fa2d767cd99e38ea1dcbc5ec642a
+> commit ad463a8a8df52fd52bb67a9ed99de567017ef247
 > Author: Mohamed Khalfella <mkhalfella@purestorage.com>
 > 
-> nvmet: Rapid Path Failure Recovery set controller identify fields
+> nvmet/debugfs: Export controller CIU and CIRN via debugfs
 > 
-> This commit adds the CIU, CIRN, and CCRL fields defined by TP8028 to
-> struct nvme_id_ctrl, initializes and updates ciu and cirn on
-> non-discovery controllers, and reports them in Identify Controller
-> responses while zeroing them for passthru controllers.
+> This commit adds read-only ciu and cirn files under each controller's
+> debugfs directory to expose ctrl->ciu and ctrl->cirn.
 > 
-> > diff --git a/drivers/nvme/target/admin-cmd.c b/drivers/nvme/target/admin-cmd.c
-> > index f12d830986446..5710ae53eb83a 100644
-> > --- a/drivers/nvme/target/admin-cmd.c
-> > +++ b/drivers/nvme/target/admin-cmd.c
-> > @@ -702,6 +702,11 @@ static void nvmet_execute_identify_ctrl(struct nvmet_req *req)
-> >  	id->mdts = nvmet_ctrl_mdts(req);
-> >  	id->cntlid = cpu_to_le16(ctrl->cntlid);
-> >  	id->ver = cpu_to_le32(ctrl->subsys->ver);
-> > +	if (!nvmet_is_disc_subsys(ctrl->subsys)) {
-> > +		id->ciu = ctrl->ciu;
-> > +		id->cirn = cpu_to_le64(ctrl->cirn);
-> > +		id->ccrl = NVMF_CCR_LIMIT;
-> > +	}
+> > diff --git a/drivers/nvme/target/debugfs.c b/drivers/nvme/target/debugfs.c
+> > index e85fe1d4c9f8d..221fa81e124fe 100644
+> > --- a/drivers/nvme/target/debugfs.c
+> > +++ b/drivers/nvme/target/debugfs.c
+> > @@ -153,6 +153,24 @@ static int nvmet_ctrl_tls_concat_show(struct seq_file *m, void *p)
+> >  NVMET_DEBUGFS_ATTR(nvmet_ctrl_tls_concat);
+> >  #endif
+> >  
+> > +static int nvmet_ctrl_instance_ciu_show(struct seq_file *m, void *p)
+> > +{
+> > +	struct nvmet_ctrl *ctrl = m->private;
+> > +
+> > +	seq_printf(m, "%02x\n", ctrl->ciu);
+> > +	return 0;
+> > +}
+> > +NVMET_DEBUGFS_ATTR(nvmet_ctrl_instance_ciu);
+> > +
+> > +static int nvmet_ctrl_instance_cirn_show(struct seq_file *m, void *p)
+> > +{
+> > +	struct nvmet_ctrl *ctrl = m->private;
+> > +
+> > +	seq_printf(m, "%016llx\n", ctrl->cirn);
+> > +	return 0;
+> > +}
+> > +NVMET_DEBUGFS_ATTR(nvmet_ctrl_instance_cirn);
 > 
-> [Severity: Medium]
-> Can these unlocked reads of ctrl->ciu and ctrl->cirn race with
-> nvmet_start_ctrl()?
+> [Severity: Low]
+> Can nvmet_ctrl_instance_ciu_show() and nvmet_ctrl_instance_cirn_show()
+> race with nvmet_start_ctrl() updating ctrl->ciu and ctrl->cirn?
 > 
-> nvmet_start_ctrl() updates both fields under ctrl->lock, while
-> nvmet_execute_identify_ctrl() reads them unlocked.  On transports that
-> run admin commands on parallel workers (such as nvme-loop on nvmet_wq),
-> an in-flight Identify Controller can overlap with a controller restart:
+> nvmet_alloc_ctrl() publishes the debugfs files before the host enables
+> the controller.  When a CC.EN 0->1 transition runs nvmet_update_cc(),
+> nvmet_start_ctrl() overwrites ctrl->ciu and 64-bit ctrl->cirn under
+> ctrl->lock while the show callbacks read them unlocked:
 > 
-> CPU0                              CPU1
-> nvmet_execute_identify_ctrl()
->   id->ciu = ctrl->ciu;
->                                   nvmet_update_cc()
->                                     mutex_lock(&ctrl->lock)
->                                     nvmet_clear_ctrl()
->                                     ...
->                                     nvmet_start_ctrl()
->                                       ctrl->ciu = ...;
->                                       ctrl->cirn = get_random_u64() ? : 1;
->                                     mutex_unlock(&ctrl->lock)
->   id->cirn = cpu_to_le64(ctrl->cirn);  <-- data race / mismatched pair
+> CPU0                                CPU1
+> nvmet_ctrl_instance_cirn_show()     nvmet_update_cc()
+>                                       mutex_lock(&ctrl->lock)
+>                                       nvmet_start_ctrl()
+>                                         ctrl->ciu = ...
+>   seq_printf(..., ctrl->cirn)           ctrl->cirn = get_random_u64() ? : 1
+>     <-- data race / 64-bit tear       mutex_unlock(&ctrl->lock)
 > 
-> Besides being a data race (with possible 64-bit tearing of ctrl->cirn
-> on 32-bit architectures), this can return a mismatched (ciu, cirn) pair
-> and cause a later Cross-Controller Reset to fail controller matching.
-> Taking ctrl->lock around the reads avoids this.
+> On 32-bit architectures, the unlocked 64-bit read of ctrl->cirn can tear
+> and return a value matching neither instance, breaking CCR correlation
+> and triggering KCSAN.  Holding ctrl->lock while reading ctrl->ciu and
+> ctrl->cirn in both show handlers would avoid this race.
 
-This is race condition needs an Identify Controller command to be
-executing while the host toggles CC.EN. That is a controller reset and
-commands outstanding across it are aborted. The host must not rely on
-that identify data. The linux host reads Identify Controller after
-enabling the controller and waiting for CSTS.RDY, and does not issue
-admin commands concurrently. nvmet not tearing down the queues on CC.EN
-clear (the XXX in nvmet_clear_ctrl()) is a pre-existing limitation, not
-something this series changes.
+Right, but this is a debugging interface. Even if I update the code to
+take ctrl->lock it is possible to get inconsistent values of ciu and
+cirn.
 
-Fixing this by taking ctrl->lock is the easy thing to do. However, I do
-not think this is the right thing to do.
+> 
+> [Severity: Low]
+> Does nvmet_execute_identify_ctrl() from commit "nvmet: Rapid Path Failure
+> Recovery set controller identify fields" have a similar unlocked read of
+> ctrl->ciu and ctrl->cirn?
+> 
+> drivers/nvme/target/admin-cmd.c:nvmet_execute_identify_ctrl() {
+>     ...
+> 	if (!nvmet_is_disc_subsys(ctrl->subsys)) {
+> 		id->ciu = ctrl->ciu;
+> 		id->cirn = cpu_to_le64(ctrl->cirn);
+> 		id->ccrl = NVMF_CCR_LIMIT;
+> 	}
+>     ...
+> }
+> 
+> On transports that dispatch admin requests asynchronously (such as
+> nvme-loop queuing each request onto unbound nvmet_wq), an in-flight
+> Identify Controller command can run concurrently with a CC.EN 1->0->1
+> transition in nvmet_update_cc() -> nvmet_start_ctrl():
+> 
+> CPU0                                CPU1
+> nvmet_execute_identify_ctrl()       nvmet_update_cc()
+>   id->ciu = ctrl->ciu                 mutex_lock(&ctrl->lock)
+>                                       nvmet_start_ctrl()
+>                                         ctrl->ciu = ...
+>                                         ctrl->cirn = get_random_u64() ? : 1
+>   id->cirn = cpu_to_le64(ctrl->cirn)  mutex_unlock(&ctrl->lock)
+>     <-- mismatched (ciu, cirn)
+> 
+> This can return a (ciu, cirn) tuple mixing old and new instances (or a
+> torn 64-bit cirn on 32-bit architectures), causing later CCR commands
+> using that tuple to fail to match the target controller.  Acquiring
+> ctrl->lock while reading ctrl->ciu and ctrl->cirn would prevent this.
+
+Responed to this one in patch 1.
 
 > 
 > [ ... ]
 > 
-> > diff --git a/drivers/nvme/target/passthru.c b/drivers/nvme/target/passthru.c
-> > index f1a95e2955830..9f5d0e7284122 100644
-> > --- a/drivers/nvme/target/passthru.c
-> > +++ b/drivers/nvme/target/passthru.c
-> > @@ -106,6 +106,7 @@ static u16 nvmet_passthru_override_id_ctrl(struct nvmet_req *req)
-> >  		goto out_free;
-> >  
-> >  	id->cntlid = cpu_to_le16(ctrl->cntlid);
-> > +	id->cirn = id->ciu = id->ccrl = 0;
-> >  	id->ver = cpu_to_le32(ctrl->subsys->ver);
+> > @@ -287,6 +305,10 @@ int nvmet_debugfs_ctrl_setup(struct nvmet_ctrl *ctrl)
+> >  	debugfs_create_file("tls_key", S_IRUSR, ctrl->debugfs_dir, ctrl,
+> >  			    &nvmet_ctrl_tls_key_fops);
+> >  #endif
+> > +	debugfs_create_file("ciu", S_IRUSR, ctrl->debugfs_dir, ctrl,
+> > +			    &nvmet_ctrl_instance_ciu_fops);
+> > +	debugfs_create_file("cirn", S_IRUSR, ctrl->debugfs_dir, ctrl,
+> > +			    &nvmet_ctrl_instance_cirn_fops);
+> >  	return 0;
+> >  }
 > 
 > [Severity: Low]
-> Does this chained assignment trigger a sparse bitwise type mismatch on
-> id->cirn?
+> Should ciu and cirn be exposed with non-zero values for passthru
+> controllers?
 > 
-> id->ciu and id->ccrl are __u8 while id->cirn is __le64, so this
-> right-associative chain assigns a non-constant __u8 expression to __le64
-> instead of literal 0 and triggers a sparse warning under C=1 builds.
-> Assigning each field separately keeps it sparse-clean.
-
-drivers/nvme/target/passthru.c:109:39: warning: incorrect type in assignment (different base types)
-drivers/nvme/target/passthru.c:109:39:    expected unsigned char [usertype] ccrl
-drivers/nvme/target/passthru.c:109:39:    got restricted __le16 [usertype] cqt
-
---- a/drivers/nvme/target/passthru.c
-+++ b/drivers/nvme/target/passthru.c
-@@ -106,7 +106,9 @@ static u16 nvmet_passthru_override_id_ctrl(struct nvmet_req *req)
-                goto out_free;
-
-        id->cntlid = cpu_to_le16(ctrl->cntlid);
--       id->cirn = id->ciu = id->ccrl = 0;
-+       id->cirn = 0;
-+       id->ciu = 0;
-+       id->ccrl = 0;
-        id->ver = cpu_to_le32(ctrl->subsys->ver);
-
-        /*
-
-Yep. The tool complains about it. I changed it to individual
-assignments.
+> nvmet_alloc_ctrl() and nvmet_start_ctrl() populate non-zero ctrl->ciu
+> and ctrl->cirn for any non-discovery subsystem, including passthru,
+> while nvmet_passthru_override_id_ctrl() zeroes id->ciu, id->cirn, and
+> id->ccrl in Identify Controller responses.
 > 
+> Reading ciu and cirn in debugfs for a passthru controller therefore
+> returns non-zero values that contradict what the host receives, breaking
+> host-to-target correlation.  Checking nvmet_is_passthru_subsys() before
+> creating these files (or when showing them) would keep them consistent.
+> 
+
+Right, added nvmet_is_passthru_subsys() check to return 0 and make it
+consistent with Identify Controller response.
+
 > -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261224041350.4091690-1-mkhalfella@purestorage.com?part=1
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261224041350.4091690-1-mkhalfella@purestorage.com?part=2
