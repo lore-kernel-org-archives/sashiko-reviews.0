@@ -1,101 +1,101 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.45
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798464626;
-	b=EZsxWyVSbM5cGdARsrynyW2WUHDuo1I7kcHERtIeaIpi3C/r8uBZ3nUYtIqfECoG1gWu
-	 V3H+RECHJV7ME0foe8aQG9XJf4q5hE3Ok0vRCT0d4LtBSyw9gcxDzNGMsneJTFPcxVT3n
-	 23g3N5So8wrV+taVPexWj12kRPn/FNR2q/XWEVrmUNOG6Qn+TEQKCZPavhZyd4/FnOfd4
-	 y9xaagJda7MRUqpnbPPaM1lkGZ46WqQr4EFgDvmXx5YNYVTJo+YmA0SLdXDDf98o4WePQ
-	 5uWWm7Llaq4IYuaVOdpOmM3fMpySMuFE/hZu1jm/Tz/WDwl7bfyZb2YlHbx0bYYG73A==
+	t=1798464849;
+	b=m1oNXZSN+ogNLliv/cXmlRkv0eXADfrm6JwpxuKd4S2/c9VaZunzUqsFZzAfziE6YAAq
+	 lDAWHIQwQKq76lp0aDX3nolwMqxjpVNxmm7kr6f9Vt67vJ603Ng7QewJT3qoCmCGMTnUh
+	 Je4EXY0+q0wz8gtdkIRO37K7+Nb/XoMeVYcSZtduHeyeAwbfPwkTfeu+QTrOMnkxcNteQ
+	 ZWMTZ2fSVz32lias8I1mD0n5IYZKx/FzSMxda4oKZ74yTAWL1z3+Qmpt4PH02LUjXLoTL
+	 6kqCfYHr4BY9C4dyGM4gvdx0AK3n3jnAs4jESvRgOSjE96am9/jne/0Xzdx2irtTQWg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798464626;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798464849;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
 	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=Smq+qbnTdxw0AwZiFgmwye+MVxLWac5g2SY/NHG3x18=;
-	b=w8GjyaxqZmJqnvcDs21nU3gK+Dos/9HdDP2oJjgGa2K1E+OMdOHa23NJjg1G7iRyIF9O
-	 Wd7xhG/gfofNKHXzQJsmeEyq+yv4J6lwTQUHtTHLBfoifR2ZQ5pFSIMBWaEyVYgfHT2uV
-	 gyaAJc1tEecw/dNPRpcEryjHO+4+95X/BhVBTEjejQH0MVGp5uxer9cKZ4TfU9gmjKtPs
-	 W0c6pHmDKETa2wT80LGGpYBr41MktYqX5dS+IJ+hrnpHWPgTr4FViGNR32pqbFf5oIZCM
-	 7II51B+gsbb4b4TSxD2r02HrFm98vx5NsdkoZskVlRNkcSRQDWH1/jhNpdK2FDllWFg==
+	bh=+QNOLdlGxM/7ZhO3MKfM7EAjRWjRB4O1OkjNgx0BKlY=;
+	b=iXLiEslTDbjRM/UxKZSo3jAIKIYsfMtVlfbyIrzHOMuZ+CAD1b+vRUvrOLUUNFNkKZFw
+	 7JNuySfaKF/R8tSgoCvO/6fiNRdMMziCx2GyEjJgj4OFbLAHsHwKZyh6EOTjopl9SABnj
+	 morBQEen1nuunaRdEwd4Im9Bw4vNmMfzHM2DOx3q2w0RPMFjhzCXLRaihZGHlkdtcpmhk
+	 YSY4EdGtvku54F4hUMGwCaXnzVu4sZWo1AeREmMALGKRzHHjTXckU9XRK5ByAC595Obzh
+	 a237BMZ+VkEz+n8ryMYTKSK3sM3/MyMFv33HtBnrvsI2bKWw24CKfUhM9t6J0NizYlA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MJ+JDDd4;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RVhdt1DD;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.45
 Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5376606A682
-	for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 13:30:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5376606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F7F6606A682
+	for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 13:34:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F7F6606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MJ+JDDd4
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4f154008758so2185310f8f.0
-        for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 05:30:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798464624; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RVhdt1DD
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4f16819c856so820032f8f.1
+        for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 05:34:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798464847; cv=none;
         d=google.com; s=arc-20260327;
-        b=UZrPjoGfj3kG4K5CK8M6YDUjZrgdwVahFteJgRiAKvzt4T4ZYLz6PUBePVCOSPYVnr
-         a/8GXGa/josyGJhkw+6m9kSvcQVANVuLZJQaRlR1gL+zqHgQdS3TahfiwUwwcAAV5HFb
-         dUZDvhG9iIArFUxk2N/zZnnuBj9vSFyuAyJFZskTXrCMfgpzsr+Wojb6wBO113x3mAnC
-         77TEf8VXvSZrlkwwHV2y2HH/g9nII9dEluTr2V5Bgahn5TLNEMCN20e1TokiHm0h8EC7
-         /G9qyy3fmPdOmiZSqwR8e1KRQr331XXZsRUPe+Ugp5nLsyVvYRyd9Iefkv1XBRUwiwpt
-         f3Qw==
+        b=p8JBcXSRMcI2n8kUsDLFO4xwfZHsE3m7ZwTkewBxSK3nEF/Ndy0LYDeWtBCdn7JI3Y
+         ZAcWRbB79dTyyqV44XmoGxiBuxovqQMsgXB6tKYbZod23Maxq+3gxL0eU+8XUNYW/Ekm
+         6YRATLhhKCokroZyG41CJZ2E6JmBSjawvdxDwXtYUax2+TRrvQRDBuXetsMOluNjgv4S
+         BSZFjhvPZRfsAujUa6yvAOgtpNJ1hq/72KxFpTOryintmIdBXfNHjaph8D54P/Yh1sqh
+         rvtvP3AwaMYP1tY12qa6NOdhzy1O1cMnFg1PyuL/VOoSyHIGc19zV6uamvE2o+BynDCs
+         lLIg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=Smq+qbnTdxw0AwZiFgmwye+MVxLWac5g2SY/NHG3x18=;
+        bh=+QNOLdlGxM/7ZhO3MKfM7EAjRWjRB4O1OkjNgx0BKlY=;
         fh=1Tlef5t/LE2POetHr/bdIfo1/E4Wc41DD59+jFF0sVU=;
-        b=UKQfScVtFeHkhxvx0NqAq1F5gMqhx2YZHRG72bZV3panssQoRZg46q3csN3FWkcCIv
-         0NqQS5uMN3rKBovAc0ImS3cZ4nCFSSHGbzHXEimDfdKZBoNISUcqKdDVd+ii1ksQyu9g
-         AfIGb3e3vJqyHU4sgtk4MSEJWyLBnhqNcrHltKvdqri5EnxT7R0dPzzk9gGDnBJbIADa
-         0DtrY4y6Jr2CY9Ou4Qs3CWglFFpRvYeSn9bSCjOdJoK9zb8bds+WzkEZGu0xKWoetHCr
-         XhhvYStlNkT+vefiF5M1ipHqA5S76k39EfT+F3CjTewH/tqVet6TDLOhrRw1I5ddGv4B
-         ZC9g==;
+        b=AmN6k6isPBJTwol32pTt4vTKzrjorSfS9c2kXZGy4clKBda8nNaniTvlYzIBYuA8cs
+         zQkMrO1Sw7BQiTfJi1Dsx3NM02g2m2PMIHnA63UexanUe8k8KK/Ld3/3nHyfPyl+vvMI
+         RqJGtswpFSf22vMJg8dxBlqr2x8oUFyU1mjmwiOF8x+0VENQaOISnbGYAWFFD5eTOnpw
+         0IkpOEqvSJK68KlhlZ1nIFZKbtVEw1Yj33ytYPXf5Picohu2nHGPpkB3Zia0BhOt+UXc
+         0e1uLFeE8MAT+krGEWmg//WMMXSnoIdjw6DtpI6TBg4MHmBHMnJPJ9fqPOBISuH/lARH
+         qFFw==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798464624; x=1799069424; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1798464847; x=1799069647; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Smq+qbnTdxw0AwZiFgmwye+MVxLWac5g2SY/NHG3x18=;
-        b=MJ+JDDd4lbrQrz6aPoUwtdy3cqEpFEimmFZuER3Dn0bQfuz/Af4hn805+XSlWYZK7M
-         9wSOXHoGbTgBc5SZoodj/Fljkb4J73FvrCvy7yVUWplYYhoqeI9+eh6zCeg+vPprntJ6
-         9FPR/GMd3CScjw3fmQX5h1nrvA0noOa3hbA3fZoSzqDRzViv63MRgV6wXNO1K1pRx8jK
-         hxqlKjg5buxu3mUS44vLkHiA0hebOL5JUjkfps+qG/nXGqROu1MKNBTlRE4FYbjtnGEY
-         S2/9nvRznUXt9YqsWq6NETQmSjG6fSPrAu5Y9kfBWeOIuxf5b8pCQ953fAmjxupU3Llt
-         srFw==
+        bh=+QNOLdlGxM/7ZhO3MKfM7EAjRWjRB4O1OkjNgx0BKlY=;
+        b=RVhdt1DDUdtfEaxt224Y2Lm2A3nc0NjtzkBREMxwch9dHhrw+0gBCRpohgByrYpYSv
+         IZOlWiM3bzkJ4TLYZpq10gjFtjfDDDrfY44NLyyq/DVUYFLGPCyVZxFtitqGyXBn9d/m
+         ut2UTi2vee7tDcX1XSve/IFSqg2V+BVawtlMZpd57ZusqVgbNEVq14WMZSLPW9WBpTv5
+         hZjhU2OziK5w6NZUct5DGldaGnslPMwrTkOrM1i7xqS4gmCHU7p6UnvuLc7FyVg0TPfo
+         +4T+yvfu5cUqI5v1vaO+IFXpBAiMaJO7PTqfM4E+P4nr71blaYiMFDI6+slXmc56KuXm
+         O82g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798464624; x=1799069424;
+        d=1e100.net; s=20260707; t=1798464847; x=1799069647;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Smq+qbnTdxw0AwZiFgmwye+MVxLWac5g2SY/NHG3x18=;
-        b=hPbhWazEvFui1UxaV/KowS5neQIUJGiO+DlR4gTYaTUM5rj3wAk5MkbYGDsGk7DA5l
-         f/tbFafmSyw2r3qmp6cNs4wGVAjeTfmzdZ9Xu0Aav3QRXrdsBpzDC+SqqjTJrWJSVxT+
-         lihz/1godLRX3Upv/sauECA3B653CeA2RWR+Nl+816sI8Sk2nYphnRzP4mL1Ubi01e9F
-         43w9k0OObgBjwT12phuaMouf9c8xLVW+XIbP0ildjpmcZ7G331JNDtvcttNSYCcEq6xs
-         Na6RFxstFZbQKuYHDtuRWLOiTDpKSrm/8Fs4g8HR/UYLLwL+gAgGQHD3v3vKbWVaVZ/V
-         4yJQ==
-X-Gm-Message-State: AB4q+uGmG+q5S0LiwSjLDX3M2weg5PgA6jlJ2D9pRhbXsR4A0TbRjklr
-	2dWOmXX56q4P/8BVzw4U+QbWhsJs8YA3tX8s0wVeHmHNcjflRm5KyFd795iB+aocICPoph07ryY
-	4lutkg0kvhrBPQEkricJPztyBcCdstpes9gtsUSg=
-X-Gm-Gg: AZFdTZfjPCVYjvYrEMJfGsVD+LJ0o4MZippTWCU29oUrLmvliu6pdo3tiJyTbaHZkVZ
-	LFU6Q8DhTBdytvCCdWfmiOO1uuAzCCrL/NWJnZphSX47gaQskLdXRkwEBBvpMZAOgFY8fHNnxQl
-	nyTo9EsWDy5fHIILD4p8aLDMETIKIO4FuttHYzHMovYZ+6fXmGVCiQZ/caQlbweYZ6Ps0zk4zow
-	omg3zAxYaCC8lI3Dg1WvmSkWGt7ntCjdVem3EcOPv9xDwrJtWP6S1teyWe0/rdUKoxp7faYvNkZ
-	oEw7+fUZxsc+JREhZlTq+iFj1J9DmnvfyHWoX3gl4s9kxdeJJgPkO+ixGzfXq3KSUcB6rddXnaq
-	4laOsXDrdCrFbhjjKfAEi4z04ic+We+m3fnjUEFMjRvRDnDeXLNMBjfPAVeH2KiaVasEjiqkr94
-	PKRNewaK4YTyC6qPksWCJYDWqgrhwCdk5qo2R1h7ifYNIoKg4rEF1ueroAkT/T1gC3bArsolEqb
-	HgdCHPEeTzGmpxb6NJwxlYKznbho6E/mfeIZWHE4A==
-X-Received: by 2002:a05:6000:2c11:b0:4f1:4b35:5406 with SMTP id
- ffacd0b85a97d-4f14b355502mr25011799f8f.32.1798464624123; Mon, 28 Dec 2026
- 05:30:24 -0800 (PST)
+        bh=+QNOLdlGxM/7ZhO3MKfM7EAjRWjRB4O1OkjNgx0BKlY=;
+        b=KrOWSEqb/RtlJQInrWnoKf2ewstZLii/xjtd1MghMl2ouhavygbFsxuk67VKxgT+73
+         WZJQn4oiM1re1LCzMcPaDNiOE6KYJyLZ5ym6oSOSFm9zWDvN6733YfXD/LiDghqaRdqJ
+         4kA1ZkGtb7ZAAjDuDkMZhtQsWJqjqFOVR+tAp1QMsdTGOubTjYm2GpjJXkfdf7x8zQlQ
+         Qealg3AzNSPphJdu3JhCueektPD0XKTTlnLy5VSaqSFoNUzV1LcvfquC/GlVMWS4+vB8
+         VQqqrFj/41QbUSkNt4yGQbwGew86n0PTES9BTNyfsaTGWB3WI5HOruQtnDb6cfcIQtRg
+         TDhg==
+X-Gm-Message-State: AB4q+uGJS22JCbsXwOEjwl/TdY9W0Cgrke+GElOJaDYEdarDF3TDADbP
+	jYoeCX2GBMQcu/Pqfi4zgKTAencRnEbu2TSdVP1ycEL/4HShDe1iPxMXT3Dou/KeoUbk0MW5YHE
+	1y4DssNn030ot5G0fwinkDPq2FPhaPdzI6Rom6j4=
+X-Gm-Gg: AZFdTZegfiyXAlWoyoaPIc5/VlaPRlNqEO4vELI7RBI/2/NUiyhls3lHusWqYoAtjX1
+	S7O4r2JewpOdsyrouRpSdLEy/vhnaClUU/UHa153eQbp5HNC9IcC9PBnGYE4hluIG+Wtgg/dLYR
+	tJ8VMoFTb1ewuaIHZKagWRb6PjCYH857IDhSjXKj8EnQVivxlhbnqaC1+p7eF4OrmT5M9umocj2
+	aw72poGTPry/vq+4IPJiSUA+PRkA0HNJbwi9fVUEsZbOu/SlYPazG1WSxR2SyLI2xP6HyhgL5Ah
+	WLVu2pLGRF8gtaRVs1c5Yj0KTx/Bg5RKFvk8LdeG/benZ4R0tH8r4tgkKh55j//VlwIZTdeaONU
+	6haCM9KYtCkiZhi13EgCRY4OSod+HGnQGPTHEZcD8W3/pq9aJECjbyUDCA4jtYWLCK8FOhwZi9L
+	tdrXu5zjSYGhowPuRVDvuq+cTbNyISYOR6E3Xbwq4Y3PY4ANdiroYIEGPPxazoL5Mu3Gp//Lz+y
+	DZrpLPYOlX+IRQr74NRi3fmTejBmrhXiNHGjmspXQ==
+X-Received: by 2002:a05:6000:41c4:b0:4f1:532c:4822 with SMTP id
+ ffacd0b85a97d-4f1532c4b58mr14648552f8f.17.1798464847344; Mon, 28 Dec 2026
+ 05:34:07 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -106,88 +106,142 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 References: <20261227224658.152862-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
- <20261227224658.152862-5-prabhakar.mahadev-lad.rj@bp.renesas.com> <sashiko-outbox-289843@kernel.org>
-In-Reply-To: <sashiko-outbox-289843@kernel.org>
+ <20261227224658.152862-3-prabhakar.mahadev-lad.rj@bp.renesas.com> <sashiko-outbox-289842@kernel.org>
+In-Reply-To: <sashiko-outbox-289842@kernel.org>
 From: "Lad, Prabhakar" <prabhakar.csengg@gmail.com>
-Date: Mon, 28 Dec 2026 13:29:58 +0000
-X-Gm-Features: Aa3M54ojffOj4QeHlYvY5rVtI3I-oyuyh_Ylvs8NeAfAdiLkTUJiKgzruYVNpjk
-Message-ID: <CA+V-a8vehD8d1PE23ozUA13-r48eVfR_35txEUXV9edHZ9yX9w@mail.gmail.com>
-Subject: Re: [PATCH 4/7] PCI: rzg3s-host: Configure RZ/G3E XCFGD10 register
+Date: Mon, 28 Dec 2026 13:33:40 +0000
+X-Gm-Features: Aa3M54piveZUnecSCRGNMy0bqSdjVsYfZ71bR5v3_cTeiyAJhw2xupNPwWICct0
+Message-ID: <CA+V-a8sYLJSTv_CxhUVSReC6nD3Tap2ZK4XSWSKNn_6394HwBQ@mail.gmail.com>
+Subject: Re: [PATCH 2/7] PCI: rzg3s-host: Add LEQCTL configuration support for
+ RZ/V2H(P) SoC
 To: sashiko-reviews@lists.linux.dev
 Cc: linux-pci@vger.kernel.org, wsa+renesas@sang-engineering.com
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Sun, Dec 27, 2026 at 10:57=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+On Sun, Dec 27, 2026 at 10:56=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
 >
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] PCI: rzg3s-host: rzg3e_soc_pcie_init_phy() omits PHYREG_SEL
->   write
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [Medium] PCI: rzg3s-host: rzg3s_pcie_config_init() writes 4-lane
+>   LEQCTL in 2-lane mode
+> - [Low] PCI: rzg3s-host: rzg3s_pcie_config_init() overwrites LEQCTL RX
+>   hints and RsvdP
+> - [Low] PCI: rzg3s-host: raw magic numbers and offset-value table for
+>   LEQCTL config
 > --
 >
-> commit 7cd8a8e76c884084e265cc65d5b053eafde387f7
+> commit 276cdc0c86862da70c07dc35b8e6235945a55e03
 > Author: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 >
-> PCI: rzg3s-host: Configure RZ/G3E XCFGD10 register
+> PCI: rzg3s-host: Add LEQCTL configuration support for RZ/V2H(P) SoC
 >
-> This commit adds an RZ/G3E init_phy callback that programs the XCFGD10 PH=
-Y
-> register during PHY initialization.
+> This commit adds a per-SoC LEQCTL register table to rzg3s_pcie_soc_data
+> and programs the RZ/V2H(P) Lane Equalization Control registers during
+> rzg3s_pcie_config_init().
 >
 > > diff --git a/drivers/pci/controller/pcie-rzg3s-host.c b/drivers/pci/con=
 troller/pcie-rzg3s-host.c
-> > index 1edffe0b90fd9..551206bbb1531 100644
+> > index 0be786a987004..313ffea6a57b9 100644
 > > --- a/drivers/pci/controller/pcie-rzg3s-host.c
 > > +++ b/drivers/pci/controller/pcie-rzg3s-host.c
-> > @@ -1392,6 +1392,26 @@ static int rzg3s_pcie_resets_prepare_and_get(str=
-uct rzg3s_pcie_host *host)
-> >                                                             host->cfg_r=
-esets);
-> >  }
+>
+> [ ... ]
+>
+> > @@ -1219,6 +1234,13 @@ static int rzg3s_pcie_config_init(struct rzg3s_p=
+cie_host *host)
+> >                                                 host->num_lanes));
+> >       }
 > >
-> > +static int rzg3e_soc_pcie_init_phy(struct rzg3s_pcie_host *host)
-> > +{
-> > +     /*
-> > +      * Enable access permission for physical layer control and status
-> > +      * registers.
-> > +      */
-> > +     writel_relaxed(RZG3S_PCI_PERM_PIPE_PHY_REG_EN, host->axi + RZG3S_=
-PCI_PERM);
+> > +     /* Apply LEQCTL configurations */
+> > +     for (unsigned int i =3D 0; i < host->data->num_leqctl_entries; i+=
++) {
+> > +             const struct rzg3s_pcie_leqctl *cfg =3D &host->data->leqc=
+tl_config[i];
 > > +
-> > +     /* Apply XCFGD10 configuration */
-> > +     writel_relaxed(0x05dbb800, host->axi + RZG3S_PCI_PHY_XCFGD(10));
+> > +             writel_relaxed(cfg->value, host->pcie + cfg->offset);
+> > +     }
 > > +
-> > +     /*
-> > +      * Disable access permission for physical layer control and statu=
-s
-> > +      * registers.
-> > +      */
-> > +     writel_relaxed(0, host->axi + RZG3S_PCI_PERM);
-> > +
-> > +     return 0;
-> > +}
+> >       /* Disable access control to the CFGU */
+> >       writel_relaxed(0, host->axi + RZG3S_PCI_PERM);
 >
 > [Severity: Medium]
-> Does RZ/G3E need RZG3S_PCI_PHY_XCFG_CTRL_PHYREG_SEL written to
-> RZG3S_PCI_PHY_XCFG_CTRL before clearing RZG3S_PCI_PERM?
+> Does this loop write Lanes 2 and 3 LEQCTL (offset 0x1c0) even when the
+> controller is configured for 2 lanes?
 >
-> In rzg3s_soc_pcie_init_phy(), setting RZG3S_PCI_PHY_XCFG_CTRL_PHYREG_SEL
-> selects the programmed RZG3S_PCI_PHY_XCFGD() settings before disabling
-> register access.  If RZ/G3E gates XCFGD overrides behind the same bit,
-> omitting that write leaves the XCFGD10 value unselected on probe and resu=
-me.
+> Each lane uses a 16-bit Lane Equalization Control register, so 0x1bc
+> covers Lanes 0-1 and 0x1c0 covers Lanes 2-3.  On RZ/V2H(P),
+> rzv2h_pcie_setup_lanes() supports 2-lane mode on Controller 0 and
+> restricts Controller 1 to 2 lanes, and both pcie0 and pcie1 default to
+> num-lanes =3D 2 in r9a09g057.dtsi.
 >
-RZ/G3E doesn't have the XCFG_CTRL register. Its PHY register map ends
-with PCI_PHY_MISC at 0x2A00, and 0x2A04-0x2DFF is reserved, so 0x2A20
-isn't implemented there. On RZ/G3E the PCI_PHY_XCFGD registers drive
-the PHY's XCFGD setting pins directly; the manual only requires
-PHY_REG_CLK_EN (PERM bit 1) to be set for the write, which this patch
-does.
+> Writing 0x1c0 while RZG3S_PCI_PERM_CFG_HWINIT_EN is enabled writes past
+> the Maximum Link Width programmed just above into unimplemented HwInit
+> space or an adjacent extended capability header.  Bounding the writes by
+> host->num_lanes would avoid touching unimplemented lanes.
+>
+Agreed. The RZ/V2H(P) HW manual only requires PCI_RC_LEQCTL1 (61C0h)
+in 4-lane x 1 mode. In 2-lane x 2 mode, only PCI_RC_LEQCTL0 (61BCh) is
+written for each controller.
+
+In the next version, I've dropped the table. The registers are now
+written per lane pair, bounded by the Maximum Link Width read back
+from PCI_EXP_LNKCAP, which is programmed just above from num-lanes. So
+in 2-lane mode only 0x1bc is written.
+
+> [Severity: Low]
+> Can writel_relaxed() here clobber the Receiver Preset Hint and RsvdP bits
+> in the Lane Equalization Control registers?
+>
+This is intentional. The HW manual's initialization procedure requires
+writing 0808_0808h to the whole register, and doing a
+read-modify-write would not help here.
+
+> In the Secondary PCIe Extended Capability (PCI_SECPCI_LE_CTRL), bits
+> [6:4] and [14:12] of each 16-bit lane entry hold the 8.0 GT/s Receiver
+> Preset Hints, and bits [7] and [15] are RsvdP.  Writing 0x08080808
+> directly zeroes those fields instead of updating only the Transmitter
+> Presets described in the commit message.
+>
+> Using rzg3s_pcie_update_bits() like the neighboring PCI_CLASS_REVISION
+> and PCI_EXP_LNKCAP updates would preserve the Receiver Preset Hint and
+> RsvdP bits.
+>
+> [ ... ]
+>
+> > @@ -2139,6 +2161,11 @@ static const struct rzg3s_pcie_soc_data rzg3l_so=
+c_data =3D {
+> >       },
+> >  };
+> >
+> > +static const struct rzg3s_pcie_leqctl rzv2h_leqctl_config[] =3D {
+> > +     { .offset =3D 0x1bc, .value =3D 0x08080808 },
+> > +     { .offset =3D 0x1c0, .value =3D 0x08080808 },
+> > +};
+>
+> [Severity: Low]
+> Could these raw offsets and values be replaced with named PCIe
+> definitions and a lane-based loop instead of a static offset-value table?
+>
+> The other configuration writes in rzg3s_pcie_config_init() use named
+> register macros and FIELD_PREP(), and include/uapi/linux/pci_regs.h
+> already defines PCI_SECPCI_LE_CTRL.  Defining the Secondary PCIe
+> capability base offset and looping over host->num_lanes (2 bytes per
+> lane) would avoid struct rzg3s_pcie_leqctl, the magic constants
+> 0x1bc/0x1c0/0x08080808, and the 2-lane overwrite above.
+>
+Agreed. In the next version, I've removed struct rzg3s_pcie_leqctl and
+the per-SoC tables, and added:
+
+- RZG3S_PCI_CFG_SECPCI (0x1b0), the offset of the Secondary PCIe
+Extended Capability, used together with PCI_SECPCI_LE_CTRL;
+- RZG3S_PCI_LE_CTRL_{DSP,USP}_TX_PRESET field masks and
+RZG3S_PCI_LE_CTRL_TX_PRESET_P8;
+- a lane-based loop in rzg3s_pcie_config_leqctl(), enabled through a
+program_leqctl flag in the SoC data.
+
+The value is now built with FIELD_PREP() rather than the 0x08080808 constan=
+t.
 
 Cheers,
 Prabhakar
-
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227224658.15=
-2862-1-prabhakar.mahadev-lad.rj@bp.renesas.com?part=3D4
