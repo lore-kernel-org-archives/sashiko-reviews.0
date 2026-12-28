@@ -1,47 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=161.97.139.27
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798462348;
-	b=hA2ZOZmfGy5qF0ihWyaeFvSLP3/Rr5bHstyDcc6e3sNQrxpwOuR6LLT1VO8TUHeJ37zq
-	 S0+heP6/OaMqiInGSAlWPPkSP5HSsGJIb6ellZw/mqah9mDVSM2KDgCVVmcZp3SjPK7pY
-	 5wxHTPqnQhmiewfTdBzbIK6JkYMiEM1euj+rruz72XUqutz9aUPBo6eUmMBj+Tz8WUGJs
-	 mCfH6drPEFebbWqYDkHcGyWwRbUr3e+TMqlBccfxWUv0ZW/TqJLqzV+Cma7fHi3sQFdRE
-	 XwnhUTmNIyhSFfZNHGrT9A8RI+9JLqLW1maIPQ8iXrqTmTf5O7ltf9yonVhjF8HRQ4w==
+	t=1798462508;
+	b=iiCDJ5R0GnbHtb3Wod97H6YD8A+6mEXWOaA0RIlYb3i6WvwC/iZdJvE9S3yB9XvBqHy7
+	 PHKx83qSMqcnJs0eLdFEAFjtjMuVvr2kVmqzbOUkZwmPL4HK+oczKU7jb64w6KYCr7HlX
+	 rGRhKlj0WBpFgPgaFeopyRWCMGC0nJ0i3S+N0MoafJ/0/5n75jJ8h+gUfkeLjEq/ELMIs
+	 9jmj3B11UbYVAQ+ECpQpV5+nnA1lnPB4lTc3o8plh9MumCOQ5qfuS3oI5GOxhsgWNgGBO
+	 7C930I8OsTO9oc9HjOWp/jqzT8vZ63oBycWdFMrme7dty0dJofu4L4dKsa8zPhQsmuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798462348;
-	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=1xOgzIKKoRNweZh7gRmhMBJR9hvmrrTmXe4u3LbOJkM=;
-	b=ci47jLt9+BR0gaVeVmT27+Rl+6rci0/eAacTkXPqtNHq0l2UstKmKpg/kq9IOhTbFnjJ
-	 E8yKcLKovc/K+ooumSq4lsRmXJkedVLtYTzUg1RquqsnvBfhgLSyPCV018c9G1/OuLegO
-	 FDBmePJ45e2AbrRjH9Y9Z7r+rHBC8886JijnXSxp8W+13yjf4TW5RR7TJHLoG4MluFmTT
-	 dsHnXgPPVu5woe3QnV7PpHkJvg7BOCfY5MHdg/RVJZ85KtmV9A/DSTh6FcPCo7fETjjQS
-	 sE2DIwx4jQiBMnTAOYZQ7gpUHVcPPG/hI3hHp0iFXkrWt3465igLiDt7FFOBM9hD1vw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798462508;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Ph0hD1rwzNfzVy/6zZvLoha58LMNOMqTvPQ6n53fB24=;
+	b=TvavS9FiT5CEv8OgzwHXb6qSSgu0kB1jgJPg2rpH0IJE8Fodf5uvkzTWFGghBeilo+In
+	 4X96NitAt7ff7LOo3SkQNUfzCVrEAa6DBBA9aUAu/ZD7h3IeE8KWJpK5IsCycoJo3fXqU
+	 dLQF1/lkKG2IcVO4CPmIgdHJQ943mAmt5Db1gvdVFDyg1OnaJsMtBFmQTyY0afrA1eh1e
+	 YmK3FqvxJxs7XQvMO8fyNMXhjVW6tKh4SM3RCOI1JQzb2/rgh0ysU4+OXi/K17KEwx2kO
+	 v6oY2s2pPQNkSJmzRUHZ9hkSzzM6AHJaWwSna6o3y2nfHkcyUYHR9x0yMh0LwKjeG2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.93.99
-Received: from dggmsgout11.his.huawei.com (dggmsgout11.his.huawei.com [124.71.93.99])
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b="Td9I/lYJ";
+	arc=none smtp.remote-ip=161.97.139.27
+Received: from mail2.andi.de1.cc (vmd64148.contaboserver.net [161.97.139.27])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F857606A6A1
-	for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 12:52:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F857606A6A1
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.198])
-	by dggmsgout11.his.huawei.com (SkyGuard) with ESMTP id 4jybp927Fgz1c0vf
-	for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 20:52:17 +0800 (CST)
-Received: from mail02.huawei.com (unknown [10.116.40.112])
-	by mail.maildlp.com (Postfix) with ESMTP id C3F3C40561
-	for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 20:52:20 +0800 (CST)
-Received: from [10.174.179.19] (unknown [10.174.179.19])
-	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgB3YZiDWzJrMwlvCw--.43675S3;
-	Mon, 28 Dec 2026 20:52:20 +0800 (CST)
-Message-ID: <500158dd-ef68-408f-b34b-72f4a3d1829f@huaweicloud.com>
-Date: Mon, 28 Dec 2026 20:52:19 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB3DE606A682
+	for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 12:55:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB3DE606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=Td9I/lYJ
+Received: from mail.andi.de1.cc ([2a02:c205:3004:2154::1])
+	by mail2.andi.de1.cc with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <andreas@kemnade.info>)
+	id 1xiAFf-00000005R8k-0GvG
+	for sashiko-reviews@lists.linux.dev;
+	Mon, 28 Dec 2026 13:54:59 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=Ph0hD1rwzNfzVy/6zZvLoha58LMNOMqTvPQ6n53fB24=; t=1798462499; x=1799672099; 
+	b=Td9I/lYJGiHlxyzPPJftB1Cuq2ZrywJh/EFnHxbcdMKBSK+6pdHJ3iXwABn0dME6XkadhFTbpKr
+	A2h/dsTkpUv1g9ai7y4NNKWy4lDtpVrfspbPN16zJ6QaIH/z3IcJHDDz41udyypp7fzQfzUaCtmaS
+	uuf88TmfX3F11nMkym3gPlGtwAAS5f0xb/zXQR9Nk9HRme8EhRhSii4k01vpDGu4FRQMVyytqN+Km
+	DLNLd5PfL/b2D9g7/hqPhJRMFbx0ONqnhtB+lnkTlz31xYf5Fu2zDV6F7Kj9AIWX4aNsX8qw7Vz0j
+	TtntC1mMvF5tsp4Ve6vCcDAsiim1SyRk36uQ==;
+Date: Mon, 28 Dec 2026 13:54:37 +0100
+From: Andreas Kemnade <andreas@kemnade.info>
+To: sashiko-bot@kernel.org
+Cc: sashiko-reviews@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+Subject: Re: [PATCH v2 11/11] ARM: dts: ti/omap: omap4-embt2ws: Add displays
+Message-ID: <20261228135437.4c17b08f@kemnade.info>
+In-Reply-To: <sashiko-outbox-290331@kernel.org>
+References: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
+	<20261228-b2-panel-via-bridge-v2-11-d33db8c0c0b5@kemnade.info>
+	<sashiko-outbox-290331@kernel.org>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -51,221 +70,74 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 09/14] ext4: add tracking for unwritten to-be-converted
- ranges in non iomap buffered path
-To: Ojaswin Mujoo <ojaswin@linux.ibm.com>, sashiko-reviews@lists.linux.dev
-Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
-References: <20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com>
- <20261220-ext4-endio-zero-bug-v3-9-4c55cd5fb5ae@linux.ibm.com>
- <sashiko-outbox-280195@kernel.org>
- <ay0AfFXb1HJMbpCH@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
-Content-Language: en-US
-From: Zhang Yi <yi.zhang@huaweicloud.com>
-In-Reply-To: <ay0AfFXb1HJMbpCH@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:cCh0CgB3YZiDWzJrMwlvCw--.43675S3
-X-Coremail-Antispam: 1UD129KBjvJXoW3WFyDXFyDGrykXr4DWr17Jrb_yoW3AF4xpF
-	yjkFWUCF4UJwn5C392vF1DXF1vq348Gr47GF43GFWUZFyDZF97KF1UWa4Y9FWjkr4xJa12
-	qF4FkrykX3Z8JFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUgvb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k2
-	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
-	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7Cj
-	xVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I
-	0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40E
-	x7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x
-	0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_
-	Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1V
-	AY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAI
-	cVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42
-	IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIev
-	Ja73UjIFyTuYvjxUzsqWUUUUU
-X-CM-SenderInfo: d1lo6xhdqjqx5xdzvxpfor3voofrz/
 
-On 12/24/2026 7:22 PM, Ojaswin Mujoo wrote:
-> On Sun, Dec 20, 2026 at 09:05:27AM +0000, sashiko-bot@kernel.org wrote:
->> Thank you for your contribution! Sashiko AI review found 5 potential
->> issues to consider:
->> - [High] ext4: ext4_io_end_clear_convert_pending() clears overlapping
->>   DIO state
->> - [High] ext4: ext4_io_end_clear_convert_pending() can delete live
->>   delalloc extents
->> - [High] ext4: ext4_io_end_clear_convert_pending() risks FS reclaim
->>   deadlock
->> - [Medium] ext4: ext4_io_end_clear_convert_pending() can drop concurrent
->>   delalloc extents
->> - [Medium] ext4: hot-path i_data_sem contention and ES tree splitting on
->>   unwritten writes
->> --
->>
->> commit f61627acfc98b5be0ad52a3e30578efc628f0df1
->> Author: Ojaswin Mujoo <ojaswin@linux.ibm.com>
->>
->> ext4: add tracking for unwritten to-be-converted ranges in non iomap buffered path
->>
->> This commit passes EXT4_GET_BLOCKS_CONVERT_PENDING in mpage_map_one_extent()
->> when dioread_nolock is active, and adds ext4_io_end_clear_convert_pending()
->> to remove cached extent status entries across io_end->list_vec when
->> ext4_end_io_end() fails.
->>
->>> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
->>> index ac4ee98fb6e4b..7650c02cba67f 100644
->>> --- a/fs/ext4/inode.c
->>> +++ b/fs/ext4/inode.c
->>> @@ -2580,7 +2580,8 @@ static int mpage_map_one_extent(handle_t *handle, struct mpage_da_data *mpd)
->>>  
->>>  	dioread_nolock = ext4_should_dioread_nolock(inode);
->>>  	if (dioread_nolock)
->>> -		get_blocks_flags |= EXT4_GET_BLOCKS_UNWRIT_EXT;
->>> +		get_blocks_flags |= EXT4_GET_BLOCKS_UNWRIT_EXT |
->>> +				    EXT4_GET_BLOCKS_CONVERT_PENDING;
->>>  
->>>  	err = ext4_map_blocks(handle, inode, map, get_blocks_flags);
->>>  	if (err < 0)
->>
->> [Severity: Medium]
->> Can passing EXT4_GET_BLOCKS_CONVERT_PENDING unconditionally here regress
->> writeback performance on preallocated unwritten extents?
->>
->> Previously, an extent status cache hit in ext4_map_blocks() only took
->> read_lock(&i_es_lock) and returned without touching i_data_sem or mutating
->> the extent status tree.  With EXT4_GET_BLOCKS_CONVERT_PENDING set, every
->> buffered writeback into preallocated unwritten blocks takes
->> down_read(&i_data_sem) and write_lock(&i_es_lock) in
->> ext4_es_mark_convert_pending() to split cached unwritten extent nodes.
->>
->> That contends directly with concurrent rsv_conversion_wq workers taking
->> down_write(&i_data_sem) in ext4_convert_unwritten_extents() and bumping
->> i_es_seq, which forces ext4_map_blocks() to retry.  On an extent status
->> cache miss, ext4_map_blocks() also acquires down_read(&i_data_sem) and
->> write_lock(&i_es_lock) twice: once in ext4_map_query_blocks() and again
->> immediately afterward in ext4_es_mark_convert_pending().
-> 
-> Yes, I'll try to performance test to see how much is the penalty in
-> realistic scenarios.
-> 
->>
->>> diff --git a/fs/ext4/page-io.c b/fs/ext4/page-io.c
->>> index 059827b961ec8..1d1cd1362c464 100644
->>> --- a/fs/ext4/page-io.c
->>> +++ b/fs/ext4/page-io.c
->>> @@ -158,6 +158,29 @@ static void ext4_release_io_end(ext4_io_end_t *io_end)
->>>  	kmem_cache_free(io_end_cachep, io_end);
->>>  }
->>>  
->>> +/*
->>> + * The unwritten ranges of a failed io_end were marked convert pending in
->>> + * mpage_map_one_extent() before the IO was submitted but will not be
->>> + * converted, so drop the cached state. For simplicity, we just drop every
->>> + * extent status entry in the range rather than hand picking only the convert
->>> + * pending ones. This is safe because no delalloc extent can exist here since
->>> + * the range is under folio writeback.
->>> + */
->>> +static void ext4_io_end_clear_convert_pending(ext4_io_end_t *io_end)
->>> +{
->>> +	struct inode *inode = io_end->inode;
->>> +	u8 blkbits = inode->i_blkbits;
->>> +	struct ext4_io_end_vec *io_end_vec;
->>> +
->>> +	list_for_each_entry(io_end_vec, &io_end->list_vec, list) {
->>> +		down_read(&EXT4_I(inode)->i_data_sem);
->>> +		ext4_es_remove_extent(inode, io_end_vec->offset >> blkbits,
->>> +				EXT4_MAX_BLOCKS(io_end_vec->size,
->>> +						io_end_vec->offset, blkbits));
->>> +		up_read(&EXT4_I(inode)->i_data_sem);
->>> +	}
->>> +}
->>> +
->>
->> [Severity: High]
->> Can ext4_io_end_clear_convert_pending() wipe EXTENT_STATUS_CONVERT_PENDING
->> markers that are still needed by an overlapping direct I/O write?
->>
->> Buffered writeback does not exclude concurrent direct I/O on the same
->> unwritten extent.  An aligned, non-extending DIO write in
->> ext4_dio_write_iter() takes only inode_lock_shared(inode) (and drops it on
->> -EIOCBQUEUED for async DIO), while ext4_page_mkwrite() and
->> ext4_do_writepages() take neither i_rwsem nor inode_dio_wait():
->>
->> CPU0                              CPU1
->> ext4_dio_write_iter()
->>   inode_lock_shared(inode)
->>   ext4_iomap_begin()
->>     mark CONVERT_PENDING
->>   submit DIO bio
->>                                   ext4_page_mkwrite()
->>                                     dirty folio over same extent
->>                                   ext4_do_writepages()
->>                                     mpage_map_one_extent()
->>                                     submit buffered bio
->>                                   ext4_end_io_end() (ret < 0)
->>                                     ext4_io_end_clear_convert_pending()
->>                                       ext4_es_remove_extent()
->>                                         <-- clears DIO CONVERT_PENDING
->>
->> Because CONVERT_PENDING is not refcounted per writer, removing the extent
->> status entry leaves the still-in-flight DIO write unprotected.  An adjacent
->> unwritten extent conversion falling back to zeroout can then overwrite valid
->> DIO data on disk.
-> 
-> Yes this is unfortunate but the actual window to hit the bug is
-> miniscule:
-> 
-> 1. We first need to have dio and buffered IO going on on the same extent
-> 2. Then, the buffered IO writeback should fail which clears teh
-> COVNERT_PENDING
-> 3. Then some other write on the same extent adjacent to the ongoing dio
-> should also fail during endio after  the ongoing dio has written to disk 
-> but before its endio.
-> 
-> I think this can be safely ignored for now. 
-> 
->>
->> [Severity: High]
->> Is it always true that every range in io_end->list_vec is under folio
->> writeback and cannot hold a delalloc extent?
->>
->> In a multi-folio io_end, mpage_process_folio() adds folio 1 to
->> io_end_vec->size before mpage_submit_folio() checks i_size.  If a concurrent
->> truncate lowers i_size before mpage_submit_folio() samples it,
->> ext4_bio_write_folio() sees !nr_to_submit and immediately ends folio
->> writeback without attaching folio 1 to a bio:
->>
->> CPU0                              CPU1
->> mpage_process_folio() (folio 1)
->>   io_end_vec->size += ...
->>                                   ext4_truncate_down()
->>                                     i_size_write()
->>                                     truncate_pagecache() (waits on folio 1)
->> mpage_submit_folio() (len == 0)
->>   ext4_bio_write_folio()
->>     __folio_start_writeback()
->>     folio_end_writeback()
->> mpage_folio_done() (unlocks folio 1)
->>                                     evicts folio 1, frees block 1
->>                                   buffered write creates delayed extent
->> ext4_end_io_end() (ret < 0)
->>   ext4_io_end_clear_convert_pending()
->>     ext4_es_remove_extent()  <-- removes live delalloc extent
->>
->> ext4_es_remove_extent() deletes the live EXTENT_STATUS_DELAYED entry and
->> calls ext4_da_release_space() while dirty BH_Delay buffers remain in the
->> page cache, corrupting delalloc space accounting and risking data loss on
->> later writeback.
-> 
-> Hmm, this does seem like a valid case. I dont see anything preventing
-> the i_size change between mpage_process_folio() and mpage_submit_folio()
-> which means the io_end could end up covering a range larger than what we
-> submit.
-> 
-> I think the simplest would be to rewind back to the previous version's
-> approach of just punching convert_pending blocks on failure. It's a bit
-> clunky but hopefully should not be an issue on the error path.
-> 
+On Mon, 28 Dec 2026 11:45:32 +0000
+sashiko-bot@kernel.org wrote:
 
-Yeah, agreed. That looks like the simplest way to go.
+[...]
+> [Severity: High]
+> Is GPIO_ACTIVE_LOW inverted for reset-gpios on both &dsi1/bridge@0 and
+> &dsi2/bridge@0?
+> 
+> gpio1 pin 15 was previously hogged output-high to keep the bridges out of
+> reset.  In drivers/gpu/drm/bridge/tc358762.c, tc358762_parse_dt() requests
+> reset-gpios with GPIOD_OUT_LOW, tc358762_pre_enable() drives logical 1
+> while the bridge is active, and tc358762_post_disable() drives logical 0.
+> 
+> With GPIO_ACTIVE_LOW, tc358762_pre_enable() drives gpio1 pin 15 physically
+> low, holding both TC358762 bridges in hardware reset whenever either
+> display is enabled.  The other in-tree toshiba,tc358762 user specifies
+> GPIO_ACTIVE_HIGH.
+> 
+There is a fix in drm-misc-fixes but not in drm-misc-next. So this issue will
+go away by itself in the next version.
 
-Thanks,
-Yi.
+> > +		clocks = <&tc358762_refclk>;
+> > +		dsi-lanes = <2>;  
+> 
+> [Severity: Medium]
+> Can the 2-lane PLL error path in tc358762_pre_enable() leak ctx->regulator
+> and leave ctx->reset_gpio asserted?
+> 
+> Setting dsi-lanes = <2> exercises the 2-lane path added in commit
+> "drm/bridge: tc358762: Basic support for 2 lanes".  tc358762_pre_enable()
+> enables ctx->regulator and drives ctx->reset_gpio high before the
+> dsi->lanes == 2 block, whose early error returns skip setting
+> ctx->pre_enabled = true.
+> 
+> When the pipeline is later disabled, tc358762_post_disable() returns early
+> on !ctx->pre_enabled without disabling the regulator or deasserting the
+> shared reset GPIO.
+> 
+I had the impression that these problems already exist. But maybe I
+misread tc358762_post_disable()
 
+[...]
+> > +
+> > +			display@0 {
+> > +				compatible = "epson,panel-bt200";
+> > +				reg = <0>;  
+> 
+> [Severity: High]
+> Does placing display@0 under bridge@0/spi while bridge@0 port@1 depends on
+> it break modular panel autoloading?
+>
+> tc358762_probe() registers the SPI controller with
+> devm_spi_register_controller() (creating child display@0) and immediately
+> calls tc358762_parse_dt() -> devm_drm_of_get_bridge().  If
+> panel-epson-bt200.ko is not yet loaded, devm_drm_of_get_bridge() returns
+> -EPROBE_DEFER.
+> 
+> That triggers devres cleanup -> spi_unregister_controller(), which
+> immediately unregisters and deletes display@0 before udev can read its
+> modalias to autoload panel-epson-bt200.ko, leaving both displays unprobed.
+> 
+hmm, shouldn't udev get an event about the new device, autoload the module.
+Ok, then, something must trigger the deferred probe again. Maybe do
+the two displays help each other here? That seems to be itchy.
+Never seen this issue in practice.
+
+Regards,
+Andreas
