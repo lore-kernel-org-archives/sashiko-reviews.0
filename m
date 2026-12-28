@@ -1,131 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.10
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798483246;
-	b=5exMe9oY7hw/1ppeCpCksWWFAGdxKp9TsX69oF8k8KyNrHBtw0R198Q9cU2XmcvsjcTI
-	 56tXLTFxTOFBoa/WeIWaoiqMauQsiKvA7l6PL+a3DG2i/oD4UlZOQ7st6u21+JY1Ul+gl
-	 CmY+H1l9XqfKxArEehgDFdtOch81/gPK21SOtOf4JK/izkwZE3+30IF2CiwZ2DZA1A6I7
-	 24hwKt2WugMI2l6eR8jetOgIrEV5rnLnLlQZbhbtHx8n/bcllP2Fk2YHFU8RPHVTaZiGh
-	 msb6U1UndmS3QZ0opIdfdZTJj9wX1Bd15HUKux+pqm+mdDgqYnwtdtWTWMQcFkJx0Sw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798483246;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=Ua6vOB05y61Su+hvOSq4obGJAhaJ18tZcVMwFiPM5U0=;
-	b=UP0GVuEiY8A0+hgw40QIMIo+lGhdZxAls/O9TevM0cyePv4XUJlzLrGsaDupZng0OXP8
-	 eQQwKeIizgB41FOPYQNW5WYvd0fXDQuUbgdCDeEFkP7xVIFTYEKOmcWIawVL+m2nWQKm0
-	 OId5rQ9FusnhmeYsxqsKzkSNqpfvQ1KZrEH6CBbMeSx1hz+YtZo9B/Z2C0ztf8rjh8ovJ
-	 yxnQEYl9jkcFpqboTqmHYX/HoUGCgvgVac7K4uiNtOimhTogj0x+ABxh/cweZmo2RrJ1A
-	 CQc5rkR9USWzqHl+O2KubU9JflzWq8ijgiFAe6QmHQxOWJ6YLdFX9Zj4Ycn49evyeKQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GMYQCaXL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798484898;
+	b=Bv6BjMUWdKXHTDSPfYFYmraCcFhxaugWr1/NoXvUOV+VYs3C+mXqGm/PKXzc+CYmlpm3
+	 cU5bWr1Nfx1raOquSYHfWrUPHOWFTVKWz36dav0Cc8qs7I43iCbQay9Kw7k6+/UCJqB42
+	 sHATRZ6E32tez3Qe3Ao9PyGE5qRvYv9tKGYp0fXR9YTJumaqjvXbFpDW3GXJ4eNeW5PIz
+	 vIaivZ3Hiz3cer0NYHONUtf6bUukTU9MYfSjU0Na/V3fRskzEp8Isufh2ATkSm6+IfdJy
+	 e2KDG7tHFX44HD6bgbzvxx4M6Wp5KEltKvSyCdTeosP27eWtnf8f1awK3v2IXZ3s1rQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798484898;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=OmS+supGx8BgON31InfRxlSFw+DCMcoOhcI8TgM/IFM=;
+	b=nmhaM20Aav/JxBtDGWoxF0qweq+SrnOtCQwosgQYd4a7sCN7esKe65XPFOjhhIHnMhau
+	 R6yKnd2lTy4i2OBZWND12OcDAQBfOiwbbWuPvHDtUpBqd3M0JiEMj6+eQCTeMvkocwSjI
+	 Qs4iKtD9Nu1+qYEpCtgCUFIL5ojZv7jPx3I2A0VNfpXaUgj0PKW4CQl3nnhNQmxAc9gxa
+	 ik7JV2BOydG4tPP49prYlDAUwPsqxfPPrmgpqn/sKN8QMW94JHgMzPWW3hSpPyhJQoVmc
+	 5LLwNF5WWtqunL3lCohBsdblTqIvzEK/ml6BTAI5p5h8pXpsICIv1F7AUm0g+O6mWXg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=purestorage.com;
+	spf=pass smtp.mailfrom=purestorage.com;
+	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=R0kOczOY;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D7D1606A31F
-	for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 18:40:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D7D1606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF509606A31F
+	for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 19:08:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF509606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GMYQCaXL
+	dkim=pass (2048-bit key, unprotected) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=R0kOczOY
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38a2a394335so7389433eec.1
+        for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 11:08:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798483247; x=1830019247;
-  h=message-id:date:subject:to:cc:references:from:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=Ua6vOB05y61Su+hvOSq4obGJAhaJ18tZcVMwFiPM5U0=;
-  b=GMYQCaXLGcffPY0JF3RQkuP0Xpe3TWIUVFTYO5x4KZrbO41KTCMx1y9x
-   /7UvGni2sL8GruhyKQYFHoA2JR4+W1bwozzUw6cmEUAocFUqNm4L5VEht
-   DirFpynSZZQG7JkP81VacWltskV3OsiH4XX0m5R7X4EGteIy86MX3KTKK
-   82DRH9tRV8vsB2UBPu/J26ADlbHZ1yN4A/VGzDct3SOz+CVb8EOf5a/aG
-   pXA1pdyMcya21vhG4vVxiQJlXxCzO+xA6DNPA75M0svPaif0lQ/X7dHh4
-   XLCzW4F9acGGuu3t0QRXLKsTgG1is/nxrUVNw9mdsqZGili25QO7ZR+bg
-   Q==;
-X-CSE-ConnectionGUID: jrwFN+zcRayoVn8gwKF4NQ==
-X-CSE-MsgGUID: XPZBaYfqT5eABSnfx3fAaQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7308179"
-X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
-   d="scan'208";a="7308179"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 10:40:46 -0800
-X-CSE-ConnectionGUID: pbIpo7fNSYmsgBqan/+1Cg==
-X-CSE-MsgGUID: aFN039dWSFC5ArFmARqRqQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
-   d="scan'208";a="20287005"
-Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
-  by fmviesa004.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 10:40:46 -0800
-Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
- fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 28 Dec 2026 10:40:45 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Mon, 28 Dec 2026 10:40:45 -0800
-Received: from CO1PR03CU002.outbound.protection.outlook.com (52.101.46.29) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 28 Dec 2026 10:40:45 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=MXT/1f+2UADCvy60ibD2pU2U7Rmzi5oMCBDQ+Eyy2KYNr8psfyIdhX0Aeom+qtKbxBIL0a/MAYf4OjHHWFF8OAbDFcMO2YyyMiWM/GGlwx0Vd05N3uWo4u6OUM83Ln5xtZ9BuBGbHdoVbSQaWN/V6jwPO3AVkgxGgvgA4F6ay+cvse3asGDEWmSiyHgRLXQf8dFXD7/zYu1ml3R705MgRUEOG0YlO5gT70yhq2aDgLKM+s3o2bI0Qg82XMSygdbSgjtBTXR9Ua9WK1ofMGDZWKsZ/ndSVrWyNVuIfi7Z/Gk0XmXQVNwhEde0BN8QvHLvJoe7YPfdmd3noKZtvu5pmQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Ua6vOB05y61Su+hvOSq4obGJAhaJ18tZcVMwFiPM5U0=;
- b=epbnFceHxzsA75exizEfebFSBpGf+9c/lgbohrHDczx3N63+1zuWSWzsbxeue3MZUSR2Wlj63xC4Fh7TAO1ldAHIAYeY5nMloRRnwMJ5Imhbr3zC2CYbwkOyrY1J89Q4R8jWAjPMtttX11w590uMHbld5POxe+F2ve+z8VVgRI+yhbUKD6D38PAENoaj8pPe/78nvIOjZENkfof2HKA6M3qiHXvagnfTEdXpRe9kwluiUOy+RxM97nE0C9Li9jROeXRB87wk9O7l924l1dyO1VTpcY71TX2EJ8WRt5F4nUnjJTXaPw96TKn9RuTm+LWWrfHGJEkOmbwfcQou4OIvgQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from CO1PR11MB4979.namprd11.prod.outlook.com (2603:10b6:303:99::16)
- by CH2PR11MB8833.namprd11.prod.outlook.com (2603:10b6:610:282::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
- 2026 18:40:42 +0000
-Received: from CO1PR11MB4979.namprd11.prod.outlook.com
- ([fe80::ed0a:e4ab:fde6:edcc]) by CO1PR11MB4979.namprd11.prod.outlook.com
- ([fe80::ed0a:e4ab:fde6:edcc%3]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
- 18:40:42 +0000
-Message-ID: <f01a26a8-d3fc-4eb8-971c-529845341edf@intel.com>
-Date: Mon, 28 Dec 2026 10:40:42 -0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4] drm/xe/gsc: reload GSC FW after S3 when proxy init
- failed
-To: <sashiko-reviews@lists.linux.dev>, Ward Vandewege <ward@jhvc.com>,
-	<intel-xe@lists.freedesktop.org>
-CC: <dri-devel@lists.freedesktop.org>
-References: <20261227163217.7624-1-ward@jhvc.com>
- <sashiko-outbox-289674@kernel.org>
-Content-Language: en-US
-From: "Ceraolo Spurio, Daniele" <daniele.ceraolospurio@intel.com>
-In-Reply-To: <sashiko-outbox-289674@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SJ0PR03CA0272.namprd03.prod.outlook.com
- (2603:10b6:a03:39e::7) To CO1PR11MB4979.namprd11.prod.outlook.com
- (2603:10b6:303:99::16)
+        d=purestorage.com; s=google2022; t=1798484897; x=1799089697; darn=lists.linux.dev;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OmS+supGx8BgON31InfRxlSFw+DCMcoOhcI8TgM/IFM=;
+        b=R0kOczOY3GczodAC1MBonWf2S9OtAQp+L5YBO44tvmS9Ihs0ZMtnsE75sYesi4MCNI
+         dvMMJvrO67WjKlhw4XzObpJwWJe7nHGCLpsmhFZimUwi98ouu5c2OpzxUdU5pN4ylFSW
+         EFlGB0ty4y/+qXgw4ars0qwNPp84Ui1Myx8zR0v7FMNOc0Zo0m9kiZ3c52p2+jzdIk6o
+         2YEvw36BlcwypyaOEjpkVT+TxXGP7lRitHTaQl4B4k5tIjEIpirfWsU8/wdN5pFFXikN
+         xG8LXJkCsLp+Sllg+vvnyMdQ/ZY3YN/PvOc55OaIsH58ch/7gfZD/StZ06ijEzGGJzTA
+         fDIQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798484897; x=1799089697;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=OmS+supGx8BgON31InfRxlSFw+DCMcoOhcI8TgM/IFM=;
+        b=1QfmVL/a4ut8xyjvnQwsJbYu56pAJhCXbLrn6WDQtYT7OrsvT8hZHqFKKOGXm0Vcd3
+         PMGKzJG4VZyB+zvYRHNu98co3OtIVUAVdGUxBLdgYCd8d8APDX+m2AYAKh9GCoL0W0PJ
+         6SPOQ2+PcduULnJE48yNhhN44zPA+pn9QsnCr/UrXP6FwwzbQvV73I7+aZF/Rt7zV407
+         QscYN+zrUxyr/AuBfsQXi/ByeFfItFZaxxxugqd38Gh7IfYdKJxvb1BDR/seLYwI1uoV
+         z+BOHKk45jBj4QYU6xvMyuhyQgil/BapsMzRBCIktpA6bVgsYCpAh+gIt+AWKEQ8l9wE
+         KmHw==
+X-Gm-Message-State: AB4q+uFrK7LS20Q5kpbhye3K8K3PComUmjzlIFoAeBVW0+NjZAkNhEon
+	Z/IRCKD/4xzcTQ/yqdmTCK84A8xLF6xJLHf23+HX1CUEXnWKi0yR3AuazmB+c59xx3FYcUH79FK
+	oumYMz5f9ppLPwykep+h+EHDElfEKZQxEcs9OAv6AbB1YlAs5UNVtBpze3k39iJz+mfrRLl/HVY
+	1y5HU4halVs2w/1SEH5vc0TJgYgRZVFhsHytN33cUHWTat1ROcICMOPLxtDtCJ
+X-Gm-Gg: AZFdTZdJUYHmTFKP/2YuEnmEAu2u3oIfu3U0FxwuqVXub5NLgQB9zr++E4khwW/6NAG
+	bEqQ6ykGhFPwkkrR5weKdqMOTugiCG6jJHU7wdAXzKml2PmfslerhL4xpZQcE4TN28H3LE6LIlB
+	7BUB/bCHtR3Ib0ad5CliCdwYsIEmcVlMsQ8oxZmscezzCdaG+VL9MoQbHM8loCsIOM74tNSpTNX
+	eArJpO5SP8IgR2Qi0pF7Up62AbBLlZJj7TfqmCMPR1SL6lW4lfo2WwY4cQRuDGLa7WdGtpQEiIe
+	mdshOAlXdi7Z87bJbdRnMhM5cpBHu8xzlQVIT4wb4cHtLThZpMWIdBPh2tXP0NwUiS6NDS/im+Y
+	HpO5/nZh8R/66uDB0Yiqf5X6H3fh7KV5t0NmZlGwo0/lpFgilEgy3KlSsWoHPxYGnAg32TTDSMo
+	0DI3QNuH1cXuuSrMOf5zVWVm2de8N+3bGPJuTkOZ+dqhUX+/V3k7FKzfD9/ZKPIgby/j45PHl9U
+	RdyblrXgu3JoMJ7URku5x7HCsfTDkC+ulS9p4ekBS4ZiXRkCwlY9FwVEXJSfVy7++kBYnwjfG0V
+	Y7jZhL9vu2aUgIaIeVbsdMyZqEmW9ZqiJSL2ni8AK0UG7I2hD5P4si9SV1GWu/EKc07DRIo=
+X-Received: by 2002:a05:7300:434b:b0:383:1bfc:f1c0 with SMTP id 5a478bee46e88-38b277f529amr30165478eec.32.1798484896471;
+        Mon, 28 Dec 2026 11:08:16 -0800 (PST)
+Received: from medusa.lab.kspace.sh ([208.88.152.253])
+        by smtp.googlemail.com with ESMTPSA id 5a478bee46e88-38d1f6b7ad0sm54887780eec.12.2026.12.28.11.08.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 11:08:15 -0800 (PST)
+Date: Mon, 28 Dec 2026 11:08:14 -0800
+From: Mohamed Khalfella <mkhalfella@purestorage.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-nvme@lists.infradead.org
+Subject: Re: [PATCH v8 01/17] nvmet: Rapid Path Failure Recovery set
+ controller identify fields
+Message-ID: <20261228190814.GA1047190-mkhalfella@purestorage.com>
+References: <20261224041350.4091690-1-mkhalfella@purestorage.com>
+ <20261224041350.4091690-2-mkhalfella@purestorage.com>
+ <sashiko-outbox-286856@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -135,206 +99,126 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PR11MB4979:EE_|CH2PR11MB8833:EE_
-X-MS-Office365-Filtering-Correlation-Id: 87300ac9-bd99-4ae1-3dbe-08df651213b2
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|366016|261223233116899003|23010399003|1800799024|22082099003|18002099003|10067099003|260925021311599003|260925021911599003|260925022911599003|261022113327099003|261022075727099003|261026130827099003|261021121427099003|261021130227099003|261021133027099003|261022105027099003|261026135527099003|261021135927099003|261026140227099003|261021123027099003|261026121527099003|261028144727099003|261022115727099003|261102123227099003|261009223027099003|6133799003|56012099006|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info: OXPv8RlrEN5Hg/T7d89lFSZ08GECz7ZUK6wv7HPebVsJfs7rzHzEBOywlg+jQKUSIvsWPs47vJzFNRM31N4UD+STmuyln9634xd+W/WBEmqhSqUNYPkZw6H6HyewTzV8H5puXEyCJ+xuZlA6Ti74Z9FyUcIrbbXa4dOmERB8Nnn6KimPNB08e88UnOhPRj9DYl6JyvxuT3QbnvjgZWuUW97zJpWClKh7y7iGrEiuEUk4NdaWoLJYxIzl16pTp6A2DbP9GPRN/Errg6YmrHA2p2JJzEQnEb5kavhnZRft3abKDVOcHAGKhlWe2w/G/SrOFrSkiVyxrot0xlLPItTb2DjWC7nX8ircb/XAj1zqGLCWIDRH3cXve+I35N2jW1mL+H/tRuQHm28XYHiZkVum3yghTupCIZdPCe1hu9FjC0TBeig5evSr0zYyaM7XZQlcFFHosF0x1Okb6GC/yBRJJPDPJAtnlW8bXEMWG9sQefYmjodBzriK4pQESd+Rrog8HSVrh8f/KeIcUPJj/SMxJ3CNcJ5jEDxqoSU1KdYpQU4WPFcXOk3sVduop+lDhO1Qqbhbc4cQtDRNZtLbIGvAc4dMesR5IvVel+RTdUuXEio5iA4RT+mDESmkfgBvwGrqAJCANLEeWfgDFuX1l3cNLFArydH70FKFo2rcPK1Bd8Y=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4979.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(261223233116899003)(23010399003)(1800799024)(22082099003)(18002099003)(10067099003)(260925021311599003)(260925021911599003)(260925022911599003)(261022113327099003)(261022075727099003)(261026130827099003)(261021121427099003)(261021130227099003)(261021133027099003)(261022105027099003)(261026135527099003)(261021135927099003)(261026140227099003)(261021123027099003)(261026121527099003)(261028144727099003)(261022115727099003)(261102123227099003)(261009223027099003)(6133799003)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?NzVWLzh1Q3g0Y0ZwazBGQ0RacFZQOE1pWW5tQTczQ2tMOWhpeU9tS3ByaTZV?=
- =?utf-8?B?VVFkaW1tcndsRFVUWndrSFFxWW1vbWErZGlJS2NxaFVwcXh4UmhoOEtBckl4?=
- =?utf-8?B?NE5mUlZqbkJxQzlBdDU4QU1XV3NyckRTY2NXdXcvaUQrM2ZQaVNiUENHUmpI?=
- =?utf-8?B?NHJZTEdOYU9xTzJBWElLdll3aUpUOWdNOEkya2Rndm5rSjNXeFBmRG5nYmpx?=
- =?utf-8?B?bWxRWDIxODZnMGVQYkxXVEhvdnhiNHdJQ05ieWk3N294ZzhQTSswZTlMMmRW?=
- =?utf-8?B?YjNiQW9RKzRwNnczRUVtZ21xNEdWMmgyeHBHOTA4RE1mYUhPamdQeHU2UWFD?=
- =?utf-8?B?cFdoMEpwaWgyYjBIUFJYeUpHVEM3WWpVUDUzeVZQY0E3MjhHYWtVNzVYNVVn?=
- =?utf-8?B?QXgxT3Y4bnhLYml6ejhvRHE3cWwzUSt6UGhRV3lPT1JlS3JRU0xnRkZWYjFk?=
- =?utf-8?B?WEpuQlgrTDh4RnpoNlZPN0FDM0FYR3k3MnpiaWkxeHVYWVhmTTRSVjFBWTZz?=
- =?utf-8?B?em0rQ0tpUnlETFNST1lKc3BjQW9LaFR2RlN2SER0RE5KS2M5azR3aldCL3BJ?=
- =?utf-8?B?Y2JYbmUvd3p1SlB5VFYxeG16NjFCdHBxeXBrNUJxa0xmbUxBWnM4c2RqdW5G?=
- =?utf-8?B?MW1ZdTJZSTg5S1JISi90UzhPS0d0a1dvL21vRndUTjAxWWQzUFBQaTJRMXFI?=
- =?utf-8?B?Q0Vaa1UxVE9YNmk4UnZmNGtpcUJpTitlSXBDS2h6eDB3ejhhMm4vSUpIaFBs?=
- =?utf-8?B?RlU0VlFDT0xFSzNqSUU0aWdIZTRvTlpib01jQlpQR1NWQTFKWTRxM3RNZkFL?=
- =?utf-8?B?ZE10M3UrcnlHZ0V1TzZYM3NyUWp5UTMwbnB6Vk9vK3BrSzBXQ3NKM1VCcXNJ?=
- =?utf-8?B?QmFiOWQ5U3lDM2hIWmg2MTlOSDl2WlEvMG5TbkpISEVEWDNnNEhqTmw2L1JF?=
- =?utf-8?B?UHJ6QTN0enowL3M3MEVkWTBPdW1qVk5lT2xRMERhenlhci9kRFVoYWdxU1RE?=
- =?utf-8?B?VjRiRGxJdlVEeUV2eTZBR2FpMFptWTFqemIweTl0TGxRQ0tyL1N4SS9TRjZP?=
- =?utf-8?B?NzNjZXdvejJOZUdhcENJSitqZDJrNEhOamp5bnh5RlFCbFpvemtBOTFJMDZI?=
- =?utf-8?B?TzRkUzcxdjVVcE4zU2tCVU1uWURiejFhMnBFRjZhSWpQMnlDNVNsOVVhMXAr?=
- =?utf-8?B?eTMxQWNIK0szYlhGM3JoNlFwcVF5cGExaHVycTZkUi90M3FMQlIzSlNKMk1Z?=
- =?utf-8?B?Z0xOMmp5N0UzbW9yenIwaXhqU1ZQdDZsRmtSd3AxUG5CeVhEZXZjL1piRGkw?=
- =?utf-8?B?WjhCQmxsSWcrQ3JzaHZHQjRMRXJ0WHNUL3JUREJvSU9CcjNGVk13dHJIRkVK?=
- =?utf-8?B?R3dEUFpXbTdPRlNXTFhxdFFJNjNoNVdtUllQdnJwQ0h0N0FKQkF4YUp2MkYy?=
- =?utf-8?B?Z0NBUDFSSTU4MGppbFZudmZybE1sR3VONSt3NzJpeHJzdzRIVWZ2Y0RRTTJj?=
- =?utf-8?B?NzZvRHU3VGIzQURYa0ZueFFwV3ZoMzVYUnBweFpETWUxUXYxS0ZCUFNwZmRr?=
- =?utf-8?B?TERIcjJIVFM1VFBYVUt2YlJQeWRybUN2RHNoMDdXYmI5N3FwSTJGVnhMSWx1?=
- =?utf-8?B?MWJsZGU1RUo4bDZYNTNtMlVuWkdZck5kMndYODgzUFBySnlZaE85dEloOEI1?=
- =?utf-8?B?dHM4ZzNxaHhtMWdmRjUrd3pEQ3FjOENsenZyVFNLOWdjeEIwZnZkdWNqQy9o?=
- =?utf-8?B?d0Q2R3p4dUJNdkxCSXRSQ2VsSVNEZzJ3Q2EwZXZUWmF6Vnh3eEdieVRZS1JS?=
- =?utf-8?B?K2owVElNeWNpczF6ZFAyajNsS2FnbTdtSmxldWJkV0loSm5kQzRWckJzaDlY?=
- =?utf-8?B?WkZxdGw4enRVa0FtQXFyL2tXUzBkcjA0aStEVU0yV1VqMmwyU0REQUVNcHV0?=
- =?utf-8?B?L3lqVW04VWo0allzSnFzRmF0SWlSYjl6RlNVc3BKREhyQzJxbG53bVFsM2g4?=
- =?utf-8?B?UFhWMCt0VUNmMFUyekw5VjFEVWh1RjdMc1lRenF3aGkxcENrNUROWFFjaDhv?=
- =?utf-8?B?NzRJR3IyVnFPWEVMalBWNHNWM1ptVkJZaDE1QlZ3TEVTendFcEFnMy9tNWJl?=
- =?utf-8?B?aitFTDZ1WjgxaFI1V0VFa0hVOXYzZldxaHZOUjNMd1FaSWV3cGNXcGFCS2w2?=
- =?utf-8?B?WXdhNmVRWThWeng2SzVuU04zVWhIRDJzRDd5aTNZdDV5T0dUOGhHalRrTGtC?=
- =?utf-8?B?ZWs1cUVlYW9FOW84MnhpKzdULzUvUXFOYWgyQTE4N05VVU9SbVVFRklSZ2JQ?=
- =?utf-8?B?MDQzQUN2c1pURGs5OU1YOGplQXNpOTQ4bXJFUk5jWFd6aEVqWEd5bFdUYkNK?=
- =?utf-8?Q?uj1TmsMYzeqSorvU=3D?=
-X-Exchange-RoutingPolicyChecked: eniL7DismEOVvQAO7DnLuCE+Y2xroeljjl9xzeckFOoNoq7lg7w8tzFyha5tJ3LDUavB/0XRjm9aOJTZEFiaVlSK330LHHSqOOz4nvoMN1Jrlg/m742DhuiFqKY4yj+jXZ4P+sn3e5lQxDzBP483PJ0P40dD54QrqSULKdSnQwxsYoLmVYckVpNCgbbRt3/+c/kJosVTES0QqXpq2VR5HuAOfuaHaOl5m59ZSkubP+U7YXdWwjFADlpteWYIBYtWj2P0eg+/WYfFv8hqHFYdECJ2TaQeWJQKDyEktkGsxy92XSWlYko4Bh+37OgfKXm0TQpIzAoVgzQ39pYR4WHLxA==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 87300ac9-bd99-4ae1-3dbe-08df651213b2
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4979.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 18:40:42.5458
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Rm7A+Z0owa674kUM1Jdhl3eYEMoA+oppfj340XJmTQzJCBUSaTF+V3ZsNShmEHWKJVTUsZAP8NMVEAQ3Tmu0XlKZDT+Z/HsFO89wumSXUNE=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH2PR11MB8833
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-286856@kernel.org>
 
-
-
-On 12/27/2026 8:47 AM, sashiko-bot@kernel.org wrote:
+On Thu 2026-12-24 04:24:06 +0000, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 2 potential
 > issues to consider:
-> - [High] drm/xe/gsc: xe_gsc_stop_prepare() flushes !WQ_MEM_RECLAIM
->    gsc->wq on reset
-> - [Low] drm/xe/gsc: unsynchronized proxy.init_failed clear races
->    xe_gsc_is_in_error()
+> - [Medium] nvmet: unlocked reads of ctrl->ciu and ctrl->cirn race with
+>   nvmet_start_ctrl()
+> - [Low] nvmet: sparse bitwise type mismatch in chained assignment to
+>   id->cirn
 > --
->
-> commit a3893e305395d8889876e930e4e901802d51a5ea
-> Author: Ward Vandewege <ward@jhvc.com>
->
-> drm/xe/gsc: reload GSC FW after S3 when proxy init failed
->
-> This commit tracks GSC proxy initialization failure separately so that GSC
-> firmware can be reloaded without re-attempting proxy init after S3 resume,
-> updates PXP readiness checks to reflect proxy failure during reload, and
-> replaces the MMIO poll in xe_gsc_stop_prepare() with a GSC worker flush.
->
->> diff --git a/drivers/gpu/drm/xe/xe_gsc.c b/drivers/gpu/drm/xe/xe_gsc.c
->> index 8edb8cee3cbd8..00cbda60e0ae3 100644
->> --- a/drivers/gpu/drm/xe/xe_gsc.c
->> +++ b/drivers/gpu/drm/xe/xe_gsc.c
+> 
+> commit 2833076d25a5fa2d767cd99e38ea1dcbc5ec642a
+> Author: Mohamed Khalfella <mkhalfella@purestorage.com>
+> 
+> nvmet: Rapid Path Failure Recovery set controller identify fields
+> 
+> This commit adds the CIU, CIRN, and CCRL fields defined by TP8028 to
+> struct nvme_id_ctrl, initializes and updates ciu and cirn on
+> non-discovery controllers, and reports them in Identify Controller
+> responses while zeroing them for passthru controllers.
+> 
+> > diff --git a/drivers/nvme/target/admin-cmd.c b/drivers/nvme/target/admin-cmd.c
+> > index f12d830986446..5710ae53eb83a 100644
+> > --- a/drivers/nvme/target/admin-cmd.c
+> > +++ b/drivers/nvme/target/admin-cmd.c
+> > @@ -702,6 +702,11 @@ static void nvmet_execute_identify_ctrl(struct nvmet_req *req)
+> >  	id->mdts = nvmet_ctrl_mdts(req);
+> >  	id->cntlid = cpu_to_le16(ctrl->cntlid);
+> >  	id->ver = cpu_to_le32(ctrl->subsys->ver);
+> > +	if (!nvmet_is_disc_subsys(ctrl->subsys)) {
+> > +		id->ciu = ctrl->ciu;
+> > +		id->cirn = cpu_to_le64(ctrl->cirn);
+> > +		id->ccrl = NVMF_CCR_LIMIT;
+> > +	}
+> 
+> [Severity: Medium]
+> Can these unlocked reads of ctrl->ciu and ctrl->cirn race with
+> nvmet_start_ctrl()?
+> 
+> nvmet_start_ctrl() updates both fields under ctrl->lock, while
+> nvmet_execute_identify_ctrl() reads them unlocked.  On transports that
+> run admin commands on parallel workers (such as nvme-loop on nvmet_wq),
+> an in-flight Identify Controller can overlap with a controller restart:
+> 
+> CPU0                              CPU1
+> nvmet_execute_identify_ctrl()
+>   id->ciu = ctrl->ciu;
+>                                   nvmet_update_cc()
+>                                     mutex_lock(&ctrl->lock)
+>                                     nvmet_clear_ctrl()
+>                                     ...
+>                                     nvmet_start_ctrl()
+>                                       ctrl->ciu = ...;
+>                                       ctrl->cirn = get_random_u64() ? : 1;
+>                                     mutex_unlock(&ctrl->lock)
+>   id->cirn = cpu_to_le64(ctrl->cirn);  <-- data race / mismatched pair
+> 
+> Besides being a data race (with possible 64-bit tearing of ctrl->cirn
+> on 32-bit architectures), this can return a mismatched (ciu, cirn) pair
+> and cause a later Cross-Controller Reset to fail controller matching.
+> Taking ctrl->lock around the reads avoids this.
+
+This is race condition needs an Identify Controller command to be
+executing while the host toggles CC.EN. That is a controller reset and
+commands outstanding across it are aborted. The host must not rely on
+that identify data. The linux host reads Identify Controller after
+enabling the controller and waiting for CSTS.RDY, and does not issue
+admin commands concurrently. nvmet not tearing down the queues on CC.EN
+clear (the XXX in nvmet_clear_ctrl()) is a pre-existing limitation, not
+something this series changes.
+
+Fixing this by taking ctrl->lock is the easy thing to do. However, I do
+not think this is the right thing to do.
+
+> 
 > [ ... ]
->
->> @@ -285,8 +293,17 @@ static int gsc_upload_and_init(struct xe_gsc *gsc)
->>   	if (tile->primary_gt && XE_GT_WA(tile->primary_gt, 14018094691))
->>   		xe_force_wake_put(gt_to_fw(tile->primary_gt), fw_ref);
->>   
->> -	if (ret)
->> +	if (ret) {
->> +		if (ret == -EEXIST)
->> +			return gsc->proxy.init_failed ? -ENODEV : -EEXIST;
->> +
->> +		/*
->> +		 * Clear proxy.init_failed on an upload failure so the error is not
->> +		 * misclassified as proxy-only and retried on subsequent resumes.
->> +		 */
->> +		gsc->proxy.init_failed = false;
->>   		return ret;
->> +	}
+> 
+> > diff --git a/drivers/nvme/target/passthru.c b/drivers/nvme/target/passthru.c
+> > index f1a95e2955830..9f5d0e7284122 100644
+> > --- a/drivers/nvme/target/passthru.c
+> > +++ b/drivers/nvme/target/passthru.c
+> > @@ -106,6 +106,7 @@ static u16 nvmet_passthru_override_id_ctrl(struct nvmet_req *req)
+> >  		goto out_free;
+> >  
+> >  	id->cntlid = cpu_to_le16(ctrl->cntlid);
+> > +	id->cirn = id->ciu = id->ccrl = 0;
+> >  	id->ver = cpu_to_le32(ctrl->subsys->ver);
+> 
 > [Severity: Low]
-> Can clearing gsc->proxy.init_failed here race with xe_gsc_is_in_error()?
->
-> After S3 resume, xe_gsc_load_start() sanitizes gsc->fw to
-> XE_UC_FIRMWARE_LOADABLE while relying on gsc->proxy.init_failed to keep
-> xe_gsc_is_in_error() true. If gsc_upload() fails with a non-EEXIST error,
-> gsc->proxy.init_failed is cleared before gsc_work() restores
-> XE_UC_FIRMWARE_LOAD_FAIL:
->
-> CPU0 (gsc_work)                       CPU1 (ioctl)
-> gsc_upload_and_init()
->    gsc->proxy.init_failed = false
->                                        xe_pxp_get_readiness_status()
->                                          xe_gsc_is_in_error()
->                                            fw.status == LOADABLE
->                                            proxy.init_failed == false
->                                            <-- returns false
-> xe_uc_fw_change_status(LOAD_FAIL)
->
-> In that window, xe_pxp_get_readiness_status() returns 0 instead of -EIO,
-> so userspace PXP queries see initialization in progress instead of a
-> permanent error. Even if XE_UC_FIRMWARE_LOAD_FAIL were set first,
-> xe_gsc_is_in_error() reads gsc->fw.status before gsc->proxy.init_failed
-> with plain unlocked loads and no barriers, which is also a data race.
->
-> Setting XE_UC_FIRMWARE_LOAD_FAIL before clearing gsc->proxy.init_failed
-> and synchronizing both fields (or using paired WRITE_ONCE/READ_ONCE with
-> memory barriers and checking proxy.init_failed first) would close this
-> window.
->
-> [ ... ]
+> Does this chained assignment trigger a sparse bitwise type mismatch on
+> id->cirn?
+> 
+> id->ciu and id->ccrl are __u8 while id->cirn is __le64, so this
+> right-associative chain assigns a non-constant __u8 expression to __le64
+> instead of literal 0 and triggers a sparse warning under C=1 builds.
+> Assigning each field separately keeps it sparse-clean.
 
-I think this isn't actually a bug because the API allows us to return 
-"pending" and then transition to an error, so given that this is an 
-extremely tight race I believe that we can skip fixing it if the 
-solution isn't simple. If you decide to go that way just add a comment 
-to highlight that this is known and accepted.
+drivers/nvme/target/passthru.c:109:39: warning: incorrect type in assignment (different base types)
+drivers/nvme/target/passthru.c:109:39:    expected unsigned char [usertype] ccrl
+drivers/nvme/target/passthru.c:109:39:    got restricted __le16 [usertype] cqt
 
->
->>   void xe_gsc_stop_prepare(struct xe_gsc *gsc)
->>   {
->> -	struct xe_gt *gt = gsc_to_gt(gsc);
->> -	int ret;
->> -
->> -	if (!xe_uc_fw_is_loadable(&gsc->fw) || xe_uc_fw_is_in_error_state(&gsc->fw))
->> +	if (!xe_uc_fw_is_loadable(&gsc->fw))
->>   		return;
->>   
->> -	xe_force_wake_assert_held(gt_to_fw(gt), XE_FW_GSC);
->> -
->>   	/*
->>   	 * If the GSC FW load or the proxy init are interrupted, the only way
->>   	 * to recover it is to do an FLR and reload the GSC from scratch.
->> -	 * Therefore, let's wait for the init to complete before stopping
->> -	 * operations. The proxy init is the last step, so we can just wait on
->> -	 * that
->> +	 * Flush the GSC worker so any in-flight load, proxy init, or post-S3
->> +	 * reload without proxy completes before stopping operations.
->>   	 */
->> -	ret = xe_gsc_wait_for_proxy_init_done(gsc);
->> -	if (ret)
->> -		xe_gt_err(gt, "failed to wait for GSC init completion before uc stop\n");
->> +	xe_gsc_wait_for_worker_completion(gsc);
->>   }
-> [Severity: High]
-> Does flushing gsc->work here reintroduce a WQ_MEM_RECLAIM violation on the
-> GT reset path?
->
-> gt_reset_worker() runs on gt->ordered_wq, which is allocated with
-> WQ_MEM_RECLAIM, and calls xe_uc_stop_prepare() -> xe_gsc_stop_prepare().
-> gsc->wq is allocated without WQ_MEM_RECLAIM because gsc_work() performs
-> GFP_KERNEL allocations such as kmalloc() in memcpy_fw(). This reverts
-> 12370bfcc4f0 ("drm/xe/gsc: do not flush the GSC worker from the reset
-> path").
->
-> Whenever a media GT reset overlaps with queued or running GSC work,
-> flush_work(&gsc->work) triggers check_flush_dependency() WARN_ONCE and
-> risks a memory-reclaim deadlock because gt->ordered_wq also runs scheduler
-> TDRs and TLB invalidation timeouts needed to signal GPU fences.
->
-> Flushing gsc->work here also stalls GT reset while holding
-> XE_FORCEWAKE_ALL for up to 20 seconds (GSC_PROXY_INIT_TIMEOUT_MS) in
-> xe_gsc_proxy_request_handler() on unbound-MEI systems. In addition, if a
-> concurrent reset causes gsc_upload() to time out during a post-S3 reload,
-> gsc_upload_and_init() clears gsc->proxy.init_failed, permanently disabling
-> future post-S3 reloads.
+--- a/drivers/nvme/target/passthru.c
++++ b/drivers/nvme/target/passthru.c
+@@ -106,7 +106,9 @@ static u16 nvmet_passthru_override_id_ctrl(struct nvmet_req *req)
+                goto out_free;
 
-This is my bad, I completely forgot about the reclaim dependency around 
-GT reset and gave a bad suggestion. I'm ok if you want to go back to the 
-completion approach, but since we're now resetting back to LOADABLE when 
-we do a reload it might also be possible to just wait for the state to 
-transition away from that (although I'm not sure if there are other 
-tricky dependencies with that).
+        id->cntlid = cpu_to_le16(ctrl->cntlid);
+-       id->cirn = id->ciu = id->ccrl = 0;
++       id->cirn = 0;
++       id->ciu = 0;
++       id->ccrl = 0;
+        id->ver = cpu_to_le32(ctrl->subsys->ver);
 
-Daniele
+        /*
 
->
-
+Yep. The tool complains about it. I changed it to individual
+assignments.
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261224041350.4091690-1-mkhalfella@purestorage.com?part=1
