@@ -1,68 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.87
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798461650;
-	b=Li5R2FX417/hJgXmroOq/cvVdDWImNtkjqzn4CAdV15dQCc0rvx+5YI//WQoJT3UQFqv
-	 Rr5Y/b70Lw17xkL7XUqZlRlMu3Y4HsAIkWuGs3U0rK0tDtsf9tZAdpLnnI04XY25ZxMQB
-	 /iQItBCdI36K65ZENW6quVndIS2rLNoZ3S/keVFjIOO7dKgVysQ/5pfhTuGoD5y/hm1Nn
-	 /dIOFmPi2fTnUJNeGN86guZ2/DZ5Rf+Cu9txnNfkIm5To4VyryuuWXJWfjR3TIK5FZ87Y
-	 kKn1dQgCbk5A0+3GTTeCJydUj0Qu7Tr3lOoPn5FaEVk+xUXK6YCwRzCL/dNRYiXAh7w==
+	t=1798462348;
+	b=hA2ZOZmfGy5qF0ihWyaeFvSLP3/Rr5bHstyDcc6e3sNQrxpwOuR6LLT1VO8TUHeJ37zq
+	 S0+heP6/OaMqiInGSAlWPPkSP5HSsGJIb6ellZw/mqah9mDVSM2KDgCVVmcZp3SjPK7pY
+	 5wxHTPqnQhmiewfTdBzbIK6JkYMiEM1euj+rruz72XUqutz9aUPBo6eUmMBj+Tz8WUGJs
+	 mCfH6drPEFebbWqYDkHcGyWwRbUr3e+TMqlBccfxWUv0ZW/TqJLqzV+Cma7fHi3sQFdRE
+	 XwnhUTmNIyhSFfZNHGrT9A8RI+9JLqLW1maIPQ8iXrqTmTf5O7ltf9yonVhjF8HRQ4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798461650;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=xkNg3qVbrUdKCaIR2DcCJ4uEcPmiT4cQjdkGa1sP1Kc=;
-	b=J7kREP0XbRIOXV+gD8J7xZJbxLcva1hvKCNaBi/v8c7Q2dmZ6H6aSUq05v+Zbfr8uaAv
-	 ru4mCxyZCq413IdV4AW8UwtVzZNZB0axnresb1/wh2o2dTfEU4pITe/FH9I0KggidGaca
-	 YmzDspcoHZ1MoUdE1J6XT7zQEObHo7GybIEiK60Jhm+lHxwwEbWUU07nuJoXwx4+Sg54s
-	 jATqipAgszpAVk1Xe8wL44epgd0PcTKXWeA3N668Vjec3NNExVqRy8WnzpHcbg2Vy8QDP
-	 55Jpl4OX+9ONA4f6WtjQ3+B1UC/OUH+VBcvcFGSRN0UIvEN4o62H/ovJzv24COKQi+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798462348;
+	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=1xOgzIKKoRNweZh7gRmhMBJR9hvmrrTmXe4u3LbOJkM=;
+	b=ci47jLt9+BR0gaVeVmT27+Rl+6rci0/eAacTkXPqtNHq0l2UstKmKpg/kq9IOhTbFnjJ
+	 E8yKcLKovc/K+ooumSq4lsRmXJkedVLtYTzUg1RquqsnvBfhgLSyPCV018c9G1/OuLegO
+	 FDBmePJ45e2AbrRjH9Y9Z7r+rHBC8886JijnXSxp8W+13yjf4TW5RR7TJHLoG4MluFmTT
+	 dsHnXgPPVu5woe3QnV7PpHkJvg7BOCfY5MHdg/RVJZ85KtmV9A/DSTh6FcPCo7fETjjQS
+	 sE2DIwx4jQiBMnTAOYZQ7gpUHVcPPG/hI3hHp0iFXkrWt3465igLiDt7FFOBM9hD1vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YN3ZwcUE;
-	arc=none smtp.remote-ip=95.215.58.87
-Received: from out-87.mta1.migadu.com (out-87.mta1.migadu.com [95.215.58.87])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=124.71.93.99
+Received: from dggmsgout11.his.huawei.com (dggmsgout11.his.huawei.com [124.71.93.99])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05180606A682
-	for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 12:40:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05180606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YN3ZwcUE
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=1eBZv2HkwYkg/KMUPA6RLRqmdhQ25e2wzbe+3fhebB4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798461646; v=1; x=1799066446;
- b=YN3ZwcUEql/P72Eam6UeS1HoYWQ8LJ64c7+mRVtM9Xv+0CsA7h8h6vq4GCn2gv6+RkGEYK6U
- fa9lzAt3YZ/Mf465iWJJFN1WBsaG4dRBDQKCdK32eHj8W+ItvUSUp0En/pbF3QR+cQsZypGk1l6
- YnUOllsQCMqvi4Q8+t+0/U70=
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 8ef58e2f12280c9c;
-	Mon, 28 Dec 2026 12:40:46 +0000
-X-Mizu-Trace-ID: 8ef58e2f12280c9c
-X-Migadu-Flow: FLOW_OUT
-From: George Guo <dongtai.guo@linux.dev>
-To: sashiko-reviews@lists.linux.dev
-Cc: jpoimboe@kernel.org,
-	puranjay@kernel.org,
-	peterz@infradead.org,
-	joe.lawrence@redhat.com,
-	song@kernel.org,
-	mbenes@kernel.org,
-	guodongtai@kylinos.cn,
-	live-patching@vger.kernel.org
-Subject: Re: [PATCH v3 2/6] objtool/klp: Find ftrace call sites in __patchable_function_entries
-Date: Mon, 28 Dec 2026 04:40:31 -0800
-Message-ID: <20261228124031.92129-1-dongtai.guo@linux.dev>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <sashiko-outbox-288928@kernel.org>
-References: <sashiko-outbox-288928@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F857606A6A1
+	for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 12:52:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F857606A6A1
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.19.163.198])
+	by dggmsgout11.his.huawei.com (SkyGuard) with ESMTP id 4jybp927Fgz1c0vf
+	for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 20:52:17 +0800 (CST)
+Received: from mail02.huawei.com (unknown [10.116.40.112])
+	by mail.maildlp.com (Postfix) with ESMTP id C3F3C40561
+	for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 20:52:20 +0800 (CST)
+Received: from [10.174.179.19] (unknown [10.174.179.19])
+	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgB3YZiDWzJrMwlvCw--.43675S3;
+	Mon, 28 Dec 2026 20:52:20 +0800 (CST)
+Message-ID: <500158dd-ef68-408f-b34b-72f4a3d1829f@huaweicloud.com>
+Date: Mon, 28 Dec 2026 20:52:19 +0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -72,43 +51,221 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 09/14] ext4: add tracking for unwritten to-be-converted
+ ranges in non iomap buffered path
+To: Ojaswin Mujoo <ojaswin@linux.ibm.com>, sashiko-reviews@lists.linux.dev
+Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
+References: <20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com>
+ <20261220-ext4-endio-zero-bug-v3-9-4c55cd5fb5ae@linux.ibm.com>
+ <sashiko-outbox-280195@kernel.org>
+ <ay0AfFXb1HJMbpCH@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
+Content-Language: en-US
+From: Zhang Yi <yi.zhang@huaweicloud.com>
+In-Reply-To: <ay0AfFXb1HJMbpCH@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:cCh0CgB3YZiDWzJrMwlvCw--.43675S3
+X-Coremail-Antispam: 1UD129KBjvJXoW3WFyDXFyDGrykXr4DWr17Jrb_yoW3AF4xpF
+	yjkFWUCF4UJwn5C392vF1DXF1vq348Gr47GF43GFWUZFyDZF97KF1UWa4Y9FWjkr4xJa12
+	qF4FkrykX3Z8JFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUgvb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
+	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7Cj
+	xVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I
+	0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40E
+	x7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x
+	0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_
+	Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1V
+	AY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAI
+	cVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42
+	IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIev
+	Ja73UjIFyTuYvjxUzsqWUUUUU
+X-CM-SenderInfo: d1lo6xhdqjqx5xdzvxpfor3voofrz/
 
-On Sat, Dec 26, 2026 at 12:20:21PM +0000, sashiko-bot@kernel.org wrote:
-> Can a non-R_NONE relocation to an undefined symbol still match an undefined
-> STT_FUNC here and set elf->pfe_offset to 0?
+On 12/24/2026 7:22 PM, Ojaswin Mujoo wrote:
+> On Sun, Dec 20, 2026 at 09:05:27AM +0000, sashiko-bot@kernel.org wrote:
+>> Thank you for your contribution! Sashiko AI review found 5 potential
+>> issues to consider:
+>> - [High] ext4: ext4_io_end_clear_convert_pending() clears overlapping
+>>   DIO state
+>> - [High] ext4: ext4_io_end_clear_convert_pending() can delete live
+>>   delalloc extents
+>> - [High] ext4: ext4_io_end_clear_convert_pending() risks FS reclaim
+>>   deadlock
+>> - [Medium] ext4: ext4_io_end_clear_convert_pending() can drop concurrent
+>>   delalloc extents
+>> - [Medium] ext4: hot-path i_data_sem contention and ES tree splitting on
+>>   unwritten writes
+>> --
+>>
+>> commit f61627acfc98b5be0ad52a3e30578efc628f0df1
+>> Author: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+>>
+>> ext4: add tracking for unwritten to-be-converted ranges in non iomap buffered path
+>>
+>> This commit passes EXT4_GET_BLOCKS_CONVERT_PENDING in mpage_map_one_extent()
+>> when dioread_nolock is active, and adds ext4_io_end_clear_convert_pending()
+>> to remove cached extent status entries across io_end->list_vec when
+>> ext4_end_io_end() fails.
+>>
+>>> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+>>> index ac4ee98fb6e4b..7650c02cba67f 100644
+>>> --- a/fs/ext4/inode.c
+>>> +++ b/fs/ext4/inode.c
+>>> @@ -2580,7 +2580,8 @@ static int mpage_map_one_extent(handle_t *handle, struct mpage_da_data *mpd)
+>>>  
+>>>  	dioread_nolock = ext4_should_dioread_nolock(inode);
+>>>  	if (dioread_nolock)
+>>> -		get_blocks_flags |= EXT4_GET_BLOCKS_UNWRIT_EXT;
+>>> +		get_blocks_flags |= EXT4_GET_BLOCKS_UNWRIT_EXT |
+>>> +				    EXT4_GET_BLOCKS_CONVERT_PENDING;
+>>>  
+>>>  	err = ext4_map_blocks(handle, inode, map, get_blocks_flags);
+>>>  	if (err < 0)
+>>
+>> [Severity: Medium]
+>> Can passing EXT4_GET_BLOCKS_CONVERT_PENDING unconditionally here regress
+>> writeback performance on preallocated unwritten extents?
+>>
+>> Previously, an extent status cache hit in ext4_map_blocks() only took
+>> read_lock(&i_es_lock) and returned without touching i_data_sem or mutating
+>> the extent status tree.  With EXT4_GET_BLOCKS_CONVERT_PENDING set, every
+>> buffered writeback into preallocated unwritten blocks takes
+>> down_read(&i_data_sem) and write_lock(&i_es_lock) in
+>> ext4_es_mark_convert_pending() to split cached unwritten extent nodes.
+>>
+>> That contends directly with concurrent rsv_conversion_wq workers taking
+>> down_write(&i_data_sem) in ext4_convert_unwritten_extents() and bumping
+>> i_es_seq, which forces ext4_map_blocks() to retry.  On an extent status
+>> cache miss, ext4_map_blocks() also acquires down_read(&i_data_sem) and
+>> write_lock(&i_es_lock) twice: once in ext4_map_query_blocks() and again
+>> immediately afterward in ext4_es_mark_convert_pending().
+> 
+> Yes, I'll try to performance test to see how much is the penalty in
+> realistic scenarios.
+> 
+>>
+>>> diff --git a/fs/ext4/page-io.c b/fs/ext4/page-io.c
+>>> index 059827b961ec8..1d1cd1362c464 100644
+>>> --- a/fs/ext4/page-io.c
+>>> +++ b/fs/ext4/page-io.c
+>>> @@ -158,6 +158,29 @@ static void ext4_release_io_end(ext4_io_end_t *io_end)
+>>>  	kmem_cache_free(io_end_cachep, io_end);
+>>>  }
+>>>  
+>>> +/*
+>>> + * The unwritten ranges of a failed io_end were marked convert pending in
+>>> + * mpage_map_one_extent() before the IO was submitted but will not be
+>>> + * converted, so drop the cached state. For simplicity, we just drop every
+>>> + * extent status entry in the range rather than hand picking only the convert
+>>> + * pending ones. This is safe because no delalloc extent can exist here since
+>>> + * the range is under folio writeback.
+>>> + */
+>>> +static void ext4_io_end_clear_convert_pending(ext4_io_end_t *io_end)
+>>> +{
+>>> +	struct inode *inode = io_end->inode;
+>>> +	u8 blkbits = inode->i_blkbits;
+>>> +	struct ext4_io_end_vec *io_end_vec;
+>>> +
+>>> +	list_for_each_entry(io_end_vec, &io_end->list_vec, list) {
+>>> +		down_read(&EXT4_I(inode)->i_data_sem);
+>>> +		ext4_es_remove_extent(inode, io_end_vec->offset >> blkbits,
+>>> +				EXT4_MAX_BLOCKS(io_end_vec->size,
+>>> +						io_end_vec->offset, blkbits));
+>>> +		up_read(&EXT4_I(inode)->i_data_sem);
+>>> +	}
+>>> +}
+>>> +
+>>
+>> [Severity: High]
+>> Can ext4_io_end_clear_convert_pending() wipe EXTENT_STATUS_CONVERT_PENDING
+>> markers that are still needed by an overlapping direct I/O write?
+>>
+>> Buffered writeback does not exclude concurrent direct I/O on the same
+>> unwritten extent.  An aligned, non-extending DIO write in
+>> ext4_dio_write_iter() takes only inode_lock_shared(inode) (and drops it on
+>> -EIOCBQUEUED for async DIO), while ext4_page_mkwrite() and
+>> ext4_do_writepages() take neither i_rwsem nor inode_dio_wait():
+>>
+>> CPU0                              CPU1
+>> ext4_dio_write_iter()
+>>   inode_lock_shared(inode)
+>>   ext4_iomap_begin()
+>>     mark CONVERT_PENDING
+>>   submit DIO bio
+>>                                   ext4_page_mkwrite()
+>>                                     dirty folio over same extent
+>>                                   ext4_do_writepages()
+>>                                     mpage_map_one_extent()
+>>                                     submit buffered bio
+>>                                   ext4_end_io_end() (ret < 0)
+>>                                     ext4_io_end_clear_convert_pending()
+>>                                       ext4_es_remove_extent()
+>>                                         <-- clears DIO CONVERT_PENDING
+>>
+>> Because CONVERT_PENDING is not refcounted per writer, removing the extent
+>> status entry leaves the still-in-flight DIO write unprotected.  An adjacent
+>> unwritten extent conversion falling back to zeroout can then overwrite valid
+>> DIO data on disk.
+> 
+> Yes this is unfortunate but the actual window to hit the bug is
+> miniscule:
+> 
+> 1. We first need to have dio and buffered IO going on on the same extent
+> 2. Then, the buffered IO writeback should fail which clears teh
+> COVNERT_PENDING
+> 3. Then some other write on the same extent adjacent to the ongoing dio
+> should also fail during endio after  the ongoing dio has written to disk 
+> but before its endio.
+> 
+> I think this can be safely ignored for now. 
+> 
+>>
+>> [Severity: High]
+>> Is it always true that every range in io_end->list_vec is under folio
+>> writeback and cannot hold a delalloc extent?
+>>
+>> In a multi-folio io_end, mpage_process_folio() adds folio 1 to
+>> io_end_vec->size before mpage_submit_folio() checks i_size.  If a concurrent
+>> truncate lowers i_size before mpage_submit_folio() samples it,
+>> ext4_bio_write_folio() sees !nr_to_submit and immediately ends folio
+>> writeback without attaching folio 1 to a bio:
+>>
+>> CPU0                              CPU1
+>> mpage_process_folio() (folio 1)
+>>   io_end_vec->size += ...
+>>                                   ext4_truncate_down()
+>>                                     i_size_write()
+>>                                     truncate_pagecache() (waits on folio 1)
+>> mpage_submit_folio() (len == 0)
+>>   ext4_bio_write_folio()
+>>     __folio_start_writeback()
+>>     folio_end_writeback()
+>> mpage_folio_done() (unlocks folio 1)
+>>                                     evicts folio 1, frees block 1
+>>                                   buffered write creates delayed extent
+>> ext4_end_io_end() (ret < 0)
+>>   ext4_io_end_clear_convert_pending()
+>>     ext4_es_remove_extent()  <-- removes live delalloc extent
+>>
+>> ext4_es_remove_extent() deletes the live EXTENT_STATUS_DELAYED entry and
+>> calls ext4_da_release_space() while dirty BH_Delay buffers remain in the
+>> page cache, corrupting delalloc space accounting and risking data loss on
+>> later writeback.
+> 
+> Hmm, this does seem like a valid case. I dont see anything preventing
+> the i_size change between mpage_process_folio() and mpage_submit_folio()
+> which means the io_end could end up covering a range larger than what we
+> submit.
+> 
+> I think the simplest would be to rewind back to the previous version's
+> approach of just punching convert_pending blocks on failure. It's a bit
+> clunky but hopefully should not be an issue on the error path.
+> 
 
-Yes.  I reproduced it with a hand-written PFE entry which refers to a
-local label in a discarded COMDAT section.  ld.lld -r keeps
-R_AARCH64_ABS64 and sets the symbol to 0.  With the CALL_OPS layout and
-an undefined STT_FUNC symbol in the object, read_pfe_offset() then finds
-0 instead of -8.
-
-If this happens in the original object, klp diff rejects a changed
-function:
-
-  error: objtool: target: no ftrace call site, can't patch
-
-If it happens in the patched object, klp diff can silently drop the
-CALL_OPS prefix and the PFE entry of a cloned function.
-
-I couldn't trigger it with compiler-generated entries.  Clang's entries
-refer to the section symbol, and are discarded together with the
-function.
-
-I'll skip relocations which are R_NONE or refer to an undefined symbol
-in all three places, including convert_pfe_reloc().
-
-> Does create_fake_symbols() fail on arm64 when a __patchable_function_entries
-> section in e.patched starts with an R_NONE relocation?
-
-Yes, I reproduced this one too, again only with a hand-written entry.
-
-It isn't specific to PFE sections, so I'll fix it in a separate patch.
-I'll use the first non-R_NONE relocation to infer the entry size, and
-skip the section if all relocations are R_NONE.
-
-I'll include both fixes in v4, along with regression tests.
+Yeah, agreed. That looks like the simplest way to go.
 
 Thanks,
-George
+Yi.
+
