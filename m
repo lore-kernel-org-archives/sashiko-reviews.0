@@ -1,95 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.51.188.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798455424;
-	b=OQaGXCqq4yU8rKeNDvD1TCTEcyfsstFts3Kcc3wSawbtSDD2Q7zBN3y0N8/HWjKFcXT7
-	 crtAgYr1G+e/uqrIcgGoLxxNMISbhrmezLJ47F4AWFeqbB0PFidnic3024/a7YQ9lIIlh
-	 w+T0tgogMgnAGB6DWwNWUinxwJM0Dlwwi2KAL7z5k6JvT1mJFgVNS8MtW9hLfZvLzoivH
-	 o39R12PbbHaCDxkDk/LToRspFxieH8APfr48YM4+LAu4Rk0sw74Z5J3dzASJ7NNkEyXJd
-	 MpfnC53CiY3/Z+vBfQDnsYPIE8mzXbyc/DdckqLL8qpJdNl3uhV1mgVUxNEnSxlPc3A==
+	t=1798458088;
+	b=QCoK9ujmCRKlNs5WE7WYvCIGlMiM5SwgejY1+UGAWvecPIRyp9UYubO4zG6olSqmW5ET
+	 sXciM+dcJLiCYCB1N9i2eW51l8Prd0y0x6JKhTrwbGmbPJ53S2QRkHXVTEoaNowDWds1r
+	 S5+2kbsIWgQiSX6bgabmHvztO0Ys4xmqufKoq+QrKy5A4X0tIYX6qKmtcytngq5R2liCH
+	 j7V1zyqQ7TYdqZo71xlpQ7VPS0tf6ESAdvZtVuYYRycoC2jo2PxT+kMBH9SU2X0t1WeNj
+	 P0R0MB6wgSVUeqAppcKT1VMwkvXgN6gvOa5jmfTVsKvxSdcUcih2X7D+tmLxq2gtfHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798455424;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=fotkqgzen3BQjfJBtL0oFGVAltuFDogY/vVx0NEtMXM=;
-	b=FgQpZVL2WgdIcz4Yl5t1chiADd3bK4Dp8GI7RngEI2LFLbMxMlGiIeQn6shM+xIcUTfy
-	 6TlRtPKBIjucuEwJowBVtd4h7Q3o0cVCk9T/5Em/0fpPz1QypY9G1Pwp+WjU5HmkVG318
-	 FQGoKfGqu9pXRnj7Sew0jYOlgz6XCgLTiVgw6eH6EClb+uuDyn48TRURdQb1X2CvQt6mW
-	 BAG37r3R/m7WZOdGNIArzlMdj4HFCd4VtdVtt+EceLE8ZXR7ovGK6OndcySilO2W/z7Kb
-	 YlU+g08zRV06EOb76Hd10e8+W0bKLV3M1jbEbgfb1KtZZXWR8TnyV8n6M7zNao1gSOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798458088;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
+	 Date:Message-ID:References:User-Agent:MIME-Version:Content-Type;
+	bh=lzFS6KIgSjW1yVS9zEfrSRLdpiL7IG40MKeE/QVJmSc=;
+	b=INxs++dNiyrL7P8tMSg5QW+UFGufZHoi6G2CxgyA8pvR9Y60SOc2HfEM8yiANhc0tVRp
+	 uTtVHWF3CX67g4NqAuKmjuIiZsrlkMdS4EMUfoenMBZUXHZ7HHGYDg4Uzk2cjVnHhQpxo
+	 L8NLhOauDClA7YeyYHDUBEB5oC7aiHrQusTu7JsuHTmPgLPiiZd8uUTAOXHslAAry7YcW
+	 F1apt7YRq9pQqEcXCZUT0hX1I0XVk3HS6iSes35KG84ruum6hGPLEuFkgY+Fg7axcP43P
+	 OC6JLBhOnDlc6tkpHOrm8h/mIv54VErT4yiDXWUCEC58pm9bj/IYYU4Dnv/VTIGp6uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Y+intdLR;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gnu.org;
+	spf=pass smtp.mailfrom=gnu.org;
+	dkim=pass header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=fencepost-gnu-org header.b=r9+RWAQW;
+	arc=none smtp.remote-ip=209.51.188.92
+Received: from eggs.gnu.org (eggs.gnu.org [209.51.188.92])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F360D606A6B9
-	for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 10:57:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F360D606A6B9
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CB10606A31F
+	for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 11:41:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CB10606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gnu.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gnu.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Y+intdLR
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4f16c8604f0so311997f8f.2
-        for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 02:57:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798455422; x=1799060222; darn=lists.linux.dev;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fotkqgzen3BQjfJBtL0oFGVAltuFDogY/vVx0NEtMXM=;
-        b=Y+intdLR9CSGoTTVcw8K4qeVjtWWtEeArZvys1Py6eqYbCw97gU0g2azS/RAWUdJDG
-         mZhLJo12aYsWziqNpXamy0jTyaEmRsW2Cg4Fo1jx7J/z+DXYztg4YUrTX87gvgZ1FJod
-         7E/epbYGCNIfsJ5asKeadG1C06AQ2eQApDmoJV2EVyX6TD+TL5jjJOqYNaLJohD22xGe
-         ZuJRE8oG1R4Ai48JyYHQs5X0xzAr/zKy3h+XsBgbxNNB8lFQ43F5gs5E0uLREy1HpNmp
-         2LW5ZVmF9RMeu3aTANG8WE3+vagvmFPmgDCCEWOizBC6oeAaD16VS7dXqdx72kqD92La
-         zJHw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798455422; x=1799060222;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=fotkqgzen3BQjfJBtL0oFGVAltuFDogY/vVx0NEtMXM=;
-        b=bwaviWRP3aOCDYGYSs7A16ISm0HQ/UWjo7xfOa0OiUV49pErI3e1DheGjAmqHVx3NU
-         UnG0Yy9rhLcOg4lRLjiCxHs4BT7c9yUrplEQxiOut0DYtX9xxNrG2d9Kc7jw2ljpuyWF
-         Gf2zK0oKJz7BjXDuw+H1Va7M+2CLOXwLzT2c7h7zFtYAeYMnUup+kxnJcyuvEWqP2/H1
-         Dib+3874MNyVaf/zxW8GRNtQOwIn85pOCyCRQlHvAOQ68wMTvrM8T/Oc7FhVAhRKEnZO
-         n0JtCxuOOLsINdwSw+nQ2xEdj7D3ZGwuoxatiyjy+cG+NAj9j4pZZHYNwpv1gNPN19Ih
-         VeiA==
-X-Gm-Message-State: AB4q+uF7iwY+2OQ80NtYvgHaOfMq0yYipWxCojdueE1b/GhsvLoR210B
-	rT3lNiPouMnmT2+yeCEheFr4baSqiSKaIoyiUkOTFlgWAo5wLjM5WTPVgSaXAY1UDP5ZczjZ4Xg
-	qXr9NKzs=
-X-Gm-Gg: AZFdTZcVhffEtmzHkUROaAg/YC+khsFQ0YQWeCfPl9Y6VuCEdg/N1fBFmkbSLnerGWc
-	PiFRJYYUJ+XdJ1/QmZh7CEZlNkaeQui+bx7oOGdjZhQpG4ElFdg+54VDPagT4+sybMrPjRwnJ+g
-	p2m36ltvoAGE365Yu9VpH7AJzf2v4sE2NQR3uy2VCiypTe/zyim16j2hXTGCE2FNIg546dRBsOy
-	wvfsarw6qfpWv//1jZ2nknkJ02c9SFpk7VRqOjtndYqa1ZwXJL7oBoJdYmwc6XhDLsljWq0CaHo
-	oX9qF9gpdjI62ejMEd9QmgThbbquGdlYIUIBERm75ta5dseNt/I7CgQSolulEasQrh9cOtxyfDx
-	3JW6umm7COc2xxvPOi49SDctYLjmH0ERozGzPCUNGvbpXhrVDcHmudzWVaVdclgbmuM7GcHlb8L
-	10VDn/4xDNm1H+sKrqjbbrjwNqJ/6TinxfvavVIy2mhIInGxbZq/Vcu6fVjkfgF5wZSSIP11yhW
-	7pVB81l4fY0iXPLtJVo6BLOQujTG/KvDk1JiG1t/NfW0Lmbk86z3OADt8Vyq/HbhzBLPFDOwxzn
-	oadNf6dldmmvKAbq2z0AiiKbncVB0/I1tNdv6BvrCnPg5YpDua8heSCHvlU=
-X-Received: by 2002:a05:600c:4ed3:b0:4bd:b775:74eb with SMTP id 5b1f17b1804b1-4bdcf8b89fdmr323122885e9.29.1798455422321;
-        Mon, 28 Dec 2026 02:57:02 -0800 (PST)
-Received: from linaro.org ([2a02:2454:ff25:4f10:b72d:660:bf6:9ca6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4aee05fsm492887875e9.4.2026.12.28.02.57.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 02:57:01 -0800 (PST)
-Date: Mon, 28 Dec 2026 11:57:00 +0100
-From: Stephan Gerhold <stephan.gerhold@linaro.org>
+	dkim=pass (2048-bit key, unprotected) header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=fencepost-gnu-org header.b=r9+RWAQW
+Received: from fencepost.gnu.org ([2001:470:142:3::e])
+	by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+	(Exim 4.90_1)
+	(envelope-from <j@gnu.org>)
+	id 1xi96N-0007vz-Kc; Mon, 28 Dec 2026 06:41:19 -0500
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=gnu.org;
+	s=fencepost-gnu-org; h=MIME-Version:References:Date:In-Reply-To:Subject:To:
+	From; bh=lzFS6KIgSjW1yVS9zEfrSRLdpiL7IG40MKeE/QVJmSc=; b=r9+RWAQW0nRgzyj3WpVG
+	YMXcaHwBd0i7IDa4/t99qzA21f9nYJTO3Dk8211qGQ4N6KVVUmLddL1C7I3Lu2w6D/XvyVcR7XhFE
+	jW/qR5jc2OjTj11LFBtOkobKME0PDFOE0JQUmtVfPYBBxwOTNPqy36H044OGZqM3otP3Ef6ogJJTd
+	alOggkRh80Hv2WRRInPhu2N5129YrxlWqSshGRWLdbV3DUSavshGFpxyHBukbHyjqOv7hNZRzjZi8
+	arZF6BIhsn11NTKuN+bG378ocUaUD71DbLc1G1n7aALpCJjtIG3j4tLyEZ0cSABNfqqpDB2LYjJ4e
+	9766L0API0ajTQ==;
+From: Anush V <j@gnu.org>
 To: sashiko-reviews@lists.linux.dev
-Cc: linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org,
-	devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-Subject: Re: [PATCH 9/9] pinctrl: qcom: spmi-mpp: Don't add the GPIO pin
- range twice
-Message-ID: <azJAfGCg-X44qDF0@linaro.org>
-References: <20261228-spmi-mpp-fixes-v1-0-6892b3a73c69@linaro.org>
- <20261228-spmi-mpp-fixes-v1-9-6892b3a73c69@linaro.org>
- <sashiko-outbox-290220@kernel.org>
+Cc: dri-devel@lists.freedesktop.org
+Subject: Re: [PATCH v7 2/3] drm/fb-helper: Keep blanked outputs off across
+ restores
+In-Reply-To: <sashiko-outbox-288842@kernel.org>
+Date: Mon, 28 Dec 2026 17:11:04 +0530
+Message-ID: <875wwdbpkf.fsf@gnu.org>
+References: <cover.1798282399.git.j@gnu.org>
+	<264634545fd15ac5d96b85317920ed79b474e3cb.1798282399.git.j@gnu.org>
+	<sashiko-outbox-288842@kernel.org>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -99,45 +65,22 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-290220@kernel.org>
+Content-Type: text/plain
 
-On Mon, Dec 28, 2026 at 10:28:05AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] pinctrl: qcom: missing Fixes trailer in pmic_mpp_probe() bug fix
-> --
-> 
-> commit 8feb255c4b7792fbce91ebdbddafe480aecf631c
-> Author: Stephan Gerhold <stephan.gerhold@linaro.org>
-> 
-> > pinctrl: qcom: spmi-mpp: Don't add the GPIO pin range twice
-> >
-> > For device trees with "gpio-ranges" (required by the binding nowadays), the
-> > gpio core already adds the pin range while registering the GPIO chip. The
-> > driver adds the same range again, so it shows up twice.
-> >
-> > Only call gpiochip_add_pin_range() if the property is missing, to stay
-> > compatible with older device trees. The SPMI GPIO driver does the same
-> > since commit 149a96047237 ("pinctrl: qcom: spmi-gpio: fix gpio-hog
-> > related boot issues").
-> >
-> > Signed-off-by: Stephan Gerhold <stephan.gerhold@linaro.org>
-> 
-> [Severity: Low]
-> This fixes the duplicate pin range registration from the unconditional
-> gpiochip_add_pin_range() call in pmic_mpp_probe().  Should this include:
-> 
-> Fixes: cfb24f6ebd38 ("pinctrl: Qualcomm SPMI PMIC MPP pin controller driver")
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261228-spmi-mpp-fixes-v1-0-6892b3a73c69@linaro.org?part=9
+> From: sashiko-bot@kernel.org
+> Date: Sat, 26 Dec 2026 11:31:04 +0000
+>
+> Can skipping the fb_helper->dpms_mode reset on a failed forced commit leave
+> remaining displays dark after a delayed hotplug?
 
-Maybe, but the change is mostly cosmetic AFAICT. Also, the original
-driver was fine, it started duplicaing the pin ranges later when
-"gpio-ranges" was added to the DTs. I think this is good as-is.
+Yes, if fbdev was already blanked: the delayed hotplug's restore then
+commits the re-probed outputs inactive.
 
-Thanks,
-Stephan
+v8 will set dpms_mode to DRM_MODE_DPMS_ON after every forced restore,
+whether or not the commit succeeds. That also covers a hotplug that isn't
+delayed: MST unregisters the connector before sending it, so a forced
+restore in between can fail with delayed_hotplug unset. It's the rule patch 2
+already follows for a blank a DRM master keeps from being committed:
+record the request, and let the next restore apply it.
+
+Anush
