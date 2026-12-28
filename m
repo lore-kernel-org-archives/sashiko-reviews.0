@@ -1,158 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.10
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798446683;
-	b=bfsWQy1w+8CO1vScZo73QX9vCRvzpNSpu6OutJ1Z2mBEcQn4XbJmIAFxjd3ybKbzzb9I
-	 7K+LtsMFkpMiL6qmgKVrNCQBpKrpNwv8BcC0eSxSR8Wmy5W+Qsjm2drW2B43uJ05M98WR
-	 El+SZRgU+BEpVPqXvh92tKyecN0KIxMpb1CfDfv8FBrFBT8qrDF6KlItrVzFtcY5uwVr8
-	 NzjwoacHVYfDxhOnK18LuyZnrpIHtpWVrXTZOXVy1cnWvSctHtlrE8dHuyW/Jv6wWhVne
-	 qHTzPlvQ9gE/2J8vrv+hkr/5E9/1KVu/dFI83UPxxJHrU9S42+n38M9+9Vr0D0L6QpQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798446683;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-exchange-messagesentrepresentingtype:
-	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
-	 request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-sharedmailbox-routingagent-processed:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=t208gPQHSBJdWjU+U06JFLG+iuPqdUPh9IdH+05h1Mk=;
-	b=MhUXIFVb3W42Thgl+hab2xGRGuam8iE7srvuHrjOCyMUJ3KnMp+xuwqxbt5Zwf4WvYzP
-	 //ICseZfGMpw6+hREg8Y4yZsLsgwr6ADuQHT7L9MpH1LMyZXShHAEnnJuIHpX/cgaNcF2
-	 kxOjxXx5mnktp4d/LAtBUU9e7BclanVCnIAlljz24U00ztKeNifL2UPLNaXSAaxWO+fPS
-	 8N1C7Pj8SCYhkiQOBBlAgmR2zBVYjRhCn0G+Ii/RchqiGJwhst6oqPoc+cOJ2wXqtDh3K
-	 PnxUUYaE5MqaUZyldi/LiS3beGDtBe3BTIfLom5cTcKQM+cSndjxJB7ebNClQl9znxA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=g2wS3Vh7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.10
-Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013010.outbound.protection.outlook.com [52.101.72.10])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.99
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798447014;
+	b=rKgnKxF5+PSnvbI22QFlRAdmIbqvepQyvDm8nNjxfUU3Sl6GH2x5UTluByTwW6iV2Rr5
+	 hETmNwN8I+UcjMatCuSfpxAHP/1nB8x/SGs6FeqQSqf1uZH5dc4C587o40+W4VYS8C797
+	 xwvNUMQlvdYETAeWoaoJTKSceJyvA3KNbiJNqn3HVvYEWPuSRfZFWl1rr0zDmSAeyH2Vq
+	 X/3pnOj//bgFrJbkfgX8uOop0161dobCmbu9w4N9CFHv0pwzsmKiG321oe7NtXiDj9cqV
+	 RoSCTe3wQbAzIQCF6D2BZMkQOKE6rXDiF6k4n0U/uJDHmQkw5hJoyaYsL+0hkXCM9Og==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798447014;
+	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=61ZzSLYBSC5vOELMtze+Y2+26wF7E6S1TZmJCWEuTkg=;
+	b=3BZycLyp8cWP2X+HMXlUmljvE+YvSYzNaOAkhl8th4CHqZFc9OSGYd9NXu4qaJ2rGVBF
+	 m2LJnvSniF+epqsrkYATmkjPp+644/sBzdOUEv+gUmHoMnM627PU2ae9X60sWRlslUPxL
+	 x4jWyAinW+cBcIchlQ2loKA1uljknAdNBfS6YEDbaK9IkAtp97PAtW1fhNJXDqOZdwQHA
+	 GmJtMloJNTQJD4eMENbwe4F0k2SlK62n1kAZn8UOd+dhVzhW1lMVK+anphmfYf5D/xWuV
+	 VDg9jnoiQtmJzFOegoleU928i3sdZdhsfJkVD5qpVXzTPem/YDjA3KljGWmNlMDlp6w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=124.71.93.99
+Received: from dggmsgout11.his.huawei.com (dggmsgout11.his.huawei.com [124.71.93.99])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 675CE606A31F;
-	Mon, 28 Dec 2026 08:31:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 675CE606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=g2wS3Vh7
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=DiO5Uo/VBYGPFFFYyaaW8fVOwaLnegt/BibI9vLeHmS1Cshncq+4HYvHUnEB7Bv3L+7qLePouFxFO7RiJHvy1goUv5D+38pMLpPpr6qQiJFVpY34EWMJQKZ6xsBMU1yK730geVI5CfC4mtHWYJ7lPkzPFnz654i+tWV1FJ54DVnbbycySS6xENmCqyoiPh27/bRYqX5YmPKNo2AmK5dunBAMiMqfmny8DL3Z4MJMae0l9hARDnM3aiae20icHsQrz3YvkkIWfioV6ZWtjpL89ll+4cCXR9ASPW/efazXj5YbkNBs19L06G6s0WBpKOQTqgcQ6DmRot/i4BdBZ9/BRw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=t208gPQHSBJdWjU+U06JFLG+iuPqdUPh9IdH+05h1Mk=;
- b=xI+VE5k7JOuU1oJxWTMlyH4FwuMoNrn5m1u2XIJo5W8Obk3f3fllwvYo5DF/TrXepCMhS4sCXHkhJjV5+MfWRjZ6Gndomo5DI3fO5j/aKXUVC3TAI+XWzxw/Pv38VIHz0U3XgRId6BxLw9Nqr4wdpHQgBk2IdlBh5FNgmaUG8s6/Odx1XBx3UWytc27pKd6FoHWlRnsU3UVzj2pjOkbF0lkako6tEQ1SO+kgPZAGfMFm5+j3+WDilxLZXEovgJFCN/UxN0rmhvtjEH2ZtTo28ZS11NH5iJZiI8XpXWHvGMxaPi7w5TZy2gKpmS5cFgm8+vQR0nSmasbnrL9/Pcv42Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=t208gPQHSBJdWjU+U06JFLG+iuPqdUPh9IdH+05h1Mk=;
- b=g2wS3Vh7g+Y4wMQ2NW9KUY64IYWaImHGqt0JFcfCR3ytvZLXz3N8jdPtGlJxb++oJ4tzcXvHcq5bY9qJruSmIBL2qKwsAHaFU9Qu7BI4UauoBRFlNfyDsjN+hw35SRfUSIKT6Es4HGFXBD+TfZ+4WJwnsIRWJ8XJIow8tXq2U2g1UkoqQ3Llb5caaljnzHz+p/fPE8PDCxKAXMzz0qRpjItXRhXqKPA5EIZe4SD/JMRnTg08cfoWIZCtABlVocW/E68LqQHiEZ4ya1W25740mdXZfKEmxuVVtqGE6/vsLHvL0wpLOVmeFn+gDRDXsbldctounXuOWd3aOQlzeTmjJA==
-Received: from VI0PR04MB12008.eurprd04.prod.outlook.com
- (2603:10a6:800:317::15) by AM8PR04MB7299.eurprd04.prod.outlook.com with HTTP
- via P2P; Mon, 28 Dec 2026 08:31:04 +0000
-Received: from VI0PR04MB12008.eurprd04.prod.outlook.com
- ([fe80::3e42:1e5:5955:d68a]) by VI0PR04MB12008.eurprd04.prod.outlook.com
- ([fe80::3e42:1e5:5955:d68a%5]) with mapi id 15.21.0731.009; Mon, 28 Dec 2026
- 08:31:04 +0000
-From: "Hongxing Zhu (OSS)" <hongxing.zhu@oss.nxp.com>
-To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>,
-	"Hongxing Zhu (OSS)" <hongxing.zhu@oss.nxp.com>
-CC: "linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
-	"imx@lists.linux.dev" <imx@lists.linux.dev>, "Frank.Li@kernel.org"
-	<Frank.Li@kernel.org>
-Subject: RE: [PATCH v4 1/2] PCI: imx6: Make enable_ref_clk() a void API
-Thread-Topic: [PATCH v4 1/2] PCI: imx6: Make enable_ref_clk() a void API
-Thread-Index: AQHdlpYcHA4IcTrXe0uIjYEuc2wKDbdyAFeAgAAGcrA=
-Date: Mon, 28 Dec 2026 08:31:03 +0000
-Message-ID:
- <VI0PR04MB120087BA067D4ED0E430BC26D8C22A@VI0PR04MB12008.eurprd04.prod.outlook.com>
-References: <20261228064211.1087073-1-hongxing.zhu@oss.nxp.com>
- <20261228064211.1087073-2-hongxing.zhu@oss.nxp.com>
- <sashiko-outbox-290067@kernel.org>
-In-Reply-To: <sashiko-outbox-290067@kernel.org>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-x-ms-exchange-messagesentrepresentingtype: 1
-x-ms-traffictypediagnostic: VI0PR04MB12008:EE_|AM8PR04MB7299:EE_
-x-ms-publictraffictype: Email
-client-request-id: 690ec6e0-a814-4892-bc1c-63495d0c96d3
-request-id: 3963d547-0608-4b9f-bb5e-08df64bce937
-x-ms-office365-filtering-correlation-id: 3963d547-0608-4b9f-bb5e-08df64bce937
-x-ms-exchange-sharedmailbox-routingagent-processed: True
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|376014|19092799006|261223233116899003|366016|23010399003|1800799024|11063799006|4143699003|56012099006|261009223027099003|6133799003|38070700021|18002099003|22082099003|261026121527099003|261026140227099003|261102123227099003|261028144727099003|261021121427099003|261022105027099003|10067099003;
-x-microsoft-antispam-message-info:
- TB2wCZGosxk0FcVWmqq8883RsIWXSBmhX5OF1tP5kMyLo4uAS/OhRkipoEsAxwkz8UvFhBzWkakbG9hNlWcmDTzLd0hhsoXMKKqJ7AQLT+8rjl7RM1L8YPoZo5Xn5rSgYqtUn/67y+TBeYhfIdlyNb33ilPj+qzHH8EC/RJn+yIyC64WNUys6uNJ6sDbDyAN9dyhWkHXMZ7JMEURpUANEXJOOFFo/YYAWsd/TQWzQ74Ej7v++xIh+ER9AFcy8m4Q0WODZc16OQNEsnhlx+FqR14bpo/c+T6W4iYUrKKf6AFB5sQJ1Ieoff74aCdNJZLIOuPqKpd0RJeha2ZW9Caq2XLZJD+IpPpKIbyeJmTOnpC9T4IbhtDzLLNAHcFNZthZc6WzyE0B2s+R6xJD7tdDWS3clThwDFJfc4Dfmzr4WcvHaQ7JfwSzlmKfjJiCjcsraZhdscTzl73aP/ohyuBUXoIDOWzUOm52HrKK3mpcnh5ZDFwViqERDEBHQd39NhfWThTP/1YAC8vrT+GGKFa+D5jk17xj70o1/25AeqVbh5PflJcCQpngH8FH7C38PaV+agA6YvoDZdBFfRV+8B3uSD5DWcdSUnNlfOC/Ua0V9FeIqoiNXEpdyMcWgXbuvmMfNWhw/3Kq3jxMEWV2KAPZFa9r2VC2Cv9YaPPasqVQ6II=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(19092799006)(261223233116899003)(366016)(23010399003)(1800799024)(11063799006)(4143699003)(56012099006)(261009223027099003)(6133799003)(38070700021)(18002099003)(22082099003)(261026121527099003)(261026140227099003)(261102123227099003)(261028144727099003)(261021121427099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?M2RXbWhjTXdHN0hYNFRadC9DNnZtSGlkQWRnV3g4bTdCMHVaK2VDNU1rQkhC?=
- =?utf-8?B?eGZhU0RhOXNSRGdscm9QRVRFN0tsVnQ1a1lJdTlXY1ZUTnUrYXZzN2ZHeXM2?=
- =?utf-8?B?eFRXWTZER1htTG5qaG1nSHVHMjU5V2xTUGlBdVZJUUh3REVOMUVCbWtLOGln?=
- =?utf-8?B?R0Zac2hGOFdLOFFiUmpoS1dnazdpSUZwYW9WMTVZZkg5dGZHS1pVelJaeUpn?=
- =?utf-8?B?UDhRT3J4UkVCMEM2NHAzdzVPQ3ZHaE8xS1A0SjhMMDJmMGEwbTEyRUZ4QjN5?=
- =?utf-8?B?bHJTTmN0YU5kMEhqUW9FQTBKVTVHUHFOWFZjbFBRL2ROZVc5aVV3QWIzSGhU?=
- =?utf-8?B?eTU2Ykh5cnQvdWk2STYvZkd1cGlBdzdVMU1WV3hQSXdWdWR0NkJOaTNWbnBw?=
- =?utf-8?B?WDd1SERzRUVDcWtoSHNNeURDWXBHNkFSakcvWGVMNmQ5NTlUeWd2M3pSTjZM?=
- =?utf-8?B?eUgzTEVtcnlXd3dNTFpWSGloT1RyTVVRTkM4NWFOU1Z6ZXNiVW9IRHErSElR?=
- =?utf-8?B?cmZod094MzM1bEFESC9mbHA4R1BrMEhSU3pKMVJsM2VDdTNNVW9va2J1cGI3?=
- =?utf-8?B?Yi9xbVNNa0VaM1BGWXFKSmR2Y1BtdGRSV09IbE0zWWZDQ3ZHZ2lLQUViTWZL?=
- =?utf-8?B?M1FDN2NCRFh0QVFjL3FHMGhrWERVbnUxdmdhdXRBMXg0enVteFQzMWFMS3ds?=
- =?utf-8?B?RXZyTzdoRm5qM3pqa3Z2STJ1MzcvMHYreGNvVHhDUm1mRERzaDRIUGkwYllu?=
- =?utf-8?B?a3ZFdFJDK1BHMUd2WjY5Mm1zc1VHemprSTdiREtZaVc4Wjd1Ym93QWVYSm9I?=
- =?utf-8?B?enRNZm0wMVhHUG9WTEVkLzlCYUh6dW5ndFpFTGorR0c4eWduMTkzZVZxa01T?=
- =?utf-8?B?TFNHdGpNK2FtRlB1aURHa2ZWNFI4bzBra01zN2xreDl0YWdVQVlDRUpzbTRO?=
- =?utf-8?B?a3ZpSWRPWGJwaGVLVm5rYUpTc3o2bEhFVklLZkl1QVB4WGIwRGc4b3R4UVR0?=
- =?utf-8?B?QngwRWJTVkJsNzhpd2tXcVBWZTMrQm9FbU5WQkk1cVNzbzN3U08reHF5TVNl?=
- =?utf-8?B?UUZyby9NYytlVWdLdWpLY2Rjb1NkQ0kxK1N3WVRiNkFYWnd4a1M0djA5QUFC?=
- =?utf-8?B?dHdVRzh2V0RHaUhxc1R4SXhKNFpLTGFyN0t0MVpva21NZ2IwSGFPSjRqOS9w?=
- =?utf-8?B?c2JPMHNtZ3ZiYXZXcmpTUHFGdG9seURzRE43aUV2dEpJbDhUUEhndk1BT2Ja?=
- =?utf-8?B?YmtDcHF4a3BYWGFKb2JEcmY4aDVWM2pQTkVBUFNsTUJQL0ZBcVJlSGpDeCsy?=
- =?utf-8?B?d2NQNXl4cEhHOE1MellxblpVT0NjWGxkWHlYaDFPZlp4eEJzYlFkNDVwaTdy?=
- =?utf-8?B?d2FONmt5SjRRc2hicXBYL1hZSy8zZC9WeDVkajN1RTFld1FIeEttZkxkaDNa?=
- =?utf-8?B?cVRCa243UmJjT29hZnJOV2wyQXkyR3kxWTdxdDFvK0NQQ0xGNVVtNEN5MHkw?=
- =?utf-8?B?bU0vRm1nVkhQSlZ6c3RXOXZRZUpQV3UxUGxYTmNFQldENC9JazhXQXV3VlNi?=
- =?utf-8?B?YVRNZlUySGs5eERUdGE2dWxkdENyaGwyZkpIbzhZRExIRXRadTBlbHZIMWht?=
- =?utf-8?B?bXUyU1lYVmhBN1lXaDNKZWtMbFFxQlNXaDVvb3ptL0g2cUJZUFVzM281UzRh?=
- =?utf-8?B?cGtLSm0vS1Y5S2RydE9mVldWdEk2KzBxVFE5V3k3Wkdibm1oRS9jZkordzdz?=
- =?utf-8?B?TTF1N1VDejdkK1drZUh1TzcxZENZWGtZaEhLdFBJdGwzVjhWRFgvWGJZSk1z?=
- =?utf-8?B?WEN6bE0yVEQyRW93MHFCR0JQcldXVVM5b2pQK29Ma053ekpLQ3NaMW10aW9Z?=
- =?utf-8?B?VVltVFVCeHhkbGdOYVRodldYM0x3QU1jY0RTY2NuMEpLeHFlY1hRazBQOG4r?=
- =?utf-8?B?czdnbkkyM2E4SDNNS2dNazllbHBJTzRrOUJBT3VNUFRUN2FxWlJDTExzTVFX?=
- =?utf-8?B?ZHdYV3kwSjVNRW5zRncwYWJ6UjFCaG81UUdCRVgvaXlpTjQyVXpvTXpvN25n?=
- =?utf-8?B?YXRKMVk0Y2hpWDUwbXp3ZFIzYVdObytqTDRDN0s1cUNVKzJWWVhxNDdleG1I?=
- =?utf-8?B?eGp5SnhnZ25UTUFMTGErV1p2cGJmek95UlUwTXYzMndCU0ptSkF3THE4eXE5?=
- =?utf-8?B?UVFrNUVWb3JnaWZFai82MkZVZzhQZW9FajZNZ29JaC9Pb2Rrd3FPRmJ6VGJT?=
- =?utf-8?B?OEpqN0tRa3RxbWZkSFhrMWx2OC9HUUVrTWJZc3JrQ2R5ZGRIYm8rQzJMZWpL?=
- =?utf-8?B?STljd1pWR051Mm5jcWpIVy9uY0xTWDlocVFvZSs1TTY5REJ2WFNSZz09?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22190606A31F
+	for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 08:36:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22190606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.19.163.170])
+	by dggmsgout11.his.huawei.com (SkyGuard) with ESMTP id 4jyV7K2Qmyz1c01f
+	for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 16:36:45 +0800 (CST)
+Received: from mail02.huawei.com (unknown [10.116.40.112])
+	by mail.maildlp.com (Postfix) with ESMTP id 7F1EC4056D
+	for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 16:36:48 +0800 (CST)
+Received: from [10.174.179.19] (unknown [10.174.179.19])
+	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgA3IZifHzJr0otXCw--.39940S3;
+	Mon, 28 Dec 2026 16:36:48 +0800 (CST)
+Message-ID: <9ce3293c-447d-490f-90ad-f33057c6d3c0@huaweicloud.com>
+Date: Mon, 28 Dec 2026 16:36:46 +0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -162,59 +51,256 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: VI0PR04MB12008.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3963d547-0608-4b9f-bb5e-08df64bce937
-X-MS-Exchange-CrossTenant-originalarrivaltime: 28 Dec 2026 08:31:03.8612
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: HlXt/sj/H0Hd6ebrNjg7ec5AeOx/Cu3AnMImEzOLZiSnDJOn0KYrsgB1e8cqXs5AbCCs7ZqOQPDABfxHBw4RaQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM8PR04MB7299
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 08/14] ext4: add tracking for unwritten to-be-converted
+ ranges in dio write path
+To: Ojaswin Mujoo <ojaswin@linux.ibm.com>, sashiko-reviews@lists.linux.dev
+Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
+References: <20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com>
+ <20261220-ext4-endio-zero-bug-v3-8-4c55cd5fb5ae@linux.ibm.com>
+ <sashiko-outbox-280194@kernel.org>
+ <aykTJ6biXsgxzTjt@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
+Content-Language: en-US
+From: Zhang Yi <yi.zhang@huaweicloud.com>
+In-Reply-To: <aykTJ6biXsgxzTjt@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:cCh0CgA3IZifHzJr0otXCw--.39940S3
+X-Coremail-Antispam: 1UD129KBjvJXoWxtr4DKF48tw4kCF18AFyUAwb_yoWDGFyfpF
+	ZxAF13Ar48Jwn5urn2y3WUWFy09w1xKrW7JF9xWrW8uFyqyF1xtF4IkFyruFy0vrWxA3WY
+	qr4F9ry8u3WUArDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUgvb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
+	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7Cj
+	xVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJr0_GcWl84ACjcxK6I8E87Iv6xkF7I
+	0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40E
+	x7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x
+	0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_
+	Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1V
+	AY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAI
+	cVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42
+	IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIev
+	Ja73UjIFyTuYvjxUzsqWUUUUU
+X-CM-SenderInfo: d1lo6xhdqjqx5xdzvxpfor3voofrz/
 
-DQo+IC0tLS0tT3JpZ2luYWwgTWVzc2FnZS0tLS0tDQo+IEZyb206IHNhc2hpa28tYm90QGtlcm5l
-bC5vcmcgPHNhc2hpa28tYm90QGtlcm5lbC5vcmc+DQo+IFNlbnQ6IE1vbmRheSwgRGVjZW1iZXIg
-MjgsIDIwMjYgMjo0NCBQTQ0KPiBUbzogSG9uZ3hpbmcgWmh1IChPU1MpIDxob25neGluZy56aHVA
-b3NzLm54cC5jb20+DQo+IENjOiBsaW51eC1wY2lAdmdlci5rZXJuZWwub3JnOyBpbXhAbGlzdHMu
-bGludXguZGV2OyBGcmFuay5MaUBrZXJuZWwub3JnDQo+IFN1YmplY3Q6IFJlOiBbUEFUQ0ggdjQg
-MS8yXSBQQ0k6IGlteDY6IE1ha2UgZW5hYmxlX3JlZl9jbGsoKSBhIHZvaWQgQVBJDQo+IA0KPiBU
-aGFuayB5b3UgZm9yIHlvdXIgY29udHJpYnV0aW9uISBTYXNoaWtvIEFJIHJldmlldyBmb3VuZCAx
-IHBvdGVudGlhbCBpc3N1ZSB0bw0KPiBjb25zaWRlcjoNCj4gLSBbTWVkaXVtXSBQQ0k6IGlteDY6
-IHVudXNlZCB2YXJpYWJsZXMgZGV2IGFuZCBwY2kgaW4NCj4gICBpbXhfcGNpZV9jbGtfZW5hYmxl
-KCkNCj4gLS0NCj4gDQo+IGNvbW1pdCAyMTgyOGJkMmYzYWE2NTk2YTBhZDQ0MDIzMGUxZGRhOWVk
-YWQ0NWNkDQo+IEF1dGhvcjogUmljaGFyZCBaaHUgPGhvbmd4aW5nLnpodUBueHAuY29tPg0KPiAN
-Cj4gUENJOiBpbXg2OiBNYWtlIGVuYWJsZV9yZWZfY2xrKCkgYSB2b2lkIEFQSQ0KPiANCj4gVGhp
-cyBjb21taXQgY2hhbmdlcyB0aGUgZW5hYmxlX3JlZl9jbGsoKSBjYWxsYmFjayBpbiBzdHJ1Y3Qg
-aW14X3BjaWVfZHJ2ZGF0YQ0KPiBhbmQgaXRzIFNvQyBpbXBsZW1lbnRhdGlvbnMgdG8gcmV0dXJu
-IHZvaWQsIGFuZCByZW1vdmVzIHRoZSBlcnJvciBoYW5kbGluZw0KPiBhdCBpdHMgY2FsbCBzaXRl
-cy4NCj4gDQo+ID4gZGlmZiAtLWdpdCBhL2RyaXZlcnMvcGNpL2NvbnRyb2xsZXIvZHdjL3BjaS1p
-bXg2LmMNCj4gPiBiL2RyaXZlcnMvcGNpL2NvbnRyb2xsZXIvZHdjL3BjaS1pbXg2LmMNCj4gPiBp
-bmRleCAzMWQzODZhZDkxOWE2Li4wMWRlY2NlZWQzNjY4IDEwMDY0NA0KPiA+IC0tLSBhL2RyaXZl
-cnMvcGNpL2NvbnRyb2xsZXIvZHdjL3BjaS1pbXg2LmMNCj4gPiArKysgYi9kcml2ZXJzL3BjaS9j
-b250cm9sbGVyL2R3Yy9wY2ktaW14Ni5jDQo+IA0KPiBbIC4uLiBdDQo+IA0KPiA+IEBAIC04NTMs
-MjIgKzg0NywxMiBAQCBzdGF0aWMgaW50IGlteF9wY2llX2Nsa19lbmFibGUoc3RydWN0IGlteF9w
-Y2llDQo+ICppbXhfcGNpZSkNCj4gPiAgCWlmIChyZXQpDQo+ID4gIAkJcmV0dXJuIHJldDsNCj4g
-Pg0KPiA+IC0JaWYgKGlteF9wY2llLT5kcnZkYXRhLT5lbmFibGVfcmVmX2Nsaykgew0KPiA+IC0J
-CXJldCA9IGlteF9wY2llLT5kcnZkYXRhLT5lbmFibGVfcmVmX2NsayhpbXhfcGNpZSwgdHJ1ZSk7
-DQo+ID4gLQkJaWYgKHJldCkgew0KPiA+IC0JCQlkZXZfZXJyKGRldiwgIkZhaWxlZCB0byBlbmFi
-bGUgUENJZSBSRUZDTEtcbiIpOw0KPiA+IC0JCQlnb3RvIGVycl9yZWZfY2xrOw0KPiA+IC0JCX0N
-Cj4gPiAtCX0NCj4gPiArCWlmIChpbXhfcGNpZS0+ZHJ2ZGF0YS0+ZW5hYmxlX3JlZl9jbGspDQo+
-ID4gKwkJaW14X3BjaWUtPmRydmRhdGEtPmVuYWJsZV9yZWZfY2xrKGlteF9wY2llLCB0cnVlKTsN
-Cj4gPg0KPiA+ICAJLyogYWxsb3cgdGhlIGNsb2NrcyB0byBzdGFiaWxpemUgKi8NCj4gPiAgCXVz
-bGVlcF9yYW5nZSgyMDAsIDUwMCk7DQo+ID4gIAlyZXR1cm4gMDsNCj4gPiAtDQo+ID4gLWVycl9y
-ZWZfY2xrOg0KPiA+IC0JY2xrX2J1bGtfZGlzYWJsZV91bnByZXBhcmUoaW14X3BjaWUtPm51bV9j
-bGtzLCBpbXhfcGNpZS0+Y2xrcyk7DQo+ID4gLQ0KPiA+IC0JcmV0dXJuIHJldDsNCj4gPiAgfQ0K
-PiANCj4gW1NldmVyaXR5OiBNZWRpdW1dDQo+IERvZXMgcmVtb3ZpbmcgZGV2X2VycigpIGhlcmUg
-bGVhdmUgZGV2IHVudXNlZCBpbiBpbXhfcGNpZV9jbGtfZW5hYmxlKCk/DQo+IA0KPiBCb3RoIHBj
-aSBhbmQgZGV2IGFyZSBkZWNsYXJlZCBhdCB0aGUgdG9wIG9mIGlteF9wY2llX2Nsa19lbmFibGUo
-KSBzb2xlbHkgZm9yDQo+IHRoYXQgZGV2X2VycigpIGNhbGwsIHNvIGRldiB0cmlnZ2VycyBhIC1X
-dW51c2VkLXZhcmlhYmxlIHdhcm5pbmcgYW5kIGZhaWxzIHRoZQ0KPiBidWlsZCB3aXRoIENPTkZJ
-R19XRVJST1I9eS4NCj4gDQo+IEFsdGhvdWdoIGNvbW1pdCAiUENJOiBpbXg2OiBFbmFibGUgY2xv
-Y2tzIGJlZm9yZSBDT0xEIHJlc2V0IG9uIGkuTVg5NSINCj4gbGF0ZXIgcmVtb3ZlcyBib3RoIHZh
-cmlhYmxlcywgZHJvcHBpbmcgdGhlbSBoZXJlIGtlZXBzIHRoZSBzZXJpZXMgYmlzZWN0YWJsZS4N
-Ckl0J3MgbXkgZmF1bHQuDQpXb3VsZCBjb3JyZWN0IGl0IGxhdGVyLiBUaGFua3MuDQoNCkJlc3Qg
-UmVnYXJkcw0KUmljaGFyZCBaaHUNCj4gDQo+IC0tDQo+IFNhc2hpa28gQUkgcmV2aWV3IMK3IGh0
-dHBzOi8vc2FzaGlrby5kZXYvIy9wYXRjaHNldC8yMDI2MTIyODA2NDIxMS4xMDg3MDczLQ0KPiAx
-LWhvbmd4aW5nLnpodUBvc3MubnhwLmNvbT9wYXJ0PTENCg==
+On 12/21/2026 7:53 PM, Ojaswin Mujoo wrote:
+> On Sun, Dec 20, 2026 at 09:05:00AM +0000, sashiko-bot@kernel.org wrote:
+>> Thank you for your contribution! Sashiko AI review found 7 potential
+>> issues to consider:
+>> - [High] ext4: unprivileged CONVERT_PENDING slab pinning on failing DIO
+>>   writes
+>> - [High] ext4: unmerged CONVERT_PENDING ES entries break multi-block
+>>   atomic DIO writes
+>> - [High] ext4: i_data_sem to GFP_KERNEL fs_reclaim lock inversion in
+>>   ext4_iomap_begin()
+>> - [Medium] ext4: premature CONVERT_PENDING marking on partial
+>>   IOMAP_ATOMIC writes
+>> - [Medium] ext4: post-marking fscrypt_limit_io_blocks() leaves stale
+>>   CONVERT_PENDING
+>> - [Medium] ext4: IOMAP_NOWAIT DIO writes block in ext4_iomap_begin() on
+>>   unwritten extents
+>> - [Medium] ext4: lock contention and ES fragmentation on unwritten DIO
+>>   overwrites
+>> --
+>>
+>> commit 4a14c3fd55300a3b8c66b19a98dde3953b12bd69
+>> Author: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+>>
+>> ext4: add tracking for unwritten to-be-converted ranges in dio write path
+>>
+>> This commit passes EXT4_GET_BLOCKS_CONVERT_PENDING from ext4_iomap_alloc()
+>> and ext4_iomap_begin() on direct I/O writes so that unwritten extents about
+>> to be converted are tracked in the extent status tree.
+>>
+>>> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+>>> index 52ac425b2cffe..ac4ee98fb6e4b 100644
+>>> --- a/fs/ext4/inode.c
+>>> +++ b/fs/ext4/inode.c
+>>> @@ -3990,7 +3990,8 @@ static int ext4_iomap_alloc(struct inode *inode, struct ext4_map_blocks *map,
+>>>  	else if (EXT4_LBLK_TO_B(inode, map->m_lblk) >= i_size_read(inode))
+>>>  		m_flags = EXT4_GET_BLOCKS_CREATE;
+>>>  	else if (ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS))
+>>> -		m_flags = EXT4_GET_BLOCKS_CREATE_UNWRIT_EXT;
+>>> +		m_flags = EXT4_GET_BLOCKS_CREATE_UNWRIT_EXT |
+>>> +			  EXT4_GET_BLOCKS_CONVERT_PENDING;
+>>>  
+>>>  	if (flags & IOMAP_ATOMIC)
+>>>  		ret = ext4_map_blocks_atomic_write(handle, inode, map, m_flags,
+>>
+>> [Severity: Medium]
+>> Can passing EXT4_GET_BLOCKS_CONVERT_PENDING on IOMAP_ATOMIC writes pin
+>> unreclaimable EXTENT_STATUS_CONVERT_PENDING entries on partial prefixes
+>> when no deferred end_io conversion will happen?
+>>
+>> In ext4_map_blocks_atomic_write(), ext4_map_blocks() marks a partial
+>> unwritten prefix as CONVERT_PENDING before checking ret == m_len and
+>> falling back to ext4_map_blocks_atomic_write_slow(), which converts
+>> synchronously with EXT4_GET_BLOCKS_CREATE_ZERO.  If the slow path or
+>> ext4_force_commit() fails, that prefix stays pinned as CONVERT_PENDING.
+>>
+>> The same happens in ext4_iomap_begin() before checking ret == orig_mlen:
+>> on a mixed mapping starting with an unwritten extent, an RWF_ATOMIC |
+>> RWF_NOWAIT write marks the leading prefix CONVERT_PENDING and then
+>> immediately returns -EAGAIN from ext4_iomap_alloc() without submitting I/O.
+> 
+> Yes this can happen but it falls under the same "cant drop convert
+> pending under dio" issue that is a known trade-off.
+> 
+>>
+>>> @@ -4060,7 +4061,10 @@ int ext4_iomap_begin(struct inode *inode, loff_t offset, loff_t length,
+>>>  		 * especially in multi-threaded overwrite requests.
+>>>  		 */
+>>>  		if (offset + length <= i_size_read(inode)) {
+>>> -			ret = ext4_map_blocks(NULL, inode, &map, 0);
+>>> +			ret = ext4_map_blocks(NULL, inode, &map,
+>>> +					      (flags & IOMAP_DAX) ?
+>>> +					      0 :
+>>> +					      EXT4_GET_BLOCKS_CONVERT_PENDING);
+>>>  			/*
+>>>  			 * For DAX we convert extents to initialized ones before
+>>>  			 * copying the data, otherwise we do it after I/O so
+>>
+>> [Severity: High]
+>> Does marking CONVERT_PENDING before DIO validation allow an unprivileged
+>> user to pin unbounded, non-reclaimable struct extent_status slab memory
+>> without doing any disk I/O?
+>>
+>> The commit message assumes stale CONVERT_PENDING entries only occur on rare
+>> I/O errors, but __iomap_dio_rw() calls ext4_iomap_begin() (and
+>> ext4_iomap_alloc()) before iomap_dio_bio_iter() checks DIO alignment or
+>> bio_iov_iter_get_pages() pins user pages.  A block-aligned O_DIRECT write
+>> with a PROT_NONE buffer (or a misaligned write, since ext4_should_use_dio()
+>> permits dio_align == 1) marks the range CONVERT_PENDING and then fails with
+>> -EFAULT or -EINVAL without submitting a BIO or running end_io.
+>>
+>> Issuing failing 1-block writes on alternating blocks of a preallocated
+>> unwritten extent prevents merging in ext4_es_can_be_merged(), splitting it
+>> into separate EXTENT_STATUS_CONVERT_PENDING nodes.  Because
+>> ext4_es_must_keep() keeps them unreclaimable and ext4_es_cachep omits
+>> SLAB_ACCOUNT, an unprivileged process can pin gigabytes of uncharged slab
+>> memory at CPU speed and bypass container memory.max limits.
+> 
+> Yes this seems like a real issue which can allow a user process to craft
+> IO such that again stems from the fact that we can't reliably clean up
+> CONVERT_PENDING entries on dio error.
+> 
+> So I'm thinking a bit about my discussion with Zhang about having a
+> stable state to reclaim convert pending extents left behind by dio but
+> I'm not very sure how that can be achieved and even with that, an
+> attacker can just make it so that stable state is never achieved.
+> 
+> Hmm.. one thing we can do is keep a counter on the leaked es cache entries via
+> dio and if it goes beyond a large number, we can take extra measures to
+> enforce a steady state all IO is drained and nothing new can start.
+> After which we can clear all convert pending entries. This can be done
+> in es_do_reclaim_extents and still seems simpler than a full fledged ref
+> counting approach to clear stale es cache entries.
+> 
+> I'm open for suggestions on this.
+> 
+> 
+
+Hi Ojaswin,
+
+My original rough idea was a delayed work and an inode list per sb. When
+DIO adds a pending extent, the error path adds the inode to the list and
+kicks off the delayed work. The delayed work periodically checks whether
+each inode is in a steady state until the list becomes empty. If the
+state becomes something like "inode_dio_finished() &&
+!filemap_range_has_writeback()", it clears all stale pending extents on
+that inode, either converting them to unwritten or deleting them. But
+that check is pretty expensive, so it can't run too often. This can only
+work as a last-resort cleanup mechanism.
+
+Given the issue sashiko reported, the delayed work clearly isn't enough.
+So a simpler idea, FWIW. Maybe we can follow the iomap writeback flow
+and add an ext4_dio_write_submit_io() to ext4_dio_write_ops, deferring
+the pending entry marking until I/O submission instead of marking in
+ext4_iomap_begin() and ext4_iomap_alloc(), and only marking the length
+of each I/O. That should avoid stale pending extents except on I/O write
+failure. However, one side effect I can think of is an extra extent
+entry lookup in the I/O path, which seems okay but needs testing.
+
+Besides, I can't think of any simple and efficient solution for now.
+
+>>
+>> [Severity: High]
+>> Could calling ext4_map_blocks() with handle == NULL and
+>> EXT4_GET_BLOCKS_CONVERT_PENDING trigger an ABBA deadlock between
+>> i_data_sem and fs_reclaim?
+>>
+>> Because ext4_iomap_begin() has no active journal handle and does not enter
+>> a NOFS scope, ext4_map_blocks() acquires down_read(&EXT4_I(inode)->i_data_sem)
+>> and calls ext4_es_mark_convert_pending() -> __ext4_es_insert_extent().  If
+>> the initial GFP_ATOMIC allocation fails under memory pressure, the retry
+>> path calls __es_alloc_extent(true) and __alloc_pending(true) with
+>> GFP_KERNEL | __GFP_NOFAIL, entering direct fs_reclaim while holding
+>> i_data_sem and inverting ext4's transaction-start -> i_data_sem lock order:
+>>
+>> CPU0                              CPU1
+>> ----                              ----
+>> down_read(&inode1->i_data_sem)
+>>                                   ext4_journal_start() (txn T)
+>> fs_reclaim -> ext4_journal_start()
+>>   (waits for txn T)
+>>                                   down_write(&inode1->i_data_sem)
+>>
+>>  *** DEADLOCK ***
+> 
+> Yes this deadlock might be real, althought it seems to be a pre-existing
+> issue that can occur anytime we want to allocate a must_keep extent
+> (like delalloc or convert pending) under i_data_sem and not withing a
+> journal handle (which gives NOFS scope).
+> 
+> For example, a quick go trhough of code tells the following can also
+> deadlock in buffered iomap delalloc es allocation:
+> 
+>   CPU0 (iomap buffered write)               CPU1 (dio/truncate/writeback)
+>   ----------------------------               ----------------------------
+>   down_write(i_data_sem)
+>                                              ext4_journal_start()
+>                                              down_write(i_data_sem)  // waits for CPU0
+> 
+>   ext4_es_insert_delayed_extent()
+>     // retry path after first allocation fails
+>     __es_alloc_extent(true) // GFP_NOFAIL
+>       <fs_reclaim>
+>         super_cache_scan()
+>           ext4_evict_inode(inode2)
+>             ext4_journal_start()
+>                 // Journal full, wait for commit
+>                 // which is blocked by CPU1
+> 
+>                                *** DEADLOCK ***
+> 
+> I can fix it using something like
+> 
+> modified   fs/ext4/extents_status.c
+> @@ -511,7 +511,7 @@ static inline struct pending_reservation *__alloc_pending(bool nofail)
+>  	if (!nofail)
+>  		return kmem_cache_alloc(ext4_pending_cachep, GFP_ATOMIC);
+> 
+> -	return kmem_cache_zalloc(ext4_pending_cachep, GFP_KERNEL | __GFP_NOFAIL);
+> +	return kmem_cache_zalloc(ext4_pending_cachep, GFP_NOFS | __GFP_NOFAIL);
+>  }
+> 
+>  static inline void __free_pending(struct pending_reservation *pr)
+> @@ -540,7 +540,7 @@ static inline struct extent_status *__es_alloc_extent(bool nofail)
+>  	if (!nofail)
+>  		return kmem_cache_alloc(ext4_es_cachep, GFP_ATOMIC);
+> 
+> -	return kmem_cache_zalloc(ext4_es_cachep, GFP_KERNEL | __GFP_NOFAIL);
+> +	return kmem_cache_zalloc(ext4_es_cachep, GFP_NOFS | __GFP_NOFAIL);
+>  }
+> 
+>  static void ext4_es_init_extent(struct inode *inode, struct extent_status *es,
+> 
+>  Let me know if this looks okay?
+> 
+> 
+
+Yeah, this looks good to me.
+
+Thanks,
+Yi.
+
