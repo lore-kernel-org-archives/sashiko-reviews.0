@@ -1,82 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.75
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798463220;
-	b=FM9SRY4O9nPu2NZrctuWXVkTXnmMpP8vF4UiIAMikvGzGAnpvPvYXor/7T7JzGk/mOKC
-	 3B9+IZRYqO6r3OnJlD5BKgbAQMSrkhNSC9xwLNe5S8yW7T97im7Vw7OisFpJMiM/PI+Ct
-	 aTZC3cMPUd9uAg7xZp1+bigdxSaypRajK9w4vEnOgLsfl+yauYB3quA+9oXHyvwve83LL
-	 8LMx8rGDEO2MIFd9MUXis1X2NE+hvcPpXmicPm3gfCEWCrt0wGnFFXuyImymELicRXVUE
-	 SkgHatC9dkyX6TgF+ByExaQcu/tGfgspSTpcrNuqkme3N6bc03QYsHByfm/uF0lm84A==
+	t=1798463229;
+	b=q6ab6gyywpTOE+8nsduV8pDG6dA08KbiX/bBTSU7pGr6Xu/oAz54fPDWCxtxhbl9WBBQ
+	 g8jTxbwWH9NwQItHHTiJdWt+ZUq/qguqAHvEgWir2J0/d9g0xdK2rQysiW7OPxcMNl9EK
+	 pthuteYtMq90VtN9bq1LN1LMIqlUALANgiB+MCWRIkKf/SmqnMmCClf2k2qceJttSj7x9
+	 Wuy19dEd6ZrXCFJKpcpaj96gSlNNlmOPyyt3D3DHO//hmRCgDDhF//i88y0+eRwY+UYKK
+	 QeapkDaPyu6DXC7a/1cBW29pmjyetv/1+IXE5HtmSCU4Pv+qJWj5xHh3q+mNORfS/bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798463220;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=/WJDKDIPAmRP4HFT7tfjHKui4CG4uYSQok8eVYadxCg=;
-	b=vtwJXqyDUSPfz/3Jp3AmSINBFDHPzj6b+4FtNyDYRgavEkvlki9lpHAIlKhGElAyLvQ/
-	 pELiIv+WcEEMnywqgFYq54wHzvv99YvKKrTi9I9UQpxGs/XESG2+PIGlnOCrhz5t++5Tk
-	 E+FoZK49oFCMIJDrVDjejjBBNnyJiIFlENH5k2i+dLc4lEqG15QP+94vToMnXGCYqzZsi
-	 PcXrSSjDLnZ9K1QhY0AhzEToSB5tscQYCLiOO3/tzz+t8r39OssohE9l4r4b0LEXFReur
-	 WXG8ugTg3cqom9uw2e/jY8iadUSiKftKeWnrRxOAgHF66NpVbW9PZuJ2MH6zg6R/ZkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798463229;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=qjk+UxzKhfPugx4pyQHBwGZXIcnmukfGC/u4YB/8grU=;
+	b=W1e2f7SuEwXPc93e2mdWy8m/A2KPnuMxyme2tashBEGIixFsgB5SrtUcvJLoN3whzy2V
+	 M5KuGFv36xxN04RI4XhfO6DVodcGvTB2RfcNv1vyi9oCqx2iZkft7krUz/dNUriWVcv6U
+	 0/h38WFoycl7Iu8C3xD3X/7O/ZnpHBy7yqPyQ8Y92Duu/v8vjBarXOsfbFBdxTpZERLGO
+	 SZeP+Ve9NXUY4TUMPrr66gDCGaaTOc31X9UAFJiZyOyU1LMMplxDlYvd0q0RzTOVInmYc
+	 O8pAP1dj47QL06771aCE8qSqzXlz2h4/nUcMMRZcT9PjkzB7MbiKc2UOj9XOX/I6sQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=oUcwadqC;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aeNbLQUb;
+	arc=none smtp.remote-ip=95.215.58.75
+Received: from out-75.mta1.migadu.com (out-75.mta1.migadu.com [95.215.58.75])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 179CA606A684
-	for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 13:06:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 179CA606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3AE3606A699
+	for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 13:07:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3AE3606A699
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=oUcwadqC
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BSC0NhX3399456;
-	Mon, 28 Dec 2026 13:06:44 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=/WJDKD
-	IPAmRP4HFT7tfjHKui4CG4uYSQok8eVYadxCg=; b=oUcwadqCOe7sU2gV2Z37dS
-	+6liuoerL7IuWyBS31u3J2CzP3I+in8MyNBXukm9yTG78/PH+42BL2Sl9fVfj2c8
-	i3SC/eH4p3sDKnRHJIN7NfO7e1CPzA9jmJnp5divmCayiSS6ik2gKwhrsmm8q1U1
-	YuvjlLUCclDEB0FOWVn0OhsbNaciroygXKIhf7dkZr3RfjdBbX+hN7FXqdMHOFQN
-	abwnLYyjcF4G62weuH2FeTVv9pssoXil8mRNzB+G6JlMxQ/VXXHCGNfqmj1q6Slp
-	YWkhXjWJZ2pt2KoqGuhuGrAJNkL5g+MYB9AUnAzn3aQcdcF1UZaNuiRRRz8g62IA
-	==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt58qxnp1-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 28 Dec 2026 13:06:44 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BSBw7BK2490883;
-	Mon, 28 Dec 2026 13:06:43 GMT
-Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jtsdgmedd-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 28 Dec 2026 13:06:43 +0000 (GMT)
-Received: from smtpav05.dal12v.mail.ibm.com (smtpav05.dal12v.mail.ibm.com [10.241.53.104])
-	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BSD6gHP67043698
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 28 Dec 2026 13:06:43 GMT
-Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 8D07658052;
-	Mon, 28 Dec 2026 13:06:42 +0000 (GMT)
-Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id F0D5258065;
-	Mon, 28 Dec 2026 13:06:39 +0000 (GMT)
-Received: from [9.61.76.200] (unknown [9.61.76.200])
-	by smtpav05.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 28 Dec 2026 13:06:39 +0000 (GMT)
-Message-ID: <943cf508-b854-4230-9e5a-253b3dba6174@linux.ibm.com>
-Date: Mon, 28 Dec 2026 18:36:33 +0530
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aeNbLQUb
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=2zUwRJMt3cyZMGR9sKMxwbSPTDXvP49TWTpA4rHz62U=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798463223; v=1; x=1799068023;
+ b=aeNbLQUbgDZSDdImb3UCL3qf+PKjMM40PP8Auz/xmQTJkIICE4pFzhnB5j6A+u64X+sdWBD0
+ 6guimfQPkCjVgBx0D9mHOLqDgcuGywNrhQdZXOZoTv+IXy8u53gzZDQ0X8wr7WTqFHNliU5SIJi
+ ZZ6mI+p3p6s/ZpZrrKL8MEcU=
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id c839514c5cb4e9f2;
+	Mon, 28 Dec 2026 13:07:03 +0000
+X-Mizu-Trace-ID: c839514c5cb4e9f2
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <8af28cce-ef5f-41cf-9f36-4b5a0c5b5bd2@linux.dev>
+Date: Mon, 28 Dec 2026 21:06:59 +0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -87,77 +59,77 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] nvmet: fix hang when an AER runs during admin queue
- teardown
-To: Soumyadip Saha <soumyadipsaha1990@gmail.com>,
-        sashiko-reviews@lists.linux.dev
-Cc: linux-nvme@lists.infradead.org, hch@lst.de, sagi@grimberg.me,
-        kch@nvidia.com, kbusch@kernel.org, zhangjiayi1014@gmail.com
-References: <20261226055119.18189-1-soumyadipsaha1990@gmail.com>
- <sashiko-outbox-288693@kernel.org>
- <CAF+NdqHd15SswW130LUnnVTTjexj5JVcyi_WqAF2jsZ-HFub2w@mail.gmail.com>
-Content-Language: en-US
-From: Nilay Shroff <nilay@linux.ibm.com>
-In-Reply-To: <CAF+NdqHd15SswW130LUnnVTTjexj5JVcyi_WqAF2jsZ-HFub2w@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Subject: Re: [PATCH bpf] bpf: Fix family mismatch between socket and address
+ in bpf_bind()
+To: sashiko-reviews@lists.linux.dev, bpf@vger.kernel.org
+References: <20261228084543.312148-1-jiayuan.chen@linux.dev>
+ <sashiko-outbox-290166@kernel.org>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+In-Reply-To: <sashiko-outbox-290166@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDA1MCBTYWx0ZWRfX6h7UiiN33lMj
- ijH4OERGOdPkBLunr4q2igmBPfq2XlH+IcsBDcfmhrNtZalmmISvZGXcNGpyZzXI8SVmTU3LjHr
- rUkadqcnCLSGwuRExyC843/fZO2nEg+KziHvRKo9gZVj+3xEICSU6fMwHr+ac+lJXDHskgIaVE8
- xcGQNn/ZUI2V+RlSxFz6AttRNgtaiVnW5AcemL5r8yNjaBqA/88DLy6pmjlEyMZM//RZUy8nhM4
- EdNJ1nAyvwS6MvNwlsQmYr+Ailco+J1p9Q2x2zWWATcYNtirFr0h6DYlqQFGC/bp9A+Cio22N7H
- D0AeCnZkifXaZLPoCqCGZCXebmkiJEXv+nlG1aB8sahQGvBym9FTwRGRU4GKBqWnXAJL23+sSZ0
- hDet2TIkENVhG6WjOOL1geJp/807RkdBOzbP3Kq0wC9Jn7ECFn3w0Dbzg0+nyG/Clr7qU49wID6
- 4BBz6mJsOUHzp6u264g==
-X-Authority-Analysis: v=2.4 cv=IuSL47/g c=1 sm=1 tr=0 ts=6b325ee4 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=M_E9z-bmY83IjsA5SPoA:9
- a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: 8AlwG0ctayZDqaubdmhUw_nOvU6ifLXE
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDA1MCBTYWx0ZWRfX8Ug9SCzPG33Z
- kxLtWGYuvqgPMjVpP7AfMxv/Ru/shPqsFTrVDFu/eZ0+q5OeOUnIU7CjH/t+8Q2+5yfADoiNDzF
- MYhwmchz62GCShEq0oGSuob+JbVllRk=
-X-Proofpoint-ORIG-GUID: qgSTQzCDZHLrkUif7WoVtCPK0a5O895G
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-28_04,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 adultscore=0 lowpriorityscore=0 suspectscore=0 phishscore=0
- spamscore=0 impostorscore=0 bulkscore=0 malwarescore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280050
 
-On 12/26/26 1:12 PM, Soumyadip Saha wrote:
->> Can percpu_ref_is_dying() race on sq->ref.percpu_count_ptr here?
-> 
-> Yes, it is an unmarked read that can run at the same time as the kill.
-> I think it is harmless, because both results are handled:
-> 
-> - If the AER sees the reference as live, it is added under ctrl->lock.
->    nvmet_sq_kill() calls nvmet_async_events_failall() after the kill, and
->    that takes ctrl->lock as well, so the AER is completed there.
-> 
-> - If the AER sees the reference as dying, it is completed directly.
-> 
-> Once nvmet_async_events_failall() has run, a later AER always sees the
-> dying reference, because both sides take ctrl->lock. The DEAD bit is not
-> cleared while the request holds its reference.
-> 
-> KCSAN could still report it. If you prefer, I can send a v2 that uses a
-> flag in struct nvmet_sq, set and checked under ctrl->lock, instead of
-> percpu_ref_is_dying().
-> 
-Yes, your changes fix the original race. However, I don't think we need
-to couple AER processing with the percpu reference state.
 
-I'd suggest adding a flag to struct nvmet_ctrl rather than struct nvmet_sq.
-AERs are submitted only through the admin queue, so adding the flag to
-struct nvmet_sq would unnecessarily introduce AER-specific state into every
-I/O queue. Moreover, all other AER-related state is already maintained in
-struct nvmet_ctrl.
 
-Thanks,
---Nilay
+On 12/28/26 4:56 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] bpf: TOCTOU race on repeated addr->sa_family reads in
+>   bpf_bind()
+> --
+> 
+> commit f5ec117771da1d25646ea0a9bb5b536e4d402774
+> Author: Jiayuan Chen <jiayuan.chen@linux.dev>
+> 
+> bpf: Fix family mismatch between socket and address in bpf_bind()
+> 
+> This commit adds a check in bpf_bind() to return -EAFNOSUPPORT when
+> addr->sa_family does not match sk->sk_family before dispatching to
+> __inet_bind() or __inet6_bind().
+> 
+>> diff --git a/net/core/filter.c b/net/core/filter.c
+>> index a89c777a3da6c..5b2c5932be3b0 100644
+>> --- a/net/core/filter.c
+>> +++ b/net/core/filter.c
+>> @@ -6273,6 +6273,8 @@ BPF_CALL_3(bpf_bind, struct bpf_sock_addr_kern *, ctx, struct sockaddr *, addr,
+>>  	err = -EINVAL;
+>>  	if (addr_len < offsetofend(struct sockaddr, sa_family))
+>>  		return err;
+>> +	if (addr->sa_family != sk->sk_family)
+>> +		return -EAFNOSUPPORT;
+>>  	if (addr->sa_family == AF_INET) {
+>>  		if (addr_len < sizeof(struct sockaddr_in))
+>>  			return err;
+> 
+> [Severity: Medium]
+> Can a concurrent write to addr->sa_family bypass this check via a compiler
+> reload between the family check and the dispatch below?
+> 
+> bpf_bind_proto declares addr as ARG_PTR_TO_MEM | MEM_RDONLY, which allows
+> a BPF program to pass a PTR_TO_MAP_VALUE from a shared or mmap-writable
+> array map.  Because the reads of addr->sa_family are unmarked, the compiler
+> can reload it after the check:
+> 
+> CPU0 (AF_INET sk, inet6_sk == NULL)  CPU1
+> bpf_bind(ctx, addr, addr_len)
+>   addr->sa_family != sk->sk_family
+>   /* reads AF_INET, passes */
+>                                      addr->sa_family = AF_INET6
+>   addr->sa_family == AF_INET
+>   /* reloads AF_INET6, false */
+>   addr->sa_family == AF_INET6
+>   /* true */
+>   __inet6_bind(sk, addr, ...)        <-- NULL pointer dereference
+> 
+> This creates a KCSAN data race and still lets an AF_INET socket reach
+> __inet6_bind() with inet6_sk(sk) == NULL, hitting the same crash on
+> np->saddr.
+> 
+
+make sense, it is double read problem.
+> Copying *addr into a local struct sockaddr_storage (and dispatching on
+> sk->sk_family or the private copy) would avoid both this TOCTOU race and
+> further reloads inside __inet_bind() and __inet6_bind().
+> 
+
+Is this necessary ? 
