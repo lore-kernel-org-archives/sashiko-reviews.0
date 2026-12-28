@@ -1,99 +1,131 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798480338;
-	b=K2Qig6qqxr6n+f2bFGm/ilK4vpYdzt1NeiOtEgkdQsJY7+eXVXnhgkpKH/yPPUuNpKlc
-	 C/HFRpaLbuwy5nRBdJywbkxG/MgGVZ4AN7JIJe6A9II9ghuyS15R5OZKc5Sz8LzlJPdf1
-	 Wk60ZiBiOkev1GoGv+87/bRHsWg3sYHllMOgPZMG/wO//MbV/QYevFylyoQIKyG7DH5Rj
-	 fPvsLbyfHKCOh1evy5TaIPzm1rwY1eqIru/anOrghpNrr5zmP+vfJRK9Dh3Abq0jhd5U3
-	 XsObTe7982kuenY1Mgdr42XP2dzDLaL7NfQGDM9qAH45H2ArGGslC3CeSby0Ibs8rTA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798480338;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:From:To:Cc:Subject:In-Reply-To:References:Date:
-	 Message-ID:MIME-Version:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
-	 X-Mimecast-Originator:Content-Type;
-	bh=UjIN3DS4jyeJBZXqlFxmyn3M53H92InRn37FEQ6n3cY=;
-	b=p7/ed43lpptcVaRshhVgAEmnQorsPpfChYaZNf+JK96obSBXoaiU+g+glRnqeTB+Idw4
-	 S4K9Cz7VnzmLn8PYiIJw2bOOTJChhWwB7DzFIteS6WrsFknuIBa9COLXv4ZOcR6C6rjE9
-	 fDapsNxgAlD+PwyqLWJtHLbnClmkP+3vwq2eCAkphhAT4k20HILpSgVnUzW015+y5GBgb
-	 xpqYSg7QU5LHu8+dSJPeOXUW/Ul6aY8vk2nti6j6ZeMrhd9lTj13dJOaVCumabWWrNLMo
-	 zaAGBKRJyxs175JHW20yL3T5uUwQkXwJiyFJm8wYEuLa5PC7qXuoqiuVcbQQYpCYIKQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JwIxDfHf;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.10
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798483246;
+	b=5exMe9oY7hw/1ppeCpCksWWFAGdxKp9TsX69oF8k8KyNrHBtw0R198Q9cU2XmcvsjcTI
+	 56tXLTFxTOFBoa/WeIWaoiqMauQsiKvA7l6PL+a3DG2i/oD4UlZOQ7st6u21+JY1Ul+gl
+	 CmY+H1l9XqfKxArEehgDFdtOch81/gPK21SOtOf4JK/izkwZE3+30IF2CiwZ2DZA1A6I7
+	 24hwKt2WugMI2l6eR8jetOgIrEV5rnLnLlQZbhbtHx8n/bcllP2Fk2YHFU8RPHVTaZiGh
+	 msb6U1UndmS3QZ0opIdfdZTJj9wX1Bd15HUKux+pqm+mdDgqYnwtdtWTWMQcFkJx0Sw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798483246;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=Ua6vOB05y61Su+hvOSq4obGJAhaJ18tZcVMwFiPM5U0=;
+	b=UP0GVuEiY8A0+hgw40QIMIo+lGhdZxAls/O9TevM0cyePv4XUJlzLrGsaDupZng0OXP8
+	 eQQwKeIizgB41FOPYQNW5WYvd0fXDQuUbgdCDeEFkP7xVIFTYEKOmcWIawVL+m2nWQKm0
+	 OId5rQ9FusnhmeYsxqsKzkSNqpfvQ1KZrEH6CBbMeSx1hz+YtZo9B/Z2C0ztf8rjh8ovJ
+	 yxnQEYl9jkcFpqboTqmHYX/HoUGCgvgVac7K4uiNtOimhTogj0x+ABxh/cweZmo2RrJ1A
+	 CQc5rkR9USWzqHl+O2KubU9JflzWq8ijgiFAe6QmHQxOWJ6YLdFX9Zj4Ycn49evyeKQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GMYQCaXL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B812606A31F
-	for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 17:52:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B812606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D7D1606A31F
+	for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 18:40:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D7D1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JwIxDfHf
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798480336;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=UjIN3DS4jyeJBZXqlFxmyn3M53H92InRn37FEQ6n3cY=;
-	b=JwIxDfHfRzg6EchIh4BKoYY40jylkicF0uuNo+CodD3iuJ5HoBS8W7TEM9WKBX0nBF59Dp
-	NqEZgplhOC95pGM+TN/AZCyfDeV1WQfIB+qel5vGmgyzhLQKASbXlyUMvcYqSF9HjjLQa1
-	iucAeeTNFEnb1WUK2F5Y5lR+QB1nO7M=
-Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
- [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-178-Bdw8DExJNSW38TFl5XKJIA-1; Mon, 28 Dec 2026 17:52:14 +0000
-X-MC-Unique: Bdw8DExJNSW38TFl5XKJIA-1
-X-Mimecast-MFC-AGG-ID: Bdw8DExJNSW38TFl5XKJIA_1798480333
-Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4bd8f9a9742so25834735e9.0
-        for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 09:52:14 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798480333; x=1799085133;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=UjIN3DS4jyeJBZXqlFxmyn3M53H92InRn37FEQ6n3cY=;
-        b=xwrCnYKFS9zQOS7/9AaXlnp9oIKLbjo813qeZ9nf7CPjnYG5zcEoHYi1IEHE/M7Ok0
-         bLdJK4MxcUbNzQ2pS8fqCFwioxVs9e++/3DHqJzM4yJu5bMqpvwrB02JUKZCw0pzLLro
-         38YfIR/AqXCyzf7TeZEC9xnCBbLjXSXqmgcFdsLLYgSTXuxrMydmi+7MJjFjk5F2o/kO
-         0caRQ59CqNUwW5EHWrEwwrpmlgp831a8qPHoUu49uRbG76kD7bzpTJtSFbjsQJPxZ8kQ
-         7toApdz5fUSPj0a7gsGt1vJMe7/QI/hQFUhtkU1lj0cxubuNSker8uKTZMQI8/u0gPhF
-         9eFw==
-X-Forwarded-Encrypted: i=1; AL+hErEb1MSqEMCW8iC+A5oNEzk8/yYQIKk5kIYvpVAE6tCxFnecc7YndhiXDv32o4QJ/7X9yRmO5CPNd/2eTjvBQ3o=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFps7AOYHrbDxQP/m6KfVYdrS3M7DSeGdDMmedqwoZChjGVzv9d
-	Dmy/owDKZC4g/FjE4JWcSrE9if3ZKmcGHoYsDONMCJd1j+3YKzyOJL0x5lpFTLWhizFVBwClalf
-	MKw8dcnlNo4PNReJdYW4IqwWHU2LmRMvTR1v+WJG9KKWwFJ3Xz9mNHapRBoQmaPHhmRXDcpKLVf
-	VCQRtJ+jxFOdYMoxlgp6NvbXrThhPFnys3vGsCywDpgbtWciUmHcl8Ag==
-X-Gm-Gg: AZFdTZeluiaevHH+8OVtSr4llD6x8pvIyYJpW9SBb0D1yXH+Oa+iaxjSGfo8M5mmVH1
-	EiboW8i8U2JR4KeWR8Lnb0NCMua5OU44V+kDW70LGpSwyHgCU/0YwTsh2wvwfYFoK2G9krFqpyv
-	KHkXoq/fsnqIEK54knQUrL2e5gyA4jHLYuymOD26ckRnOXB66u4Cw5B3shz1NA+8Jf+kwShrlRH
-	D4qTlKXnTtd+yGW3pcFMfuu4ujamxEFpg1PcthLc5RPC2jNRvaU63Js3sKE3obr0U0Ve2J4sZPw
-	F5LR0Ii208vLWxsWP89hACGykw0tPFHL7WpsQVsB7rCNSko5OqW4fTiZpcgYxsK8xOEoTlUT8Wh
-	ocKhUlrfHkuM4Vw/YL4xmnKPVERXKM4bGTe0XuXxCvtqv40mdNZI6llyCuYb7dHBF+Zz/hC0Fs/
-	8243PXdAdkxxuyz8Nu1kQfXQ==
-X-Received: by 2002:a05:600c:3489:b0:4bd:99cb:5dbc with SMTP id 5b1f17b1804b1-4bdcf85be6dmr329075225e9.4.1798480333038;
-        Mon, 28 Dec 2026 09:52:13 -0800 (PST)
-X-Received: by 2002:a05:600c:3489:b0:4bd:99cb:5dbc with SMTP id 5b1f17b1804b1-4bdcf85be6dmr329075045e9.4.1798480332688;
-        Mon, 28 Dec 2026 09:52:12 -0800 (PST)
-Received: from vkuznets-thinkpadx1carbongen12.rmtcz.csb ([91.219.240.17])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb7f9889fsm566379855e9.1.2026.12.28.09.52.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 09:52:11 -0800 (PST)
-From: Vitaly Kuznetsov <vkuznets@redhat.com>
-To: Kyungjae Lee <holyting07@gmail.com>
-Cc: kvm@vger.kernel.org, sashiko-reviews@lists.linux.dev
-Subject: Re: [PATCH] KVM: x86: Don't write SynIC messages into SMRAM
-In-Reply-To: <sashiko-outbox-287211@kernel.org>
-References: <20261224104541.2811846-1-holyting07@gmail.com>
- <sashiko-outbox-287211@kernel.org>
-Date: Mon, 28 Dec 2026 18:52:11 +0100
-Message-ID: <kupy099i984.fsf@vkuznets-thinkpadx1carbongen12.rmtcz.csb>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GMYQCaXL
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798483247; x=1830019247;
+  h=message-id:date:subject:to:cc:references:from:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=Ua6vOB05y61Su+hvOSq4obGJAhaJ18tZcVMwFiPM5U0=;
+  b=GMYQCaXLGcffPY0JF3RQkuP0Xpe3TWIUVFTYO5x4KZrbO41KTCMx1y9x
+   /7UvGni2sL8GruhyKQYFHoA2JR4+W1bwozzUw6cmEUAocFUqNm4L5VEht
+   DirFpynSZZQG7JkP81VacWltskV3OsiH4XX0m5R7X4EGteIy86MX3KTKK
+   82DRH9tRV8vsB2UBPu/J26ADlbHZ1yN4A/VGzDct3SOz+CVb8EOf5a/aG
+   pXA1pdyMcya21vhG4vVxiQJlXxCzO+xA6DNPA75M0svPaif0lQ/X7dHh4
+   XLCzW4F9acGGuu3t0QRXLKsTgG1is/nxrUVNw9mdsqZGili25QO7ZR+bg
+   Q==;
+X-CSE-ConnectionGUID: jrwFN+zcRayoVn8gwKF4NQ==
+X-CSE-MsgGUID: XPZBaYfqT5eABSnfx3fAaQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7308179"
+X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
+   d="scan'208";a="7308179"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 10:40:46 -0800
+X-CSE-ConnectionGUID: pbIpo7fNSYmsgBqan/+1Cg==
+X-CSE-MsgGUID: aFN039dWSFC5ArFmARqRqQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
+   d="scan'208";a="20287005"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
+  by fmviesa004.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 10:40:46 -0800
+Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 28 Dec 2026 10:40:45 -0800
+Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
+ FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Mon, 28 Dec 2026 10:40:45 -0800
+Received: from CO1PR03CU002.outbound.protection.outlook.com (52.101.46.29) by
+ edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 28 Dec 2026 10:40:45 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=MXT/1f+2UADCvy60ibD2pU2U7Rmzi5oMCBDQ+Eyy2KYNr8psfyIdhX0Aeom+qtKbxBIL0a/MAYf4OjHHWFF8OAbDFcMO2YyyMiWM/GGlwx0Vd05N3uWo4u6OUM83Ln5xtZ9BuBGbHdoVbSQaWN/V6jwPO3AVkgxGgvgA4F6ay+cvse3asGDEWmSiyHgRLXQf8dFXD7/zYu1ml3R705MgRUEOG0YlO5gT70yhq2aDgLKM+s3o2bI0Qg82XMSygdbSgjtBTXR9Ua9WK1ofMGDZWKsZ/ndSVrWyNVuIfi7Z/Gk0XmXQVNwhEde0BN8QvHLvJoe7YPfdmd3noKZtvu5pmQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Ua6vOB05y61Su+hvOSq4obGJAhaJ18tZcVMwFiPM5U0=;
+ b=epbnFceHxzsA75exizEfebFSBpGf+9c/lgbohrHDczx3N63+1zuWSWzsbxeue3MZUSR2Wlj63xC4Fh7TAO1ldAHIAYeY5nMloRRnwMJ5Imhbr3zC2CYbwkOyrY1J89Q4R8jWAjPMtttX11w590uMHbld5POxe+F2ve+z8VVgRI+yhbUKD6D38PAENoaj8pPe/78nvIOjZENkfof2HKA6M3qiHXvagnfTEdXpRe9kwluiUOy+RxM97nE0C9Li9jROeXRB87wk9O7l924l1dyO1VTpcY71TX2EJ8WRt5F4nUnjJTXaPw96TKn9RuTm+LWWrfHGJEkOmbwfcQou4OIvgQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from CO1PR11MB4979.namprd11.prod.outlook.com (2603:10b6:303:99::16)
+ by CH2PR11MB8833.namprd11.prod.outlook.com (2603:10b6:610:282::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
+ 2026 18:40:42 +0000
+Received: from CO1PR11MB4979.namprd11.prod.outlook.com
+ ([fe80::ed0a:e4ab:fde6:edcc]) by CO1PR11MB4979.namprd11.prod.outlook.com
+ ([fe80::ed0a:e4ab:fde6:edcc%3]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
+ 18:40:42 +0000
+Message-ID: <f01a26a8-d3fc-4eb8-971c-529845341edf@intel.com>
+Date: Mon, 28 Dec 2026 10:40:42 -0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4] drm/xe/gsc: reload GSC FW after S3 when proxy init
+ failed
+To: <sashiko-reviews@lists.linux.dev>, Ward Vandewege <ward@jhvc.com>,
+	<intel-xe@lists.freedesktop.org>
+CC: <dri-devel@lists.freedesktop.org>
+References: <20261227163217.7624-1-ward@jhvc.com>
+ <sashiko-outbox-289674@kernel.org>
+Content-Language: en-US
+From: "Ceraolo Spurio, Daniele" <daniele.ceraolospurio@intel.com>
+In-Reply-To: <sashiko-outbox-289674@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SJ0PR03CA0272.namprd03.prod.outlook.com
+ (2603:10b6:a03:39e::7) To CO1PR11MB4979.namprd11.prod.outlook.com
+ (2603:10b6:303:99::16)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -103,224 +135,206 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: Ipq2h012VLpERzGklvOQiEYKARF6rrwJBhWUJLYg-Fk_1798480333
-X-Mimecast-Originator: redhat.com
-Content-Type: multipart/mixed; boundary="=-=-="
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CO1PR11MB4979:EE_|CH2PR11MB8833:EE_
+X-MS-Office365-Filtering-Correlation-Id: 87300ac9-bd99-4ae1-3dbe-08df651213b2
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|366016|261223233116899003|23010399003|1800799024|22082099003|18002099003|10067099003|260925021311599003|260925021911599003|260925022911599003|261022113327099003|261022075727099003|261026130827099003|261021121427099003|261021130227099003|261021133027099003|261022105027099003|261026135527099003|261021135927099003|261026140227099003|261021123027099003|261026121527099003|261028144727099003|261022115727099003|261102123227099003|261009223027099003|6133799003|56012099006|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info: OXPv8RlrEN5Hg/T7d89lFSZ08GECz7ZUK6wv7HPebVsJfs7rzHzEBOywlg+jQKUSIvsWPs47vJzFNRM31N4UD+STmuyln9634xd+W/WBEmqhSqUNYPkZw6H6HyewTzV8H5puXEyCJ+xuZlA6Ti74Z9FyUcIrbbXa4dOmERB8Nnn6KimPNB08e88UnOhPRj9DYl6JyvxuT3QbnvjgZWuUW97zJpWClKh7y7iGrEiuEUk4NdaWoLJYxIzl16pTp6A2DbP9GPRN/Errg6YmrHA2p2JJzEQnEb5kavhnZRft3abKDVOcHAGKhlWe2w/G/SrOFrSkiVyxrot0xlLPItTb2DjWC7nX8ircb/XAj1zqGLCWIDRH3cXve+I35N2jW1mL+H/tRuQHm28XYHiZkVum3yghTupCIZdPCe1hu9FjC0TBeig5evSr0zYyaM7XZQlcFFHosF0x1Okb6GC/yBRJJPDPJAtnlW8bXEMWG9sQefYmjodBzriK4pQESd+Rrog8HSVrh8f/KeIcUPJj/SMxJ3CNcJ5jEDxqoSU1KdYpQU4WPFcXOk3sVduop+lDhO1Qqbhbc4cQtDRNZtLbIGvAc4dMesR5IvVel+RTdUuXEio5iA4RT+mDESmkfgBvwGrqAJCANLEeWfgDFuX1l3cNLFArydH70FKFo2rcPK1Bd8Y=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4979.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(261223233116899003)(23010399003)(1800799024)(22082099003)(18002099003)(10067099003)(260925021311599003)(260925021911599003)(260925022911599003)(261022113327099003)(261022075727099003)(261026130827099003)(261021121427099003)(261021130227099003)(261021133027099003)(261022105027099003)(261026135527099003)(261021135927099003)(261026140227099003)(261021123027099003)(261026121527099003)(261028144727099003)(261022115727099003)(261102123227099003)(261009223027099003)(6133799003)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?NzVWLzh1Q3g0Y0ZwazBGQ0RacFZQOE1pWW5tQTczQ2tMOWhpeU9tS3ByaTZV?=
+ =?utf-8?B?VVFkaW1tcndsRFVUWndrSFFxWW1vbWErZGlJS2NxaFVwcXh4UmhoOEtBckl4?=
+ =?utf-8?B?NE5mUlZqbkJxQzlBdDU4QU1XV3NyckRTY2NXdXcvaUQrM2ZQaVNiUENHUmpI?=
+ =?utf-8?B?NHJZTEdOYU9xTzJBWElLdll3aUpUOWdNOEkya2Rndm5rSjNXeFBmRG5nYmpx?=
+ =?utf-8?B?bWxRWDIxODZnMGVQYkxXVEhvdnhiNHdJQ05ieWk3N294ZzhQTSswZTlMMmRW?=
+ =?utf-8?B?YjNiQW9RKzRwNnczRUVtZ21xNEdWMmgyeHBHOTA4RE1mYUhPamdQeHU2UWFD?=
+ =?utf-8?B?cFdoMEpwaWgyYjBIUFJYeUpHVEM3WWpVUDUzeVZQY0E3MjhHYWtVNzVYNVVn?=
+ =?utf-8?B?QXgxT3Y4bnhLYml6ejhvRHE3cWwzUSt6UGhRV3lPT1JlS3JRU0xnRkZWYjFk?=
+ =?utf-8?B?WEpuQlgrTDh4RnpoNlZPN0FDM0FYR3k3MnpiaWkxeHVYWVhmTTRSVjFBWTZz?=
+ =?utf-8?B?em0rQ0tpUnlETFNST1lKc3BjQW9LaFR2RlN2SER0RE5KS2M5azR3aldCL3BJ?=
+ =?utf-8?B?Y2JYbmUvd3p1SlB5VFYxeG16NjFCdHBxeXBrNUJxa0xmbUxBWnM4c2RqdW5G?=
+ =?utf-8?B?MW1ZdTJZSTg5S1JISi90UzhPS0d0a1dvL21vRndUTjAxWWQzUFBQaTJRMXFI?=
+ =?utf-8?B?Q0Vaa1UxVE9YNmk4UnZmNGtpcUJpTitlSXBDS2h6eDB3ejhhMm4vSUpIaFBs?=
+ =?utf-8?B?RlU0VlFDT0xFSzNqSUU0aWdIZTRvTlpib01jQlpQR1NWQTFKWTRxM3RNZkFL?=
+ =?utf-8?B?ZE10M3UrcnlHZ0V1TzZYM3NyUWp5UTMwbnB6Vk9vK3BrSzBXQ3NKM1VCcXNJ?=
+ =?utf-8?B?QmFiOWQ5U3lDM2hIWmg2MTlOSDl2WlEvMG5TbkpISEVEWDNnNEhqTmw2L1JF?=
+ =?utf-8?B?UHJ6QTN0enowL3M3MEVkWTBPdW1qVk5lT2xRMERhenlhci9kRFVoYWdxU1RE?=
+ =?utf-8?B?VjRiRGxJdlVEeUV2eTZBR2FpMFptWTFqemIweTl0TGxRQ0tyL1N4SS9TRjZP?=
+ =?utf-8?B?NzNjZXdvejJOZUdhcENJSitqZDJrNEhOamp5bnh5RlFCbFpvemtBOTFJMDZI?=
+ =?utf-8?B?TzRkUzcxdjVVcE4zU2tCVU1uWURiejFhMnBFRjZhSWpQMnlDNVNsOVVhMXAr?=
+ =?utf-8?B?eTMxQWNIK0szYlhGM3JoNlFwcVF5cGExaHVycTZkUi90M3FMQlIzSlNKMk1Z?=
+ =?utf-8?B?Z0xOMmp5N0UzbW9yenIwaXhqU1ZQdDZsRmtSd3AxUG5CeVhEZXZjL1piRGkw?=
+ =?utf-8?B?WjhCQmxsSWcrQ3JzaHZHQjRMRXJ0WHNUL3JUREJvSU9CcjNGVk13dHJIRkVK?=
+ =?utf-8?B?R3dEUFpXbTdPRlNXTFhxdFFJNjNoNVdtUllQdnJwQ0h0N0FKQkF4YUp2MkYy?=
+ =?utf-8?B?Z0NBUDFSSTU4MGppbFZudmZybE1sR3VONSt3NzJpeHJzdzRIVWZ2Y0RRTTJj?=
+ =?utf-8?B?NzZvRHU3VGIzQURYa0ZueFFwV3ZoMzVYUnBweFpETWUxUXYxS0ZCUFNwZmRr?=
+ =?utf-8?B?TERIcjJIVFM1VFBYVUt2YlJQeWRybUN2RHNoMDdXYmI5N3FwSTJGVnhMSWx1?=
+ =?utf-8?B?MWJsZGU1RUo4bDZYNTNtMlVuWkdZck5kMndYODgzUFBySnlZaE85dEloOEI1?=
+ =?utf-8?B?dHM4ZzNxaHhtMWdmRjUrd3pEQ3FjOENsenZyVFNLOWdjeEIwZnZkdWNqQy9o?=
+ =?utf-8?B?d0Q2R3p4dUJNdkxCSXRSQ2VsSVNEZzJ3Q2EwZXZUWmF6Vnh3eEdieVRZS1JS?=
+ =?utf-8?B?K2owVElNeWNpczF6ZFAyajNsS2FnbTdtSmxldWJkV0loSm5kQzRWckJzaDlY?=
+ =?utf-8?B?WkZxdGw4enRVa0FtQXFyL2tXUzBkcjA0aStEVU0yV1VqMmwyU0REQUVNcHV0?=
+ =?utf-8?B?L3lqVW04VWo0allzSnFzRmF0SWlSYjl6RlNVc3BKREhyQzJxbG53bVFsM2g4?=
+ =?utf-8?B?UFhWMCt0VUNmMFUyekw5VjFEVWh1RjdMc1lRenF3aGkxcENrNUROWFFjaDhv?=
+ =?utf-8?B?NzRJR3IyVnFPWEVMalBWNHNWM1ptVkJZaDE1QlZ3TEVTendFcEFnMy9tNWJl?=
+ =?utf-8?B?aitFTDZ1WjgxaFI1V0VFa0hVOXYzZldxaHZOUjNMd1FaSWV3cGNXcGFCS2w2?=
+ =?utf-8?B?WXdhNmVRWThWeng2SzVuU04zVWhIRDJzRDd5aTNZdDV5T0dUOGhHalRrTGtC?=
+ =?utf-8?B?ZWs1cUVlYW9FOW84MnhpKzdULzUvUXFOYWgyQTE4N05VVU9SbVVFRklSZ2JQ?=
+ =?utf-8?B?MDQzQUN2c1pURGs5OU1YOGplQXNpOTQ4bXJFUk5jWFd6aEVqWEd5bFdUYkNK?=
+ =?utf-8?Q?uj1TmsMYzeqSorvU=3D?=
+X-Exchange-RoutingPolicyChecked: eniL7DismEOVvQAO7DnLuCE+Y2xroeljjl9xzeckFOoNoq7lg7w8tzFyha5tJ3LDUavB/0XRjm9aOJTZEFiaVlSK330LHHSqOOz4nvoMN1Jrlg/m742DhuiFqKY4yj+jXZ4P+sn3e5lQxDzBP483PJ0P40dD54QrqSULKdSnQwxsYoLmVYckVpNCgbbRt3/+c/kJosVTES0QqXpq2VR5HuAOfuaHaOl5m59ZSkubP+U7YXdWwjFADlpteWYIBYtWj2P0eg+/WYfFv8hqHFYdECJ2TaQeWJQKDyEktkGsxy92XSWlYko4Bh+37OgfKXm0TQpIzAoVgzQ39pYR4WHLxA==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 87300ac9-bd99-4ae1-3dbe-08df651213b2
+X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4979.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 18:40:42.5458
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Rm7A+Z0owa674kUM1Jdhl3eYEMoA+oppfj340XJmTQzJCBUSaTF+V3ZsNShmEHWKJVTUsZAP8NMVEAQ3Tmu0XlKZDT+Z/HsFO89wumSXUNE=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH2PR11MB8833
+X-OriginatorOrg: intel.com
 
---=-=-=
-Content-Type: text/plain
 
-sashiko-bot@kernel.org writes:
 
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] KVM: x86: VM-wide last_used_slot contention in
->   synic_deliver_msg()
+On 12/27/2026 8:47 AM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [High] drm/xe/gsc: xe_gsc_stop_prepare() flushes !WQ_MEM_RECLAIM
+>    gsc->wq on reset
+> - [Low] drm/xe/gsc: unsynchronized proxy.init_failed clear races
+>    xe_gsc_is_in_error()
 > --
 >
-> commit 8d30636f04918a2f137154370bd0651c291bc922
-> Author: Kyungjae Lee <holyting07@gmail.com>
+> commit a3893e305395d8889876e930e4e901802d51a5ea
+> Author: Ward Vandewege <ward@jhvc.com>
 >
-> KVM: x86: Don't write SynIC messages into SMRAM
+> drm/xe/gsc: reload GSC FW after S3 when proxy init failed
 >
-> This commit changes synic_deliver_msg() to access the SynIC message page with
-> kvm_read_guest_page() and kvm_write_guest_page() instead of the vCPU-scoped
-> variants so messages go to the default address space rather than SMRAM when a
-> timer expires in SMM.
+> This commit tracks GSC proxy initialization failure separately so that GSC
+> firmware can be reloaded without re-attempting proxy init after S3 resume,
+> updates PXP readiness checks to reflect proxy failure during reload, and
+> replaces the MMIO poll in xe_gsc_stop_prepare() with a GSC worker flush.
 >
->> diff --git a/arch/x86/kvm/hyperv.c b/arch/x86/kvm/hyperv.c
->> index eaa44b68dcc58..b4e7d497db32d 100644
->> --- a/arch/x86/kvm/hyperv.c
->> +++ b/arch/x86/kvm/hyperv.c
->
+>> diff --git a/drivers/gpu/drm/xe/xe_gsc.c b/drivers/gpu/drm/xe/xe_gsc.c
+>> index 8edb8cee3cbd8..00cbda60e0ae3 100644
+>> --- a/drivers/gpu/drm/xe/xe_gsc.c
+>> +++ b/drivers/gpu/drm/xe/xe_gsc.c
 > [ ... ]
 >
->> @@ -790,11 +790,15 @@ static int synic_deliver_msg(struct kvm_vcpu_hv_synic *synic, u32 sint,
->>  	 * .msg_pending before checking .message_type.  However, this function
->>  	 * is only called in vcpu context so the entire update is atomic from
->>  	 * guest POV and thus the exact order here doesn't matter.
->> +	 *
->> +	 * The message page belongs to the OS.  Don't use the vCPU's current
->> +	 * address space, the timer may expire while the vCPU is in SMM and
->> +	 * the message must not end up in SMRAM.
->>  	 */
->> -	r = kvm_vcpu_read_guest_page(vcpu, msg_page_gfn, &hv_hdr.message_type,
->> -				     msg_off + offsetof(struct hv_message,
->> -							header.message_type),
->> -				     sizeof(hv_hdr.message_type));
->> +	r = kvm_read_guest_page(kvm, msg_page_gfn, &hv_hdr.message_type,
->> +				msg_off + offsetof(struct hv_message,
->> +						   header.message_type),
->> +				sizeof(hv_hdr.message_type));
->>  	if (r < 0)
->>  		return r;
->>  
->> @@ -805,20 +809,20 @@ static int synic_deliver_msg(struct kvm_vcpu_hv_synic *synic, u32 sint,
->>  		hv_hdr.message_flags.asu8 = 0;
->>  		hv_hdr.message_flags.msg_pending = 1;
->>  
->> -		r = kvm_vcpu_write_guest_page(vcpu, msg_page_gfn,
->> -					      &hv_hdr.message_flags,
->> -					      msg_off +
->> -					      offsetof(struct hv_message,
->> -						       header.message_flags),
->> -					      sizeof(hv_hdr.message_flags));
->> +		r = kvm_write_guest_page(kvm, msg_page_gfn,
->> +					 &hv_hdr.message_flags,
->> +					 msg_off +
->> +					 offsetof(struct hv_message,
->> +						  header.message_flags),
->> +					 sizeof(hv_hdr.message_flags));
->>  		if (r < 0)
->>  			return r;
->>  		return -EAGAIN;
->>  	}
->>  
->> -	r = kvm_vcpu_write_guest_page(vcpu, msg_page_gfn, src_msg, msg_off,
->> -				      sizeof(src_msg->header) +
->> -				      src_msg->header.payload_size);
->> +	r = kvm_write_guest_page(kvm, msg_page_gfn, src_msg, msg_off,
->> +				 sizeof(src_msg->header) +
->> +				 src_msg->header.payload_size);
+>> @@ -285,8 +293,17 @@ static int gsc_upload_and_init(struct xe_gsc *gsc)
+>>   	if (tile->primary_gt && XE_GT_WA(tile->primary_gt, 14018094691))
+>>   		xe_force_wake_put(gt_to_fw(tile->primary_gt), fw_ref);
+>>   
+>> -	if (ret)
+>> +	if (ret) {
+>> +		if (ret == -EEXIST)
+>> +			return gsc->proxy.init_failed ? -ENODEV : -EEXIST;
+>> +
+>> +		/*
+>> +		 * Clear proxy.init_failed on an upload failure so the error is not
+>> +		 * misclassified as proxy-only and retried on subsequent resumes.
+>> +		 */
+>> +		gsc->proxy.init_failed = false;
+>>   		return ret;
+>> +	}
+> [Severity: Low]
+> Can clearing gsc->proxy.init_failed here race with xe_gsc_is_in_error()?
 >
-> [Severity: Medium]
-> Does switching to kvm_read_guest_page() and kvm_write_guest_page() introduce
-> VM-wide cacheline contention on slots->last_used_slot?
+> After S3 resume, xe_gsc_load_start() sanitizes gsc->fw to
+> XE_UC_FIRMWARE_LOADABLE while relying on gsc->proxy.init_failed to keep
+> xe_gsc_is_in_error() true. If gsc_upload() fails with a non-EEXIST error,
+> gsc->proxy.init_failed is cleared before gsc_work() restores
+> XE_UC_FIRMWARE_LOAD_FAIL:
 >
-> Previously, kvm_vcpu_{read,write}_guest_page() used kvm_vcpu_gfn_to_memslot(),
-> which caches in vcpu->last_used_slot and avoids mutating the VM-wide
-> slots->last_used_slot.  The VM-wide helpers call gfn_to_memslot() twice per
-> message, writing slots->last_used_slot on every miss.
+> CPU0 (gsc_work)                       CPU1 (ioctl)
+> gsc_upload_and_init()
+>    gsc->proxy.init_failed = false
+>                                        xe_pxp_get_readiness_status()
+>                                          xe_gsc_is_in_error()
+>                                            fw.status == LOADABLE
+>                                            proxy.init_failed == false
+>                                            <-- returns false
+> xe_uc_fw_change_status(LOAD_FAIL)
 >
-> In multi-vCPU guests using message-mode Hyper-V synthetic timers whose SynIC
-> message pages span multiple RAM memslots, this bounces the struct kvm_memslots
-> cacheline shared with slots->generation and slots->gfn_tree across CPUs,
-> degrading concurrent memslot lookups on all vCPUs.
+> In that window, xe_pxp_get_readiness_status() returns 0 instead of -EIO,
+> so userspace PXP queries see initialization in progress instead of a
+> permanent error. Even if XE_UC_FIRMWARE_LOAD_FAIL were set first,
+> xe_gsc_is_in_error() reads gsc->fw.status before gsc->proxy.init_failed
+> with plain unlocked loads and no barriers, which is also a data race.
 >
-> Using a per-vCPU gfn_to_hva_cache (as record_steal_time() and
-> apf_put_user_notpresent() do), or looking up address space 0 via
-> search_memslots() without updating slots->last_used_slot, would avoid SMRAM
-> without causing this contention.
+> Setting XE_UC_FIRMWARE_LOAD_FAIL before clearing gsc->proxy.init_failed
+> and synchronizing both fields (or using paired WRITE_ONCE/READ_ONCE with
+> memory barriers and checking proxy.init_failed first) would close this
+> window.
+>
+> [ ... ]
 
-I can't say how big of a problem the contention is but I guess we can
-use cached access instead (like how we do async PF or VP assist). Very
-lightly tested (and, obviously, AI-generated) patch attached.
+I think this isn't actually a bug because the API allows us to return 
+"pending" and then transition to an error, so given that this is an 
+extremely tight race I believe that we can skip fixing it if the 
+solution isn't simple. If you decide to go that way just add a comment 
+to highlight that this is known and accepted.
 
--- 
-Vitaly
+>
+>>   void xe_gsc_stop_prepare(struct xe_gsc *gsc)
+>>   {
+>> -	struct xe_gt *gt = gsc_to_gt(gsc);
+>> -	int ret;
+>> -
+>> -	if (!xe_uc_fw_is_loadable(&gsc->fw) || xe_uc_fw_is_in_error_state(&gsc->fw))
+>> +	if (!xe_uc_fw_is_loadable(&gsc->fw))
+>>   		return;
+>>   
+>> -	xe_force_wake_assert_held(gt_to_fw(gt), XE_FW_GSC);
+>> -
+>>   	/*
+>>   	 * If the GSC FW load or the proxy init are interrupted, the only way
+>>   	 * to recover it is to do an FLR and reload the GSC from scratch.
+>> -	 * Therefore, let's wait for the init to complete before stopping
+>> -	 * operations. The proxy init is the last step, so we can just wait on
+>> -	 * that
+>> +	 * Flush the GSC worker so any in-flight load, proxy init, or post-S3
+>> +	 * reload without proxy completes before stopping operations.
+>>   	 */
+>> -	ret = xe_gsc_wait_for_proxy_init_done(gsc);
+>> -	if (ret)
+>> -		xe_gt_err(gt, "failed to wait for GSC init completion before uc stop\n");
+>> +	xe_gsc_wait_for_worker_completion(gsc);
+>>   }
+> [Severity: High]
+> Does flushing gsc->work here reintroduce a WQ_MEM_RECLAIM violation on the
+> GT reset path?
+>
+> gt_reset_worker() runs on gt->ordered_wq, which is allocated with
+> WQ_MEM_RECLAIM, and calls xe_uc_stop_prepare() -> xe_gsc_stop_prepare().
+> gsc->wq is allocated without WQ_MEM_RECLAIM because gsc_work() performs
+> GFP_KERNEL allocations such as kmalloc() in memcpy_fw(). This reverts
+> 12370bfcc4f0 ("drm/xe/gsc: do not flush the GSC worker from the reset
+> path").
+>
+> Whenever a media GT reset overlaps with queued or running GSC work,
+> flush_work(&gsc->work) triggers check_flush_dependency() WARN_ONCE and
+> risks a memory-reclaim deadlock because gt->ordered_wq also runs scheduler
+> TDRs and TLB invalidation timeouts needed to signal GPU fences.
+>
+> Flushing gsc->work here also stalls GT reset while holding
+> XE_FORCEWAKE_ALL for up to 20 seconds (GSC_PROXY_INIT_TIMEOUT_MS) in
+> xe_gsc_proxy_request_handler() on unbound-MEI systems. In addition, if a
+> concurrent reset causes gsc_upload() to time out during a post-S3 reload,
+> gsc_upload_and_init() clears gsc->proxy.init_failed, permanently disabling
+> future post-S3 reloads.
 
+This is my bad, I completely forgot about the reclaim dependency around 
+GT reset and gave a bad suggestion. I'm ok if you want to go back to the 
+completion approach, but since we're now resetting back to LOADABLE when 
+we do a reload it might also be possible to just wait for the state to 
+transition away from that (although I'm not sure if there are other 
+tricky dependencies with that).
 
---=-=-=
-Content-Type: text/x-patch
-Content-Disposition: inline;
- filename=0001-KVM-x86-hyperv-Limit-stimers-to-the-regular-address-.patch
+Daniele
 
-From c5bbcaf41e2c7e49664c451c2b874785481cecc0 Mon Sep 17 00:00:00 2001
-From: Vitaly Kuznetsov <vkuznets@redhat.com>
-Date: Mon, 28 Dec 2026 18:47:26 +0100
-Subject: [PATCH] KVM: x86/hyperv: Limit stimers to the regular address space
-Content-Type: text/plain
+>
 
-Signed-off-by: Vitaly Kuznetsov <vkuznets@redhat.com>
----
- arch/x86/kvm/hyperv.c | 36 ++++++++++++++++++++----------------
- arch/x86/kvm/hyperv.h |  1 +
- 2 files changed, 21 insertions(+), 16 deletions(-)
-
-diff --git a/arch/x86/kvm/hyperv.c b/arch/x86/kvm/hyperv.c
-index eaa44b68dcc5..60369556fe3a 100644
---- a/arch/x86/kvm/hyperv.c
-+++ b/arch/x86/kvm/hyperv.c
-@@ -308,6 +308,10 @@ static int synic_set_msr(struct kvm_vcpu_hv_synic *synic,
- 				break;
- 			}
- 		synic->msg_page = data;
-+		/* Note: kvm_gfn_to_hva_cache_init() always uses non-SMM address space */
-+		if (data & HV_SYNIC_SIMP_ENABLE)
-+			kvm_gfn_to_hva_cache_init(vcpu->kvm, &synic->msg_page_hc,
-+						  data & PAGE_MASK, PAGE_SIZE);
- 		if (!host)
- 			synic_exit(synic, msr);
- 		break;
-@@ -775,26 +779,25 @@ static int synic_deliver_msg(struct kvm_vcpu_hv_synic *synic, u32 sint,
- 			     struct hv_message *src_msg, bool no_retry)
- {
- 	struct kvm_vcpu *vcpu = hv_synic_to_vcpu(synic);
-+	struct gfn_to_hva_cache *msg_page_hc = &synic->msg_page_hc;
- 	int msg_off = offsetof(struct hv_message_page, sint_message[sint]);
--	gfn_t msg_page_gfn;
- 	struct hv_message_header hv_hdr;
- 	int r;
- 
- 	if (!(synic->msg_page & HV_SYNIC_SIMP_ENABLE))
- 		return -ENOENT;
- 
--	msg_page_gfn = synic->msg_page >> PAGE_SHIFT;
--
- 	/*
- 	 * Strictly following the spec-mandated ordering would assume setting
- 	 * .msg_pending before checking .message_type.  However, this function
- 	 * is only called in vcpu context so the entire update is atomic from
- 	 * guest POV and thus the exact order here doesn't matter.
- 	 */
--	r = kvm_vcpu_read_guest_page(vcpu, msg_page_gfn, &hv_hdr.message_type,
--				     msg_off + offsetof(struct hv_message,
--							header.message_type),
--				     sizeof(hv_hdr.message_type));
-+	r = kvm_read_guest_offset_cached(vcpu->kvm, msg_page_hc,
-+					 &hv_hdr.message_type,
-+					 msg_off + offsetof(struct hv_message,
-+							    header.message_type),
-+					 sizeof(hv_hdr.message_type));
- 	if (r < 0)
- 		return r;
- 
-@@ -805,20 +808,21 @@ static int synic_deliver_msg(struct kvm_vcpu_hv_synic *synic, u32 sint,
- 		hv_hdr.message_flags.asu8 = 0;
- 		hv_hdr.message_flags.msg_pending = 1;
- 
--		r = kvm_vcpu_write_guest_page(vcpu, msg_page_gfn,
--					      &hv_hdr.message_flags,
--					      msg_off +
--					      offsetof(struct hv_message,
--						       header.message_flags),
--					      sizeof(hv_hdr.message_flags));
-+		r = kvm_write_guest_offset_cached(vcpu->kvm, msg_page_hc,
-+						  &hv_hdr.message_flags,
-+						  msg_off +
-+						  offsetof(struct hv_message,
-+							   header.message_flags),
-+						  sizeof(hv_hdr.message_flags));
- 		if (r < 0)
- 			return r;
- 		return -EAGAIN;
- 	}
- 
--	r = kvm_vcpu_write_guest_page(vcpu, msg_page_gfn, src_msg, msg_off,
--				      sizeof(src_msg->header) +
--				      src_msg->header.payload_size);
-+	r = kvm_write_guest_offset_cached(vcpu->kvm, msg_page_hc, src_msg,
-+					  msg_off,
-+					  sizeof(src_msg->header) +
-+					  src_msg->header.payload_size);
- 	if (r < 0)
- 		return r;
- 
-diff --git a/arch/x86/kvm/hyperv.h b/arch/x86/kvm/hyperv.h
-index 622a6553e9ac..e967d7ea07e6 100644
---- a/arch/x86/kvm/hyperv.h
-+++ b/arch/x86/kvm/hyperv.h
-@@ -44,6 +44,7 @@ struct kvm_vcpu_hv_synic {
- 	u64 version;
- 	u64 control;
- 	u64 msg_page;
-+	struct gfn_to_hva_cache msg_page_hc;
- 	u64 evt_page;
- 	atomic64_t sint[HV_SYNIC_SINT_COUNT];
- 	atomic_t sint_to_gsi[HV_SYNIC_SINT_COUNT];
--- 
-2.98.0
-
-
---=-=-=--
