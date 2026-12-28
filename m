@@ -1,61 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.51.188.92
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798458088;
-	b=QCoK9ujmCRKlNs5WE7WYvCIGlMiM5SwgejY1+UGAWvecPIRyp9UYubO4zG6olSqmW5ET
-	 sXciM+dcJLiCYCB1N9i2eW51l8Prd0y0x6JKhTrwbGmbPJ53S2QRkHXVTEoaNowDWds1r
-	 S5+2kbsIWgQiSX6bgabmHvztO0Ys4xmqufKoq+QrKy5A4X0tIYX6qKmtcytngq5R2liCH
-	 j7V1zyqQ7TYdqZo71xlpQ7VPS0tf6ESAdvZtVuYYRycoC2jo2PxT+kMBH9SU2X0t1WeNj
-	 P0R0MB6wgSVUeqAppcKT1VMwkvXgN6gvOa5jmfTVsKvxSdcUcih2X7D+tmLxq2gtfHA==
+	t=1798461250;
+	b=B5nAtQhZnElhhlWoR2342/wFam/UKwB4uXl2Fk0WhxZ90kbbt0yPidHgU1ljiOv3/rmw
+	 PtypQ9tjzKSKykHMx11kceEpMSECewfBVDgTg9jwh4OxbCni66FYb8LQBNh2otIWCn1wx
+	 1sIyEmQPzuAI7V8OG7vOBgQD9Ov47D9BHOtue0Nw/dUBK4voFavSMDoIw5Ny3WAyExQnR
+	 fco2eWvw8Vu/ijeM38F4JXySY7UMvsZpkvAVgNomowkGpXLN60WEiLSjAlvWBOR2fSmWZ
+	 9d7CUcoJPqhBo8Bln9RK3fHAP9OZm0Jto0jmCCDbdt/fidVa2kYxqVGwnTub6Kt40sA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798458088;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
-	 Date:Message-ID:References:User-Agent:MIME-Version:Content-Type;
-	bh=lzFS6KIgSjW1yVS9zEfrSRLdpiL7IG40MKeE/QVJmSc=;
-	b=INxs++dNiyrL7P8tMSg5QW+UFGufZHoi6G2CxgyA8pvR9Y60SOc2HfEM8yiANhc0tVRp
-	 uTtVHWF3CX67g4NqAuKmjuIiZsrlkMdS4EMUfoenMBZUXHZ7HHGYDg4Uzk2cjVnHhQpxo
-	 L8NLhOauDClA7YeyYHDUBEB5oC7aiHrQusTu7JsuHTmPgLPiiZd8uUTAOXHslAAry7YcW
-	 F1apt7YRq9pQqEcXCZUT0hX1I0XVk3HS6iSes35KG84ruum6hGPLEuFkgY+Fg7axcP43P
-	 OC6JLBhOnDlc6tkpHOrm8h/mIv54VErT4yiDXWUCEC58pm9bj/IYYU4Dnv/VTIGp6uw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798461250;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=d5eMLg2sBxt8s8ANvLKfYCq8xI2Gc4CYOlzGQkcg1h0=;
+	b=SGHLslTrUAtUZIllWCxpb2SopfzibjlAJWXIFY8L08RHmxFe8p689wRQHSPq5QwVQwIB
+	 KjvIuhpffmU0W07pHac475ffN+NDxTLR1IEXW6M1hWVxlZtYrU3+fwFg4fiqyUr1bjPNc
+	 er9179/bZKSjsNOdfRPuzWI4BQJf3AysLQxi2yLuAZnRWe+EWT6xvMUHyKfMqL/RVrGjg
+	 E5PtnmQObYHNqHKF6AdzKXoX1aHW36T8OHXel5xqGEswKlpGWv9eb6QYYGreB+8LmXv92
+	 +qh1oK0fo5rZmBAR4DRccMzxZzR6zM4CzOgRwiBlqxFDpjlp0ZJ/0YlBs8to8S/WBpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gnu.org;
-	spf=pass smtp.mailfrom=gnu.org;
-	dkim=pass header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=fencepost-gnu-org header.b=r9+RWAQW;
-	arc=none smtp.remote-ip=209.51.188.92
-Received: from eggs.gnu.org (eggs.gnu.org [209.51.188.92])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CB10606A31F
-	for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 11:41:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CB10606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gnu.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gnu.org
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=DX8lRHhV;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 76629606A69B
+	for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 12:34:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76629606A69B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=fencepost-gnu-org header.b=r9+RWAQW
-Received: from fencepost.gnu.org ([2001:470:142:3::e])
-	by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
-	(Exim 4.90_1)
-	(envelope-from <j@gnu.org>)
-	id 1xi96N-0007vz-Kc; Mon, 28 Dec 2026 06:41:19 -0500
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=gnu.org;
-	s=fencepost-gnu-org; h=MIME-Version:References:Date:In-Reply-To:Subject:To:
-	From; bh=lzFS6KIgSjW1yVS9zEfrSRLdpiL7IG40MKeE/QVJmSc=; b=r9+RWAQW0nRgzyj3WpVG
-	YMXcaHwBd0i7IDa4/t99qzA21f9nYJTO3Dk8211qGQ4N6KVVUmLddL1C7I3Lu2w6D/XvyVcR7XhFE
-	jW/qR5jc2OjTj11LFBtOkobKME0PDFOE0JQUmtVfPYBBxwOTNPqy36H044OGZqM3otP3Ef6ogJJTd
-	alOggkRh80Hv2WRRInPhu2N5129YrxlWqSshGRWLdbV3DUSavshGFpxyHBukbHyjqOv7hNZRzjZi8
-	arZF6BIhsn11NTKuN+bG378ocUaUD71DbLc1G1n7aALpCJjtIG3j4tLyEZ0cSABNfqqpDB2LYjJ4e
-	9766L0API0ajTQ==;
-From: Anush V <j@gnu.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: dri-devel@lists.freedesktop.org
-Subject: Re: [PATCH v7 2/3] drm/fb-helper: Keep blanked outputs off across
- restores
-In-Reply-To: <sashiko-outbox-288842@kernel.org>
-Date: Mon, 28 Dec 2026 17:11:04 +0530
-Message-ID: <875wwdbpkf.fsf@gnu.org>
-References: <cover.1798282399.git.j@gnu.org>
-	<264634545fd15ac5d96b85317920ed79b474e3cb.1798282399.git.j@gnu.org>
-	<sashiko-outbox-288842@kernel.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=DX8lRHhV
+Received: from [192.168.1.10] (unknown [52.172.102.222])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 238E020B7168;
+	Mon, 28 Dec 2026 04:34:03 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 238E020B7168
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1798461245;
+	bh=d5eMLg2sBxt8s8ANvLKfYCq8xI2Gc4CYOlzGQkcg1h0=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=DX8lRHhVFO4t3+XhaHyF3Fv3MYFM0n4ZkxYuE5flvAzQ7Su5LxcOkM7LXXUdV5MHy
+	 hR6KVgEjc6gj85SedeCjmy5YVLyfzQatcn4P8A5eSE7U3y5aO+lpQzfqeORZIEVPGO
+	 EexVTwPTwCj9X1ZIXdz1pZr1e9lR0pI+JGaayoXs=
+Message-ID: <4bd054a9-a90d-4f5d-8961-f4f83ec2ed8a@linux.microsoft.com>
+Date: Mon, 28 Dec 2026 18:04:10 +0530
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -65,22 +53,92 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] arm64: dts: xilinx: Route Versal NET SMMU interrupts via
+ the CSR
+To: sashiko-reviews@lists.linux.dev, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org
+References: <20261228115812.1124767-1-ptsm@linux.microsoft.com>
+ <sashiko-outbox-290350@kernel.org>
+Content-Language: en-US
+From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+In-Reply-To: <sashiko-outbox-290350@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-> From: sashiko-bot@kernel.org
-> Date: Sat, 26 Dec 2026 11:31:04 +0000
->
-> Can skipping the fb_helper->dpms_mode reset on a failed forced commit leave
-> remaining displays dark after a delayed hotplug?
 
-Yes, if fbdev was already blanked: the delayed hotplug's restore then
-commits the re-probed outputs inactive.
 
-v8 will set dpms_mode to DRM_MODE_DPMS_ON after every forced restore,
-whether or not the commit succeeds. That also covers a hotplug that isn't
-delayed: MST unregisters the connector before sending it, so a forced
-restore in between can fail with delayed_hotplug unset. It's the rule patch 2
-already follows for a blank a DRM master keeps from being committed:
-record the request, and let the next restore apply it.
+On 28-12-2026 17:35, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [High] arm64: dts: xilinx: smmu_irq_csr dependency breaks default
+>    arm64 SMMU boot
+> --
+> 
+> commit 2a3481ef1b1cbbbbaecc9d83a73d244c1e7a761c
+> Author: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+> 
+> arm64: dts: xilinx: Route Versal NET SMMU interrupts via the CSR
+> 
+> This commit adds the Versal NET SMMU CSR interrupt controller node and
+> reparents the SMMUv3 eventq, gerror, and priq interrupts through it
+> instead of using the combined GIC SPI directly.
+> 
+>> diff --git a/arch/arm64/boot/dts/xilinx/versal-net.dtsi b/arch/arm64/boot/dts/xilinx/versal-net.dtsi
+>> index 09717d120f018..adf86fd3f2561 100644
+>> --- a/arch/arm64/boot/dts/xilinx/versal-net.dtsi
+>> +++ b/arch/arm64/boot/dts/xilinx/versal-net.dtsi
+> 
+> [ ... ]
+> 
+>> @@ -1000,13 +1003,25 @@ serial1: serial@f1930000 {
+>>   			clock-names = "uartclk", "apb_pclk";
+>>   		};
+>>   
+>> +		/* CSR interrupt controller: one GIC SPI in, demuxed children out */
+>> +		smmu_irq_csr: interrupt-controller@eca10000 {
+>> +			compatible = "xlnx,versal-net-smmu-csr";
+>> +			reg = <0 0xeca10000 0 0x1000>;
+>> +			interrupt-controller;
+>> +			#interrupt-cells = <1>;		/* single cell = child ID */
+>> +			interrupt-parent = <&gic>;
+>> +			interrupts = <GIC_SPI 169 IRQ_TYPE_LEVEL_HIGH>;
+>> +		};
+>> +
+>>   		smmu: iommu@ec000000 {
+>>   			compatible = "arm,smmu-v3";
+>>   			status = "disabled";
+>>   			reg = <0 0xec000000 0 0x40000>;
+>>   			#iommu-cells = <1>;
+>> -			interrupt-names = "combined";
+>> -			interrupts = <0 169 4>;
+>> +			/* Route SMMUv3 interrupts through the CSR instead of straight to GIC */
+>> +			interrupt-parent = <&smmu_irq_csr>;
+>> +			interrupt-names = "eventq", "gerror", "priq";
+>> +			interrupts = <0>, <2>, <3>;
+>>   			dma-coherent;
+>>   		};
+> 
+> [Severity: High]
+> Does reparenting smmu interrupts to smmu_irq_csr break boot on arm64
+> defconfig and existing ARCH_ZYNQMP kernels?
+> 
+> CONFIG_IRQCHIP_XILINX_SMMU_CSR in drivers/irqchip/Kconfig has no default,
+> is not selected by ARCH_ZYNQMP, and is not enabled in
+> arch/arm64/configs/defconfig (which enables CONFIG_ARCH_ZYNQMP and
+> CONFIG_ARM_SMMU_V3).
+> 
+> Without that driver, smmu_irq_csr has no irq_domain and fw_devlink stalls
+> probing of smmu and its IOMMU consumers (gem1, ospi, and sdhci1 on
+> versal-net-vn-x-b2197-01-revA.dts) until deferred_probe_timeout expires.
+> 
+> Once arm_smmu_device_probe() runs, platform_get_irq_byname_optional()
+> returns -EPROBE_DEFER and is ignored, leaving SMMUv3 with no wired
+> eventq, gerror, or priq interrupts.
+> 
+> Should CONFIG_IRQCHIP_XILINX_SMMU_CSR default to ARCH_ZYNQMP (or be
+> enabled in arch/arm64/configs/defconfig) before routing smmu interrupts
+> through smmu_irq_csr?
+> 
 
-Anush
+Yes, true. I will send v2.
