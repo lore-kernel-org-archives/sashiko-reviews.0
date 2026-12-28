@@ -1,47 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.99
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798447014;
-	b=rKgnKxF5+PSnvbI22QFlRAdmIbqvepQyvDm8nNjxfUU3Sl6GH2x5UTluByTwW6iV2Rr5
-	 hETmNwN8I+UcjMatCuSfpxAHP/1nB8x/SGs6FeqQSqf1uZH5dc4C587o40+W4VYS8C797
-	 xwvNUMQlvdYETAeWoaoJTKSceJyvA3KNbiJNqn3HVvYEWPuSRfZFWl1rr0zDmSAeyH2Vq
-	 X/3pnOj//bgFrJbkfgX8uOop0161dobCmbu9w4N9CFHv0pwzsmKiG321oe7NtXiDj9cqV
-	 RoSCTe3wQbAzIQCF6D2BZMkQOKE6rXDiF6k4n0U/uJDHmQkw5hJoyaYsL+0hkXCM9Og==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798447014;
-	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=61ZzSLYBSC5vOELMtze+Y2+26wF7E6S1TZmJCWEuTkg=;
-	b=3BZycLyp8cWP2X+HMXlUmljvE+YvSYzNaOAkhl8th4CHqZFc9OSGYd9NXu4qaJ2rGVBF
-	 m2LJnvSniF+epqsrkYATmkjPp+644/sBzdOUEv+gUmHoMnM627PU2ae9X60sWRlslUPxL
-	 x4jWyAinW+cBcIchlQ2loKA1uljknAdNBfS6YEDbaK9IkAtp97PAtW1fhNJXDqOZdwQHA
-	 GmJtMloJNTQJD4eMENbwe4F0k2SlK62n1kAZn8UOd+dhVzhW1lMVK+anphmfYf5D/xWuV
-	 VDg9jnoiQtmJzFOegoleU928i3sdZdhsfJkVD5qpVXzTPem/YDjA3KljGWmNlMDlp6w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.93.99
-Received: from dggmsgout11.his.huawei.com (dggmsgout11.his.huawei.com [124.71.93.99])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.178
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798447195;
+	b=AdH1MLPWW7dx5hT96bUmn7B9SAuTaUw7C0n46d2eSB3+05rDQaFeIy+lQb1rlTZBR2nM
+	 x/zJ9wZKxW7OLp+hIbpl1MqzQQ2Dj3mlCcNPOhF4TsTtCYTcJ3CN6DCiZ19cm5GR+lioo
+	 qIJ5DhS88nhfQ6D/jt8RjO9ht5/6wDEwa1rGqRCArqtdaNiQGDnXBk/q/z+BUHP2QSeN9
+	 tagSfvYSmH1G5cLiRNzyipdeR9pCsGa3D5uAO6jiOF22HWpbMKt1MDArSKbSrM+lYet/2
+	 Dmp10zPXwj0psu8yYxFcOnZkdR3PozGHl7nIFTmhLkfBKWxbtr5UhQ2OMchJNlmVucA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798447195;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=4CzQbdUfs4YXURF4c2uT1FjYe+gsaem1NGI8gSasjPM=;
+	b=lbbEkCf8KqQlXAop34LVj4vAwJJYCG+GUclRRN8et70+z62z2FvDzVzEwmrcn0zJZFCO
+	 N/KiKITyxvUlZgWog+DN3h4dJkwQByEaYFNkJqklKLQPbtWLAwBSJdFjnBwGD/d4CJaPn
+	 2GIl3xQIL03igCQzvU7Cp14jBCKDQouvb0nbfqqBQCdvWzGGhwx9lm0QWqFUOActUt620
+	 T6mgZkz16vJNuY6IXAqP/Ovz+i/EH08hkvmZ8pGrxZj5+ro7e3n3UTJt6dj2WG8i8MOMG
+	 RAXHwShWTOGnqYakIYlrO6cbDaBATHYza1+Pad3ePXKUUfa05GSvuoeZi8dm6Ysodaw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g5URjuhg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.178
+Received: from mail-yw1-f178.google.com (mail-yw1-f178.google.com [209.85.128.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22190606A31F
-	for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 08:36:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22190606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.170])
-	by dggmsgout11.his.huawei.com (SkyGuard) with ESMTP id 4jyV7K2Qmyz1c01f
-	for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 16:36:45 +0800 (CST)
-Received: from mail02.huawei.com (unknown [10.116.40.112])
-	by mail.maildlp.com (Postfix) with ESMTP id 7F1EC4056D
-	for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 16:36:48 +0800 (CST)
-Received: from [10.174.179.19] (unknown [10.174.179.19])
-	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgA3IZifHzJr0otXCw--.39940S3;
-	Mon, 28 Dec 2026 16:36:48 +0800 (CST)
-Message-ID: <9ce3293c-447d-490f-90ad-f33057c6d3c0@huaweicloud.com>
-Date: Mon, 28 Dec 2026 16:36:46 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5FDA606A31F
+	for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 08:39:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5FDA606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g5URjuhg
+Received: by mail-yw1-f178.google.com with SMTP id 00721157ae682-8b91ed58f1fso38777047b3.2
+        for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 00:39:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798447194; cv=none;
+        d=google.com; s=arc-20260327;
+        b=heZSoNQYMP71ZjTagiajXzM86yHqZ12uGEjVPh49pdTix0dROI9U1hxQgkcfuNnZv3
+         0vqHaPp3JJ4MAq01WqZO7mNce2h5jJ08zyt/YusNsha277p9u89aXucj390XA57Q1Y9y
+         eb+AsFrgB15WQ/nn/H8C+P4pWNSEqiBiMV9XAc+Zd5zpzd4n+aqaaNxftHH6TAy8s6Xn
+         vwRy9mmd9uLOjbAK/B0V2uXsCwB/+bAYxZEOyBchHeuc7d013XDQ4RmfJtVKTNUOgQTT
+         wXKHONbUBsYIL4BBN5AMkRzIM4fNZV7v2xfFef6Yzl7ZF+7FqVDOVrXHIfLNYSxW+AFk
+         bI0A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=4CzQbdUfs4YXURF4c2uT1FjYe+gsaem1NGI8gSasjPM=;
+        fh=3c+rsNfq6pU5Q0d9Dq49Wfggrven77+tepxIh1zYSlk=;
+        b=j1nPZj245daHe4oE6u6zxHf3rW6elIaWeMCZUsSBChJUFFRxqxcs5vOOuBqNxxtCP9
+         +2H3p5p7G/GFe/zWfvUvyo9p1sVyjPUfu+s04k0dnaUDqUt/Xn5nbIpxUB2+APenAirX
+         J2+OfzJuo3sx0PZk7nfYQmQt2nwNShZtYhMqz8M8ddV07Hj2APVY2Ie0zVyD2cFL0/K3
+         SQt190MaHgaxfdeU37r8I6lHGSTxwMaqOmYK2VkF2XRA7anXHg3tRvAcCClYMDojowDi
+         imOntG1wQ0Aqqirz0RJKYmYBC9Lql83X+0/yHqny17qUfg3nxjY0/dZYUpwG9Vno1Dpa
+         m8sg==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798447194; x=1799051994; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=4CzQbdUfs4YXURF4c2uT1FjYe+gsaem1NGI8gSasjPM=;
+        b=g5URjuhgzpoO+blr9gvZTgZtdSfiIs3ojmdRHtEAvHRSpvP+GpQEAPnncVEElBUIxR
+         LaJ5seeOd3RfyEUaP5bMagpkwDGLblT+dcm83A7xBffYnVhzWIw2JFq6geiqeEZMZj02
+         aI2qKxA0vfHDz1KJycMIzoYCsgsiO22Iju9iVMtgQgsOQBbWcGYO1o1n/fu956Pw3q8o
+         GibIlnp83kgvbe8OUEHl8orXjRCJci4SslYZN9OrtaZGvyYw/QuveODDyd8E41lhp2P9
+         0OqBoJ8rUXrf7gbYS6bEokw0TdGR33bgL5R6ATwlyoF/hxHgHhIZIbEvrLe332XVMs+/
+         p60g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798447194; x=1799051994;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4CzQbdUfs4YXURF4c2uT1FjYe+gsaem1NGI8gSasjPM=;
+        b=eGQZ2tQdN6I8I4RudklkPXGZFNiFtmeNT6Gtl7gIYyFv2YLPwpKqdufX6uAGjHn/WE
+         Uil7eboEWqKxP8NWa552Nqg3vNNvHc3haFmjuAxtWBtCtfyG/d33/wLwMs1m5bmNjbQP
+         rJmkc/FKgbWmlY2aMurGFnxzF4a9PgOg/wlab8koidBv3ner5rMkTNHZd/bffoPWbcLh
+         9u504fBpWSo3slWmnFhBGmKHb5/QooauqSPjr5S/cRgdJmCm2bvviq61jAbQ2jE0VyqY
+         O69JG0QOVrhy5FeTuwnDxYJVwNGybI+E1PQhrkncroP+EHh+WIefK6IMgsNEm674MPYO
+         csMQ==
+X-Gm-Message-State: AB4q+uH/du83NOCVfnOWEGiSdmtmZ8D7Bp2g/KIB42MLqSC4pCd5DTYL
+	kXRt4nDAMAK6UxHdAxFO3Fkz84Raf4XVq61s+xLioruSjJ0q50YVaMuBYHk3Rzvsyr7CoRfhesE
+	sEUbYN6VZK4amlF0qdR8AUAQp0delgWlhLwbND2Y=
+X-Gm-Gg: AZFdTZcZ4tz4dQw2t5JNnlcTPwvAyO08R9f0XzA1VFecm6vvefTrHmep+lgi2KEy7Jh
+	bz3UevFNM2vGfBgtRWEudN62ArsUCeAmiuDQw/VT6BUO90dKOIVHBoaYxekAzVIeTj31Jr9l11v
+	FkCGo9b/Yv8cn977Il+ZzUcfjO2juUGjZWY9uYCacr7u5tPvE3+E/AJQfq9Z/Jpd6GJbDNGWhe1
+	6+0cPwsF6hH+Q+WEBHj9vMA2K5GDXU0x6liU2nPvAFKmMRyruLRr+xoYYw5WelQnC/GTsm9eNVG
+	VIL9VmHx7slyTY0KSeEktWG5l7xi6KwZKzAOeBvQNlLn8iEcns6NeVzervWAyYYHMWOCePIvtFb
+	Pv83csSt93nWqDp7pjUK/IRS8TrcoxcFTTN8jyGUfjuPFK2W4kMb1simEdK3/Iic8l5G/YKDZkc
+	aOlsQ9iyQ/4zGB1Jw=
+X-Received: by 2002:a05:690c:13:b0:8b5:f48f:5d6d with SMTP id
+ 00721157ae682-8b9193a83f1mr60945077b3.56.1798447193746; Mon, 28 Dec 2026
+ 00:39:53 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -51,256 +104,82 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 08/14] ext4: add tracking for unwritten to-be-converted
- ranges in dio write path
-To: Ojaswin Mujoo <ojaswin@linux.ibm.com>, sashiko-reviews@lists.linux.dev
-Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
-References: <20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com>
- <20261220-ext4-endio-zero-bug-v3-8-4c55cd5fb5ae@linux.ibm.com>
- <sashiko-outbox-280194@kernel.org>
- <aykTJ6biXsgxzTjt@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
-Content-Language: en-US
-From: Zhang Yi <yi.zhang@huaweicloud.com>
-In-Reply-To: <aykTJ6biXsgxzTjt@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:cCh0CgA3IZifHzJr0otXCw--.39940S3
-X-Coremail-Antispam: 1UD129KBjvJXoWxtr4DKF48tw4kCF18AFyUAwb_yoWDGFyfpF
-	ZxAF13Ar48Jwn5urn2y3WUWFy09w1xKrW7JF9xWrW8uFyqyF1xtF4IkFyruFy0vrWxA3WY
-	qr4F9ry8u3WUArDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUgvb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k2
-	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
-	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7Cj
-	xVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJr0_GcWl84ACjcxK6I8E87Iv6xkF7I
-	0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40E
-	x7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x
-	0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_
-	Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1V
-	AY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAI
-	cVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42
-	IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIev
-	Ja73UjIFyTuYvjxUzsqWUUUUU
-X-CM-SenderInfo: d1lo6xhdqjqx5xdzvxpfor3voofrz/
+References: <20261227171446.1873479-3-bestswngs@gmail.com> <sashiko-outbox-289699@kernel.org>
+In-Reply-To: <sashiko-outbox-289699@kernel.org>
+From: Weiming Shi <bestswngs@gmail.com>
+Date: Mon, 28 Dec 2026 16:39:17 +0800
+X-Gm-Features: Aa3M54qNWdiQA5AN8gODoXWHEUr-FUrvFp6RenCKilvKuSyuyZs_BABve46tMLc
+Message-ID: <CANgPUi2AvLVABpDM=_sa5QaicHDzqgkCVYtCMrp1UM-gtb0u8g@mail.gmail.com>
+Subject: Re: [PATCH] ALSA: virtio: skip PCM-less entries in virtsnd_pcm_build_devs()
+To: sashiko-reviews@lists.linux.dev
+Cc: virtualization@lists.linux.dev, linux-sound@vger.kernel.org, 
+	"Michael S. Tsirkin" <mst@redhat.com>, Eugenio Perez <eperezma@redhat.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/21/2026 7:53 PM, Ojaswin Mujoo wrote:
-> On Sun, Dec 20, 2026 at 09:05:00AM +0000, sashiko-bot@kernel.org wrote:
->> Thank you for your contribution! Sashiko AI review found 7 potential
->> issues to consider:
->> - [High] ext4: unprivileged CONVERT_PENDING slab pinning on failing DIO
->>   writes
->> - [High] ext4: unmerged CONVERT_PENDING ES entries break multi-block
->>   atomic DIO writes
->> - [High] ext4: i_data_sem to GFP_KERNEL fs_reclaim lock inversion in
->>   ext4_iomap_begin()
->> - [Medium] ext4: premature CONVERT_PENDING marking on partial
->>   IOMAP_ATOMIC writes
->> - [Medium] ext4: post-marking fscrypt_limit_io_blocks() leaves stale
->>   CONVERT_PENDING
->> - [Medium] ext4: IOMAP_NOWAIT DIO writes block in ext4_iomap_begin() on
->>   unwritten extents
->> - [Medium] ext4: lock contention and ES fragmentation on unwritten DIO
->>   overwrites
->> --
->>
->> commit 4a14c3fd55300a3b8c66b19a98dde3953b12bd69
->> Author: Ojaswin Mujoo <ojaswin@linux.ibm.com>
->>
->> ext4: add tracking for unwritten to-be-converted ranges in dio write path
->>
->> This commit passes EXT4_GET_BLOCKS_CONVERT_PENDING from ext4_iomap_alloc()
->> and ext4_iomap_begin() on direct I/O writes so that unwritten extents about
->> to be converted are tracked in the extent status tree.
->>
->>> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
->>> index 52ac425b2cffe..ac4ee98fb6e4b 100644
->>> --- a/fs/ext4/inode.c
->>> +++ b/fs/ext4/inode.c
->>> @@ -3990,7 +3990,8 @@ static int ext4_iomap_alloc(struct inode *inode, struct ext4_map_blocks *map,
->>>  	else if (EXT4_LBLK_TO_B(inode, map->m_lblk) >= i_size_read(inode))
->>>  		m_flags = EXT4_GET_BLOCKS_CREATE;
->>>  	else if (ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS))
->>> -		m_flags = EXT4_GET_BLOCKS_CREATE_UNWRIT_EXT;
->>> +		m_flags = EXT4_GET_BLOCKS_CREATE_UNWRIT_EXT |
->>> +			  EXT4_GET_BLOCKS_CONVERT_PENDING;
->>>  
->>>  	if (flags & IOMAP_ATOMIC)
->>>  		ret = ext4_map_blocks_atomic_write(handle, inode, map, m_flags,
->>
->> [Severity: Medium]
->> Can passing EXT4_GET_BLOCKS_CONVERT_PENDING on IOMAP_ATOMIC writes pin
->> unreclaimable EXTENT_STATUS_CONVERT_PENDING entries on partial prefixes
->> when no deferred end_io conversion will happen?
->>
->> In ext4_map_blocks_atomic_write(), ext4_map_blocks() marks a partial
->> unwritten prefix as CONVERT_PENDING before checking ret == m_len and
->> falling back to ext4_map_blocks_atomic_write_slow(), which converts
->> synchronously with EXT4_GET_BLOCKS_CREATE_ZERO.  If the slow path or
->> ext4_force_commit() fails, that prefix stays pinned as CONVERT_PENDING.
->>
->> The same happens in ext4_iomap_begin() before checking ret == orig_mlen:
->> on a mixed mapping starting with an unwritten extent, an RWF_ATOMIC |
->> RWF_NOWAIT write marks the leading prefix CONVERT_PENDING and then
->> immediately returns -EAGAIN from ext4_iomap_alloc() without submitting I/O.
-> 
-> Yes this can happen but it falls under the same "cant drop convert
-> pending under dio" issue that is a known trade-off.
-> 
->>
->>> @@ -4060,7 +4061,10 @@ int ext4_iomap_begin(struct inode *inode, loff_t offset, loff_t length,
->>>  		 * especially in multi-threaded overwrite requests.
->>>  		 */
->>>  		if (offset + length <= i_size_read(inode)) {
->>> -			ret = ext4_map_blocks(NULL, inode, &map, 0);
->>> +			ret = ext4_map_blocks(NULL, inode, &map,
->>> +					      (flags & IOMAP_DAX) ?
->>> +					      0 :
->>> +					      EXT4_GET_BLOCKS_CONVERT_PENDING);
->>>  			/*
->>>  			 * For DAX we convert extents to initialized ones before
->>>  			 * copying the data, otherwise we do it after I/O so
->>
->> [Severity: High]
->> Does marking CONVERT_PENDING before DIO validation allow an unprivileged
->> user to pin unbounded, non-reclaimable struct extent_status slab memory
->> without doing any disk I/O?
->>
->> The commit message assumes stale CONVERT_PENDING entries only occur on rare
->> I/O errors, but __iomap_dio_rw() calls ext4_iomap_begin() (and
->> ext4_iomap_alloc()) before iomap_dio_bio_iter() checks DIO alignment or
->> bio_iov_iter_get_pages() pins user pages.  A block-aligned O_DIRECT write
->> with a PROT_NONE buffer (or a misaligned write, since ext4_should_use_dio()
->> permits dio_align == 1) marks the range CONVERT_PENDING and then fails with
->> -EFAULT or -EINVAL without submitting a BIO or running end_io.
->>
->> Issuing failing 1-block writes on alternating blocks of a preallocated
->> unwritten extent prevents merging in ext4_es_can_be_merged(), splitting it
->> into separate EXTENT_STATUS_CONVERT_PENDING nodes.  Because
->> ext4_es_must_keep() keeps them unreclaimable and ext4_es_cachep omits
->> SLAB_ACCOUNT, an unprivileged process can pin gigabytes of uncharged slab
->> memory at CPU speed and bypass container memory.max limits.
-> 
-> Yes this seems like a real issue which can allow a user process to craft
-> IO such that again stems from the fact that we can't reliably clean up
-> CONVERT_PENDING entries on dio error.
-> 
-> So I'm thinking a bit about my discussion with Zhang about having a
-> stable state to reclaim convert pending extents left behind by dio but
-> I'm not very sure how that can be achieved and even with that, an
-> attacker can just make it so that stable state is never achieved.
-> 
-> Hmm.. one thing we can do is keep a counter on the leaked es cache entries via
-> dio and if it goes beyond a large number, we can take extra measures to
-> enforce a steady state all IO is drained and nothing new can start.
-> After which we can clear all convert pending entries. This can be done
-> in es_do_reclaim_extents and still seems simpler than a full fledged ref
-> counting approach to clear stale es cache entries.
-> 
-> I'm open for suggestions on this.
-> 
-> 
+On Mon, Dec 28, 2026 at 1:23=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [High] ALSA: virtio: malformed Signed-off-by trailer missing closing
+>   angle bracket
+> --
+>
+> commit f2ad3db9e16c268d435d51e87b34bec71df177f5
+> Author: Weiming Shi <bestswngs@gmail.com>
+>
+> > ALSA: virtio: skip PCM-less entries in virtsnd_pcm_build_devs()
+> >
+> > virtsnd_chmap_parse_cfg() calls virtsnd_pcm_find_or_create() for each
+> > channel map's hda_fn_nid. When a device reports at least one PCM
+> > substream on one functional group node ID and a channel map on another
+> > node ID without PCM substreams, snd->pcm_list contains a virtio_pcm
+> > entry with zero substreams.
+> >
+> > The first loop of virtsnd_pcm_build_devs() skips entries with no
+> > substreams and leaves vpcm->pcm NULL, but the final loop lacks that
+> > check and passes vpcm->pcm to snd_pcm_set_managed_buffer_all(), causing
+> > a NULL pointer dereference in preallocate_pages_for_all() during
+> > virtsnd_probe():
+> >
+> >   KASAN: null-ptr-deref in range [0x00000000000000d0-0x00000000000000d7=
+]
+> >   RIP: 0010:snd_pcm_set_managed_buffer_all (sound/core/pcm_memory.c:404=
+)
+> >   Call Trace:
+> >    virtsnd_pcm_build_devs (sound/virtio/virtio_pcm.c:489)
+> >    virtsnd_probe (sound/virtio/virtio_card.c:244)
+> >    virtio_dev_probe (drivers/virtio/virtio.c:349)
+> >    really_probe (drivers/base/dd.c:637 drivers/base/dd.c:715)
+> >
+> > Skip entries with a NULL vpcm->pcm in the final loop of
+> > virtsnd_pcm_build_devs(), matching virtsnd_chmap_build_devs().
+> >
+> > Found with an LLM-assisted code review and reproduced in QEMU; fix and
+> > changelog drafted with AI assistance and build-tested.
+> >
+> > Fixes: 29b96bf50ba9 ("ALSA: virtio: build PCM devices and substream har=
+dware descriptors")
+> > Cc: stable@vger.kernel.org
+> > Reported-by: <co+705c4b84e2357b9d@bugs.sh>
+> > Signed-off-by: Weiming Shi <bestswngs@gmail.com
+>
+> [Severity: High]
+> The Signed-off-by trailer is missing the closing '>' on the email address=
+,
+> which fails Developer Certificate of Origin trailer validation.  It shoul=
+d
+> be:
+>
+>   Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227171446.18=
+73479-3-bestswngs@gmail.com?part=3D1
 
-Hi Ojaswin,
 
-My original rough idea was a delayed work and an inode list per sb. When
-DIO adds a pending extent, the error path adds the inode to the list and
-kicks off the delayed work. The delayed work periodically checks whether
-each inode is in a steady state until the list becomes empty. If the
-state becomes something like "inode_dio_finished() &&
-!filemap_range_has_writeback()", it clears all stale pending extents on
-that inode, either converting them to unwritten or deleting them. But
-that check is pretty expensive, so it can't run too often. This can only
-work as a last-resort cleanup mechanism.
+Sorry for missing the closing '>'.
+I'll fix the Signed-off-by trailer and send v2.
 
-Given the issue sashiko reported, the delayed work clearly isn't enough.
-So a simpler idea, FWIW. Maybe we can follow the iomap writeback flow
-and add an ext4_dio_write_submit_io() to ext4_dio_write_ops, deferring
-the pending entry marking until I/O submission instead of marking in
-ext4_iomap_begin() and ext4_iomap_alloc(), and only marking the length
-of each I/O. That should avoid stale pending extents except on I/O write
-failure. However, one side effect I can think of is an extra extent
-entry lookup in the I/O path, which seems okay but needs testing.
-
-Besides, I can't think of any simple and efficient solution for now.
-
->>
->> [Severity: High]
->> Could calling ext4_map_blocks() with handle == NULL and
->> EXT4_GET_BLOCKS_CONVERT_PENDING trigger an ABBA deadlock between
->> i_data_sem and fs_reclaim?
->>
->> Because ext4_iomap_begin() has no active journal handle and does not enter
->> a NOFS scope, ext4_map_blocks() acquires down_read(&EXT4_I(inode)->i_data_sem)
->> and calls ext4_es_mark_convert_pending() -> __ext4_es_insert_extent().  If
->> the initial GFP_ATOMIC allocation fails under memory pressure, the retry
->> path calls __es_alloc_extent(true) and __alloc_pending(true) with
->> GFP_KERNEL | __GFP_NOFAIL, entering direct fs_reclaim while holding
->> i_data_sem and inverting ext4's transaction-start -> i_data_sem lock order:
->>
->> CPU0                              CPU1
->> ----                              ----
->> down_read(&inode1->i_data_sem)
->>                                   ext4_journal_start() (txn T)
->> fs_reclaim -> ext4_journal_start()
->>   (waits for txn T)
->>                                   down_write(&inode1->i_data_sem)
->>
->>  *** DEADLOCK ***
-> 
-> Yes this deadlock might be real, althought it seems to be a pre-existing
-> issue that can occur anytime we want to allocate a must_keep extent
-> (like delalloc or convert pending) under i_data_sem and not withing a
-> journal handle (which gives NOFS scope).
-> 
-> For example, a quick go trhough of code tells the following can also
-> deadlock in buffered iomap delalloc es allocation:
-> 
->   CPU0 (iomap buffered write)               CPU1 (dio/truncate/writeback)
->   ----------------------------               ----------------------------
->   down_write(i_data_sem)
->                                              ext4_journal_start()
->                                              down_write(i_data_sem)  // waits for CPU0
-> 
->   ext4_es_insert_delayed_extent()
->     // retry path after first allocation fails
->     __es_alloc_extent(true) // GFP_NOFAIL
->       <fs_reclaim>
->         super_cache_scan()
->           ext4_evict_inode(inode2)
->             ext4_journal_start()
->                 // Journal full, wait for commit
->                 // which is blocked by CPU1
-> 
->                                *** DEADLOCK ***
-> 
-> I can fix it using something like
-> 
-> modified   fs/ext4/extents_status.c
-> @@ -511,7 +511,7 @@ static inline struct pending_reservation *__alloc_pending(bool nofail)
->  	if (!nofail)
->  		return kmem_cache_alloc(ext4_pending_cachep, GFP_ATOMIC);
-> 
-> -	return kmem_cache_zalloc(ext4_pending_cachep, GFP_KERNEL | __GFP_NOFAIL);
-> +	return kmem_cache_zalloc(ext4_pending_cachep, GFP_NOFS | __GFP_NOFAIL);
->  }
-> 
->  static inline void __free_pending(struct pending_reservation *pr)
-> @@ -540,7 +540,7 @@ static inline struct extent_status *__es_alloc_extent(bool nofail)
->  	if (!nofail)
->  		return kmem_cache_alloc(ext4_es_cachep, GFP_ATOMIC);
-> 
-> -	return kmem_cache_zalloc(ext4_es_cachep, GFP_KERNEL | __GFP_NOFAIL);
-> +	return kmem_cache_zalloc(ext4_es_cachep, GFP_NOFS | __GFP_NOFAIL);
->  }
-> 
->  static void ext4_es_init_extent(struct inode *inode, struct extent_status *es,
-> 
->  Let me know if this looks okay?
-> 
-> 
-
-Yeah, this looks good to me.
-
-Thanks,
-Yi.
-
+Best regards,
+Weiming Shi
