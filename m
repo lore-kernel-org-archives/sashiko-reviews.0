@@ -1,100 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798543886;
-	b=LACCjv+9r4xmOmGITC6gyvHkQUk7lS95xnLl62qKQkljXAFV9OmebEhmEwx2oc8Gocl8
-	 S14pd7fcoOeFZXg1txLMxDcnY3mZq9aXymWAzUPZ04JcvOHy/v+SRVnRrTLOZFPfWjl7I
-	 nvIShcaYv8yGtrVobgaVlOtmM5GORMBOMLFjeaHG1Fu5nmjJ/b8AQYGV7NIYSnPEjwxPh
-	 2gfi5Atz478wsOFiTsDCkessNEZWD+NMewT0ixZCy1jn61Vwojs9HhHG5faBevx5XdDaT
-	 cH6tyix1iwtRLQEhVzKFox9MsGLnW6+uHelApEA3mGSkvUvralY+69D7marCMzGl77w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798543886;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798545260;
+	b=XEoXP5teehk3OSnpXh+O14fLSnjtOkOV19JqfFfDOSSCzzJslFS1lpYKzJ3wVI2CaJ+B
+	 +xBIBmffJrI1YOg4I5pPOhsPQO1ZFmbLB3W4uXmYTSEJXJk66qD07PHJaAS8NuPZpolYP
+	 fByY+F3egbTy7WqDNFCnX7ZegRzC9HT8niuA/gHfJqlKetILLcy/zSp9Lb3A/vLLng/i+
+	 NIt877iMXxIRpS0VbfoHq0CgixHJcI04EvMWgwNc4jkrriu5KbIkjwNdTGlOW0EOzRBMe
+	 RnMdeAUVHFhhVsS+ZzhR7Hp8a9LnbiZWjftkGW3uGorpuzdHSztofi7/rh54chobUvA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798545260;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=Q9MJiK+LdfWKss1kGtvWP4YldgMQd/cT3m0y8C4vF2I=;
-	b=HU/PONMEXdunvRLqwtA5N9Q6IxIyl3zsV2eyCdzzhkwR/Xa6lU1YhkvGoi3R+5xT4idF
-	 26TdP/dqQVM9bCoxoMNvc8p4tzP0ZqzHIgMl+Cc744XaaJbBTi5fHOas0KQWEu04wSvgD
-	 eUnFxVx3X+50lqSfbn1ZtA1bttNP4LQ2ZI2zaTpvDnYL6jQW0YVhCNkVHfKnFqucYLRsy
-	 pz7F1IWyIpahFqK0qX1sDzM1shmGiyYDg8Udlv7gwi86zxuNWZqW+1eeIkCnIvKg4taU8
-	 /UGrxN/N7P0wfLVytecZqYxSo0iA4fpX+TujRPn6AfsguFZKBosqHvQ1tclin72nsag==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aSKdwtkD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.47
-Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:User-Agent;
+	bh=LYrUjOa1jr2+5idd8IdT2zfHuiikgD7GSZiV3WEpdus=;
+	b=40Ee2zJ/zugSEkHy7hXVEA8hAnThQk7sZkiPSi7GGdSwBiChvHEPFf9k0DdBkhcnZ5zm
+	 kTIe9vc5diPXpbWca4jLnrSwX5TqJQhmJQz6bj0rIX8NrjDXUnN2EmclmGQn2EgVl3AKA
+	 Q/4epV/ByffcdffqrKYTG09ACUTBHF3tJoF5d53Or4Co5R3gY0XD9kpKleRKcY9I4LBHp
+	 kwRlijrW8nIK8PbZ2BeWczt3c5hZ4DwpmwOxmSESC5fbXHlNa2nl/WzbPUUus2VyFmhAu
+	 XYUEiqTjCgvPaUoWwAyxFgi3gXjaF7l0rU97/22Z9Pmt/XtP7YJCqhPQBwqCuDwTL6w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=Z5W5sniM;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DF3D606A683
-	for <sashiko-reviews@lists.linux.dev>; Tue, 29 Dec 2026 11:31:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DF3D606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 752A6606A330
+	for <sashiko-reviews@lists.linux.dev>; Tue, 29 Dec 2026 11:54:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 752A6606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aSKdwtkD
-Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-924848d319bso56297926d6.3
-        for <sashiko-reviews@lists.linux.dev>; Tue, 29 Dec 2026 03:31:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798543884; cv=none;
-        d=google.com; s=arc-20260327;
-        b=aFM/hjBxb49Y3akSfUBx9Jp2XIJE6qER3nwk4sNRe8Debn0zoM3velE3XDAYrSPW/Z
-         JzoPOfGv9u/bSBswYzHPi/9HUU3dFxTCx9yx59OAlRcBOIt1xDCUdi84LAuGIFFRiqJV
-         vJoQ12c0AMMZ3ckGdjAMIhKa6obnNIJiUbtrU6GKMGI2jeWhsussZufdQ2DPCOS+44Y0
-         p5pvaYPbflLYqs9ca4MHTl2pdYjfwIwz3oL7C/L3twRIlOlxL1Zzd1GpkMV3cPGvdb0B
-         iNSFURY3Abp2Ymlh3FmtpeyLc1Ot0DgAgErVUsWxIW9OkRgg/2fSFiBh76wpYI7gisxM
-         47dQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=Q9MJiK+LdfWKss1kGtvWP4YldgMQd/cT3m0y8C4vF2I=;
-        fh=MZDHKVjBbobf6peNgwDx9SNVASrjorxPNSQiWH0PlQ8=;
-        b=WC6/NUUWio5ByMiTQCzkh0Ohiq894mA3cwOz+EttrUUVLsaZRbUxFcw2jYq23BbQZ+
-         ghWi3dFtZDRZsQU7+DJ/IY64AqnHSF8zzUSbNcwrvKfWHx7uzaiKX/WytyBmoC9HUygE
-         FWXPT2QZ/YVu4gdMOyQ79j1N+5kYMngPNzyyE0so0O+8S1MhzfDN1Fazcqx8PKCz+3PL
-         b4rjOYSerrzheSrelrTkNl2MD1VE0kK94M9tytYzLUNx3flDsJxeO54OEjHMCqLXdDd/
-         B8Gb7wTDPo1h4ehKyeTw/uY6rSHa92OzismbuI05JR/bJfI7oPbudKtgl05u7+1i53iJ
-         o3sQ==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=Z5W5sniM
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4f15bc78cabso2042043f8f.2
+        for <sashiko-reviews@lists.linux.dev>; Tue, 29 Dec 2026 03:54:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798543884; x=1799148684; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Q9MJiK+LdfWKss1kGtvWP4YldgMQd/cT3m0y8C4vF2I=;
-        b=aSKdwtkDjNPKq4TZ9bIoyqlq18Uy9qNlR0/n+yl8bKXuWImpJqj0FNwp+/ROaJkS/y
-         8PNyJ7Ff931zLm6ALMyBHkk9OF02eLPliT2akcaCFnjkqSaa4GWsrWHFLqS6PXhzribu
-         IraOWJQSUEeMR9ZSuA5z4DjRKAsK0X1CeN2m7D1xAfXfMYonjnTKureX0Hmg8iFkhaWc
-         eKBlHTc3MwIpj125TMldY1P0f2CMd+2MJ569CPe0gTLxYtNwZ+/+ASPoqHjXOY+Q5gCQ
-         4SiKFMO9KJ5i0dKQamtZdPS4ywh+RTglgMpmFWkjcMSiUuFQEZQRi0VyIMrYdDeTWfFi
-         27IA==
+        d=chrisdown.name; s=google; t=1798545259; x=1799150059; darn=lists.linux.dev;
+        h=user-agent:in-reply-to:content-disposition:content-type
+         :mime-version:references:message-id:subject:cc:to:from:date:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=LYrUjOa1jr2+5idd8IdT2zfHuiikgD7GSZiV3WEpdus=;
+        b=Z5W5sniMYXyN2prU6FpeuMqHhhFJiJQr1JbX2lIWDX5+ZIeUYK/ZFtsWVP9EzEWTu3
+         3gclVsM9PBFO+t0L9v1ijD7A4nHyQfxaNB+QouH/JMJ/czU2gUYBKAvzLb1kTt/QwzS2
+         2X6uTHv7ZHxp73ct+m+2Gl70XPN/lxHVx03+E=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798543884; x=1799148684;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Q9MJiK+LdfWKss1kGtvWP4YldgMQd/cT3m0y8C4vF2I=;
-        b=b9n7xqQm06VlrEoQEQTjxcYArsL49hqzD90GUwzZ3EsVsC0sHXbe7H2x2hyK/PAA51
-         J02nL1ALzcQy8Dxiy23FXPJ4ijCcwCWH9wb5c1Sax2KLkx3mYY8HbIJuoUoZwskJ28pG
-         dZMQuew+6R1S9/L6iVbeSFtKLaHNbxuhmrk+7elkRo5Brd94GtJlNZc7AQD6O5IITmDP
-         TeQLLK7nxcVyiduB6msrzOtIj8cYPnPY211kEKu3zO4Q6AbIJrEnlqeVuvM81AnuvN4B
-         KgiRXe2y72Fhwcr+5Ocra6Ne/HKQX1wSOqnWjVhsB0VwxUf7kJVaoMXEroM1CVY6QMTJ
-         qV1g==
-X-Gm-Message-State: AB4q+uEfbmQdVmxzYSGad/Zpo2ooUmq5DwbQ1t6/cuDNb7c7GCefwFac
-	Lszn69RLq3oWfHcPOU1Oxted+OWGWBb1qCdbYYXFnCDv7jLdbe6oN+uISXhFeD/TZuyKf8mkpN1
-	yRoc+1Y4LhOIqYM2bh8Y/vq2z9dcOEmH0o1lgAuY=
-X-Gm-Gg: AZFdTZfK9SXRMoceRnJ0Po3y/iJX93dkMV3c1obrlbB803HCU6ppuxayo6jWHpQ5Edy
-	VH8seI6+fnbja278nLB6GQaYdg9iHlRbEDZMTjxvb87sAd3ufncaPnRtwwyGv2+9yqAM4krCPhI
-	eBERub2Iwi7CiiwH//hAQLmQq69nduGTmm6M11FDmlxU78kADdNsQni1e9GwfyWpIbhjjDnTzkG
-	hH0n/2RC50x9DSLl6Ckp5NtIpLRBRqcD6ImVN19m/yUinCz777ZudJq/fOx6NDEYFz9qqkGrDMF
-	zyit8WL8oUhi9EdgVygVBf8cpvt/IqI4jruE0O9KsbVlTfYBmKAezsyxJPCVFTJAMsFWkIIwPdu
-	6lgCmKUYi5/MdkzwcG8HSoicE9S6NVq+arosTHxsBPK6JYOiJKIN6NiEdNGQkYWKgiuEYp2aU3k
-	Lsie6UGzZpIvoMxz9/VUmmOptfB6S7EefjT2MINInYMoD1H9n7GA9eLIAB+epJ5fGyco2ILfwre
-	3XguHC2USq1J/kzk5nBEnU9FOGdBnRpeF6jem1UEEu2Zw==
-X-Received: by 2002:a05:6214:27cb:b0:926:4d95:e3c9 with SMTP id
- 6a1803df08f44-9264d95e494mr405656956d6.14.1798543884540; Tue, 29 Dec 2026
- 03:31:24 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798545259; x=1799150059;
+        h=user-agent:in-reply-to:content-disposition:content-type
+         :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LYrUjOa1jr2+5idd8IdT2zfHuiikgD7GSZiV3WEpdus=;
+        b=aq5KR+GjSBfDbYRo5UEsue7e9WhbLsL6HMLLGn4mikLNNeE16T5NGUba4t2Z6laaYB
+         b+sw0ohG201ws1elXAkGzn/7usZTBj9HSGLRPPwozhd7dnsG001TyG1PCXe54nURXd18
+         HGsQs+LsM7DvaudxvDTeLUByY0JgQgXzvaCxzJ6YtbXqaq2hS+HuN35rDDkhbz3wdclS
+         dUUivewd/tzNXO+l7JF5DSllyAHjWPvRLnohpmU8KwrJsrHRBeZzXap2LZX7CyM25EN+
+         9Z82OAK6yt+T1PgW7gBOy6TEa8UUAb0nBuw8TfHbDruA/KZuO4tL5wBnI9Rku/b0+gf5
+         v21A==
+X-Gm-Message-State: AB4q+uHpTwQvkEoIXUCe4zgh3Kzu6vYB15FkXAWtMuWIpYCT1ve6whLb
+	ghr8VqsXXF/N+xhJurdlneAc6rr+cAw3JSUNechxYDqrn3/R9hPEpVdl1S2WDQ/F3UBKub6zwpA
+	j14390zc=
+X-Gm-Gg: AZFdTZeaoLPrKTu/IDxVoJVk17E8/8jv9OMQnv1Lfs0VmRsS2zZ+DYswNzQ22sUzEGN
+	pr9Ik3UQd6YuX+rkTLAJcSzna7x1rXnsDhCQ1uyO9mTjzzjuEjTFKta4ONbzAMtg422hFvUfdWc
+	2JVWr33wQJPnvStGOBVf/5y1jmrGRyoKZqzD5MoIdLhsHHocZTCMgYg5TeoKUGQ6Cowl4TqtcFK
+	p4Q0I38/+mrQIX5LXQ8AOcsMdQ2g5GAiCbBsrADXd8QLshJSUwXanyDiI04uEbVyoY/hLrAe5Is
+	rZAFc1Lf9AtGOUnrH0piGBerd5QOGbCmJy7vPCEPxfggSyVP5jaBE71Y63CWsd0OSTScdSSjpjh
+	xonImSKyISUx6CBKgDAzeBS7/GXqtz9DnPFbjyMMFba+82uXna4hqG+PejbJhSTd6zm6xY702ra
+	KxFSKBdREDruOE5Er3YcnxJF6r6Js2ZnUbXNDHrmC1kyjJGJXo51HQXwdqZC+tcUA+xOsTrI5c0
+	5Nrk8/oqySEoNyp2g+qNjlyycc3OyBs9XQQLK/w3jkFrWZR/Kdy1H37ddCW7BuZ5R04cJ/s6VhY
+	c3JdWRAJKhB48ro3S0n/F1KtoN1kgWUV2P+5WJzQZJFRk1WFkKp8FCxiEQUr8MchvAFvAk/wga2
+	rSbQk2e9M97KlwiT7UcdducvpmwwhL/VETEKzgoH3PQlLEMKvDtI4SCbNVIyEgHMwbgI+nn0iZ9
+	L4AXvYUvr7U8ClVaLCZWKKnTm5IXxGc1bx1wZe9fVd/vCEG47kW8qIXHVK7hjqzTWeoVP9Smwj1
+	tSCBLqA5g==
+X-Received: by 2002:a05:600c:46c8:b0:4bc:155d:bf55 with SMTP id 5b1f17b1804b1-4bdcf8b8a63mr369817655e9.26.1798545258386;
+        Tue, 29 Dec 2026 03:54:18 -0800 (PST)
+Received: from chrisdown.name ([2600:1900:0:4a00::])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb101d0a1sm778391155e9.5.2026.12.29.03.54.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 03:54:17 -0800 (PST)
+Date: Tue, 29 Dec 2026 11:54:10 +0000
+From: Chris Down <chris@chrisdown.name>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: sashiko-reviews@lists.linux.dev,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	"Liam R. Howlett (Google)" <liam@infradead.org>,
+	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+	linux-mm@kvack.org, Paul Moore <paul@paul-moore.com>,
+	audit@vger.kernel.org, Kees Cook <kees@kernel.org>,
+	Chris Mason <mason@kernel.org>, Willy Tarreau <w@1wt.eu>,
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>, kernel-team@meta.com
+Subject: Re: [PATCH RESEND] mm: unify get_cmdline() and /proc/pid/cmdline
+Message-ID: <azOfYkHCSYYqv553@chrisdown.name>
+References: <e9037120674765c4b54c6bea454fb100b88442d7.1797724915.git.chris@chrisdown.name>
+ <sashiko-outbox-282070@kernel.org>
+ <aymEXRYTH6ON-ZuA@chrisdown.name>
+ <20261227184836.e804fc7981be007bb8cecd78@linux-foundation.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -104,31 +107,19 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261226181229.28775-1-soumyadipsaha1990@gmail.com> <sashiko-outbox-289160@kernel.org>
-In-Reply-To: <sashiko-outbox-289160@kernel.org>
-From: Soumyadip Saha <soumyadipsaha1990@gmail.com>
-Date: Tue, 29 Dec 2026 17:01:01 +0530
-X-Gm-Features: Aa3M54q-f6x0HcSS98v0PBnhWjAN-ISnD518eAUWQPZ3FPhJzX2c10G0x8aGQdk
-Message-ID: <CAF+NdqH-+p+KOmvFu7wjHW4YQrg2ggakYD_d3DSnTniXoEmDug@mail.gmail.com>
-Subject: Re: [PATCH] nvmet-fcloop: fix use-after-free when an abort races with
- a data copy
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-nvme@lists.infradead.org, nareshgottumukkala83@gmail.com, 
-	paul.ely@broadcom.com, hch@lst.de, sagi@grimberg.me, kch@nvidia.com, 
-	wagi@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261227184836.e804fc7981be007bb8cecd78@linux-foundation.org>
+User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
 
-> Can both wake_up(&tfcp_req->active_wait) calls be skipped on normal
-> I/Os?
+Hi Andrew,
 
-Yes, that would be safe: the waiter adds itself to the queue under
-reqlock, and both wakeups run under reqlock too, so waitqueue_active()
-cannot miss it.
+Andrew Morton writes:
+>Minor, but easily avoidable?
 
-But fcloop is only a test driver, and the wait queue is per request, so
-its lock is normally uncontended. I would rather keep the plain
-wake_up(), as it is simpler. If the maintainers prefer the check, I will
-add it in a v2.
+Oh yes, I missed that part of the Sashiko report. Would you mind folding
+that in?
 
-Thanks,
-Soumyadip
+Thanks!
+
+Chris
