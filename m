@@ -1,99 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798565168;
-	b=f4Ufz2hm35JtmP4mhzJhfcwklPgDEGedAmslpWtmAn89JZe0f5Noe2m27F62eVCmZp6R
-	 WbLsVQQXRlkDrrM7TmDZJzHwiG5moXYWep1tutcqFhXhYR21khDYCQ42gpAVSvTfn5TQn
-	 Ak04dYtZWzTcAulDqfLGpXkyaJ31+AWmYoE+kPSE3Gwzjdb5lo07iDkiNtTEhdrPbGaCA
-	 Fp6ueMs3VmEWXcKwrZUFqmeVGRniEGvP1xZ2qUn30+3Oi+iC2px7fdG9I5J/aPvH7DpiJ
-	 XjqQ1t62obuU+kUHwSXjGyTTuWCjF9XQEkwq4Zo07lkOoH+Ch0as8Je7HMBmv5pM90g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798565168;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798571781;
+	b=XaH1rkKrUc/a3gK3n4xgpQcYpQ7oVgOV73Z2H8KPGxQqhas8eRe4cupSorTOYb6Mvhxv
+	 nbJjD1GNCzJVNFJnwmteCzyBvdjQzgCJqeqG+RDxtx+DfcFomc95vJ5Gwl5TzkUaGubX/
+	 r2frcKYJWtaUPVQTXpPSyDJZe6QDrwDV+m1kqZ1GITmkQIfTIEAB8DqK4RWtRLidVenS4
+	 6JNimw58kDBcS/3vIGYonDZMVkng4uoj0GKLTlq1DVbi7j+XZRrehdt3qTXGAlCOld1Nn
+	 sW1AHGJcaVXtSdyEBK0fIXt+XFlr6mJApb6YOKzpiswnj04+64Mx2igGpIVucj58Fmg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798571781;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=tPH3k/3W8xykRZ4x2zkB0N+0QtdvUAXZhmClpemUYf4=;
-	b=gAGsz8hPPgrSo+zYJF4EGD2Y9wanF9lWo2y+yfgYmOciRPovAZdc6uNUnkDyvvZ7a3tD
-	 MGBlZFuZPRx5ZzZQMcXcjp84E4+rzezHAh0j5NWWpZLyLgEC8zmYPBndXE3mo81ZAAxem
-	 xblko6C8jH6lfTEe1gte9ppEoZTw2Zgkjw/nYAdtSshsmKqjV/OygAvbHzTpKvTdu1g8N
-	 cju8H6sR7l1Gau1sdeu7zoGD61gUz8IE9TLqsiAEKF3tWCdGwMzAL2YZNk5mslBu9IijL
-	 LkIhf/0Ay90ehEXkVX0v1vPpmMDxSQoE4glbVir2cBfJVj8wu1aDeo1ok4HpLp0Hx5Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eDiLb6G1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.49
-Received: from mail-oa1-f49.google.com (mail-oa1-f49.google.com [209.85.160.49])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=s4rypVS2vpYicXbWnwTCswbH9RzzHip4tW0VIhLJFb0=;
+	b=QyaFu8zd4i2JAPY1YYFTRny+BfEqazFlshvlT5dRlWKqfPYY+RUBQZOnUWzzdsQxbFjc
+	 NErmdgSe/+nHqbgrjyUl/C1no+MauJZvHhjV4uQ3CfTikaJ7ZOl13kRV916OTcijUstbQ
+	 LiYNgBnyuv+/LRUkMLVaTDvkPp2BiWpeZAWqwH/rrYF4NRd/SVoIUGhOKCHPiyIcTYKjm
+	 6snINnJtaNr5EkanJQ2xsinCiTruySU8pVj96VrHRQRkfz+Vb0w77Ppoo9HE0nFHWe9Za
+	 6jO8Gg+Kwp2HXhsHSeBcejHDuQyBAloU2opQzG1hMXWmXi3AWZzOOLndoJAiov25h4w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=purestorage.com;
+	spf=pass smtp.mailfrom=purestorage.com;
+	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=GKLUhWuw;
+	arc=none smtp.remote-ip=74.125.82.50
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F124606A31F
-	for <sashiko-reviews@lists.linux.dev>; Tue, 29 Dec 2026 17:26:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F124606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B87E1606A31F
+	for <sashiko-reviews@lists.linux.dev>; Tue, 29 Dec 2026 19:16:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B87E1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eDiLb6G1
-Received: by mail-oa1-f49.google.com with SMTP id 586e51a60fabf-499f20c7054so3390143fac.0
-        for <sashiko-reviews@lists.linux.dev>; Tue, 29 Dec 2026 09:26:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798565167; cv=none;
-        d=google.com; s=arc-20260327;
-        b=PyNmRCm+2bEXG3JEXwS8hYh4kvJZVxO3TU+RmbsR/PhvZyPjQ8mmWUl798Gs6slzLv
-         aovsCSn1wDwIDvBBS4ECzVjhsW/Co9Tqhhln3Eokzx0gMbTJWsO+FcUVpapJlOW7CmIj
-         tMnii2RtUvPk2qifJAp3oRk6ytDRcuCnkUiRmweQvt55XjxyR8WqjllxNvr5esbrSH2g
-         /4qxnLDnD0fLdr+GQR5XOI5N1+iT6pwv87mYy0p68MH8+ajC82alhX2FaCIdXQtorobe
-         y486EpdB8QyY16+VrUdx7U3xgRtRzwPQIkwMfPMb2kgcS21D4rGMWkVXYMnO2D/UB16X
-         5L0w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=tPH3k/3W8xykRZ4x2zkB0N+0QtdvUAXZhmClpemUYf4=;
-        fh=Je+XfjZZELYMeUFG782y9M4oZFPTVtwBgMoamcbwTg0=;
-        b=bANir+5Et2zUQaqN3sKuJYDpxX6duRf/6WWMVH3NuVtnIEfTlCqlh2SDDq03tE3c/N
-         F4gmyzWWu0sURsW+9pXFMnhN/ovQYRwgoduSn8gEXUmM48/fwJosEgzm0sWVlZ9M0a7q
-         klHRowl08+8zzjkWegvxNFoD8YcDrlqK4TMpQsZN+KG5Fa8xSz6FexFiYBmuyaOxPVxY
-         mvYAFO8gjgDMLICXdZRfAvDQUJ2euZ52eI7+0APXHl3C7SefdTg7Gjzug46mIxo8Lqzf
-         VkhhnGsrXyBQwrLQHEHNSZkhuOl1Q0sGJfGUtZLPbbxFeec+k7ZUjFTES9mgFFSSI3O8
-         +5DA==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=GKLUhWuw
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1a2761c69fbso12855343c88.0
+        for <sashiko-reviews@lists.linux.dev>; Tue, 29 Dec 2026 11:16:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798565167; x=1799169967; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tPH3k/3W8xykRZ4x2zkB0N+0QtdvUAXZhmClpemUYf4=;
-        b=eDiLb6G1BWUQfYaLr1BFP8sK4hV2ifObJqfJwflk4Xs3yNlzvJWcZCwOukgRg9UnWy
-         m2/X9W1oj1ynwjve47zpC63gPQc54J7JOdddLDfiW2lWEI01cUp+2Xd2hJnPqNgV49Af
-         adQ4kKDQJ0Zsb2Nzsryy7Kilu15KyNt+VqbWgNlR2KrQ/JkHPFoHg4V27DkreWZ3CPyY
-         HXk2RIdBsJskzjqXthsjxd6g8nPMKMR5FvKwu3DJp2YxTK6NIvovfCS+NER54s4/O6Cw
-         BBOd4QLPO9JKCL5xG0VS+B8zPn9QuUwl6ARfbsMk13yKtWbdqoL42Q6/l4V23opUrqob
-         fTDw==
+        d=purestorage.com; s=google2022; t=1798571780; x=1799176580; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=s4rypVS2vpYicXbWnwTCswbH9RzzHip4tW0VIhLJFb0=;
+        b=GKLUhWuwCRPHbQ6ECPgylBWG/ItbObwlU1z1IYMrJHy4l7zrzSWs0TVypfe9+NQTjA
+         W/wMz091Sp8O5qfk2ZcYHXmJGa3bn3ICOpQEPwHQm7H8Jjq/hfsVHzmi00Zb/jYlnXrl
+         tz/ZsFg+Blm9AVR7LJ5+2dGzDfIvrI+iSEL34Z6OHCW5FoTdZ1ecwzmCCi5rw1atDDhl
+         cbxB9B3ijzpH/+dncynjwbErQxBVQFz1oSm133VfkoQjEOs6DkmtTau/Urld4XaVTDdf
+         xtJb26vMIfRB/NqXSzAivUNx0hafmkka5KmsxouGyqfEV7Xa+9ma0ZUd5S/VVMeE4IFF
+         2ULw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798565167; x=1799169967;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=tPH3k/3W8xykRZ4x2zkB0N+0QtdvUAXZhmClpemUYf4=;
-        b=AtDEmsUc2sTql9XpOoa77tdbB1t2RyNaOYAQvMdNop4JVQDbN2LTOiwHBEcW8rgS+T
-         p6nucai6Qn9Nljp1muhWTlAqPHZZsqxlnTRGlT4rKUgHLbE6IiBG6PRHAoisJap+F7Su
-         4UUhnndaHDzH4zJ4JXS5dCS5CtKWCGMPQcm4zuiNlX3gtvyex0TGAHp9/uB8L0iREyRn
-         lYyeBANMQkNoRVVmdo7XSZ0cx4Gqm5jB85zUp+JZBxisivkNz2SNnjG9kKWrJ9x/V1MF
-         yJ6O9doRyLnq014ZZMUCRnNLYDFUah1kgg24Bswv82DsPzuNXMXtHkLxarvEAVZvogC1
-         tcsA==
-X-Gm-Message-State: AB4q+uE18Wp0QCR88yp7PbVvmzT4BXU5VJIwYZJ+lR2vbyaYaiYYBn3i
-	rxpPXSPcrcEyBnf1F9noeIdUeUqglZFLKhfJWr3h4pDARpYHacqzt2BijiNYVrrZJiU/cd2uiXv
-	wxtstsuyfG4I59oSE3OzLn9rPr1QBYh6TjTccvWjF4MdxD8SeYHuZ5mMKfh4=
-X-Gm-Gg: AZFdTZfbaSQ80/K/D3BZZxzVJNiae3nkiT4lP4yUbFpAXJD9fVRkTFZs3kvWlLmPcoq
-	opYyAswIsUUtjdRhRw38BopXdc7ta9JIH7rBQbDbh5FyK5VF+QlY6HtfnTlgRPAqEAH0Hs5AFIF
-	NZOn14yuex0CxjeMXR5WRLM6fWr9YUZJA4DEuyq+liRcHjp34sLkXa4WQ337ZfpcUp3WKgbqHR3
-	CK8vsZNMDFAYAyMbpfw3PKb52qhMkUZe0LBFPoRAYQKeTZXEjRCRo///cJ+Ot0pQJhbS/B5R3K3
-	hz+V633nNsQr5aiSO0s538MfZxNTJvuyAJc2h0rYUik51NY1rl22kPlMzavPSabjjEJgMHZdaqC
-	k3A+i30g8GuH4A8T9H1vRHbH9pQ2iaOp270TPBAsAGsT0TmGbj6Z6Vx1AQZ6iCcfobljFIuBvbv
-	NcAkFvzDgq4DsxEwIQ1WFE46iNPq117nbmLQwOTGfynB9cIr6h2nXpgZSo
-X-Received: by 2002:a05:6870:c2b5:b0:507:c7:6ef0 with SMTP id
- 586e51a60fabf-51a72c80cbdmr19314505fac.5.1798565166769; Tue, 29 Dec 2026
- 09:26:06 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798571780; x=1799176580;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=s4rypVS2vpYicXbWnwTCswbH9RzzHip4tW0VIhLJFb0=;
+        b=EPZIZLVV72t/3+qPJKSGsk0/ibcOI1UFXZjd+ZwTRTTAqrdJ0wpZuUwNcvsS20XDt8
+         s37s4GjRXa+NFEYnwSbFswFzAkaSTQCALunU2IcfaOOShrAfi9QtpdMnHV8rkchLWERG
+         LhkyMpIf88ZT6aNHQFbdeiKuELG8xksEy9hA9g7cVp5AmJk1DARy51e588OjN/K9jC+K
+         06f3LyF1ZRjBm1x+24caHEbk08K4RfAg+fksWoc+sBqQ40v2qrwFOcbw5MLVT+lTAoU/
+         I/6s0owMa2T3o70H+6vjhR8tbTOk9bIG3/aFAyPwcqzmSD7dMxyjMwDPe1LmX0faxVn+
+         Ra2w==
+X-Gm-Message-State: AB4q+uG0HL33eMKOARZyb9Egzko9+JiZZd+X9i7j+Tqdmnl7/EG2rHFy
+	7WHQ9+B0ycN6GzAU8kj0msFBuRZnEa9FLQPSy6PZx03PbNTPB5jvhmR2yVtwz/1tPi8=
+X-Gm-Gg: AZFdTZenxnF2DqohiqKbEJXN8mfQpjx1JT0/dK7kNHvPHmXHhRGaQcSahKLU/r+NKj2
+	Nstr2S57ZjNEaKP0RmB62W/ALT5jmizSNlfC+xyPXLmePXq9aJ9iw5cmRk/xqdDJNNxwFQP2kXu
+	lKB/QxkmOaQFWXdkJ34MHNdC2uRLi4WFxCdgSM54xSWMTdDRn8yvnMkmbAw++OHlheObN4NlwcQ
+	iE0cTM6+mQjj5avJPSbNtfciwYLDXJhtyK+pJhsWfr1qbmq5d/NnxDE4X1JzGZ4YFOfj0oDXX9g
+	Qsw1n18h9hq/PdxEODEQ9T+0L+v6ef+iyDmAC6WCqcoNJ8BDgSA1IyD83G/BpByYbXuoTXXJEaE
+	1WUFkUjiFC6l8uRVCDsicKmIpnlgNGIrIzjdoX8p80JUa/5A1udfv5Bt+4Kq0FcRYg6l67j3jqo
+	L5JrJOADaY0SNxaZdz90vlRxrAO8dSoehMMS2Ewij2ZPPUhyDh/Bl7vshsVoqr5nye50vt/fWt1
+	zoO2sC/+rx27xc4ZDgQXoKHUbhKJ4GicEtpd9wpAEUhd2LxccSwEuCygQqpp8oYVsV19pbAqZu7
+	YfI2ufYQ/YG2TksU3z0aKRJdk7v5YnfjJvLXVM5+HqalSGFJz6uR504nnMA+rcBKCoaGEbA=
+X-Received: by 2002:a05:7023:c9d6:10b0:1b5:3616:5961 with SMTP id a92af1059eb24-1c9b28bb813mr24186932c88.4.1798571779474;
+        Tue, 29 Dec 2026 11:16:19 -0800 (PST)
+Received: from medusa.lab.kspace.sh ([208.88.152.253])
+        by smtp.googlemail.com with ESMTPSA id a92af1059eb24-1c15f8c886csm99722411c88.10.2026.12.29.11.16.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 11:16:19 -0800 (PST)
+Date: Tue, 29 Dec 2026 11:16:18 -0800
+From: Mohamed Khalfella <mkhalfella@purestorage.com>
+To: Soumyadip Saha <soumyadipsaha1990@gmail.com>
+Cc: sashiko-reviews@lists.linux.dev, linux-nvme@lists.infradead.org,
+	kbusch@kernel.org, axboe@kernel.dk, hch@lst.de, sagi@grimberg.me,
+	nareshgottumukkala83@gmail.com, paul.ely@broadcom.com,
+	hare@kernel.org, shuangpeng.kernel@gmail.com
+Subject: Re: [PATCH v2] nvme-fc: fix use-after-free of the controller in
+ nvme_fc_fcpio_done()
+Message-ID: <20261229191618.GB1108563-mkhalfella@purestorage.com>
+References: <20261226191451.45645-1-soumyadipsaha1990@gmail.com>
+ <sashiko-outbox-289205@kernel.org>
+ <CAF+NdqFAZxdg6VZ3Fk_1uMLynunj20uAUDiUr6Yc9VKJtgRQMQ@mail.gmail.com>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -103,38 +100,34 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261229170456.303187-1-jmoroni@google.com> <sashiko-outbox-291907@kernel.org>
-In-Reply-To: <sashiko-outbox-291907@kernel.org>
-From: Jacob Moroni <jmoroni@google.com>
-Date: Tue, 29 Dec 2026 12:25:55 -0500
-X-Gm-Features: Aa3M54p93g_d729Hc-wuclykpoikwQO9FUBDX4XUTLtslXhGKRrk4Lq20mLnBNM
-Message-ID: <CAHYDg1Seg5S3s+8-GcdSP-a0h9beBMiyZH1zrNgW4Fo2CnM_HA@mail.gmail.com>
-Subject: Re: [PATCH rdma-next] RDMA/irdma: Remove 4G DMA segment boundary
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-rdma@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAF+NdqFAZxdg6VZ3Fk_1uMLynunj20uAUDiUr6Yc9VKJtgRQMQ@mail.gmail.com>
 
-> [Severity: Low]
-> Can this race with active LAN DMA on dev->dma_parms->segment_boundary_mask?
+On Tue 2026-12-29 16:58:55 +0530, Soumyadip Saha wrote:
+> > Should nvme-fc acquire nvme-core's internal ctrl->ctrl.lock directly and
+> > hold it across queue_work()?
+> 
+> It is correct as it is, but I agree that it is not nice: today only
+> nvme_change_ctrl_state() takes this lock.
+> 
+> I used it because the state check and queue_work() must be atomic with
+> the change to DELETING. Otherwise ioerr_work could be queued after
+> nvme_fc_delete_ctrl() has cancelled it.
+> 
+> A flag in struct nvme_fc_ctrl would also work. The delete path would set
+> it under the nvme-fc ctrl->lock before cancel_work_sync(), and
+> nvme_fc_fcpio_done() would check it and queue the work under the same
+> lock.
 
-Yes, the store is unmarked and the netdev can already be doing DMA at
-this point. I don't think it can cause a problem though:
+I think what is missing here is a clean way to drain the LLDD. nvme-fc
+counts the ops it aborts using ctrl->iocnt, but nothing waits for the
+ones that are already in nvme_fc_fcpio_done() when the teardown starts.
+IMO, a cleaner solution is something like ib_drain_qp() for LLDDs, which
+returns only after done() has returned for all outstanding ops. Then
+ctrl->iocnt can be removed, and cancelling ioerr_work after the drain is
+enough because nvme_fc_fcpio_done() can not queue it again.
 
-- It only changes once per PCI device, before the first ib_register_device()
-  call. Later vports and rebinds store the same value.
-- A single read sees either the old or the new mask, and both are
-  valid. ice/idpf/i40e only do single buffer mappings, which read it
-  at most once (and only when bouncing through swiotlb).
-- The only code that reads the mask more than once per mapping is the SG
-  path in iommu-dma. On these devices, only irdma maps SG lists, and it can't
-  do that before the device is registered.
-
-This is also the same thing irdma already does with dma_set_max_seg_size()
-on the line above, and what bnxt_re, cxgb4, ocrdma, qedr and hns do on their
-netdev's PCI device.
-
-I kept it in irdma so that it only applies when RDMA is in use, but I
-can move it to ice/idpf/i40e probe instead if that is preferred.
-
-Thanks,
-Jake
+That needs changes in all LLDDs, so it is not for this patch. I was
+planning to look at this next after CCR work, feel free to work on it if
+you agree with the idea.
