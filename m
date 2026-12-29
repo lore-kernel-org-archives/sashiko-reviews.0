@@ -1,97 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=52.101.125.66
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1798556139;
-	b=NjdOwU7XtozUm3usgmHIY3dGNpLnjXvksbl25L3538RulRbajV2gWuyeXpl5rnpErjS5
-	 LeHFzg1iGNj59ko1wvUWa/15PjaLhbqw4foe3yVa89Caq7CBYaV+xAMqSHxVQ8j1jWPSg
-	 sn30jbmEgY4MvzvY8qOcY12ZDMTyzM97Gi9F46WzYHqHoSTZrAHxG6e6ctJ0PoWQuoF6+
-	 b7aAqwiGSJX0al/Q4UOiEp+BW1uBUlod8gnyIhnj4Ztup01Qb6jE4GhrEfOqNK8+JQQn/
-	 06DW0TM4TQ/MrHRtj8ABOQ/XYzIQS49w/FBPiPoHKDq9pk/TeT/+7cgPxQx//HOI22g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798556139;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Goo5q63lQgxTKZq71+ihoQ7lLC/9Y6V3IrYzh1Hq4m8=;
-	b=3X5yQn/QXUkYCt2VpYlFM6bYEiGw5k8krsvrcZd6yO81iDUOZGAjOMkoh9Yg5+xwQl+m
-	 /KZ4FO3GUu6TAtIfMT6JlYNbY4FlaNB9UftJRavA9xdkSmOKg0VHoxC4tSoh81pXe/DOb
-	 rNjlqgggUFcubXyrpQ4p3yxo7deiwaq4aqYyj3ZSiGhcmNEBWz5y2PtZI83vNa3oy3x4E
-	 9ob8pZpwM87rCh4+gir9XQhuHv7LmkVKbWiM9caKufdbk05OnNKdXlBjndk+LR8KglpCy
-	 4Si/IrJ2GEAZ/iqegUeOy+/QJha/leCSToX70mLJZAIJx7ZwMN064VqmK82z/q9VCTQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bp.renesas.com;
-	spf=pass smtp.mailfrom=bp.renesas.com;
-	dkim=fail reason="signature verification failed" header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=qlmLIiRw;
-	arc=fail smtp.remote-ip=52.101.125.66
-Received: from TYVP286CU001.outbound.protection.outlook.com (mail-japaneastazon11011066.outbound.protection.outlook.com [52.101.125.66])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798562593;
+	b=ze1QrzSocBcvHdnpha2whoog+Qm4u/9ess7bf/HFKgKS2bY80NThwM96D/5zPJEr6+Xg
+	 Hkx+feOEWecPaTp8HKBdJ/3LdWeaC26+fP76R0NoVdQmsFlmpQLQoxdir67ADdgqClB3B
+	 BHEsEYUTqEwYr9NWDQUuJhAFgszrrVxFRYADBtXy/xlZCBI4wQfZ5vb7HtayqNGLdBK3t
+	 4HsgyLip7DFN1F6lCDG3uTlYNIryFVVwY6RAD83AXkS/o5dMuIzN/zZo+GSl91UqVJ5D7
+	 hG2vboN5CBBDnedZ56b3l8NEZHpUlchcnHAgpvMsXwLptphzuZj1+3e4vo0OPBno7Gg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798562593;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=8ST0uvvNlS+xWBAGRgjAUVRMXTnh5YdkG0y4qnX57tQ=;
+	b=vBcp/jxFTZ3vZqQG41lNI7jMEyEK57NRI4B4ned+gFYnnrDiOe1FEwXvCdJRoSc+Eogx
+	 tBvqz1OgAxZjimMuLnprmJV+RqBujkqI2RWNAFpd/jnbD5lYwwV4Iwiq7BFBxeOau75wQ
+	 0iCScGJYyYc0A79AmOStzlOI8uRC3/9RzkU98eQ/svME48NN4y0Uz20YvaEW5bNmg1hxo
+	 fnNe4Q+JW0YeDPAIzbBu/sKTv3qGc1HxYsLppm0LaFYL4uA7Tkc1Hl4BHpFsoGRO3d+oJ
+	 3DGnTNehXC64+uhISof12Zs/QLc+myfSHUk4pq+NhSPxiT0aDSYyqlZJ2jKJXDxUphg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x4dcb9s6;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9904E606A335
-	for <sashiko-reviews@lists.linux.dev>; Tue, 29 Dec 2026 14:55:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9904E606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74CFB606A687
+	for <sashiko-reviews@lists.linux.dev>; Tue, 29 Dec 2026 16:43:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74CFB606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=qlmLIiRw
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=asFKnkyrSmiZxki7DZj33HiWcQK+7ZLLr7k4GhBFaG7mJ14ksOT0KXaBMK9z61S5jNiSVynXsKtNF4YgLiZnFp2Wk0wSH/T22iFQrZ5WzjZCYP/ObF2qu3uaBpnqGONsmlZkD9GlZzq0pFpoI+27PaS82u+DOScibPaptAgHr70MGfdwgQ/J7DD/Zwf5R6HOciOi9Xc7JR8H9zo5E7t5CG7Hs67uWqyw3HQRT/gpCeUIvb5XEZRDyeaYPvs/SxKdqZ2ZdcqmQ0q8B96DLKre3+50wQqp4MkBEC9+SyB2E6s2vhvYogrBNZqnubl3HuaoiXrF+Ky4FqAuiE/qceO9vQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=NBX5FVh32W03A32nEsqdGAc7822adSZ1revpevxjOzY=;
- b=X7hXaz2cKv10ip2FUKK/FWakrNTBGs4onnASV+AKlZrRkJkVruTPtPeQoOjDbR2VNlHD0FEte1SU73SpDMOPykETHW3FBMF1qWjixacxi2B40tdjlZtk9nflIO5dJFn1N1YP7Z7O0vCxo21uH9O9no8poUpKgRZp8BJV2crx9KhU9pb2JPkhxCqel5PGPV4+u3bgI2ncQ96CGR+j+g5J5KDp0cfO8EcJjyTEfR7VdUySvA9MH83CqOXA7Ees4cH+zn8hxinbySlFi2+791blzpaNjR4aFv9wzO9fMpCIjF5Es8BCEiLFM1UOpoFzHVq33AV4k35XwJEV77GrQyW+Lw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
- header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=NBX5FVh32W03A32nEsqdGAc7822adSZ1revpevxjOzY=;
- b=qlmLIiRwJOCCC8+2FJl7LJt7W3mt4wXkSu8N2+VqKbnPv9KOUCzzUZXrq0B7hmkkuu5I/jCReH2cz3JVqr+IBE84vZVhlkDhNQEcAQokOeDt6tWHdE8BV8E4mBo71DrVhtqAzVypJjToNeIk5ir+rhsG9srwNa7ulFDEK/ulN1E=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=bp.renesas.com;
-Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
- (2603:1096:604:521::15) by OS7PR01MB18577.jpnprd01.prod.outlook.com
- (2603:1096:604:4bd::16) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.7; Tue, 29 Dec
- 2026 14:55:35 +0000
-Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
- ([fe80::4f0e:fd0e:ff2b:b180]) by OSOPR01MB295138.jpnprd01.prod.outlook.com
- ([fe80::4f0e:fd0e:ff2b:b180%7]) with mapi id 15.21.0779.007; Tue, 29 Dec 2026
- 14:55:35 +0000
-Date: Tue, 29 Dec 2026 15:55:19 +0100
-From: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x4dcb9s6
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bdc46187d0so43567315e9.3
+        for <sashiko-reviews@lists.linux.dev>; Tue, 29 Dec 2026 08:43:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798562592; x=1799167392; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=8ST0uvvNlS+xWBAGRgjAUVRMXTnh5YdkG0y4qnX57tQ=;
+        b=x4dcb9s6vZIM+tVbtADBceOYDBzPO+h4hvHdlNE6//wbh6hgrZ1v7mVINISvnSN1ZF
+         e154naNYoBHqpTdvjiOFuB/npkfQEmUCINQWX8rq0wTTrgzQoLoBYNO/fspiGhKyY1rs
+         ekqOIESobBK7In6TBJfbuFGAV02gub660+bHADFrn2WKEFWHZqV+T9WWXRy2N0X1vWMe
+         H5SLnwb80N1dRi/7RCch2KlHZ1rdyTyuSHIdJQSUp+wV8+/PmSCSlRhxhIdKnfMFqjPO
+         gKHDw09eVzs3k+BBSLgBMnxuvJo5yvSUbFhsUeR/YCXwNBxx361JgpoEJlHzMtOpLz3X
+         alIQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798562592; x=1799167392;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8ST0uvvNlS+xWBAGRgjAUVRMXTnh5YdkG0y4qnX57tQ=;
+        b=2RA7MVYiuFhHPV2KgObdsnzGgwyeBGhUQfER1ICIQ8yKzo/BkHAMk+EbTmb1+rifM+
+         5XD8e9hceRISjDR5i90e372z/nOCkSnagyaFZKZTmUEQ1XYdlhbjXEOQnqngsREZtbZE
+         RuRyx0Yyl9GwwntiNzUTx8RW14/NqPhCk5ODShlUDaRNDqZcXYkZlMfVUy7f5cjONfgR
+         lWBLUdOd+EsboIk1vBlYEz43+iFeYwC84C+PG6j/lLMxrkQ9dCajuljiBbp9n+/qojCc
+         u6pxEC+uFaAyMqMfPddU24rNkZYV5LoUYpK5EEDFNHjctSGbh30ecQ42QhfHkAuzAEL/
+         rHTQ==
+X-Gm-Message-State: AB4q+uHgr+Ay4W/zTDfgCn71IomPAYoK+VizAUIlyOhsutKIPiEhSFp9
+	pVY6Yhc+6BoifenBg95RbM8FAmhHj26QgDuYwQnhFV3Hg8yWngap6oH36gVRerMl
+X-Gm-Gg: AZFdTZdxGR3ywBDZTaIdIn1U4RA0rLrcEeCfXoKpRE2ObWceiRilXS2GdSy4LypiEec
+	7iFj0Ct0t218PBQVxBwmBzbhzgjVSN10gqgHrB8O/KyJVgAMNc04BAqAvgYfKQZVWD+32sfTs07
+	pxkRGKfIXTL0W/hbspD01DU46SqluoQd63KnqR4/WDYZ4lY7BMSbpYWZMUcVYT1GqXZNre2Nr98
+	aiU9oP1LRQVZzl/2InOIOCY81/9xD+rrnfPB8d/Laj/H8rsGZdDhCEcwWArsGJYk1CvTSv8VPM0
+	AzScvjcUak80tQgpyxpWVFlyky+sxdqkmui3EoUgCaMiKSbWZfXOvjwhnFrb8jivoTn48e8gkev
+	cTk7blki7/DleDVQvP0HCfCPt9+9sXueQV/KB7rokOuQf2zCyARqkltdHkhXM3jAF/wAx+UuhJO
+	Q14Y9ZWhCdly35TqWIfQ/ijmUne8gJ9J4ZRaYAcO6qtUgA9+YCUjt2UZ4ChFE2gb4cI1Uq56yjZ
+	bntU62BElDl/h2PrbSXlmNgVw/qREBR4Xe9CRp4OujqVpJhKxyWhQ0Enl2JLd93AZyWUfQ12eBE
+	pnDrwI9z4Rn7R/ScdBx7J995EJe9cVGMpFweOVjsISBANAI=
+X-Received: by 2002:a05:600c:620b:b0:4bd:828c:22f3 with SMTP id 5b1f17b1804b1-4bdcf8b0938mr377629805e9.22.1798562591616;
+        Tue, 29 Dec 2026 08:43:11 -0800 (PST)
+Received: from owl5 ([2001:861:3201:3d10:21d4:3664:9500:2a70])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f6307sm852183615e9.13.2026.12.29.08.43.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 08:43:11 -0800 (PST)
+Date: Tue, 29 Dec 2026 17:43:09 +0100
+From: Gary Bisson <bisson.gary@gmail.com>
 To: sashiko-reviews@lists.linux.dev
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org,
 	robh@kernel.org, conor+dt@kernel.org,
-	wsa+renesas@sang-engineering.com
-Subject: Re: [PATCH v12 12/13] drm: renesas: rz-du: Add RZ/G3E (R9A09G047) DU
- support
-Message-ID: <azPJ13S4nuImZWdA@tom-desktop>
-References: <cover.1798024270.git.tommaso.merciai.xr@bp.renesas.com>
- <1e50569492fea8ad46b81952219329549e2355c8.1798024270.git.tommaso.merciai.xr@bp.renesas.com>
- <sashiko-outbox-286071@kernel.org>
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-286071@kernel.org>
-X-ClientProxiedBy: ZR0P278CA0208.CHEP278.PROD.OUTLOOK.COM
- (2603:10a6:910:6a::20) To OSOPR01MB295138.jpnprd01.prod.outlook.com
- (2603:1096:604:521::15)
+	angelogioacchino.delregno@collabora.com
+Subject: Re: [PATCH 1/4] ASoC: mediatek: mt8188-mt6359: drop SOF links when
+ there is no ADSP
+Message-ID: <azPjHXTFUF-SqCct@owl5>
+References: <20261229-mtkaudio-v1-0-07b0e52667f0@gmail.com>
+ <20261229-mtkaudio-v1-1-07b0e52667f0@gmail.com>
+ <sashiko-outbox-291740@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -101,199 +99,74 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OSOPR01MB295138:EE_|OS7PR01MB18577:EE_
-X-MS-Office365-Filtering-Correlation-Id: acba5572-39b4-41b5-a478-08df65bbcadc
-X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|261223233116899003|23010399003|366016|52116014|376014|1800799024|5023799004|11063799006|56012099006|4143699003|6133799003|3023799007|22082099003|18002099003|261021123027099003|261021121427099003|260925021311599003|260925021911599003|260925022911599003|261102123227099003|261028144727099003|261009223027099003|261022075727099003|261026121527099003|261026140227099003|261022105027099003|38350700014|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	mrfrK67/UTPA8f37UHWAjG3LAvuqIiCmTb1HWWAK106dRIRiGW16vI99a/tRl6Y8zDdnvQHhmXw8fZHQTIleSdVjF3os17j9zUcqTxGRYX2RB9Yaj1T9FUi2Zw35vILV/cj0rjOtq1ZDCOXNwGwMiSNyC9+uPwaA7x+2trXmxPGy6YqD08Zr4YmB7bdHlICm7sTd6b/jsZzXB6IS6pAJmTuPKGLt/sVBnKogvPl8f/dY7P9ND5n0fG82m184w1oNHojjyfVhrFLxKtt/4DjKxTpClkRYfjZRTrZizol+IajaeZ+GnYKk+KIE5JAX4IM2qBFljZaifaxTAVrfF9+ItPdaoD1YKuen0yie/0tXF+0+YI5hXw4JSVYEPb9qEee2svFDum04hACSUGA++DcCX1912TEtqkvViiaXdcZrOuO6lGPeyUM1z4quwmEd/Q/mKHx6K5aZeX8baKLRRPiCzw3cAxHc+MhtC7DFK4esEhSLB4VQNOA8nrNCF1SKGMesiNaaFvjQ3ac2UZO5qwCoVxTZyEUrH9CER6ZwN3rMlUtwOC9UfNP0bXWJiSOfSogH0mrYX+Xukcg2/2EI09QyP0DwG9db6Hmhku0xcy6/5zW+9ffJBifbCtWQAatMMoKrDMsnVUBrsDXCaBCMLV+s9fmV0JtB2Q3K3W0D/YgtPdw=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OSOPR01MB295138.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(23010399003)(366016)(52116014)(376014)(1800799024)(5023799004)(11063799006)(56012099006)(4143699003)(6133799003)(3023799007)(22082099003)(18002099003)(261021123027099003)(261021121427099003)(260925021311599003)(260925021911599003)(260925022911599003)(261102123227099003)(261028144727099003)(261009223027099003)(261022075727099003)(261026121527099003)(261026140227099003)(261022105027099003)(38350700014)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?iso-8859-1?Q?5lhqPNQy4F5yYLfafSbOHj1wafAXvd61Nmow6qHw7vNO9NlJZx5ecbmMxH?=
- =?iso-8859-1?Q?k1p4z0oOLFCGKPVEfDcBuWNjqpMKO/GexWQRciGfOwRZzpsGjaeaAgN96m?=
- =?iso-8859-1?Q?fwL1jf4o1JPnaGvifxp3kCY5ABCzJyMWwYcuNiPAdAybxScUdQS4n0pxZE?=
- =?iso-8859-1?Q?xjX6FFgsyVvO3KcGHkBkKUmaj6EGw+PWviSTv1LQdyUxgs3j4Pl73U9Y1+?=
- =?iso-8859-1?Q?NC0L14ABcjfddeiqr5OUieYBNWIg+8UH8daqJsRZ+P/WX7UD2cbbF4Z37J?=
- =?iso-8859-1?Q?yF0kVmLZG4vxn8A9Dz5o+oWiIaIXlVPe4osnD6qlbupq/FgzbHTCkl2Qa7?=
- =?iso-8859-1?Q?TjqVBchk6tMhFkiBiXSFz/jHabARiym8NIrS2x7rrY3tp3zgPj+SPsoNnZ?=
- =?iso-8859-1?Q?mxPuc6dd+WosCd6suWyAjA4qopxImdRjYSWzDiix1YuqdrLW/Dhp4FrKq5?=
- =?iso-8859-1?Q?6fevIuMt97IJl57SycU6a+Qw6cOIXwXD7+wjCCjBOkg7f1iW7OTtttmAS6?=
- =?iso-8859-1?Q?64dUSqhE82ok3KGFtwAGEosMg5YbVDYaywhUpPPpUmMK0aQz2TeHTNgKph?=
- =?iso-8859-1?Q?ZWpIuitNVMEAIryZTkrSTcAHx+KPXTTMAGyTkH70p6CSPpNFzi6Y4WtgIP?=
- =?iso-8859-1?Q?YJP67dwDbkXIM/gbgh9+dEPjVFe3AFCWgqttkyHjEw/3iw6EA97L+qFB21?=
- =?iso-8859-1?Q?ZTYGEZ5P7EWE/5Bz4BhoS6Hp19FdoWsbrUqWXzdfLP5Fu8yAeeefqCH4Zv?=
- =?iso-8859-1?Q?PyMnhtzQUwIjhoswWIZT75636Okh1rItYPNWjIsJP9dn46hIPQf3/dN7Qk?=
- =?iso-8859-1?Q?QEwWIw2pXvyK1CwBLvDrCfofKagNv5/eBw8YkhBdUe+mFJCbJ/SGYrCF9y?=
- =?iso-8859-1?Q?EPRNvAzVVHGatVycPi3XHCR0cEpOO/YxzbnoMrsuixMMc5UgMpFydt1kQ5?=
- =?iso-8859-1?Q?IwmqHvY7Z50jxqw1z0nfHyk0PMYk7mS+lLIBjoagH8nM9HO+R9nfgS7nax?=
- =?iso-8859-1?Q?SLXrAr2uS1XfdSs0huZI0oPoXBJDr8+GZcQZWNmYg+bHDHV6dLJSA3kWo5?=
- =?iso-8859-1?Q?M1AWQVv4UGN+h63hJfbM63nNuYrDAEsxdXG+hsK5DRjBIoj4xXvvIZsijy?=
- =?iso-8859-1?Q?6fIT+vudCFUHmJ/UvXY2X6zFOLncqcdxTlowFeOam0UQW7jkaztDaagUv1?=
- =?iso-8859-1?Q?DHEzQzersIYdSmeC3yDFGW5dqLqrBjkdhC7q9lZE2gyU/Mctwf8lQAqect?=
- =?iso-8859-1?Q?6NzwWPjzxWyqqqIAGiwot/G00kLd98Ew2dNnqBe5d1wDF/eea4BCCnsRpq?=
- =?iso-8859-1?Q?f3Lp0lhZywMyHFGqXnEVo12S4Wby0jSyOxhLNtNxMUNo6wCMtsH80ptPRD?=
- =?iso-8859-1?Q?On8FI1t344rhRXsQIxYOAWv3ROSx9t/jyPSCCCC/0bS1rUGbgK+9p8g9cx?=
- =?iso-8859-1?Q?EhF4k3y53v2GsLNulsD7ezAe1+AI5f0Ae7kbQEoj9ChhUplonbQOSkfie3?=
- =?iso-8859-1?Q?YdR2BeX5L4IbPYcaWiM1rp3/DJ0m2UbguCaDdFnEW0cFI73qgvev0be9WG?=
- =?iso-8859-1?Q?Ebb+1Z94dtHOlSm3pcon/tz3xswun/bmHS1ykL67c+iTJPQEid1wTvqYd0?=
- =?iso-8859-1?Q?8OWNUDkh9UjCVcMEPscjThxmmcvts0UiYHOz6SLCMxNcX6ycXhzZZVxNDV?=
- =?iso-8859-1?Q?U0xbrbbhtDryFrpHIWehZUOuMZVd3b/U2a6zSHJkrOin5kEQQ8JFTlCa6D?=
- =?iso-8859-1?Q?dEvZbf6pyMqR6vf7bL2JMw4qvWDTEM/z3vLH/S7O67kdGO9MHt1TkNuOXh?=
- =?iso-8859-1?Q?lfwn3Kyqgkan1qZkmdZeHDjhU7bHu74NI5Gf+Fr4ZP8PowfwZEMP?=
-X-OriginatorOrg: bp.renesas.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: acba5572-39b4-41b5-a478-08df65bbcadc
-X-MS-Exchange-CrossTenant-AuthSource: OSOPR01MB295138.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 14:55:34.9411
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: LqTyb0EDT2PRZ9ibFjg8+H1ITZH3/g5tgAwcvTlgBFXHRX8TKIzdSig6W3gbGFCHy6MhZxNrwf6vwSv4ibzMuyAO+jiyjSAdNgOTItv3ciukZxkm0gjnYNryDXFExhz5
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS7PR01MB18577
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-291740@kernel.org>
 
-
-On Wed, Dec 23, 2026 at 12:17:25PM +0000, sashiko-bot@kernel.org wrote:
+On Tue, Dec 29, 2026 at 03:38:15PM +0000, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 2 potential
 > issues to consider:
-> - [Medium] drm/renesas/rz-du: overly permissive possible_clones on
->   RZ/G3E encoders
-> - [Medium] drm/renesas/rz-du: UAF race between component DU1 unbind and
->   DU0 shutdown
+> - [Medium] ASoC: mediatek: late num_links truncation skips SOF link
+>   cleanup
+> - [Medium] ASoC: mediatek: static card num_links not restored on unbind
 > --
 > 
-> commit 476e01995dc227bcab8928910e6dd9e8a4af9254
-> Author: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
+> commit 15280a826d32da357508bbf8f37332631e506967
+> Author: Gary Bisson <bisson.gary@gmail.com>
 > 
-> drm: renesas: rz-du: Add RZ/G3E (R9A09G047) DU support
+> ASoC: mediatek: mt8188-mt6359: drop SOF links when there is no ADSP
 > 
-> This commit adds RZ/G3E (R9A09G047) Display Unit device info using
-> RZG2L_DU_FEATURE_COMPONENT to expose both DU instances through one DRM
-> device, adds the LVDS1 output, and requests the 4/7 LVDS duty cycle for
-> LVDS1 in rzg2l_du_encoder_atomic_mode_set().
+> This commit sets card->num_links to DAI_LINK_REGULAR_NUM in
+> mt8188_mt6359_soc_card_probe() when soc_card_data->sof_priv is NULL,
+> omitting the AFE_SOF_* DAI links when no ADSP is configured.
 > 
-> > diff --git a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.c b/drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.c
-> > index 68f30aaf2f35a..6b3fb2833d031 100644
-> > --- a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.c
-> > +++ b/drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.c
-> > @@ -79,6 +79,31 @@ static const struct rzg2l_du_device_info rzg2l_du_r9a08g046_info = {
-> >  	.mode_clock_max = 87000,
-> >  };
+> > diff --git a/sound/soc/mediatek/mt8188/mt8188-mt6359.c b/sound/soc/mediatek/mt8188/mt8188-mt6359.c
+> > index f07aeb6371083..0406e3bcaa407 100644
+> > --- a/sound/soc/mediatek/mt8188/mt8188-mt6359.c
+> > +++ b/sound/soc/mediatek/mt8188/mt8188-mt6359.c
+> > @@ -1336,6 +1336,9 @@ static int mt8188_mt6359_soc_card_probe(struct mtk_soc_card_data *soc_card_data,
+> >  	if (legacy)
+> >  		return -EINVAL;
 > >  
-> > +static const struct rzg2l_du_device_info rzg2l_du_r9a09g047_info = {
-> > +	.channels_mask = BIT(0),
-> > +	.routes = {
-> > +		[RZG2L_DU_OUTPUT_DSI0] = {
-> > +			.possible_outputs = BIT(0),
-> > +			.port = 0,
-> > +		},
-> > +		[RZG2L_DU_OUTPUT_DPAD0] = {
-> > +			.possible_outputs = BIT(0),
-> > +			.port = 1,
-> > +		},
-> > +		[RZG2L_DU_OUTPUT_LVDS0] = {
-> > +			.possible_outputs = BIT(0),
-> > +			.port = 2,
-> > +		},
-> > +		[RZG2L_DU_OUTPUT_LVDS1] = {
-> > +			.possible_outputs = BIT(0),
-> > +			.port = 3,
-> > +		},
-> > +	},
-> > +	.features = RZG2L_DU_FEATURE_COMPONENT,
-> > +	.mode_clock_min = 5400,
-> > +	.mode_clock_max = 87000,
-> > +};
+> > +	if (!soc_card_data->sof_priv)
+> > +		card->num_links = DAI_LINK_REGULAR_NUM;
+> > +
+> >  	for_each_card_prelinks(card, i, dai_link) {
+> >  		if (strcmp(dai_link->name, "DPTX_BE") == 0) {
+> >  			if (dai_link->num_codecs &&
 > 
 > [Severity: Medium]
-> Can enabling RZG2L_DU_FEATURE_COMPONENT cause a use-after-free of ddev and
-> DU1's devres resources if DU1 is unbound via sysfs while DU0 is shutting
-> down?
+> Is truncating card->num_links inside mt8188_mt6359_soc_card_probe() too
+> late?
 > 
-> device_shutdown() holds device_lock(parent) and device_lock(DU0), while
-> sysfs unbind of platform device DU1 holds only device_lock(DU1) and
-> component_mutex.  rzg2l_du_shutdown() reads platform_get_drvdata(pdev)
-> without taking a reference on ddev or synchronizing with rzg2l_du_drm_fini():
+> mtk_soundcard_common_probe() runs the platforms->of_node loop and
+> parse_dai_link_info(card) across all links before calling
+> pdata->soc_probe().  Without adsp_node, it writes platform_node into the
+> static AFE_SOF_* links and acquires any codec references parsed on them.
 > 
-> CPU0                                CPU1
-> device_shutdown()
->   device_lock(parent)
->   device_lock(DU0)
->   rzg2l_du_shutdown(DU0)
->     ddev = platform_get_drvdata()
->                                     device_lock(DU1)
->                                     rzg2l_du_remove(DU1)
->                                       component_del(DU1, ...)
->                                         take_down_aggregate_device()
->                                           rzg2l_du_drm_fini(DU0, true)
->                                             component_unbind_all(...)
->                                               devres_release_group(DU1, ...)
->                                             dev_set_drvdata(DU0, NULL)
->                                           devres_release_group(DU0, adev)
->                                             drm_dev_put(ddev)
->     drm_atomic_helper_shutdown(ddev)  <-- use-after-free
-> 
-> When no DRM file descriptor is open, devres_release_group(DU0, adev) runs
-> devm_drm_dev_init_release() and frees ddev, while component_unbind_all()
-> unmaps DU1's MMIO and releases its clocks and reset control before CPU0
-> runs drm_atomic_helper_shutdown(ddev).
-> 
-> [ ... ]
-> 
-> > diff --git a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_encoder.c b/drivers/gpu/drm/renesas/rz-du/rzg2l_du_encoder.c
-> > index e147db784785a..320b1634e15c7 100644
-> > --- a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_encoder.c
-> > +++ b/drivers/gpu/drm/renesas/rz-du/rzg2l_du_encoder.c
-> > @@ -81,7 +81,8 @@ static void rzg2l_du_encoder_atomic_mode_set(struct drm_encoder *encoder,
-> >  	 * - LVDS path has DUTY H/L=4/3, 4/7 duty cycle.
-> >  	 * - DSI/RGB path has symmetric 50% duty cycle.
-> >  	 */
-> > -	if (renc->output == RZG2L_DU_OUTPUT_LVDS0)
-> > +	if (renc->output == RZG2L_DU_OUTPUT_LVDS0 ||
-> > +	    renc->output == RZG2L_DU_OUTPUT_LVDS1)
-> >  		clk_set_duty_cycle(clk_parent, 4, 7);
-> >  	else
-> >  		clk_set_duty_cycle(clk_parent, 1, 2);
+> After card->num_links is shortened to DAI_LINK_REGULAR_NUM,
+> clean_card_reference() skips the AFE_SOF_* entries on error or unbind,
+> leaking those codec references and leaving dangling codecs pointers.
+> The SOF links should be excluded before those loops run.
 > 
 > [Severity: Medium]
-> Does rzg2l_du_modeset_init_finish() leave encoder->possible_clones too
-> permissive for RZ/G3E?
+> Does mutating card->num_links here leave static mt8188_mt6359_soc_card
+> permanently truncated across unbind and rebind?
 > 
-> drivers/gpu/drm/renesas/rz-du/rzg2l_du_kms.c:rzg2l_du_modeset_init_finish() {
-> 	...
-> 	list_for_each_entry(encoder, &dev->mode_config.encoder_list, head) {
-> 		...
-> 		encoder->possible_crtcs |= route->possible_outputs << rcdu->index;
-> 		encoder->possible_clones = (1 << num_encoders) - 1;
-> 	}
+> mtk_soundcard_common_probe() saves orig_num_links, but only restores it on
+> probe failure under err_restore_dais and not on unbind.  A later rebind
+> with mediatek,adsp present (for example via a DT overlay) then loses the
+> AFE_SOF_* links and fails with -EINVAL in mtk_sof_dailink_parse_of().
 > 
-> Because all bits are set in possible_clones, drm_atomic_check_valid_clones()
-> accepts a cloned atomic modeset combining LVDS0 or LVDS1 with DSI0 or DPAD0
-> on one CRTC.  Each RZ/G3E DU has a single video clock parent mux whose
-> parent rzv2h_cpg_plldsi_smux_set_duty_cycle() switches based on the duty
-> cycle, so the second encoder's atomic_mode_set() overwrites the clock mux
-> parent needed by the first.
-> 
-> In addition, on RZ/G3E DU0 drives DSI0, LVDS0, and LVDS1 while DU1 drives
-> DSI0, DPAD0, and LVDS1, so LVDS0 and DPAD0 have disjoint possible_crtcs yet
-> are advertised to userspace as mutually cloneable.
-> 
-> Should rzg2l_du_modeset_init_finish() restrict possible_clones to encoders
-> that share a CRTC and a compatible clock mux configuration?
+> Registering a devm action to restore orig_num_links on unbind, similar to
+> mtk_soundcard_restore_name(), would keep the static card intact.
 
-Both comments were already discussed in v11, please see [1] and [2].
+That's fair, in order to properly remove the adsp links it would require
+to change the common code in mtk-soundcard-driver.c.
 
-[1] https://lore.kernel.org/all/ayWDKUIMb4mTE_GS@tom-desktop/
-[2] https://lore.kernel.org/all/ayV72A5RisPGVxFF@tom-desktop/
+As it becomes a larger patch, I'll drop this fix from the series in my
+v2 in favor of enabling the adsp in the device tree. But that means that
+the adsp isn't really optional afterall.
 
-Thanks, Tommaso
-
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/cover.1798024270.git.tommaso.merciai.xr@bp.renesas.com?part=12
+Regards,
+Gary
