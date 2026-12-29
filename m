@@ -1,103 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798545260;
-	b=XEoXP5teehk3OSnpXh+O14fLSnjtOkOV19JqfFfDOSSCzzJslFS1lpYKzJ3wVI2CaJ+B
-	 +xBIBmffJrI1YOg4I5pPOhsPQO1ZFmbLB3W4uXmYTSEJXJk66qD07PHJaAS8NuPZpolYP
-	 fByY+F3egbTy7WqDNFCnX7ZegRzC9HT8niuA/gHfJqlKetILLcy/zSp9Lb3A/vLLng/i+
-	 NIt877iMXxIRpS0VbfoHq0CgixHJcI04EvMWgwNc4jkrriu5KbIkjwNdTGlOW0EOzRBMe
-	 RnMdeAUVHFhhVsS+ZzhR7Hp8a9LnbiZWjftkGW3uGorpuzdHSztofi7/rh54chobUvA==
+	t=1798546620;
+	b=B8w+h7E/V7fx0fefltfg0oImkQ+DKNHN33i+aBjqH9YWFKeXi9TPc+LAx/NKUif/DHOd
+	 JRbpagF8dZT70bB/92IP5rbCIw5GtmXZe/bbiUg3P9+seQWBMhY0UW6Ogvj9FLV7hwBcK
+	 V1rOwlXxvtyH0jBpNVj/m07FEu31At/V/I94eubmXeaKSnVkVrXJTWgaSw4RwDH8zf7LO
+	 sMncr19WQZZOYpFQCXvkooWhX9lze9WO0DBY5zjZLVCGQM35hI6PcRYuFGzzhvLC7G9hO
+	 vn8WOfC2g+HfYzU/81cB9pW8Yp4Uz8qqdJw2RqUXWwCTtvhT3uUgT1qHumADyQh7+Bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798545260;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:User-Agent;
-	bh=LYrUjOa1jr2+5idd8IdT2zfHuiikgD7GSZiV3WEpdus=;
-	b=40Ee2zJ/zugSEkHy7hXVEA8hAnThQk7sZkiPSi7GGdSwBiChvHEPFf9k0DdBkhcnZ5zm
-	 kTIe9vc5diPXpbWca4jLnrSwX5TqJQhmJQz6bj0rIX8NrjDXUnN2EmclmGQn2EgVl3AKA
-	 Q/4epV/ByffcdffqrKYTG09ACUTBHF3tJoF5d53Or4Co5R3gY0XD9kpKleRKcY9I4LBHp
-	 kwRlijrW8nIK8PbZ2BeWczt3c5hZ4DwpmwOxmSESC5fbXHlNa2nl/WzbPUUus2VyFmhAu
-	 XYUEiqTjCgvPaUoWwAyxFgi3gXjaF7l0rU97/22Z9Pmt/XtP7YJCqhPQBwqCuDwTL6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798546620;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=+vPA7a0bGmqgNOGERd9PL89M2Mdf5+KIs+V2Cd0OuUY=;
+	b=zaGRmjYIX6tgPYoF8jsKNfpwq90pQByiCj0Pqpq2lBo+qHxiJfz8ov2jb7ZOGfDv0TPa
+	 NDSEQQhDoJNC3Fj9o+z/VeY0Ctk9FN2UtmSexLDbn9ifKSlDnjnTcIz9scCezbaK3iUYK
+	 fDTohSmAgQj01roBG0mUwFJtTIrcokGtiB17a+JhSX/B7IuGJEilB5gSsPxDkH8ReQStm
+	 delJSW1goR6zBKllySuHb2B+Q9WoiuIJJFu2J2S25cNNQgeD6wFc7pr1pSEPeLyifC24F
+	 sn0xhLSzC4KzMCf/1VQL0kipJZrB1gHP4NYlAE8fWYkWrCkBD3UnuCeZSdpBE8QkYyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=Z5W5sniM;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jJysx4W4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 752A6606A330
-	for <sashiko-reviews@lists.linux.dev>; Tue, 29 Dec 2026 11:54:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 752A6606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD379606A31F;
+	Tue, 29 Dec 2026 12:17:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=Z5W5sniM
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4f15bc78cabso2042043f8f.2
-        for <sashiko-reviews@lists.linux.dev>; Tue, 29 Dec 2026 03:54:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1798545259; x=1799150059; darn=lists.linux.dev;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=LYrUjOa1jr2+5idd8IdT2zfHuiikgD7GSZiV3WEpdus=;
-        b=Z5W5sniMYXyN2prU6FpeuMqHhhFJiJQr1JbX2lIWDX5+ZIeUYK/ZFtsWVP9EzEWTu3
-         3gclVsM9PBFO+t0L9v1ijD7A4nHyQfxaNB+QouH/JMJ/czU2gUYBKAvzLb1kTt/QwzS2
-         2X6uTHv7ZHxp73ct+m+2Gl70XPN/lxHVx03+E=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798545259; x=1799150059;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LYrUjOa1jr2+5idd8IdT2zfHuiikgD7GSZiV3WEpdus=;
-        b=aq5KR+GjSBfDbYRo5UEsue7e9WhbLsL6HMLLGn4mikLNNeE16T5NGUba4t2Z6laaYB
-         b+sw0ohG201ws1elXAkGzn/7usZTBj9HSGLRPPwozhd7dnsG001TyG1PCXe54nURXd18
-         HGsQs+LsM7DvaudxvDTeLUByY0JgQgXzvaCxzJ6YtbXqaq2hS+HuN35rDDkhbz3wdclS
-         dUUivewd/tzNXO+l7JF5DSllyAHjWPvRLnohpmU8KwrJsrHRBeZzXap2LZX7CyM25EN+
-         9Z82OAK6yt+T1PgW7gBOy6TEa8UUAb0nBuw8TfHbDruA/KZuO4tL5wBnI9Rku/b0+gf5
-         v21A==
-X-Gm-Message-State: AB4q+uHpTwQvkEoIXUCe4zgh3Kzu6vYB15FkXAWtMuWIpYCT1ve6whLb
-	ghr8VqsXXF/N+xhJurdlneAc6rr+cAw3JSUNechxYDqrn3/R9hPEpVdl1S2WDQ/F3UBKub6zwpA
-	j14390zc=
-X-Gm-Gg: AZFdTZeaoLPrKTu/IDxVoJVk17E8/8jv9OMQnv1Lfs0VmRsS2zZ+DYswNzQ22sUzEGN
-	pr9Ik3UQd6YuX+rkTLAJcSzna7x1rXnsDhCQ1uyO9mTjzzjuEjTFKta4ONbzAMtg422hFvUfdWc
-	2JVWr33wQJPnvStGOBVf/5y1jmrGRyoKZqzD5MoIdLhsHHocZTCMgYg5TeoKUGQ6Cowl4TqtcFK
-	p4Q0I38/+mrQIX5LXQ8AOcsMdQ2g5GAiCbBsrADXd8QLshJSUwXanyDiI04uEbVyoY/hLrAe5Is
-	rZAFc1Lf9AtGOUnrH0piGBerd5QOGbCmJy7vPCEPxfggSyVP5jaBE71Y63CWsd0OSTScdSSjpjh
-	xonImSKyISUx6CBKgDAzeBS7/GXqtz9DnPFbjyMMFba+82uXna4hqG+PejbJhSTd6zm6xY702ra
-	KxFSKBdREDruOE5Er3YcnxJF6r6Js2ZnUbXNDHrmC1kyjJGJXo51HQXwdqZC+tcUA+xOsTrI5c0
-	5Nrk8/oqySEoNyp2g+qNjlyycc3OyBs9XQQLK/w3jkFrWZR/Kdy1H37ddCW7BuZ5R04cJ/s6VhY
-	c3JdWRAJKhB48ro3S0n/F1KtoN1kgWUV2P+5WJzQZJFRk1WFkKp8FCxiEQUr8MchvAFvAk/wga2
-	rSbQk2e9M97KlwiT7UcdducvpmwwhL/VETEKzgoH3PQlLEMKvDtI4SCbNVIyEgHMwbgI+nn0iZ9
-	L4AXvYUvr7U8ClVaLCZWKKnTm5IXxGc1bx1wZe9fVd/vCEG47kW8qIXHVK7hjqzTWeoVP9Smwj1
-	tSCBLqA5g==
-X-Received: by 2002:a05:600c:46c8:b0:4bc:155d:bf55 with SMTP id 5b1f17b1804b1-4bdcf8b8a63mr369817655e9.26.1798545258386;
-        Tue, 29 Dec 2026 03:54:18 -0800 (PST)
-Received: from chrisdown.name ([2600:1900:0:4a00::])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb101d0a1sm778391155e9.5.2026.12.29.03.54.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 03:54:17 -0800 (PST)
-Date: Tue, 29 Dec 2026 11:54:10 +0000
-From: Chris Down <chris@chrisdown.name>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: sashiko-reviews@lists.linux.dev,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	"Liam R. Howlett (Google)" <liam@infradead.org>,
-	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
-	linux-mm@kvack.org, Paul Moore <paul@paul-moore.com>,
-	audit@vger.kernel.org, Kees Cook <kees@kernel.org>,
-	Chris Mason <mason@kernel.org>, Willy Tarreau <w@1wt.eu>,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>, kernel-team@meta.com
-Subject: Re: [PATCH RESEND] mm: unify get_cmdline() and /proc/pid/cmdline
-Message-ID: <azOfYkHCSYYqv553@chrisdown.name>
-References: <e9037120674765c4b54c6bea454fb100b88442d7.1797724915.git.chris@chrisdown.name>
- <sashiko-outbox-282070@kernel.org>
- <aymEXRYTH6ON-ZuA@chrisdown.name>
- <20261227184836.e804fc7981be007bb8cecd78@linux-foundation.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jJysx4W4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1B471F000DA;
+	Tue, 29 Dec 2026 12:16:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798546620;
+	bh=+vPA7a0bGmqgNOGERd9PL89M2Mdf5+KIs+V2Cd0OuUY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=jJysx4W4foae7inDfZ1lcclP4mIlygi0uL3gETk5aoHnClOQLzm8YsxYJoxfauscG
+	 NkE9MZnf8LIPtcwKYeKPXAcQLXZbNjr85RPKTJcA+GA1mozs54IsbuEjQKAWnQS7/J
+	 e3iNtismkRUSh83n4JYvYj6ZVvL07EmLLcIyqIlHYB6zHsYQjZ2qHRiOwlbTtMNvU+
+	 Vt7czirkt4YmZqVnwDOrey0QBioyDtfxhPyFpy5t6EA++qQGi6WCK5Cpg2v+Jgr3n3
+	 O5wJOqFudw+wj6w6rMr6bDr0k7CQeWJ5b9D6kEqtmcdQ+up8HTrUQLbn/wgs2uHQxx
+	 uJ/g17j7YqXPA==
+Date: Tue, 29 Dec 2026 17:46:54 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: Aviv Bakal <avivb@amazon.com>, linux-pci@vger.kernel.org
+Subject: Re: [PATCH v4 2/2] PCI: Add quirk to ignore PME from D3 on Amazon
+ PCIe switch ports
+Message-ID: <azOg_UTTa7oVJhfB@debian>
+References: <20261216120436.3025160-1-avivb@amazon.com>
+ <20261229072854.2096869-1-avivb@amazon.com>
+ <20261229072854.2096869-3-avivb@amazon.com>
+ <sashiko-outbox-291256@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -107,19 +60,46 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261227184836.e804fc7981be007bb8cecd78@linux-foundation.org>
-User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-291256@kernel.org>
 
-Hi Andrew,
+On Tue, Dec 29, 2026 at 07:41:54AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+> - [High] PCI: quirk_no_pme_d3() clobbers bridge_d3 false state in final
+>   fixup
+> - [Medium] PCI: quirk_no_pme_d3() fails to propagate bridge_d3 change
+>   upstream
+> - [Medium] PCI: quirk_no_pme_d3() runs after pci_acpi_setup() enables
+>   wakeup
+> - [Medium] PCI: unlocked bitfield and TOCTOU races in quirk_no_pme_d3()
 
-Andrew Morton writes:
->Minor, but easily avoidable?
+All these issues could be fixed by simply following what we do currently for
+handling broken ACS capabilities (see pci_disable_broken_acs_cap()). Call the
+quirk directly after reading PME capabilities in pci_pm_init() and let it clear
+the broken capabilities:
 
-Oh yes, I missed that part of the Sashiko report. Would you mind folding
-that in?
+pci.c
+	void pci_pm_init(struct pci_dev *dev)
+	{
+		...
+		pci_read_config_word(dev, pm + PCI_PM_PMC, &pmc);
+		pci_disable_broken_pme(dev, &pmc);
+		...
+	}
 
-Thanks!
+quirks.c
+	static void pci_disable_broken_pme(struct pci_dev *pdev, u16 *pmc)
+	{
+		if (dev->vendor != PCI_VENDOR_ID_AMAZON || !pci_is_bridge(dev))
+			return;
 
-Chris
+		*pmc &= ~(PCI_PM_CAP_PME_D3hot | PCI_PM_CAP_PME_D3cold);
+	}
+
+- Mani
+
+-- 
+மணிவண்ணன் சதாசிவம்
