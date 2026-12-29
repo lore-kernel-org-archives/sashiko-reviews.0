@@ -1,47 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798524853;
-	b=hej6nWFCUaIzKxfPQB9qRHyJJx2JCaMdyb5kH0mGiBVSLG7wUhcFhkgoxYpH3USqrUxq
-	 yqxgsmHwTRcJL91GOqUHQbRh6VuEQhUDGG6LXcqW5gzWAHwVrSLreJbwFpnLawkpPEL14
-	 5M+gKLNIiiXL19Z1xFCPY5uuuIBPLZ1nPDsKw2Wgtgeq6tLXD2vS7HG0rbe52HjAOEnlj
-	 0Kytrnw4HSFHyvn6mVQ00PcsNovKE5wXJuuIZj5thlC5QYlDMo2v8xFL3WOtw5bR28b+9
-	 eHWdxwcqhUDLjZJaj1gVxHJzekVKIPh1e9/uSNQROgB3ibM59Kw798CnHCQrE3pbPBg==
+	t=1798525977;
+	b=eP/njNex49999Hb8iXoReOeCK/riPbSxonB02fIgySBsTp9iRyEn2roFerchTcCDzYzs
+	 FE6CC0R3Szo0Pjo7m4SRni0zdWqApwPbfIMlo0TtTYop+PhO07UhHIDoSmFwh/QeERzKy
+	 3pGKlXAOvlwgt1oYqLLiLNAoEWYl+5KOcX1/OHTKTjOBTrAzdQmyoALIHlgVM2ml8K4b+
+	 cO4Bg3feUW9vo+IFrQzGd/natRpyQuHx8/mqTPRT7AZkNTQSE05sb1H8Epd1ir6CwwWPI
+	 wcOob1b8m/6n6AaTxo4fxX8yqmmkB8Vnhsz1Aj8IiyHXNcacUz/M+w8ttC/40RQu6xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798524853;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:Content-Language:From:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=9Qmn4Vax0qiR4bCU8ui1SWy7rzSJ5sT11VnO8G93vis=;
-	b=u1BUQjPaAw8LE7O7OzR1JTlD5DgeP7F7RaMtcvkrCNS3mTsjhBDjhclO20fb4ILB/imj
-	 NHeHcB2/6kDto/xomR553mMzDpityCHkxfNHDluChflE3OfZr9WzKabhAGkSpf6J7eMYw
-	 xLHSq01lWAfESim5nT04KEMElfM2CkrhtJVtJT7zgnLc8JlnK2G1j3c2rw9Tn/gqjhfsX
-	 /A/P1ppG93GKAzRz7GD0T15KkGS2PBUZHANItKQG5Dbhnics0rzadsSqP/MWQU51QGXEz
-	 59J1LkjPXvp2tEnWPrB5RU4mfULDg60JyHl2EwLivOfPsL/jOIFtPmabm+MfKfnE5ZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798525977;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:X-Priority:
+	 X-Mailer:In-Reply-To:References:X-NTES-SC:Content-Transfer-Encoding:
+	 Content-Type:MIME-Version:Message-ID:X-Coremail-Locale:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=BJhlvvDLuZ9d1W7jz0Wwq9rUs7jTVd8hJJbm87qycBg=;
+	b=lavNU4KvQ/ZTfcWRC+GL4gBsnhyqILNidvHJDcXDlEF50XRZeqq9kl4iYOhr0qXlCBcE
+	 jzJd/zRvXuDLtCowqJI9vYqGrUmC99dKC07UcZKu/dkS+j15FARA/2KQ+1FZsEJXMzc1y
+	 VeMo+5MTvipZ64en92pzKDmytBMHQWlU1276xsErITLkoPYtTmvqOiOFgajrq/OZ12Grm
+	 OlvVodhxEwjCmQSxG5yosUdy7kunzOdXv0jS0A6wj+ute5SShOPDtwe3AeKH8jCuL/jjm
+	 +lHXZgiCr1jQ0mO7zjMxd+g7DaA2tEMyAqKvm09OUvTU038aaCI4EftANvV9rN1rPdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="c/ik/W3H";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ZXwfGyi1;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA7B2606A31F;
-	Tue, 29 Dec 2026 06:14:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 604A3606A31F
+	for <sashiko-reviews@lists.linux.dev>; Tue, 29 Dec 2026 06:32:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 604A3606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c/ik/W3H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6AD71F000DA;
-	Tue, 29 Dec 2026 06:14:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798524853;
-	bh=9Qmn4Vax0qiR4bCU8ui1SWy7rzSJ5sT11VnO8G93vis=;
-	h=Date:Subject:To:References:From:In-Reply-To;
-	b=c/ik/W3HWqAeZydcp6B0Dwok3J+NNz2pAp0OPuZ3z3FbII7J2XrVsgfCcZuv9+oqM
-	 kXWwbbfV44WURkkapuf4TRbMad+YzUfodnUPQfPO3jLpyKRLxg8LVCvIQ1KfJux9zo
-	 utgwkzWOy1JmnmwEEjTs7IwKa59uXH3JMxJue498sMzKhRRUtXbj/3+1zXnOK9xvlG
-	 Uu5Bdw4RaHXNOrNyDbumqwZ9s8xHdJlKdLHl5MraCahAKwTFGaZgKNQvOiGIzrwsqZ
-	 57wwYMNSLGWrghtZM0A5y4VM62/9qYY1iiyR/6Ljcybpo71Mc51TTYLirN2zaM2+ha
-	 VFmEF0xiVItFw==
-Message-ID: <1d1943ff-0117-45b0-b45e-6064c90e016e@kernel.org>
-Date: Tue, 29 Dec 2026 15:14:09 +0900
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ZXwfGyi1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Date:From:To:Subject:Content-Type:MIME-Version:
+	Message-ID; bh=BJhlvvDLuZ9d1W7jz0Wwq9rUs7jTVd8hJJbm87qycBg=; b=Z
+	XwfGyi1n+WRtpSH0qFglS0t0JyMjV3GkuK1AaSycpWtgt3JAfdFDGdSqiHeCmdHl
+	feziBPBiZURbq3Xu88ugLco6lHqmp6xZzAdEFC/sr365kQdMnMVlFgffvBI7cbzK
+	WRatYaQ5ES/gl/gq+O3x2736gvpR55mx+9U6kulp4U=
+Date: Tue, 29 Dec 2026 14:32:37 +0800 (CST)
+From: =?GBK?B?wO7T07roIA==?= <dayou5941@163.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-raid@vger.kernel.org, yukuai@fygo.io
+Subject: Re:Re: [PATCH v4 10/14] md/raid10: fix lost write for write IO that
+ waits for blocked rdev
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2023.4-cmXT build
+ 20260511(2e539873) Copyright (c) 2002-2026 www.mailtech.cn 163com
+In-Reply-To: <sashiko-outbox-291114@kernel.org>
+References: <20261229021733.3418651-1-dayou5941@163.com>
+ <20261229021733.3418651-11-dayou5941@163.com>
+ <sashiko-outbox-291114@kernel.org>
+X-NTES-SC: AL_Qu2SCvmZukEu4SGeY+kckk4Wjug8Wcexufwj34NTc+MGpTvx3AAGeV9YE0nd8eCMMj+jsDqZVTle1O9jZLB49ARbfLeOYmdJ2J33kucFTw==
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=GBK
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -51,75 +65,81 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 5/5] scsi: sd_zbc: ignore depop feature if modify zones
- is not supported
-To: sashiko-reviews@lists.linux.dev, linux-scsi@vger.kernel.org
-References: <20261229051702.297405-1-dlemoal@kernel.org>
- <20261229051702.297405-6-dlemoal@kernel.org>
- <sashiko-outbox-291175@kernel.org>
-Content-Language: en-US
-From: Damien Le Moal <dlemoal@kernel.org>
-Organization: Western Digital Research
-In-Reply-To: <sashiko-outbox-291175@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Message-ID: <2c0f33d6.4efa.1a2c0803436.Coremail.dayou5941@163.com>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID:lSgvCgD33+MGVDNrleqMAA--.25190W
+X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC+ga9bGszVAbqXwAA3S
+X-Coremail-Antispam: 1U5529EdanIXcx71UUUUU7vcSsGvfC2KfnxnUU==
 
-On 12/29/26 14:25, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] scsi: sd_zbc: runtime depop disable leaves
->   disk->nr_storage_elements stale
-> --
-> 
-> commit 523889cf40f54f043e2ba4d10282eb55dfa6a835
-> Author: Damien Le Moal <dlemoal@kernel.org>
-> 
-> scsi: sd_zbc: ignore depop feature if modify zones is not supported
-> 
-> This commit updates sd_zbc_check_depop_supported() to require support for
-> SAI_REMOVE_ELEMENT_AND_MODIFY_ZONES in addition to
-> SAI_GET_PHYSICAL_ELEMENT_STATUS, clearing all depop flags if either is
-> unsupported.
-> 
->> diff --git a/drivers/scsi/sd_zbc.c b/drivers/scsi/sd_zbc.c
->> index a06b8708aceb4..2576dca1a04ee 100644
->> --- a/drivers/scsi/sd_zbc.c
->> +++ b/drivers/scsi/sd_zbc.c
->> @@ -531,25 +531,46 @@ static int sd_zbc_check_capacity(struct scsi_disk *sdkp, unsigned char *buf,
-> 
-> [ ... ]
-> 
->> +not_supported:
->> +	if ((sdkp->first_scan || sdkp->zone_info.depop_report_supported) &&
->> +	    sdkp->early_zone_info.depop_report_supported &&
->> +	    !sdkp->early_zone_info.depop_modify_zones_supported) {
->> +		sd_printk(KERN_NOTICE, sdkp,
->> +			  "Remove and modify zones not supported\n");
->> +		sd_printk(KERN_NOTICE, sdkp,
->> +			  "Ignoring storage element management feature\n");
->> +	}
->> +
->> +	sdkp->early_zone_info.depop_report_supported = false;
->> +	sdkp->early_zone_info.depop_modify_zones_supported = false;
->> +	sdkp->early_zone_info.depop_restore_supported = false;
->>  }
-> 
-> [Severity: Medium]
-> Does clearing the depop flags here on a rescan leave
-> disk->nr_storage_elements stale?
-> 
-> sd_zbc_need_revalidate_zones() triggers blk_revalidate_disk_zones() when
-> the depop flags change, but disk_init_storage_element_mgmt() is only
-> called once during __add_disk().  Neither blk_revalidate_disk_zones() nor
-> disk_revalidate_zones() updates disk->nr_storage_elements.
-
-I already mentioned that a block layer patches was submitted to linux-block to
-call disk_init_storage_element_mgmt() (renamed to
-disk_check_storage_element_mgmt()) from disk_revalidate_zones(). So this is a
-non-issue.
-
-
--- 
-Damien Le Moal
-Western Digital Research
+CgoKCgoKCgoKCgoKCgoKCgpBdCAyMDI2LTEyLTI5IDEwOjUwOjEzLCBzYXNoaWtvLWJvdEBrZXJu
+ZWwub3JnIHdyb3RlOgo+VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBB
+SSByZXZpZXcgZm91bmQgMSBwb3RlbnRpYWwKPmlzc3VlIHRvIGNvbnNpZGVyOgo+LSBbSGlnaF0g
+bWQvcmFpZDEwOiB3cml0ZSByZXRyeSBhZnRlciB3YWl0X2Jsb2NrZWRfZGV2KCkgbG9zZXMgdGFp
+bCBvbgo+ICBmcm96ZW4gcmVzaGFwZQo+LS0KPgo+Y29tbWl0IDMzNDVjOWFiNGQ2NmNkM2U5ZDFm
+ODM2MTBjYzZlMjg5MWEzMTcxMzkKPkF1dGhvcjogTGkgWW91aG9uZyA8bGl5b3Vob25nQGt5bGlu
+b3MuY24+Cj4KPm1kL3JhaWQxMDogZml4IGxvc3Qgd3JpdGUgZm9yIHdyaXRlIElPIHRoYXQgd2Fp
+dHMgZm9yIGJsb2NrZWQgcmRldgo+Cj5UaGlzIGNvbW1pdCBtYWtlcyB3YWl0X2Jsb2NrZWRfZGV2
+KCkgcmV0dXJuIGVhcmx5IGZvciBub24tZGlzY2FyZCB3cml0ZXMKPmFmdGVyIHdhaXRpbmcgZm9y
+IGEgYmxvY2tlZCByZGV2LCBzbyByYWlkMTBfd3JpdGVfcmVxdWVzdCgpIHJldHJpZXMgZnJvbQo+
+dGhlIGJlZ2lubmluZyBhbmQgcmVjYWxjdWxhdGVzIHRoZSBwaHlzaWNhbCBsYXlvdXQuCj4KPj4g
+ZGlmZiAtLWdpdCBhL2RyaXZlcnMvbWQvcmFpZDEwLmMgYi9kcml2ZXJzL21kL3JhaWQxMC5jCj4+
+IGluZGV4IDM1MDE5N2NhYzdmMTEuLjMzYTVkMTM3YjVjMWUgMTAwNjQ0Cj4+IC0tLSBhL2RyaXZl
+cnMvbWQvcmFpZDEwLmMKPj4gKysrIGIvZHJpdmVycy9tZC9yYWlkMTAuYwo+Cj5bIC4uLiBdCj4K
+Pj4gQEAgLTEzMzQsNiArMTMzOCw3IEBAIHN0YXRpYyBib29sIHJhaWQxMF93cml0ZV9yZXF1ZXN0
+KHN0cnVjdCBtZGRldiAqbWRkZXYsIHN0cnVjdCBiaW8gKmJpbywKPj4gIAlpbnQgbWF4X3NlY3Rv
+cnM7Cj4+ICAJYm9vbCBhdG9taWMgPSBiaW8tPmJpX29wZiAmIFJFUV9BVE9NSUM7Cj4+ICAKPj4g
+K3JldHJ5Ogo+PiAgCWlmICgobWRkZXZfaXNfY2x1c3RlcmVkKG1kZGV2KSAmJgo+PiAgCSAgICAg
+bWRkZXYtPmNsdXN0ZXJfb3BzLT5hcmVhX3Jlc3luY2luZyhtZGRldiwgV1JJVEUsCj4+ICAJCQkJ
+CQliaW8tPmJpX2l0ZXIuYmlfc2VjdG9yLAo+PiBAQCAtMTM4MCw3ICsxMzg1LDggQEAgc3RhdGlj
+IGJvb2wgcmFpZDEwX3dyaXRlX3JlcXVlc3Qoc3RydWN0IG1kZGV2ICptZGRldiwgc3RydWN0IGJp
+byAqYmlvLAo+PiAgCXIxMF9iaW8tPnJlYWRfc2xvdCA9IC0xOyAvKiBtYWtlIHN1cmUgcmVwbF9i
+aW8gZ2V0cyBmcmVlZCAqLwo+PiAgCXJhaWQxMF9maW5kX3BoeXMoY29uZiwgcjEwX2Jpbyk7Cj4+
+ICAKPj4gLQl3YWl0X2Jsb2NrZWRfZGV2KG1kZGV2LCByMTBfYmlvKTsKPj4gKwlpZiAod2FpdF9i
+bG9ja2VkX2RldihtZGRldiwgcjEwX2JpbykpCj4+ICsJCWdvdG8gcmV0cnk7Cj4+ICAKPj4gIAlt
+YXhfc2VjdG9ycyA9IHIxMF9iaW8tPnNlY3RvcnM7Cj4KPltTZXZlcml0eTogSGlnaF0KPkNhbiB0
+aGlzIHJldHJ5IHN0aWxsIGxvc2UgdGhlIHRhaWwgb2YgYSB3cml0ZSBiaW8gaWYgYSByZXNoYXBl
+IGFkdmFuY2VzCj5pbnRvIHRoZSBtaWRkbGUgb2YgdGhlIGJpbyBhbmQgaXMgZnJvemVuIHdoaWxl
+IHdhaXRpbmc/Cj4KPnJlc2hhcGVfcmVxdWVzdCgpIGFkdmFuY2VzIGNvbmYtPnJlc2hhcGVfcHJv
+Z3Jlc3MgaW4gUkVTWU5DX1NFQ1RPUlMKPig2NCBLaUIpIGluY3JlbWVudHMsIHNvIG9uIGFuIGFy
+cmF5IHdpdGggYSBsYXJnZXIgY2h1bmsgc2l6ZSAoc3VjaCBhcyB0aGUKPmRlZmF1bHQgNTEyIEtp
+QiksIGEgd3JpdGUgYmlvIGxhcmdlciB0aGFuIDY0IEtpQiBjYW4gZW5kIHVwIHN0cmFkZGxpbmcK
+PmNvbmYtPnJlc2hhcGVfcHJvZ3Jlc3MgYWZ0ZXIgd2FpdF9ibG9ja2VkX2RldigpIGRyb3BzIHRo
+ZSBiYXJyaWVyOgo+Cj5Xcml0ZSAoc2VjdG9ycyAwLi4yNTYpICAgICAgICAgICAgIFJlc2hhcGUg
+LyBzeXNmcwo+cmFpZDEwX3dyaXRlX3JlcXVlc3QoKQo+ICB3YWl0X2Jsb2NrZWRfZGV2KCkKPiAg
+ICBhbGxvd19iYXJyaWVyKGNvbmYpCj4gICAgbWRfd2FpdF9mb3JfYmxvY2tlZF9yZGV2KCkKPiAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgcmVzaGFwZV9yZXF1ZXN0KCkKPiAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBjb25mLT5yZXNoYXBlX3Byb2dyZXNzID0g
+MTI4Cj4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGFjdGlvbl9zdG9yZSgiZnJv
+emVuIikKPiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBtZF9yZWFwX3N5bmNf
+dGhyZWFkKCkKPiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGNsZWFyIE1E
+X1JFQ09WRVJZX1JFU0hBUEUKPiAgLyogcmRldiB1bmJsb2NrcyAqLwo+ICBnb3RvIHJldHJ5Cj4g
+IHJlZ3VsYXJfcmVxdWVzdF93YWl0KCkgICAgICAgICAgIC8qIHNraXBzIHdhaXQ6IG5vdCByZXNo
+YXBpbmcgKi8KPiAgcmFpZDEwX2ZpbmRfcGh5cygpICAgICAgICAgICAgICAgPC0tIG1hcHMgMC4u
+MjU2IHRvIG5ldyBsYXlvdXQKPgo+QmVjYXVzZSBNRF9SRUNPVkVSWV9SRVNIQVBFIGlzIGNsZWFy
+LCByZWd1bGFyX3JlcXVlc3Rfd2FpdCgpIHJldHVybnMKPmltbWVkaWF0ZWx5IHdpdGhvdXQgd2Fp
+dGluZywgYW5kIHJhaWQxMF9maW5kX3BoeXMoKSBwaWNrcyBjb25mLT5nZW8gYW5kCj5jbGVhcnMg
+UjEwQklPX1ByZXZpb3VzIGJhc2VkIHNvbGVseSBvbiByMTBfYmlvLT5zZWN0b3IuCj4KPlRoZSB1
+bnJlc2hhcGVkIHRhaWwgWzEyOCwgMjU2KSBpcyB0aGVuIHdyaXR0ZW4gdG8gbmV3X2RhdGFfb2Zm
+c2V0IHdoaWxlCj5saXZlIGRhdGEgc3RpbGwgcmVzaWRlcyBhdCBkYXRhX29mZnNldC4gIFRoZSB3
+cml0ZSBjb21wbGV0ZXMgd2l0aG91dAo+ZXJyb3IsIHJlYWRzIHJldHVybiBzdGFsZSBkYXRhLCBh
+bmQgcmVzdW1pbmcgdGhlIHJlc2hhcGUgb3ZlcndyaXRlcyB0aGF0Cj50YWlsIHdpdGggb2xkIGRh
+dGEuICBTcGxpdHRpbmcgdGhlIGJpbyBhdCBjb25mLT5yZXNoYXBlX3Byb2dyZXNzIG9uIHJldHJ5
+Cj53aGVuIGl0IHNwYW5zIGEgZnJvemVuIHJlc2hhcGUgd291bGQgYXZvaWQgd3JpdGluZyBhY3Jv
+c3MgdGhlIGJvdW5kYXJ5Lgo+CgpZZXMsIHRoaXMgaXMgdGhlIGtub3duIGlzc3VlIG1lbnRpb25l
+ZCBpbiB0aGUgY292ZXIgbGV0dGVyLiAgSXQgaXNuJ3QKaW50cm9kdWNlZCBieSB0aGlzIHBhdGNo
+LgoKQmVmb3JlIHRoaXMgcGF0Y2gsIHRoZSBsYXlvdXQgd2FzIGNhbGN1bGF0ZWQgYmVmb3JlIHdh
+aXRpbmcgZm9yIHRoZQpibG9ja2VkIHJkZXYsIGFuZCBub3RoaW5nIGNoZWNrZWQgaXQgYWdhaW4g
+YWZ0ZXJ3YXJkcy4gIFNvIGlmIHRoZQpyZXNoYXBlIG1vdmVkIHBhcnQgb2YgdGhlIGJpbyBkdXJp
+bmcgdGhlIHdhaXQsIHRoYXQgcGFydCB3ZW50IHRvIHRoZQpvbGQgbG9jYXRpb24gYW5kIHdhcyBs
+b3N0LCBubyBtYXR0ZXIgd2hldGhlciB0aGUgcmVzaGFwZSB3YXMgc3RpbGwKcnVubmluZyBvciBo
+YWQgYmVlbiBmcm96ZW4uCgpOb3cgdGhlIHdyaXRlIGlzIHJldHJpZWQgYWZ0ZXIgdGhlIHdhaXQu
+ICBJZiB0aGUgcmVzaGFwZSBpcyBzdGlsbApydW5uaW5nLCB0aGUgYmlvIHNpbXBseSB3YWl0cyBm
+b3IgdGhlIHJlc2hhcGUgdG8gcGFzcyBpdCwgYW5kIG5vdGhpbmcKaXMgbG9zdC4gIFdoYXQgaXMg
+bGVmdCBpcyBhIHJlc2hhcGUgdGhhdCBnZXRzIGZyb3plbiBvciBpbnRlcnJ1cHRlZCBpbgp0aGUg
+bWlkZGxlIG9mIHRoZSBiaW86IHRoZSBwYXJ0IHRoYXQgaXMgbm90IG1vdmVkIHlldCBnb2VzIHRv
+IHRoZSBuZXcKbG9jYXRpb24uICBBbnkgYmlvIGNyb3NzaW5nIHJlc2hhcGVfcHJvZ3Jlc3MgaGFz
+IHRoaXMgcHJvYmxlbSB3aGVuIHRoZQpyZXNoYXBlIGlzIGZyb3plbiwgbm90IG9ubHkgdGhlIG9u
+ZXMgd2FpdGluZyBmb3IgYSBibG9ja2VkIHJkZXYuCgpJJ2xsIHNlbmQgYSBzZXBhcmF0ZSBwYXRj
+aCBmb3IgdGhpcy4KClRoYW5rcwpMaSBZb3Vob25nCgo+LS0gCj5TYXNoaWtvIEFJIHJldmlldyCh
+pCBodHRwczovL3Nhc2hpa28uZGV2LyMvcGF0Y2hzZXQvMjAyNjEyMjkwMjE3MzMuMzQxODY1MS0x
+LWRheW91NTk0MUAxNjMuY29tP3BhcnQ9MTAK
