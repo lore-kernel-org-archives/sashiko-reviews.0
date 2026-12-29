@@ -1,60 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798562818;
-	b=K/zCDCpBwNrG9ZQipyTpRzMOETSfciP0ceoFiccNs5p3flLnsecI2yFfWwx8NwnR6Rpg
-	 Avnik09rvT7ZlMV2orscByjuK8ifyFrV4f/ffEJ32Y1JrXQ8nptWdzAOyFjq36piLEirY
-	 /WEPD/dt5AwxjhqRYBYmMPrfoAr1bBtxwozu4jORds9ic4OzITWrGmyXTSfWo/VsCuHLw
-	 RAhZ7qiuae7xav3G1okUZJqAMwv0bt5yryqdRx4GjeBELgM5HKf1zyrhm3LXZfgq7xrU0
-	 aAraSheTOf8Eah4kqRKPcaBgPa2G1I276isrGOLp/Te1BvohpKpJCYz+5NGLajEV85g==
+	t=1798564983;
+	b=RvHDk3Kfe/X5dEieuAdtvzPy0vlwS14cSEvzGvrL8z0umlMKLuxrLgtLsSF9iuWeChpw
+	 t2rm4EaXN6e5v5MiGFNu6BLCuADyH3zaS6Ql/979b8TQFTkbeQmx5xvr2hngxEhN5/ZRo
+	 wmq6E3IuTCHA4zA/bOGAKe5VDoGJmU2ZnDu9J5/PMVBTMRztpCclRpAzinHgah6Dw/Ide
+	 KXOcI59KGYdaug1fHQWBlfPThchMyEYa6DlZGmWn2wh6S9MirlnVCE8YFS1+/FCfToYMg
+	 rJGHimFf3aryxRmbfrh6Ldpg6o2sZL/zlF+64OmZLojhZMzCAdIpABMYJqIgfz4WiCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798562818;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=M7eMKiY4s1Bvt2KXDlj7Uy323mABDGOgG96CNvvfJr4=;
-	b=hDA3901sbreH5nhEoaWmBoo9n2mWKZtAXxR90NSmQqA787T12lPjwjTUjKoJmzNqy3qW
-	 CZoSnfGivZkStDdVObAlGwdFn3TBwa7XJMJ46fY/vSxUI0P6cd6oS+YKFsgQgbaQsrQRt
-	 PcmCi1bsjcuzGklXhzp2xj1vgHFyHPp/6M5xd4XPNjPrekpWLGZsj1UsiJ7CyodaQ779/
-	 HK8KZNWj2HpwvF2813b9o/f88XTwSMwyxvdhY5O1Z7VWD13AjCC667CfRk3RDAOPh25Ey
-	 Zb9WlDeQDNROzVhV6OxUz+7LHOx53fgEbnolFptY3fXAlI8DKCn2i9orVfEMgZVUDkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798564983;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
+	 Subject:Content-Type:Content-Transfer-Encoding;
+	bh=RuA/Fwu6gLKWUkzIF3VoeI84VRitKHpFFQU3heRe5Mc=;
+	b=VS7ZWM6a5SpT1l/AH6lyH7s1DJcVN/m6wJhw3bQU/FSjtnWcKV77t6K6qZGL0ZcO3O/Q
+	 iqr4BeZKLXj+jnuNKZtZNdGft2UJJEwzuOVg05IqBCnLkF6TCwiWLLaYi5GUZZXQMyhgX
+	 9oNn63iK9iRs+PxPofjc8Ts0OxQsKg6qe+8EG5TnEGmyd89XJXJVovm1vI7YFplPoZwe8
+	 UxXJVRNtRsvMJwAa624mXBPAsc/ZtmZ1p4siALl94dOBpSsSj0JhJEY1OpBnOx8v2xwF0
+	 GyghsKseEczC6bbj6oM0VNQ81P3e5bh06wfQzPUanOUIwVbmXwucQfyPFc4QGLLBwSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=HtMeSVpj;
-	arc=none smtp.remote-ip=109.224.244.18
-Received: from mail-24418.protonmail.ch (mail-24418.protonmail.ch [109.224.244.18])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZjOu2mWC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3DBC606A31F
-	for <sashiko-reviews@lists.linux.dev>; Tue, 29 Dec 2026 16:46:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3DBC606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 128AA606A335
+	for <sashiko-reviews@lists.linux.dev>; Tue, 29 Dec 2026 17:23:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=HtMeSVpj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1798562815; x=1798822015;
-	bh=M7eMKiY4s1Bvt2KXDlj7Uy323mABDGOgG96CNvvfJr4=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=HtMeSVpj4UspULFNxZc+tgZyck2u9HjlOUPPUOfUikZlFO5m2+6gbVRkDrFL7CkQa
-	 OkmMrTbPlbhXUKtlP7+MSL+fkLwOk8rNK5K7VwCuw1m3k/3dQCoSaGLxJWqW8xU2zp
-	 RIAtFS9XzV53UG+o6wyQKbgZGUSVEQcLRELuMlbzYv4d0tk3k8F3+zUYWv/pPtgO74
-	 ZSB9UC7sapw5Th7v1sjxkddCvSXdW4gAN8iP2pwrWxbXtOQX9rrXgXyA35zOB2u5pZ
-	 klpiZCt07evywe0wwCm5LIOW99zftFEoK0j7RFre7LCImtJosHtS8ksYliera+xNJV
-	 +kB+Ql+tjNv4g==
-Date: Tue, 29 Dec 2026 16:46:50 +0000
-To: sashiko-reviews@lists.linux.dev, linux-input@vger.kernel.org
-From: Owen <the.coding.email@proton.me>
-Cc: dmitry.torokhov@gmail.com
-Subject: Re: [PATCH] HID: bpf: fix input mapping for Freaks and Geeks A11
-Message-ID: <249d2148-36e2-4166-ba12-40839838358a@proton.me>
-In-Reply-To: <sashiko-outbox-290652@kernel.org>
-References: <20261228165945.27353-1-the.coding.email@proton.me> <sashiko-outbox-290652@kernel.org>
-Feedback-ID: 244981582:user:proton
-X-Pm-Message-ID: 9613fa95e66b48bbef4bc8755c937c055222f116
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZjOu2mWC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 335A21F000DA;
+	Tue, 29 Dec 2026 17:23:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798564982;
+	bh=RuA/Fwu6gLKWUkzIF3VoeI84VRitKHpFFQU3heRe5Mc=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=ZjOu2mWCKdsnmzqkAqcrROV6Js6RdJbWMnpTWBQdkiiHZZQKwjrE7B953gpFaxRSt
+	 pONoYP9a02nPBahuTdXBV6cg7vg2KD3eoPuwm4Yzy5/caXX7ClgG8n7yVD3fjnxIeL
+	 LgHTyoFCDksmBQFGfd/aYEN77TGXNgLLdWkFVfND4xEFwi9wAC/tjXdpDrOYUv3510
+	 JgtgvAdovVHoPAfdY4ypyNLxENaKVMt8qG8VG2mznWshU92LAfwo/hQJmO6Wyu2JnG
+	 9gt+o6UvCuf0yfsZK3EszPH5UCAKg9QkL0yXPJxyFFobuCSUdZnpFULL5Jt29QEXJr
+	 zWG8j524GzJYw==
+Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 8E0A8198003A;
+	Tue, 29 Dec 2026 12:23:00 -0500 (EST)
+Received: from ams-imap-19 ([10.64.2.39])
+  by ams-compute-01.internal (MEProxy); Tue, 29 Dec 2026 12:23:00 -0500
+X-ME-Sender: <xms:cewza48TxM3WbTN7RLDk9kR40QLJoGjN9A03HVYuzfKjk3GNxc8iiQ>
+    <xme:cewza7ihcaulF9XI1k6IeQvdTUnza9m1TlKj3I8Bba6A28yYGEoDLPcyfkEOQMJW8
+    VUghI_P2vl73TF74YNXhcM69Zq7bs4y8uVKEOYg2chUd8ZL2IXAEyda>
+X-ME-Proxy-Cause: dmFkZTFoPw7g/g6HV6domt/7qxIfW4sRk93MWphwH2h2KcJ1l5QPx9WQowy6dawvOX5GfQ
+    YbB5v6Z7O2USNWeUHtYC5rEmdU5hevBDh7uH+cr2ynfZ6kJkEBSlQVMXzKVz+wJmlTWGqU
+    CVnLumdlFfhjcblrmffsCB+X4yKBAbMheZB+X2XggCptDFi62Verzgq3xlTmBReqsslgft
+    osNztkpGZGyBheTrSu2nQuMZDq9yJ3IpHG7Fq9kj73igtsWaTn8hz+wDdtUwM4NO8WfSmp
+    iGlxnHVCbyy34JTz6RAkEesGcuvRWwOSElZfvHc9+jKzwtGXWBANQXnfxB7lHTFBLzXAqe
+    TFkEPsU8Ls7Cssw9f545su3Y0HGjGth123GNN+oDOiAWq2o9m36uEupINUjXOY+Vwzdk26
+    L+uxK5dbXxk9/Z2/yQAZqu5EsT/ipCs5Qu0Y6uS5S4L66j6JuglwIHEHBe5XoHNhlTNHim
+    HYCLuwIBndlebogavSMR7o8YZcOCAk+MWY3Hqiuw0W8NgFOedxWGbWm6bhc8qw3VU4D783
+    OFusNg0x8kM0vznIeGcQ7LFF686OJ1Lj2eqcZHGG+Cx6pyQf1zHiKPZuZLK9IvZlfhyYVT
+    TOy//0UrXVlIvmDJ3BjhH/S4E9z/5c5UYiNe3eozukM/kMHK/tgsolqltETw
+X-ME-Proxy: <xmx:dOwza7g0GzrZd33kcSwymEbbtlyqWnaIKcMKcyZyj5aJhiE1RtF3Lg>
+    <xmx:dOwzawPTBBss-9rc2Uonqdsnr7xd9Qm_w6_OGslfyjgMPqaxtIIKow>
+    <xmx:dOwza2pM4YCrx7Xq1f7YAQNdqhITbLikfP_NxkTOnOcVy8Sehbj5DQ>
+    <xmx:dOwzay5LxQoDhspKBz2K6qvBdJwopbevsxv1Qhvcb7jWrhuE4see8w>
+    <xmx:dOwza0iaQgFlf3a0N3Vy5ILC-S1rsUzuPm16o5WEpjqIr8T2pNveoPf3>
+Feedback-ID: ia3204a8f:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id CEAA32F8005A; Tue, 29 Dec 2026 12:22:57 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -64,117 +77,74 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Tue, 29 Dec 2026 22:22:06 +0500
+From: "Imre Kaloz" <kaloz@kernel.org>
+To: sashiko-reviews@lists.linux.dev, "Petr Mladek" <pmladek@suse.com>,
+ "John Ogness" <john.ogness@linutronix.de>
+Cc: "Steven Rostedt" <rostedt@goodmis.org>,
+ "Sergey Senozhatsky" <senozhatsky@chromium.org>,
+ "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ "Esben Haabendal" <esben@geanix.com>,
+ "Samuel Thibault" <samuel.thibault@ens-lyon.org>, printk@lists.linux.dev,
+ linux-serial@vger.kernel.org
+Message-Id: <c4183bfe-d5f6-4c65-abba-572b334a8cca@app.fastmail.com>
+In-Reply-To: <sashiko-outbox-291542@kernel.org>
+References: <20261229124402.30726-1-kaloz@kernel.org>
+ <20261229124402.30726-2-kaloz@kernel.org> <sashiko-outbox-291542@kernel.org>
+Subject: Re: [PATCH 1/2] printk: make the braille write path work without CONFIG_PRINTK
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Thanks for the review.
+On Tue, Dec 29, 2026, at 17:52, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] printk: nbcon_can_proceed() !CONFIG_PRINTK stub still returns
+>   false
+> --
+>
+> commit b44cd00d6e234b065ca2c37bd2d5868738867699
+> Author: Imre Kaloz <kaloz@kernel.org>
+>
+> printk: make the braille write path work without CONFIG_PRINTK
+>
+> This commit updates the !CONFIG_PRINTK nbcon stubs in include/linux/console.h
+> so that braille_write() can acquire an nbcon console, populate the write
+> context, and enter or exit unsafe sections.
+>
+>> diff --git a/include/linux/console.h b/include/linux/console.h
+>> index b5f42844f1a43..db69fdec28b3c 100644
+>> --- a/include/linux/console.h
+>> +++ b/include/linux/console.h
+>
+> [ ... ]
+>
+>> @@ -690,21 +690,33 @@ static inline void nbcon_cpu_emergency_enter(void) { }
+>>  static inline void nbcon_cpu_emergency_exit(void) { }
+>>  static inline bool nbcon_can_proceed(struct nbcon_write_context *wctxt) { return false; }
+>>  static inline void nbcon_write_context_set_buf(struct nbcon_write_context *wctxt,
+>> -					       char *buf, unsigned int len) { }
+>> -static inline bool nbcon_enter_unsafe(struct nbcon_write_context *wctxt) { return false; }
+>> -static inline bool nbcon_exit_unsafe(struct nbcon_write_context *wctxt) { return false; }
+>> +					       char *buf, unsigned int len)
+>> +{
+>> +	wctxt->outbuf = buf;
+>> +	wctxt->len = len;
+>> +}
+>> +
+>> +/* Without printk there is no console ownership to lose. */
+>> +static inline bool nbcon_enter_unsafe(struct nbcon_write_context *wctxt) { return true; }
+>> +static inline bool nbcon_exit_unsafe(struct nbcon_write_context *wctxt) { return true; }
+>
+> [Severity: Low]
+> Should nbcon_can_proceed() also return true without CONFIG_PRINTK?
 
-I tested both X/Y mappings on the A11 in Steam=E2=80=99s controller test. W=
-ith=20
-the submitted |xpad|mapping, physical X and Y light up the expected=20
-indicators. With the positional mapping (|BTN_WEST|for physical X and=20
-|BTN_NORTH|for physical Y), Steam shows X as Y and Y as X.
+It has no callers in the tree, so I left it alone. Braille output only
+depends on the stubs changed here.
 
-I understand why the positional mapping matches the Linux gamepad=20
-specification. I haven=E2=80=99t ruled out a saved Steam layout, so I plan =
-to=20
-keep the submitted mapping in v2 for now. Would you prefer that I use=20
-the positional mapping for this device?
+Returning true would be consistent with nbcon_enter_unsafe() and
+nbcon_exit_unsafe(), though. Petr, John, if you prefer that, I can
+change it in a v2.
 
-I=E2=80=99ll also cast |sizeof(original_rdesc)|to |__s32|in v2 so it matche=
-s the=20
-type of |hctx->size|.
 
 Thanks,
-Owen
-
-On 12/28/26 12:14 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] HID: bpf: Zeroplus fixup swaps BTN_WEST and BTN_NORTH vs
->    gamepad.rst
-> - [Low] HID: bpf: signed-unsigned comparison of hctx->size in
->    zeroplus_fix_rdesc()
-> --
->
-> commit d2d887ea44b9a8b9b064fc6f9a2ed513a27487e6
-> Author: Owen <the.coding.email@proton.me>
->
-> HID: bpf: fix input mapping for Freaks and Geeks A11
->
-> This patch adds a HID-BPF report descriptor fixup for the Freaks and Geek=
-s
-> A11 gamepad (0c12:0e16) to relabel its right-stick and trigger axes and
-> assign explicit button usages.
->
->> diff --git a/drivers/hid/bpf/progs/Zeroplus__PC-PS3-Android-Gamepad.bpf.=
-c b/drivers/hid/bpf/progs/Zeroplus__PC-PS3-Android-Gamepad.bpf.c
->> new file mode 100644
->> index 0000000000000..ddaeb87887be2
->> --- /dev/null
->> +++ b/drivers/hid/bpf/progs/Zeroplus__PC-PS3-Android-Gamepad.bpf.c
-> [ ... ]
->
->> +/*
->> + * Replace the consecutive Button Page range with one usage per report =
-bit.
->> + * The slot numbers are zero-based and refer to the unpatched descripto=
-r.
->> + * Use the face-button codes reported by xpad for Xbox-style controller=
-s.
->> + * Map the Home button to Guide. Expose the separate pad click as an
->> + * additional gamepad button using Button Page usage 17.
->> + */
->> +static const __u8 button_usages[] =3D {
->> +=090x09, 0x04,=09=09/* Slot  0: X           -> BTN_X */
->> +=090x09, 0x01,=09=09/* Slot  1: A           -> BTN_SOUTH */
->> +=090x09, 0x02,=09=09/* Slot  2: B           -> BTN_EAST */
->> +=090x09, 0x05,=09=09/* Slot  3: Y           -> BTN_Y */
-> [Severity: Medium]
-> Should Slot 0 and Slot 3 swap usages 0x05 (BTN_WEST) and 0x04 (BTN_NORTH)
-> to match Documentation/input/gamepad.rst?
->
-> In hidinput_configure_usage(), Button Page usage 0x04 maps to BTN_NORTH
-> (0x133, BTN_X) and 0x05 maps to BTN_WEST (0x134, BTN_Y).  Mapping physica=
-l
-> West (Slot 0) to 0x04 and physical North (Slot 3) to 0x05 follows legacy
-> xpad rather than the physical-position rule in gamepad.rst.
->
-> Userspace following the Linux Gamepad Specification will see BTN_WEST and
-> BTN_NORTH swapped, and once distributed via udev-hid-bpf this becomes
-> user-visible ABI.  Compliant in-tree fixups such as hid-bigbenff.c map
-> Slot 0 to 0x05 and Slot 3 to 0x04 instead.
->
-> [ ... ]
->
->> +SEC(HID_BPF_RDESC_FIXUP)
->> +int BPF_PROG(zeroplus_fix_rdesc, struct hid_bpf_ctx *hctx)
->> +{
->> +=09const size_t new_button_usage_end =3D BUTTON_USAGE_OFFSET + sizeof(b=
-utton_usages);
->> +=09const size_t added_bytes =3D new_button_usage_end - BUTTON_USAGE_END=
-;
->> +=09const size_t new_size =3D sizeof(original_rdesc) + added_bytes;
->> +=09__u8 *data =3D hid_bpf_get_data(hctx, 0, new_size);
->> +
->> +=09if (!data || hctx->size !=3D sizeof(original_rdesc) || !matches_orig=
-inal_descriptor(data))
->> +=09=09return 0;
-> [Severity: Low]
-> Will hctx->size !=3D sizeof(original_rdesc) trigger a -Wsign-compare warn=
-ing
-> when built in udev-hid-bpf?
->
-> hctx->size is signed __s32 while sizeof() returns size_t.  Downstream
-> udev-hid-bpf builds files from drivers/hid/bpf/progs/ with -Wsign-compare
-> and -Werror, as noted in commit e43d74d66b5e ("HID: bpf: fix some signed
-> vs unsigned compiler warnings").
->
-> Casting sizeof(original_rdesc) to (__s32) or checking hctx->size < 0 firs=
-t
-> avoids the warning.
->
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228165945.27=
-353-1-the.coding.email@proton.me?part=3D1
-
+Imre
