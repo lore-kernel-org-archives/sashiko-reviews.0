@@ -1,60 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798583396;
-	b=qWS/uiZ4r6H87Y3TmcmxZHJNgs3qSaN4CGobr30aBDcCfWtYIO0+uNQhJhs3mwvw7jHb
-	 bz4ppHUWSh0Y2bujhzK3L3IC4RYNO4NdIGWtpYUyNE0Uk3K+VdzF8tmPLonYFfWMwHHps
-	 erzlvsOh6J5nnKk69dGkbqkyYgR1q3cRpXVN64pgb5ooPU9sspAtPKvlPlUp5bmt80WNB
-	 iGs3dFY4jbuMYu/9hSGY7/gSgRpI9UghpXiCG3hJtqGCk2kJy0UgLna/jLhN7PcO79LIP
-	 2/nQjiKqXXGePif45VECzkUYcxN8iVpidY4tE0QyiiRu9c6ANLNCA8ptmvQlazgF52A==
+	t=1798583601;
+	b=gxKVrLlHrEsvXvT9NKSOWLNoONF9rGGJBtp17d9I0oZmhWGNSzAV10Po5iyUp3ytPXqq
+	 +m/vn1slndwd7EsbufxAbMl/rQ1OR/3TAwcldYkqIAyfQCnD6AH5fBRaX/Zao6/IRFu85
+	 Q6FEftB8riNgbAroVN8jKW0j4B2EyActzXFNb1VwphaAqskj0qb/iYveNy0py85iWro5i
+	 FOP74OnG8lFRDDl9uWmPa49RqP4Wi/uJakT6rz0viY/bpNFJGP5HC6cMgwK5UAstf21ms
+	 Rqioj1cXpTTzjUuo4M+HsR1WkwgYFAayNRpLhwETVV1UrMnNBYRARc0bajGN7A194KA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798583396;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=X0EBBGREoBgTW6NhAy4EiuvLS4SOFRO+pDxBhX/+SOA=;
-	b=rIxJVWHLmTLo1xMSJdJFm81xeajP3IwL8YcG/3gqWXkQL2FCRAaONt370r6W48txpJS4
-	 TFUsWNvCCeEtllDrUsbgzykRK4rCYpwxnoKfHDkwQe0OeJddJdWIIvZHc8kgYcWqVfH1a
-	 HqIq7bZuK/qhYMuumwT+gpQiih3+CQ7+Y14Ts8/e07NN2hMSU0gkR6GVA4H7yLf/62DtW
-	 vN6Hodp0CXGV8yKiE/gNQjCFhNNzu533DHoUTy7MfCD7vRgtB14S2vhtZ3KYW+V/P5J5a
-	 Za1F/vaAwcBbIBhE5N0YU7nMroaW6EqvMcPWAywAVz9wKgY1dIEFFDQMG9jIAjvyAwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798583601;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=gxvYa9xRet2Vv030xVIvxMWRguOOxozGLXbTKROnVoQ=;
+	b=Dw4fVeIi/XN81xAHmH/xKO6L8Nhiql2FqsKbX97/TqCJeg4HQqk35dyy60ioQKy5axyz
+	 nN/UpX0EJcDFZKo1FwWem9+86XMjNNBlm0IABVuI1D4VBtHol+/wSilR1dQx/3VQMX7mn
+	 jrECuS72b9QoT7xqvqUbS/+rmqMS4x36SOQrwzHLqJMJn/mIcy41R5b8ULanJ/zra15HD
+	 IyY1DFINStUAeV15c2ao95SEDe6az7tW76rkAnka8JCNBEY6wMLOCFfLmHf+uV5e8JBU6
+	 odTBf5BVnxGi6LESfJCi2tLngRUSUHFP0vCHhdathgPmAHk4ZxPgkAg2QxRZLne7DJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=raidlab.org;
-	spf=pass smtp.mailfrom=raidlab.org;
-	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=yuHSCOJi;
-	arc=none smtp.remote-ip=185.70.43.97
-Received: from mail-4397.protonmail.ch (mail-4397.protonmail.ch [185.70.43.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=purestorage.com;
+	spf=pass smtp.mailfrom=purestorage.com;
+	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=MuCqH6cx;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F261606A31F
-	for <sashiko-reviews@lists.linux.dev>; Tue, 29 Dec 2026 22:29:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F261606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1D44606A31F
+	for <sashiko-reviews@lists.linux.dev>; Tue, 29 Dec 2026 22:33:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1D44606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=yuHSCOJi
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
-	s=protonmail; t=1798583392; x=1798842592;
-	bh=X0EBBGREoBgTW6NhAy4EiuvLS4SOFRO+pDxBhX/+SOA=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=yuHSCOJiq4SDszSHfztkwIKboCtQegeP9/EDQb87paGzSno/H2XzwtyWf7Kj3YSqJ
-	 NwUsYnXQbcEsY+O0HsMwClBQ+/5qgt5kI1L5cOVWyc6QCLK9BJMRykFUFfsrcqrf0u
-	 iH7//NjGimtn6CR9nilrSnxYSCIQBM+Q8oD1MvIOBHpl6G1z3p7KQYQVi60gzDFYXP
-	 KtNSFALG+62J0XNywfHVLkB5jaY2+7Ewx4s2eZnF/ho1S2CI1UpJ8jzhnAqp/zZRmf
-	 LmT0qTNQfpjoUFZ/BS3aFuiOckSmfCH08hmSsbjKvWFNBh8vM9IDlS9P/1tAMbErUD
-	 +Vtbt3ie9VDhA==
-Date: Tue, 29 Dec 2026 22:29:48 +0000
+	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=MuCqH6cx
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38a2a394335so8757621eec.1
+        for <sashiko-reviews@lists.linux.dev>; Tue, 29 Dec 2026 14:33:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=purestorage.com; s=google2022; t=1798583600; x=1799188400; darn=lists.linux.dev;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gxvYa9xRet2Vv030xVIvxMWRguOOxozGLXbTKROnVoQ=;
+        b=MuCqH6cxlzICVOdyX6Gm1pNPkXtO71zJW0kgt+Ldm3fxOv4qWQTHzU3P6kir/z4hgA
+         4rJ4U6NMAYWPJf3kZXAl93Nov+bV4BbgdLIRfMa+MgkIEroixj4xNjYu/L0X9TjnBC2t
+         3HhMHck0Clu6Ld+XWsWfveXjFLb6e3LR43WTNV8EbR0WBTMwmy9KerQoO0Rj1vYJl9L6
+         8CMNrMg8OBAQPnAMIqsUpbnmzxXQeNPtXh4GeF7kvO17Am8GrISCKEW/bGKDBK+FYCVM
+         FbBXtmMLjGhq+LaPY+Ov+RMmHdLk37FmqWiDb57+JZbeIl0tE/x9CqB7QYAOClr1JEWi
+         tBCA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798583600; x=1799188400;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=gxvYa9xRet2Vv030xVIvxMWRguOOxozGLXbTKROnVoQ=;
+        b=KW/U+dYV2P8umiAfo3wvjLEVtbu2288yTuKS26JTSSmaiWC5VKHZi2sc2mztTXpjsP
+         DLTyzlOIvmzHuitEC2PN7Iq/HM9AfXxkg2Oz+1HCyWiYLc7paGuO/p0Y5ZTC5/kfdJgd
+         lwHzLICnKeGsR48Vst62cws/UpwYsAN0K627R09AOjV8jk8OBPt+TmZMrxUOaw610cQa
+         j0WvzUeRQG+8A/+wV+ogdO+Z/MDxwzzCuepH8ibXshv0oudg1hr3M8jjLzZ2QIfPcJQ2
+         2DhdJ9b4hOg/WbWA+eIsq7oQvhUzRyna1UHDgnltI44cqUCSxAzAbb7SSRJIKSUXSM69
+         a0PA==
+X-Gm-Message-State: AB4q+uFZAoaKzJWLIfK8in3PhsJvtrWyGl1/Oqq3Pp6UF7+/xJBdFXfz
+	7snaDXUeFcctNtmU9A8nJsThja4uC4G3/n4tc2T3xVipR3XfdjtRIuh2268K5faPGFr7tuQEEgP
+	Ma2jo3jhSwSatndWQkFiwsemratqlWtbd9S+S1skuJX8sHH7ufQ1vcoOqxvkAWaWJsSvlVTAi9s
+	R9NaWFxHRySvp8regtg+yIByrgPGP8qa4ckIGDI1JYisAa1XPIiarTDftafC+b
+X-Gm-Gg: AZFdTZeZbW9eGlFKkIW9z/LDxZmRFgv3G4o8O1xtF35MWxKLHghvhWau9byXDL7KxK8
+	rDqvQUahhgsefLGx0ya/T1TSZpfFyAuk/jjlBsxtRe628i32JRQ9s1fExdSmILWxkrruGjBP+6d
+	z2821xayCsnCkdseAwkNKms7T0GAnSYgT6Js2wgzp5sn+KjcFYGfCm+hLJrLk39ddgIyUL2FeWo
+	Bq22P/fg6gtRq3FKanB9jqZCa8rkClQiSuJFhJdzFdd/QbY9gLxlgmc/61wwx0rt718iSmuUu/4
+	rToEAMlIIynmYpkjqw7yHqpEKLO7WyHP8QyVj4FdjDBAovqNPFW0hRK1VRmXkU+beRbt/oiZ7Xe
+	DNb9NpO9rCvM3XkPcuImKSQhtjrE9mnuzPfjTyXpG/d+o0gevVfNezsIHpcrN1yC+eISMz+1aYb
+	J1+PbIFiyqS1ynO33ZHQwOitcpgiuQa+ahTLYazCYtUmtqXH/jSicOsp1ZT6HcsNQvgVr/4cWx8
+	qwMCd2dLtgZfNgUmHuwBWmxx+QBikmgfZFzZtAmHwUDYd0Nzs20XyuSUeYUjRY/Nph7wYd/pP08
+	FodFdTtxXUxUttxgyf4cDxsxeOP8VGHR3L8pLng0ffxUsm0HdiYM4UTQSdxiEUtAFMTqCVLb
+X-Received: by 2002:a05:7300:3082:b0:38d:ee1:4198 with SMTP id 5a478bee46e88-38d0ee1461bmr33279244eec.22.1798583599374;
+        Tue, 29 Dec 2026 14:33:19 -0800 (PST)
+Received: from medusa.lab.kspace.sh ([208.88.152.253])
+        by smtp.googlemail.com with ESMTPSA id 5a478bee46e88-38d3c3397f5sm40696695eec.6.2026.12.29.14.33.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 14:33:18 -0800 (PST)
+Date: Tue, 29 Dec 2026 14:33:18 -0800
+From: Mohamed Khalfella <mkhalfella@purestorage.com>
 To: sashiko-reviews@lists.linux.dev
-From: Miroslav Cimerman <mc@raidlab.org>
-Cc: linux-nvme@lists.infradead.org, Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>, Jens Axboe <axboe@kernel.dk>
-Subject: Re: [PATCH] nvmet: retry a buffered request that was only partly completed
-Message-ID: <x4gYGE5oashiXV2iNKKpAaEWSlPb7_2t2zqB2l6-vJRXRVuvrQ4V1E3eMIy6sQF0MZJpbdHaGROINqpgKZGjTjSn35IZOCw5B3dQiija19k=@raidlab.org>
-In-Reply-To: <sashiko-outbox-292091@kernel.org>
-References: <20261229204753.4136459-1-mc@raidlab.org> <sashiko-outbox-292091@kernel.org>
-Feedback-ID: 232820807:user:proton
-X-Pm-Message-ID: 7f9bd118a3b9c65ed349fa193bf536ec14859467
+Cc: linux-nvme@lists.infradead.org
+Subject: Re: [PATCH v8 11/17] nvme-rdma: Use CCR to recover controller that
+ hits an error
+Message-ID: <20261229223318.GH1108563-mkhalfella@purestorage.com>
+References: <20261224041350.4091690-1-mkhalfella@purestorage.com>
+ <20261224041350.4091690-12-mkhalfella@purestorage.com>
+ <sashiko-outbox-286859@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -64,114 +99,255 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-286859@kernel.org>
 
-sashiko-bot@kernel.org <sashiko-bot@kernel.org> wrote:
-
-> Thank you for your contribution! Sashiko AI review found 2 potential
+On Thu 2026-12-24 04:28:24 +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 5 potential
 > issues to consider:
-> - [High] nvmet: nvmet_file_execute_io() replays partial buffered writes
->   from offset 0
-> - [Medium] nvmet: full retry after partial NOWAIT I/O duplicates copies
->   and FUA flushes
+> - [High] nvme-rdma: nvme_rdma_timeout() completes I/O during fencing if
+>   deleted
+> - [Medium] nvme: nvme_find_ctrl_ccr() skips lower-cntlid controllers in
+>   unsorted list
+> - [Medium] nvme: missing try_module_get() in nvme_find_ctrl_ccr() allows
+>   UAF on unload
+> - [Medium] nvme-rdma: fencing_work on nvme_wq stalls ccr_work under
+>   reclaim/load
+> - [Low] nvme: 32-bit overflow in nvme_fence_timeout_ms() and
+>   msecs_to_jiffies()
 > --
->=20
-> commit 372886fd4fc4bccd26c9bfe28769a766f3012b90
-> Author: Miroslav Cimerman <mc@raidlab.org>
->=20
-> nvmet: retry a buffered request that was only partly completed
->=20
-> When buffered I/O with IOCB_NOWAIT completes only part of a request,
-> nvmet_file_execute_io() now returns false so the request is retried in
-> full without IOCB_NOWAIT on buffered_io_wq.
->=20
-> > diff --git a/drivers/nvme/target/io-cmd-file.c b/drivers/nvme/target/io=
--cmd-file.c
-> > index a2f89ff46229c..ba800470bd1be 100644
-> > --- a/drivers/nvme/target/io-cmd-file.c
-> > +++ b/drivers/nvme/target/io-cmd-file.c
-> > @@ -193,6 +193,10 @@ static bool nvmet_file_execute_io(struct nvmet_req=
- *req, int ki_flags)
-> >
-> >  =09ret =3D nvmet_file_submit_bvec(req, pos, bv_cnt, total_len, ki_flag=
-s);
-> >
-> > +=09/* Only a part was done without waiting. Retry the whole request. *=
-/
-> > +=09if ((ki_flags & IOCB_NOWAIT) && ret >=3D 0 && ret !=3D total_len)
-> > +=09=09return false;
+> 
+> commit e18e4e4fd37845a3e819de1d0836fb08b7bbfcb0
+> Author: Mohamed Khalfella <mkhalfella@purestorage.com>
+> 
+> nvme-rdma: Use CCR to recover controller that hits an error
+> 
+> This commit transitions a live nvme-rdma controller to NVME_CTRL_FENCING on
+> error and runs nvme_fence_ctrl() from ctrl->fencing_work before starting
+> error recovery.  It also rearms timed-out requests while in
+> NVME_CTRL_FENCING and flushes fencing_work in nvme_rdma_stop_ctrl().
+> 
+> > diff --git a/drivers/nvme/host/rdma.c b/drivers/nvme/host/rdma.c
+> > index c45e45dec2878..66988c17755c4 100644
+> > --- a/drivers/nvme/host/rdma.c
+> > +++ b/drivers/nvme/host/rdma.c
+> 
+> [ ... ]
+> 
+> > @@ -1147,6 +1149,26 @@ static void nvme_rdma_reconnect_ctrl_work(struct work_struct *work)
+> >  	nvme_rdma_reconnect_or_remove(ctrl, ret);
+> >  }
+> >  
+> > +static void nvme_rdma_fencing_work(struct work_struct *work)
+> > +{
+> > +	struct nvme_rdma_ctrl *rdma_ctrl = container_of(work,
+> > +			struct nvme_rdma_ctrl, fencing_work);
+> > +	struct nvme_ctrl *ctrl = &rdma_ctrl->ctrl;
+> > +	unsigned long rem;
 > > +
-> >  =09switch (ret) {
-> >  =09case -EIOCBQUEUED:
-> >  =09=09return true;
->=20
-> [Severity: High]
-> Can replaying a partially completed buffered write from offset 0 silently
-> corrupt data on filesystems that support async buffered writes?
->=20
-> XFS and Btrfs both set FMODE_NOWAIT and FOP_BUFFER_WASYNC.  When an
-> IOCB_NOWAIT write W1 dirties earlier folios [pos, pos + ret) and hits
-> -EAGAIN on a later folio, xfs_file_buffered_write() or
-> btrfs_buffered_write() drops the inode lock and returns ret.  Returning
-> false here queues W1 on buffered_io_wq with no range lock held:
->=20
-> CPU0                              CPU1
-> nvmet_file_execute_rw() (W1: A)
->   nvmet_file_execute_io(..., IOCB_NOWAIT)
->     xfs_file_buffered_write()
->       copy A to [pos, pos + ret)
->       xfs_iunlock()
->       return ret
->   nvmet_file_submit_buffered_io()
->                                   read R1 [pos, pos + ret) -> sees A
->                                   write W2 [pos, pos + ret) =3D B -> ok
-> nvmet_file_buffered_io_work()
->   nvmet_file_execute_io(W1, 0)
->     write A to [pos, pos + total_len)  <-- overwrites B with A
->=20
-> Both W1 and W2 complete with NVME_SC_SUCCESS, so the committed update B
-> from W2 is silently lost even though W2 started after R1 already observed
-> W1's write.  Advancing pos and the remaining bvec/iter state by ret (like
-> io_uring's io_write() does), or skipping IOCB_NOWAIT for buffered writes,
-> would avoid re-writing already-published bytes.
-
-The case that Sashiko points out here (A written and read, B written,
-A written again) needs 2 writes in-flight at the same time, and to the
-best of my knowledge the NVMe spec does not guarantee any order of
-these [1]. It seems like this would be an issue only for a misbehaving
-host, right?
-
-Either way, would you like me to handle this? If yes, I would do the
-position advancement as Sashiko suggests.
-
+> > +	/* Skip fencing if the controller has been deleted */
+> > +	if (nvme_ctrl_state(ctrl) != NVME_CTRL_FENCING)
+> > +		return;
+> > +
+> > +	rem = nvme_fence_ctrl(ctrl);
+> > +	if (rem)
+> > +		dev_info(ctrl->device, "CCR failed, starting error recovery\n");
+> > +
+> > +	nvme_change_ctrl_state(ctrl, NVME_CTRL_FENCED);
+> > +	if (nvme_change_ctrl_state(ctrl, NVME_CTRL_RESETTING))
+> > +		queue_work(nvme_reset_wq, &rdma_ctrl->err_work);
+> > +}
+> 
 > [Severity: Medium]
-> Even without concurrent writers, does retrying the full request from offs=
-et
-> 0 duplicate work on partial reads and FUA writes, and bounce EOF reads
-> unnecessarily?
->=20
-> On a partially cached buffered read, filemap_read() has already copied
-> [pos, pos + ret) into req->sg, so replaying from pos rebuilds req->f.bvec
-> and copies that prefix a second time.
->=20
-> On a buffered FUA write over XFS or Btrfs, nvmet_file_submit_bvec() sets
-> IOCB_DSYNC alongside IOCB_NOWAIT.  Both xfs_file_buffered_write() and
-> btrfs_do_write_iter() call generic_write_sync() on the partial prefix
-> before returning ret, so the retry re-dirties and flushes [pos, pos + ret=
-)
-> a second time.
->=20
-> Finally, filemap_read() returns -EAGAIN rather than 0 when blocked before
-> copying any bytes, so checking ret >=3D 0 instead of ret > 0 also bounces
-> ret =3D=3D 0 (EOF) through buffered_io_wq before it still fails with -EIO=
-.
+> Can nvme_fence_ctrl() skip remaining live source controllers when CCR fails
+> on the first candidate?
+> 
+> nvme_init_subsystem() appends controllers to subsys->ctrls in connection
+> order via list_add_tail(), so the list is not sorted by cntlid.  However,
+> nvme_find_ctrl_ccr() breaks on the first live entry with
+> ctrl->cntlid >= min_cntlid, and nvme_fence_ctrl() advances
+> min_cntlid = sctrl->cntlid + 1 after a failed attempt.
+> 
+> If subsys->ctrls holds cntlid 10 followed by cntlid 5 and CCR fails on 10,
+> min_cntlid becomes 11 and the next lookup skips cntlid 5 instead of trying
+> it, causing CCR fencing to fail prematurely.  Selecting the candidate with
+> the smallest cntlid >= min_cntlid across the full list (or keeping
+> subsys->ctrls sorted) would avoid this.
 
-Yes, the ret > 0 check would be better and save a "roundtrip" before
-returning -EIO.
+This is the same issue reported on patch 8. A controller can only be
+missed after CCR has already failed on another one, and in that case we
+fall back to time-based recovery. I will address it in a follow-up
+patch.
 
-[1] NVM Command Set Specification revision 1.1, section 2.1.2 Command
-    Ordering Requirements
+> 
+> [Severity: Medium]
+> Can nvme_put_ctrl_ccr() trigger a use-after-free in unloaded module memory
+> if the source controller belongs to another transport module?
+> 
+> nvme_find_ctrl_ccr() pins the source controller with nvme_get_ctrl() and
+> blk_get_queue(), but does not take a module reference with
+> try_module_get(ctrl->ops->module).  In a mixed-transport subsystem (for
+> example, nvme-rdma fencing via an nvme-tcp controller), unloading the
+> source transport module can complete while nvme_issue_wait_ccr() sleeps:
+> 
+> kworker (nvme-rdma)               rmmod nvme_tcp
+> nvme_rdma_fencing_work()
+>   nvme_fence_ctrl()
+>     nvme_find_ctrl_ccr()
+>       nvme_get_ctrl(sctrl)
+>     wait_for_completion_timeout()
+>                                   nvme_tcp_cleanup_module()
+>                                     nvme_delete_ctrl(sctrl)
+>                                     flush_workqueue(nvme_delete_wq)
+>                                       nvme_put_ctrl(sctrl)  /* ref > 0 */
+>                                   /* nvme_tcp.ko unloads */
+>     nvme_put_ctrl_ccr(sctrl)
+>       nvme_put_ctrl(sctrl)
+>         nvme_free_ctrl(sctrl)
+>           sctrl->ops->free_ctrl()  <-- use-after-free
+> 
+> Pinning ctrl->ops->module with try_module_get() in nvme_find_ctrl_ccr() and
+> releasing it in nvme_put_ctrl_ccr() would keep the transport module loaded
+> until fencing is done with sctrl.
 
-Thanks,
-Miroslav
+This is the same issue reported on patch 10. I changed
+nvme_find_ctrl_ccr() to take a reference on the source controller's
+transport module, and nvme_put_ctrl_ccr() to drop it.
+
+> 
+> [Severity: Low]
+> Can nvme_fence_timeout_ms() overflow 32-bit arithmetic or get truncated by
+> msecs_to_jiffies() for large keep_alive_tmo values?
+> 
+> nvmf_parse_options() allows keep_alive_tmo up to INT_MAX, stored in the
+> unsigned int ctrl->kato.  In drivers/nvme/host/nvme.h,
+> nvme_fence_timeout_ms() computes 3 * ctrl->kato * 1000 (or 2 * ctrl->kato
+> * 1000) in 32-bit unsigned int arithmetic before widening to unsigned long,
+> so large kato values wrap modulo 2^32 to a tiny timeout and abort fencing
+> prematurely.
+> 
+> Even without wrapping, nvme_fence_ctrl() passes the unsigned long timeout
+> to msecs_to_jiffies(), which truncates to unsigned int and returns
+> MAX_JIFFY_OFFSET whenever bit 31 is set, leaving an effectively infinite
+> fencing deadline.
+
+This is the same issue reported on patch 8. It takes a KATO of more than
+16 days for this to overflow. That is not a realistic value, so I will
+leave this as is.
+
+> 
+> [ ... ]
+> 
+> > @@ -1174,11 +1196,11 @@ static void nvme_rdma_error_recovery_work(struct work_struct *work)
+> >  
+> >  static void nvme_rdma_error_recovery(struct nvme_rdma_ctrl *ctrl)
+> >  {
+> > -	if (!nvme_change_ctrl_state(&ctrl->ctrl, NVME_CTRL_RESETTING))
+> > +	if (!nvme_change_ctrl_state(&ctrl->ctrl, NVME_CTRL_FENCING))
+> >  		return;
+> >  
+> > -	dev_warn(ctrl->ctrl.device, "starting error recovery\n");
+> > -	queue_work(nvme_reset_wq, &ctrl->err_work);
+> > +	dev_warn(ctrl->ctrl.device, "starting controller fencing\n");
+> > +	queue_work(nvme_wq, &ctrl->fencing_work);
+> >  }
+> 
+> [Severity: Medium]
+> Can queuing ctrl->fencing_work onto nvme_wq stall CCR completion under
+> memory reclaim or heavy load?
+> 
+> nvme_rdma_fencing_work() runs on nvme_wq and blocks in
+> nvme_issue_wait_ccr() waiting for ccr.complete, which is only completed by
+> nvme_ccr_work().  However, nvme_handle_aen_notice() queues sctrl->ccr_work
+> onto the same nvme_wq.
+> 
+> Because nvme_wq has WQ_MEM_RECLAIM, under memory pressure it falls back to
+> a single rescuer thread, so a running fencing_work blocks ccr_work until
+> wait_for_completion_timeout() expires (up to kato seconds per path) and
+> also starves ka_work and async_event_work on healthy controllers.  Queuing
+> fencing_work on a separate WQ_UNBOUND | WQ_MEM_RECLAIM workqueue avoids
+> this same-workqueue wait dependency.
+
+This is the same issue reported on patch 10. It needs the system to be
+so low on memory that nvme_wq falls back to its rescuer thread. Even
+then the wait for CCR completion is bounded by KATO. I do not think this
+justifies adding a new workqueue.
+
+> 
+> [ ... ]
+> 
+> > @@ -1985,17 +2007,19 @@ static enum blk_eh_timer_return nvme_rdma_timeout(struct request *rq)
+> >  	struct nvme_rdma_ctrl *ctrl = queue->ctrl;
+> >  	struct nvme_command *cmd = req->req.cmd;
+> >  	int qid = nvme_rdma_queue_idx(queue);
+> > +	enum nvme_ctrl_state state;
+> >  
+> >  	dev_warn(ctrl->ctrl.device,
+> >  		 "I/O tag %d (%04x) opcode %#x (%s) QID %d timeout\n",
+> >  		 rq->tag, nvme_cid(rq), cmd->common.opcode,
+> >  		 nvme_fabrics_opcode_str(qid, cmd), qid);
+> >  
+> > -	if (nvme_ctrl_state(&ctrl->ctrl) != NVME_CTRL_LIVE) {
+> > +	state = nvme_ctrl_state(&ctrl->ctrl);
+> > +	if (state != NVME_CTRL_LIVE && state != NVME_CTRL_FENCING) {
+> >  		/*
+> > -		 * If we are resetting, connecting or deleting we should
+> > -		 * complete immediately because we may block controller
+> > -		 * teardown or setup sequence
+> > +		 * If fencing has finished or we are resetting, connecting,
+> > +		 * or deleting we should complete immediately because we may
+> > +		 * block controller teardown or setup sequence
+> >  		 * - ctrl disable/shutdown fabrics requests
+> >  		 * - connect requests
+> >  		 * - initialization admin requests
+> > @@ -2011,7 +2035,9 @@ static enum blk_eh_timer_return nvme_rdma_timeout(struct request *rq)
+> >  
+> >  	/*
+> >  	 * LIVE state should trigger the normal error recovery which will
+> > -	 * handle completing this request.
+> > +	 * handle completing this request. In FENCING state the request must
+> > +	 * not be completed before fencing has finished, so just rearm the
+> > +	 * timer and let the error recovery pick it up.
+> >  	 */
+> >  	nvme_rdma_error_recovery(ctrl);
+> >  	return BLK_EH_RESET_TIMER;
+> 
+> [Severity: High]
+> Can nvme_rdma_timeout() complete an in-flight request before fencing
+> finishes if the controller is deleted concurrently?
+> 
+> nvme_change_ctrl_state() allows an immediate transition from
+> NVME_CTRL_FENCING to NVME_CTRL_DELETING (for instance during HCA removal in
+> nvme_rdma_remove_one() or an administrative disconnect).  While
+> nvme_rdma_stop_ctrl() then waits in flush_work(&ctrl->fencing_work),
+> nvme_rdma_timeout() sees NVME_CTRL_DELETING instead of NVME_CTRL_FENCING:
+> 
+> CPU0                              CPU1
+> nvme_rdma_fencing_work()
+>   nvme_fence_ctrl()
+>     /* waiting on CCR */
+>                                   nvme_delete_ctrl()
+>                                     nvme_change_ctrl_state(DELETING)
+>                                     nvme_rdma_stop_ctrl()
+>                                       flush_work(&ctrl->fencing_work)
+> <timeout work>
+> nvme_rdma_timeout(rq)
+>   state == NVME_CTRL_DELETING
+>   nvme_rdma_complete_timed_out(rq)  <-- completes while unfenced
+> 
+> nvmf_complete_timed_out_request() completes rq with
+> NVME_SC_HOST_ABORTED_CMD, which nvme_decide_disposition() treats as a path
+> error and fails over immediately to another multipath controller.  Retrying
+> an in-flight write on another path before CCR completes can cause silent
+> data corruption.
+
+Yes, this is the known limitation described in the cover letter and in
+the commit message of patch 7. Requests of a controller deleted while
+fencing complete as in any other delete. This is not specific to RDMA
+and will be addressed separately.
+
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261224041350.4091690-1-mkhalfella@purestorage.com?part=11
