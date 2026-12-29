@@ -1,94 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=52.101.125.9
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1798540604;
-	b=39PMlzmJqyV1AjitwvMEi+YAb2XhlCOQO9NUrrTDoixG5Tv2jkV/R1Ent91R8tyWgkV+
-	 G6zOatd5dIBfxsbU262vfuLtAXKClvjpsXS3uLU1bQmwCaJaScZy9B3s4/3q/CiJB2O5F
-	 ZsWhDVcWOM8tCNuYSjKlX7vz71zaW37f7lDYMiz+Ve9QnJVmds1lhZ58K/Y0MqasR2lXM
-	 3v+oeZ8NNtndqAVqQj+B+5UG01SGrhXBmdGawF4qHQDL4YRujfGMJUP6hNwgIK8TAzX1c
-	 Ejov1I6ZVSQZfpP6uWb+zBftUTSGMpjjD7L1EXCufnaoV6v9DBfMvkmr6YfkycGP7qg==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798543761;
+	b=hynuBZ+x+SnxEbIuKafyM88vme7JoAXlBEq4zd5joaG8k1ldDV9hYcja49HxuyU461Rg
+	 TUEm2X7ABQssxxaCWm/DbKG0tjpRK+LyaVaSPqvYjFigS/jS6BydzgCOWzZaknQz6Q1Mt
+	 abzFaXUREwzi60ZR3khpJLdH4qdu5Fz6nav0J3qCZLfzTu5EZhEx6ufPYM2Ar2qH+YWsp
+	 DoVonyKsjDMvvuUXw93cQjBqHyBtc4S2TQ/zTwKwm+6WE/IgeRmnWY/WS5WWOxtSJc71l
+	 c7r+TIGbv4hii1q6h+gbFjFtMPZn+Cbg7gxonsTVzH+JCboI0RVY7IeCdY6NQYbNBVg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798540604;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Jol5lspj1TK6OxuoC6mw0WkBGJCAS4hBryGc0oLqi0I=;
-	b=yVH9y0DE5ggq/OwvdqiE/HCdHPywvfEpGb/Vui3Oys+azRgMipy7/ff98Qw0QEzl/kQ2
-	 kImc10Jtr/nx4qRzKFKji/e2xpOmlAE8kGscaCMmAx6fo+3Ol44Cz7AsnzulKW0a1EkPh
-	 bTH+JUg+vSBq+ravzoTYEcKrcD2ot8e89YEbcX0yMIK/bJ4Q9RegwLWPUPOBuCzIXeDjA
-	 eXXp+KSs4QSe1ZEb1WKzKTeIMaeD5I0Ne1S6Ckjbog2X7bHYkO5uOioWF/PXZ+PoQtsQh
-	 qkoGBfN+7je1S6f53EkZY26Q7OE9VtMulHYgOkBGd/HdR0Y3Hv8iYakj7CEUzNrREhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798543761;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=WxzQN5NEmVlcub3dFhpziZ2u9ZRZykYyV1EfbJQ5Dyc=;
+	b=Zms4hMfn46ZNJB9WFl6X3n2FhG043cntamG/a0d+S9uLJ9AiBOfVswG5OC37rzDozZP0
+	 DaeiqJUMvmShynVINMUb0Qow6vBPblpU/XLZM8d7S3xDMY1JRuyvnF9rbdk41pqvNmLAj
+	 vRnp7vjDU50ItJlpEFoJ2P/13cabrOAhlzG+Pr8ekFoJjPEANNJdzxLkE4LYo3MipQdjY
+	 xaK1Z+R9dpNe+p0gD36FRt/2qrwSxaY4evMhDih8S7azA+wDDG1luRiomLQ5DCZQP4hCn
+	 YhUxCh/mHROOIG26CokqJibkmJ9p6gAolK4A5Jyj9ebn+jkSwJUrOs81o58YbO/lIwQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bp.renesas.com;
-	spf=pass smtp.mailfrom=bp.renesas.com;
-	dkim=fail reason="signature verification failed" header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=vR1lEWUI;
-	arc=fail smtp.remote-ip=52.101.125.9
-Received: from TYVP286CU001.outbound.protection.outlook.com (mail-japaneastazon11011009.outbound.protection.outlook.com [52.101.125.9])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qZHuPeEx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.49
+Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71B70606A330
-	for <sashiko-reviews@lists.linux.dev>; Tue, 29 Dec 2026 10:36:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71B70606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60A32606A31F
+	for <sashiko-reviews@lists.linux.dev>; Tue, 29 Dec 2026 11:29:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60A32606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=vR1lEWUI
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=kqZ0aOyicm0P9ycypCku9ftPk/id4BgrhapMT1oVfm8YcLU9QUOvzJ1wmIGjHITSZ6R6cWopmXtHIiMkNyJLGaqi7jCDX94S3lBbTeIh1kDVP2F30SQcNbLeFArb2gdAnslLfYC7Xj7d6Z8clp0rxvwPCsJR8XQA89TLysL5sMYgHVqhZP/PlIlufevVjl9qR3ciMP+OsFv3BlKv9Izh4Zi1jxT46FSLxRIRQ6Ei7i8R1+TxEBsnJ1tEBPo/KmlAHIagwduMPTFgLNs0jJ0zTf2NdFl2am+/iClE7eTkIOpjHeej0lUlTPQk06tdga7LP2eY798/bEoGvs+Osz6tCg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=M8ePpWP0W4d3FCHtvojHsDlg/oPHvgQvWXZfTuu0qvg=;
- b=kQXFtDFUbxJy8V0WmhVO2nwy0jqcoCryFbnFIeftYptgx93mCW9PYX6gI8oingMa342V6i4ERUNv9sZkKScROh1h2ujybj9gE8bKeFN6rbH7mU+sCOorN+st2UDvIq4/T8KDKldq/KM3jfiVgu5Nlg/e5K2Te3lSC7MOXbFnV5Og+Pi6T5n6SR5dDNqZjJrgN1i+QdwezI2CRoRCmOXJ1z5F3mgtouiaLer04E8VeR7rSDF55+OQiYREID6P4dioEPuGauHLPeWF5NH2Ot1RwWhkzADOpd14woUqoofXTJdwp+z8jKtNSvSneum+WHgyu8t5LtyXgyIam+fK72+IzQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
- header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=M8ePpWP0W4d3FCHtvojHsDlg/oPHvgQvWXZfTuu0qvg=;
- b=vR1lEWUI5CVhzOrJ9DQpVfM0ShOwjIwGJoogln4Zy0ZRdEdDwq0PKidIi6SXQLV37R6Tb/CFW9DO3VqhwJwjEmtyCzfwgcJKO3AIopWREg5VWN46js7rLmcGOm3xH/6IHa2cGUxgL5bkOaN4cgXZVnBA3RoBL26AwwyVYR5UORk=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=bp.renesas.com;
-Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
- (2603:1096:604:521::15) by TY4PR01MB14707.jpnprd01.prod.outlook.com
- (2603:1096:405:25f::9) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Tue, 29 Dec
- 2026 10:36:40 +0000
-Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
- ([fe80::4f0e:fd0e:ff2b:b180]) by OSOPR01MB295138.jpnprd01.prod.outlook.com
- ([fe80::4f0e:fd0e:ff2b:b180%7]) with mapi id 15.21.0755.013; Tue, 29 Dec 2026
- 10:36:40 +0000
-Date: Tue, 29 Dec 2026 11:36:27 +0100
-From: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: dmaengine@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org,
-	wsa+renesas@sang-engineering.com
-Subject: Re: [PATCH] dmaengine: sh: rz-dmac: calculate residue using CRSA/CRDA
-Message-ID: <azONK9DMpudfa5f8@tom-desktop>
-References: <20261223-tm-ssgrlpcsrc-3223-overrun-audio-v1-1-66a05e245434@bp.renesas.com>
- <sashiko-outbox-286368@kernel.org>
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-286368@kernel.org>
-X-ClientProxiedBy: TY6P286CA0038.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:405:3b7::8) To OSOPR01MB295138.jpnprd01.prod.outlook.com
- (2603:1096:604:521::15)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qZHuPeEx
+Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-9266fa1334fso27062896d6.1
+        for <sashiko-reviews@lists.linux.dev>; Tue, 29 Dec 2026 03:29:21 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798543760; cv=none;
+        d=google.com; s=arc-20260327;
+        b=e/A7bEilHk7zpqjxQroEO1TrQNYtDmjdSsRggUz9w7rkrKL9E6JL6GCX8sljyW5g0s
+         T8WDgBV+GYP9wWHzqEMK041Q2FZhZw8799Bw1IXIV9kGHrOd/8fvrNvs1PRQyWS0+cE+
+         B7jXb0kuPrB6A2h9ufGlT+4BFyE0yT9cgRf5im4NpM4RmwpS3ucVVBknBI5JvFO2zs5o
+         ZS5CE47tUsWMHHAN7ooYX1J7k/Ptsj85TwNFyRhLlFxCz1vJQqt+yt9Nsoci98aGJ9Ns
+         Hnslatf2euUgIBe2WggGoutiOmPfQlsqVamzhlYcOqiB5RxbRwT5dvUJ1JQJ4CRUizae
+         BV7g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=WxzQN5NEmVlcub3dFhpziZ2u9ZRZykYyV1EfbJQ5Dyc=;
+        fh=X1JhxaYjkbjgjoCSZoI2I3ZVv4DFxCGR4AlR/ahFtqQ=;
+        b=nHDaTzzVFznPUl393tjR48TyKbOxT1f/p5fZIL8jZ20EALm98o8zvrWYpSi5JAOKdc
+         B5unrkimDlxBJkQB2chW6A304dSWuZiLMEgl9N2wN7OqN+ZOTxcasmt6O4ZBVODTM4bb
+         /oDrkfpwFseCrdy/5RDLG85iWkBgtcHXJ7sGtmQhSSY+rva/IZcTSuVqAPDSHY5SUB7Z
+         cViGa2tbBe29i0kmuPirhNQsKNPsGgsrkvc/d2AE3KgdII7513euOnVa6FalRm60Tozl
+         aHsBV3M6j441b+aPkXSbHw1juQRzy8o0v7E4i8qrvNGeMGi2Yx2+RGc1YUp9ZJTMWQ8X
+         Lb/g==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798543760; x=1799148560; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=WxzQN5NEmVlcub3dFhpziZ2u9ZRZykYyV1EfbJQ5Dyc=;
+        b=qZHuPeExlj3QONGLz6rCgE4vw8jHxtzRcgnxDgvWX34Y8b/2zJ+ddtTKp75K98Tv3v
+         Z7j8bfZLuWiF5HoMDtTEyb3ePeLICvyN8dc4BFXcZfoWiJjPDnC/QwAZeoroy9dA58Xc
+         vTjvI/1CHy2ZecUA1wAaFLV07DR7CRjR2qIwZCdjMNCH65WRsOiA2u5CQ9gKu89rAyEp
+         7SrLH0iKz1TLErm6+JYFiomcFuKL6U9uzbMhNrsCTek9xVHFEmdpfXFyiAPd0HV7TE2g
+         l/+M+TMNvxDt13/+XsbYc9Op2c3laOebzcpVAm7Il4Q3YqAj3uIIy/8jZD24Sh3fJWuD
+         LCyQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798543760; x=1799148560;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WxzQN5NEmVlcub3dFhpziZ2u9ZRZykYyV1EfbJQ5Dyc=;
+        b=kjvrBbuQgOnkOWLC/y6FZ6B1eTyqUa3Mdo5/zRCo5qlJmltcopQzC7y6AQTUEdgs1R
+         AlPa0b12TWZWrr7ovogP8l1w/tytYAJSiiGL7YITnSwC6JVSIwi/OqlP8poEuCDXEsHA
+         WU6+86yvBMuz/WjyPCwNeflqLeIFB+HUPQp3KER9guEtr2ceEhajK1r0tt14HlNQ9C2u
+         VtUWz3e+ssIsI1ZQkIZBxbf6GQu0fmdjojcmBEF+sFMhbQpy+NroZuLqRiaRPUJ6JjYW
+         xSlqqrQbi6mpvHjDBItG8/cjLNYVL/owbk+wbD+gJtWa5U1s8Z01jGq4CwFHXqySyuho
+         /+TA==
+X-Gm-Message-State: AB4q+uGBrcP4DmG6ywfXmBPuLe2tb/mexjH3E8g/3maoWz/LNZ5TOUAo
+	cTJQa/nPCNLzDIyuYqBkW59Ec7qF9jjRy4+jSW/IhcmAN3xkDQ7O4OnPlzWsPAXRAA1ELULvVnd
+	o0pOP1lpAZ+pqz88Be3vXnWVYP/hHlWwC2tBoTM4=
+X-Gm-Gg: AZFdTZfUcmCysnO+7IrVpStnDQMEvwqOjG859RVonzGVT7J3djHgYNqCLcd3OiQKGao
+	6xRkyYp/hG3mkSdkIPJzb7dwAkS7t+3nWWoHYBgNWiI1YaFKhmOxJ4H1pT1g7nYUfNFgt2ficbn
+	qGrP9kiaYvos8dmRjIAwFtv7bknI8wDfVRbsSApgQ2pMZ6eLKXVbTP8ScLySXebD2SDYf1LN5Bk
+	vvRyTRd/wXEZAJr+AurxzebggkTWNszMVfLwxLVi3VnEXM7LgQaiC570drJT8yB3QoD65gmWXfW
+	diiGsu5UY/ccb2eifJbl1gOUWrSup7n3IxsGd1pWZEDy8Qhvpqa5HVhprN0BbALFHmnQjFeMRBb
+	5Dg7g2qCoTZ2MvfZHcVmVsyr/WTnbjhfksObRnae4a902n92JkF5HKcvZveWTpHVjEgVZHC+/IL
+	8+wynrh6pHGOlcI5n2kAMwaN0W4drNA1ONm2lttAzSOYNQhPmzRpFPmnj1iKb9J0EpH82Esr7iF
+	uA5VkNcjppKyebfrgvrThfj8fe2ho68FRUKLFSMYBp/SA==
+X-Received: by 2002:ad4:5d6a:0:b0:926:4f0f:c38 with SMTP id
+ 6a1803df08f44-9264f0f0e1emr355632126d6.20.1798543760033; Tue, 29 Dec 2026
+ 03:29:20 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -98,136 +105,112 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OSOPR01MB295138:EE_|TY4PR01MB14707:EE_
-X-MS-Office365-Filtering-Correlation-Id: 105f7b56-155d-46fa-d8eb-08df65979f7c
-X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|52116014|23010399003|366016|376014|261223233116899003|1800799024|11063799006|56012099006|4143699003|261009223027099003|6133799003|18002099003|22082099003|261022075727099003|261102123227099003|261022105027099003|261026140227099003|261021121427099003|261028144727099003|38350700014|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	J5/gHBPrml7VAR3n671gEpR679v4o2LljlUOVJgg9mj8QHhvxChBN/RT9YN+kCeZKOGfobQabRhNa+V10RAqPhOtv1IUXLkjxItXN0XBdTLfDJGewCDdDd3YANB7FTTWXCPRzYVISB8a3iA1eFOJeZomhWGxyWS66B+aTjoi3uZ0kt1WO4Mk7CCzaN4XmwtkcxWyVHkSv/G0mtF/Ur0688lhWKl8KdjC4N9lL1MhmIXAdUjJucs9UoX6HmhcH3/krP5lv0KPpsJRvg+IBAjjC/d640JUiEOZc1aiaP92IVZO+aDBUqZY6LwOasgWGMMP1LWnOVNJKQxEUBCkJOo6bLhPNR/XANxitrNb+bUIq5dH8sjjSeyW0inoKfOfmNsJEMJPxRDH91MkRwu8yZNWE0r09iAO2zXJ47icxNg2Jm5nW94EnRrxxu8R1A7n8VdmhnlR1n6dyJaut9qbHOsog1CO7Vsju2qmehXZJqc4W/e7bywR53egKl64aDckgB5Z8f3FHz4Sn3K1Tb6fpFWXwqf3VOgJiZSPr82b50mqlf0EewInZo1rZ3sNpZIh6qbkItE6QLfez+ooc0IRZlZhPpg0ZHFaFVeJsV6e9ls69VJsVftffRYOe2xJpPt5+67SewxVrmGjip5V2VrKik8Iatpl1fL8GKr+cgVqkjWYsU8=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OSOPR01MB295138.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(52116014)(23010399003)(366016)(376014)(261223233116899003)(1800799024)(11063799006)(56012099006)(4143699003)(261009223027099003)(6133799003)(18002099003)(22082099003)(261022075727099003)(261102123227099003)(261022105027099003)(261026140227099003)(261021121427099003)(261028144727099003)(38350700014)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?iso-8859-1?Q?bHJr2+gkurcbBDPK67z5nc+s+F47YGWSmCWhly6FqrmtQXcKoBRrT4soeD?=
- =?iso-8859-1?Q?sbKD23De5PLXp6BBktm7jXGwwFF3bRSkgrGm5InJ/iB6KnnjDL+v3X7ZU4?=
- =?iso-8859-1?Q?Zf1HBHtJZqGJKBJ37J2PT7rQLSzHARQcueRaqDKfcgaBakEAa7W92ISBH4?=
- =?iso-8859-1?Q?Ty5M6Ydxpl+uQasSAiXrw5hO5Z2Juntfm0P0Tg5ev66Sp1mLUjEBglN/lJ?=
- =?iso-8859-1?Q?ubHKMzWTsXABeQxaNCRGMYslCcVOdij30+I4wXGQKFBoAbfy5vcwO26Caq?=
- =?iso-8859-1?Q?gt/1h8iYPOeWaAv6KBxXbMTRnzxXNNns0ceuTQUZ+ZJ+m7nDIkjF8o9mX9?=
- =?iso-8859-1?Q?PxBudUJBOfZ5xnbjCQF9RsCFSawyOsWN4N1ZMx0zLGyOmPS+r73XMOuiks?=
- =?iso-8859-1?Q?arG+KbMHj6cLXrJRmqlAceeCTTSCl3q++YzhHyPPid6aqI+Sd6wX1yDYfm?=
- =?iso-8859-1?Q?/m1FX3yzL9x9IOiCKgDD3jLV0jTLQZRw3Lk4zYMKaJy/B8k2s5Yq+cn7IF?=
- =?iso-8859-1?Q?kS+uPdZml/APVn150wARoTfcEQiCr9PPzot9YaQjy5OFM7wXdSysKIKpGW?=
- =?iso-8859-1?Q?qIlFchxV6hFRrxP9H2dyS/8NYk8ptULi4k3RXKYj8Wpx8BywIsZsgbGKtY?=
- =?iso-8859-1?Q?W5ASSSiXbq5VMAOVJfL/FligWN8O4dupyjZO4PJuhRCBignP7P0M2KkgMc?=
- =?iso-8859-1?Q?8kGJRvJJx3Ac+gexr+GHRAKA3SjN8zJnzJgAwAk6zdafqtxMo+1aLLLFw0?=
- =?iso-8859-1?Q?eBpjFNPVy/ZlkEwdpA36Ix9jiYfapvxN8TDaqDJ0PQnG7M1S9XGBlw0oTl?=
- =?iso-8859-1?Q?KNqDUNAy/0dR1mE7slT1GnFOLibnWpSKKvf6DpMvgG/YzAhNSDAuGFSD9p?=
- =?iso-8859-1?Q?FC1rI4RnM8u8zQTojIY62YpGtRjXaFFigNLg1dnVISY4a1cs+UFox00aV2?=
- =?iso-8859-1?Q?pgJQ/eoRDTTLRe0/C6Obj2HmNb2KgaEnuJP0/Q5x1ULz4fDUbz0cks5jGI?=
- =?iso-8859-1?Q?nLB9CjhLQcQPE7puekCrIb+xYXS2XfFi2WED2LDp8+gGPOkZkCf7F6Sj1T?=
- =?iso-8859-1?Q?9xFQ9W6qdicAF8kDoet0hBs++hqmhZJYfCa63Dkmmj9dqLpIHSTPdOsR+z?=
- =?iso-8859-1?Q?b7nizvWwbFu5qKkURoSeNNwgNS+o2U/Tck88CAuiqOlkdfhSoXM84pqDoS?=
- =?iso-8859-1?Q?3qOXaI4HmaH18Rrfw47U2mE2TmjiZEDGkKhL1dbwaRuNvV9XbjRX9lRYjQ?=
- =?iso-8859-1?Q?hZ4bQzOQPePZbz9++NaVw4aECRMPzK7JQMe8c0oxZi2yOzHWSwzO4Sf7a9?=
- =?iso-8859-1?Q?gOcFFJqU1NjqTVkpBV64sot7Yd2c9ZRSWT3BnGSwGqQxdmY7aMuwPXArIJ?=
- =?iso-8859-1?Q?mJLPsVRjv1hTNzKmnlFlMYz/eqsWKUXsfth1zcz1jak5g54Yqc1Rh6Huqj?=
- =?iso-8859-1?Q?RgEW+0m5QQziuBhp8doNISoRB/RzMQmwazdGmB7LByivkYjFnIebVQOkfm?=
- =?iso-8859-1?Q?pB8w0n3vpF9SPu+edQdwgUvfq2Ie48eR/m8pS2fyOGdE3jAXj92WwMN/B8?=
- =?iso-8859-1?Q?XfgGjnVDbsSulurHoSK1KTjlcvWPil2cseogjQK/4raPjqARkMKvjbloKW?=
- =?iso-8859-1?Q?I4rzFl6zbDU0QcjK2pWfhrN3RvLjE2MmYZL6tJourPSRgL68qiQwCe0Eia?=
- =?iso-8859-1?Q?+YdfUr2zBPPyNWrztcvaCdoa6u2Zwy/ZBybHMq2SVuB2cKiVvIG/IMiXnz?=
- =?iso-8859-1?Q?2KOji8nFVOVHN9qZd1atodpJNY/AJdIiGeN7Y4nFqFUIN63FLtc3xsFM0K?=
- =?iso-8859-1?Q?1ia1gIUfr68CC9PIxGa8vzAPaG8z1ryh6TNI9xy8i+4b2NkP4pEw?=
-X-OriginatorOrg: bp.renesas.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 105f7b56-155d-46fa-d8eb-08df65979f7c
-X-MS-Exchange-CrossTenant-AuthSource: OSOPR01MB295138.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 10:36:40.1095
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ziD41wkyieALMxrjtQCiEymHTwW7YbO0XigAsnWuhZ9KpKAEdiiHCJMtXrx81r/cbR4+4I+0SUusnw40WGFTRhKZjqR10iyjOTdNGJx/edqqv/OzlFX1RCZxVA65Y4UF
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY4PR01MB14707
+References: <20261226191451.45645-1-soumyadipsaha1990@gmail.com> <sashiko-outbox-289205@kernel.org>
+In-Reply-To: <sashiko-outbox-289205@kernel.org>
+From: Soumyadip Saha <soumyadipsaha1990@gmail.com>
+Date: Tue, 29 Dec 2026 16:58:55 +0530
+X-Gm-Features: Aa3M54pAphKQIPymKCDuEDLSGak0h7_y3SaJkwd-0F4cZOi2a_YraV8FJqAFdbw
+Message-ID: <CAF+NdqFAZxdg6VZ3Fk_1uMLynunj20uAUDiUr6Yc9VKJtgRQMQ@mail.gmail.com>
+Subject: Re: [PATCH v2] nvme-fc: fix use-after-free of the controller in nvme_fc_fcpio_done()
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-nvme@lists.infradead.org, kbusch@kernel.org, axboe@kernel.dk, 
+	hch@lst.de, sagi@grimberg.me, nareshgottumukkala83@gmail.com, 
+	paul.ely@broadcom.com, mkhalfella@purestorage.com, hare@kernel.org, 
+	shuangpeng.kernel@gmail.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 23, 2026 at 04:19:15PM +0000, sashiko-bot@kernel.org wrote:
+> Should nvme-fc acquire nvme-core's internal ctrl->ctrl.lock directly and
+> hold it across queue_work()?
+
+It is correct as it is, but I agree that it is not nice: today only
+nvme_change_ctrl_state() takes this lock.
+
+I used it because the state check and queue_work() must be atomic with
+the change to DELETING. Otherwise ioerr_work could be queued after
+nvme_fc_delete_ctrl() has cancelled it.
+
+A flag in struct nvme_fc_ctrl would also work. The delete path would set
+it under the nvme-fc ctrl->lock before cancel_work_sync(), and
+nvme_fc_fcpio_done() would check it and queue the work under the same
+lock.
+
+Keith, Christoph: would you prefer that? If so, I will test it and send
+a v3.
+
+Thanks,
+Soumyadip
+
+On Sun, 27 Dec 2026 at 00:58, <sashiko-bot@kernel.org> wrote:
+>
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Low] dmaengine: rz-dmac: 32-bit CRSA/CRDA wrap to zero fails residue
->   range check
+> - [Low] nvme-fc: direct acquisition of nvme-core ctrl->ctrl.lock across
+>   queue_work()
 > --
-> 
-> commit 887786c3a1b496a6806ad9933249c0a059018925
-> Author: Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>
-> 
-> dmaengine: sh: rz-dmac: calculate residue using CRSA/CRDA
-> 
-> This commit replaces CRTB with CRSA/CRDA when calculating the remaining
-> bytes in the current LM descriptor in rz_dmac_calculate_residue_bytes_in_vd().
-> 
-> > diff --git a/drivers/dma/sh/rz-dmac.c b/drivers/dma/sh/rz-dmac.c
-> > index adad6e34d16bb..576b0d5e7ee76 100644
-> > --- a/drivers/dma/sh/rz-dmac.c
-> > +++ b/drivers/dma/sh/rz-dmac.c
-> 
+>
+> commit f048dcb7632f0728abeed7358b7448a4177544cb
+> Author: Soumyadip Saha <soumyadipsaha1990@gmail.com>
+>
+> nvme-fc: fix use-after-free of the controller in nvme_fc_fcpio_done()
+>
+> This commit moves the ioerr_work queueing in nvme_fc_fcpio_done() before
+> the op releases its controller reference, skips recovery for ops aborted
+> by association teardown, and queues ioerr_work under ctrl->ctrl.lock only
+> while the controller is live or connecting.
+>
+> > diff --git a/drivers/nvme/host/fc.c b/drivers/nvme/host/fc.c
+> > index f9e25261d408e..c55f657f1b83c 100644
+> > --- a/drivers/nvme/host/fc.c
+> > +++ b/drivers/nvme/host/fc.c
+>
 > [ ... ]
-> 
-> > @@ -943,6 +945,24 @@ static u32 rz_dmac_calculate_residue_bytes_in_vd(struct rz_dmac_chan *channel,
-> >  			return 0;
-> >  	}
-> >  
-> > +	/*
-> > +	 * Calculate the bytes remaining in the current LM descriptor from the
-> > +	 * address that advances during the transfer.
-> > +	 */
-> > +	if (lmdesc->chcfg & CHCFG_DAD)
-> > +		start = lmdesc->sa;
-> > +	else
-> > +		start = lmdesc->da;
+>
+> > @@ -1875,6 +1882,24 @@ nvme_fc_ctrl_ioerr_work(struct work_struct *work=
+)
+> >       nvme_fc_error_recovery(ctrl, "transport detected io error");
+> >  }
+> >
+> > +/*
+> > + * Start error recovery after an op failed. The op must still hold its
+> > + * controller reference. ctrl->ctrl.lock keeps the controller from mov=
+ing to
+> > + * DELETING before the work is queued, so the delete path can cancel i=
+t.
+> > + */
+> > +static void
+> > +nvme_fc_queue_ioerr_work(struct nvme_fc_ctrl *ctrl)
+> > +{
+> > +     enum nvme_ctrl_state state;
+> > +     unsigned long flags;
 > > +
-> > +	residue = lmdesc->tb;
-> > +
-> > +	/*
-> > +	 * Only take progress into account if CRSA and CRDA are in range based
-> > +	 * on CRLA.
-> > +	 */
-> > +	if (craddr >= start && craddr - start <= lmdesc->tb)
-> > +		residue -= craddr - start;
-> 
+> > +     spin_lock_irqsave(&ctrl->ctrl.lock, flags);
+> > +     state =3D nvme_ctrl_state(&ctrl->ctrl);
+> > +     if (state =3D=3D NVME_CTRL_LIVE || state =3D=3D NVME_CTRL_CONNECT=
+ING)
+> > +             queue_work(nvme_reset_wq, &ctrl->ioerr_work);
+> > +     spin_unlock_irqrestore(&ctrl->ctrl.lock, flags);
+> > +}
+>
 > [Severity: Low]
-> Can this range check reject a completed transfer when a 32-bit DMA buffer
-> ends at 0xffffffff?
-> 
-> On RZ SoCs with RAM spanning the 4 GiB boundary (such as RZ/G3E), the page
-> at 0xfffff000..0xffffffff is valid 32-bit DMA memory.  When the final beat
-> wraps the 32-bit CRSA/CRDA register to 0, craddr >= start is false and the
-> residue jumps back to lmdesc->tb instead of 0.
-> 
-> Relying on unsigned subtraction alone (craddr - start <= lmdesc->tb)
-> handles the wraparound.
-
-Mmmm Right.
-
-I think we can drop "craddr >= start" check from the if statement.
-The "craddr >= start" check is redundant and it wrongly rejects a buffer ending
-at 0xffffffff.
-
-As craddr and start variables are u32, "craddr - start" wraps to a large
-value when craddr < start, so the "<= lmdesc->tb" check alone already
-rejects that case.
-
-I'll send v2 dropping the "craddr >= start" check.
-
-Kind regards,
-Tommaso
+> Should nvme-fc acquire nvme-core's internal ctrl->ctrl.lock directly and
+> hold it across queue_work()?
+>
+> Everywhere else in drivers/nvme/host/, struct nvme_ctrl::lock is private
+> to nvme_change_ctrl_state() and no other transport locks it.  Reaching
+> into it here couples nvme-fc to nvme-core's state-machine locking and
+> nests workqueue pool locks inside ctrl->ctrl.lock.
+>
+> Could synchronization against cancel_work_sync(&ctrl->ioerr_work) instead
+> use a transport-local flag protected by nvme_fc_ctrl's own ctrl->lock, or
+> an explicit nvme-core helper?
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226191451.45=
+645-1-soumyadipsaha1990@gmail.com?part=3D1
 
 
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261223-tm-ssgrlpcsrc-3223-overrun-audio-v1-1-66a05e245434@bp.renesas.com?part=1
-> 
+
+--=20
+Regards,
+Soumyadip Saha
