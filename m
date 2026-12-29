@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798523796;
-	b=MT9Op9heZvVKVZY8X7J3RucKA6/s6bx7regM+vOb7mb4BwCJKE2KkfEOji4W3r4HFoOi
-	 tY4MpKzPNNWtZEnqUeJkd25Pm3u2T/ukRdajUpxZwAH/2wBAlov6w64aHBuQpVn76WZxE
-	 VvN5o8G+uL88yvAB8I+ppzCM0+muXfconwsGSdjRCZEbOQt7k1UjAM4qT6zDYvwXXeqk7
-	 LBJCFzQC2suTo8GNpUdQBDEjvl3sK/tcWL1NcqI5d+smX5UHqBfqTmXxwOH5XJPqdhPZT
-	 WotnQ8XqAQq3NfAw8n4MmAeDmLw7ejBHzy84RJmgIX9tqVAXc5b1fuL6vXAVbVfjXcQ==
+	t=1798524853;
+	b=hej6nWFCUaIzKxfPQB9qRHyJJx2JCaMdyb5kH0mGiBVSLG7wUhcFhkgoxYpH3USqrUxq
+	 yqxgsmHwTRcJL91GOqUHQbRh6VuEQhUDGG6LXcqW5gzWAHwVrSLreJbwFpnLawkpPEL14
+	 5M+gKLNIiiXL19Z1xFCPY5uuuIBPLZ1nPDsKw2Wgtgeq6tLXD2vS7HG0rbe52HjAOEnlj
+	 0Kytrnw4HSFHyvn6mVQ00PcsNovKE5wXJuuIZj5thlC5QYlDMo2v8xFL3WOtw5bR28b+9
+	 eHWdxwcqhUDLjZJaj1gVxHJzekVKIPh1e9/uSNQROgB3ibM59Kw798CnHCQrE3pbPBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798523796;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798524853;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:References:Content-Language:From:Organization:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=AzV782ZJa1SvTP+CqzqEJas97MsDoUUYMOfilXOBjOA=;
-	b=wTAHbQ6/U41SEN3IKS2EHB2Va8dXLBQ/NdsmMMToVIslFmD5RJEDMDX1QNCi6ZPFTUxN
-	 D/PraDVwybMjq7mn9AzabOGiAb4O6HwtHix3IMsi0QGkilFL2ZtrFFnwOjooHz8a1iriS
-	 uEKd7z4yIN7uUpU9OIZB2RLVRU/Mpv6j3Dlwhd5gyBd10r+l4F2MvxOfcilsCRjpkQqwP
-	 CoHqbOXVdudJMDAnROQpR99BWnZxPBICSbRSayKeiL76lMM00PRgMhPu4WQ8r6wvjPT7+
-	 1bO1eTgJBgzm5tk2i6IlFFi9lR2MJmElC8WbKo3YoTfUra/strix5sq1mS+ptl1Ik8A==
+	bh=9Qmn4Vax0qiR4bCU8ui1SWy7rzSJ5sT11VnO8G93vis=;
+	b=u1BUQjPaAw8LE7O7OzR1JTlD5DgeP7F7RaMtcvkrCNS3mTsjhBDjhclO20fb4ILB/imj
+	 NHeHcB2/6kDto/xomR553mMzDpityCHkxfNHDluChflE3OfZr9WzKabhAGkSpf6J7eMYw
+	 xLHSq01lWAfESim5nT04KEMElfM2CkrhtJVtJT7zgnLc8JlnK2G1j3c2rw9Tn/gqjhfsX
+	 /A/P1ppG93GKAzRz7GD0T15KkGS2PBUZHANItKQG5Dbhnics0rzadsSqP/MWQU51QGXEz
+	 59J1LkjPXvp2tEnWPrB5RU4mfULDg60JyHl2EwLivOfPsL/jOIFtPmabm+MfKfnE5ZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EcKTQZlq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="c/ik/W3H";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5F49606A31F;
-	Tue, 29 Dec 2026 05:56:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA7B2606A31F;
+	Tue, 29 Dec 2026 06:14:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EcKTQZlq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CC4E1F000DA;
-	Tue, 29 Dec 2026 05:56:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c/ik/W3H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6AD71F000DA;
+	Tue, 29 Dec 2026 06:14:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798523795;
-	bh=AzV782ZJa1SvTP+CqzqEJas97MsDoUUYMOfilXOBjOA=;
+	s=k20260515; t=1798524853;
+	bh=9Qmn4Vax0qiR4bCU8ui1SWy7rzSJ5sT11VnO8G93vis=;
 	h=Date:Subject:To:References:From:In-Reply-To;
-	b=EcKTQZlqUFpD7uZHvLSOSsRT+F2kceHppCt+BmavNw9el9kWQZB7KYs6Smwaz8reb
-	 Wb0pr3TI3pVgIaXfsBImDF1sSb9rYvLliof2xLOZtA66inWFYaG2AYKKD87eZLyYUQ
-	 eo6AKCq9Gafn0nUZUUq6kahWgaU3Fa/YkgCOKGGq/uzvJOBtpwNTnCqhsb64IxDate
-	 ZNp5BNLgdLxVrdqu64KhpWOkoh+6vuuzNNUPxqD5SfRAWbw4yQP8DzNiNTObtrvtkE
-	 cXXiFr2p9orwbc9OiRXyUzz4CYMmcnNSPVJ8ejg/zCXOLb7p4G7pwIo4s4tP6sAJg9
-	 iCxVrhUpAq3wg==
-Message-ID: <a980f6ea-4dad-4f19-8a4e-0b3a43ab9ac0@kernel.org>
-Date: Tue, 29 Dec 2026 14:56:33 +0900
+	b=c/ik/W3HWqAeZydcp6B0Dwok3J+NNz2pAp0OPuZ3z3FbII7J2XrVsgfCcZuv9+oqM
+	 kXWwbbfV44WURkkapuf4TRbMad+YzUfodnUPQfPO3jLpyKRLxg8LVCvIQ1KfJux9zo
+	 utgwkzWOy1JmnmwEEjTs7IwKa59uXH3JMxJue498sMzKhRRUtXbj/3+1zXnOK9xvlG
+	 Uu5Bdw4RaHXNOrNyDbumqwZ9s8xHdJlKdLHl5MraCahAKwTFGaZgKNQvOiGIzrwsqZ
+	 57wwYMNSLGWrghtZM0A5y4VM62/9qYY1iiyR/6Ljcybpo71Mc51TTYLirN2zaM2+ha
+	 VFmEF0xiVItFw==
+Message-ID: <1d1943ff-0117-45b0-b45e-6064c90e016e@kernel.org>
+Date: Tue, 29 Dec 2026 15:14:09 +0900
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -52,55 +52,72 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/5] scsi: sd: fix cache_type_store() race with
- sd_read_cache_type()
+Subject: Re: [PATCH v2 5/5] scsi: sd_zbc: ignore depop feature if modify zones
+ is not supported
 To: sashiko-reviews@lists.linux.dev, linux-scsi@vger.kernel.org
 References: <20261229051702.297405-1-dlemoal@kernel.org>
- <20261229051702.297405-2-dlemoal@kernel.org>
- <sashiko-outbox-291176@kernel.org>
+ <20261229051702.297405-6-dlemoal@kernel.org>
+ <sashiko-outbox-291175@kernel.org>
 Content-Language: en-US
 From: Damien Le Moal <dlemoal@kernel.org>
 Organization: Western Digital Research
-In-Reply-To: <sashiko-outbox-291176@kernel.org>
+In-Reply-To: <sashiko-outbox-291175@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/29/26 14:26, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] scsi: sd: cache_type_store() still mutates cache_override
->   outside limits_lock
-> - [Low] scsi: sd: inaccurate Fixes trailer in commit message
+On 12/29/26 14:25, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] scsi: sd_zbc: runtime depop disable leaves
+>   disk->nr_storage_elements stale
 > --
 > 
-> commit c772e6951b011bea2d4f84826f190b67bb33323d
+> commit 523889cf40f54f043e2ba4d10282eb55dfa6a835
 > Author: Damien Le Moal <dlemoal@kernel.org>
 > 
->> scsi: sd: fix cache_type_store() race with sd_read_cache_type()
->>
->> cache_type_store() and sd_read_cache_type() may both set a SCSI disk WCE
->> and RCD flags without any mutual exclusion. Since sd_read_cache_type() is
->> called with the disk queue limits locked (after a call to
->> queue_limits_start_update()), move setting WCE and RCD in
->> cache_type_store() under the same queue limits lock, after calling
->> queue_limits_start_update().
->>
->> Fixes: 1122c0c1cc71 ("block: move cache control settings out of queue->flags")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Damien Le Moal <dlemoal@kernel.org>
+> scsi: sd_zbc: ignore depop feature if modify zones is not supported
 > 
-> [Severity: Low]
-> Is 1122c0c1cc71 ("block: move cache control settings out of queue->flags")
-> the right Fixes target?  That commit moved cache control into queue_limits,
-> but the unlocked sdkp->WCE and sdkp->RCD updates in cache_type_store() were
-> already present from 39c60a0948cc ("[SCSI] sd: fix array cache flushing bug
-> causing performance problems").  Should this be:
+> This commit updates sd_zbc_check_depop_supported() to require support for
+> SAI_REMOVE_ELEMENT_AND_MODIFY_ZONES in addition to
+> SAI_GET_PHYSICAL_ELEMENT_STATUS, clearing all depop flags if either is
+> unsupported.
 > 
->   Fixes: 39c60a0948cc ("[SCSI] sd: fix array cache flushing bug causing performance problems")
+>> diff --git a/drivers/scsi/sd_zbc.c b/drivers/scsi/sd_zbc.c
+>> index a06b8708aceb4..2576dca1a04ee 100644
+>> --- a/drivers/scsi/sd_zbc.c
+>> +++ b/drivers/scsi/sd_zbc.c
+>> @@ -531,25 +531,46 @@ static int sd_zbc_check_capacity(struct scsi_disk *sdkp, unsigned char *buf,
+> 
+> [ ... ]
+> 
+>> +not_supported:
+>> +	if ((sdkp->first_scan || sdkp->zone_info.depop_report_supported) &&
+>> +	    sdkp->early_zone_info.depop_report_supported &&
+>> +	    !sdkp->early_zone_info.depop_modify_zones_supported) {
+>> +		sd_printk(KERN_NOTICE, sdkp,
+>> +			  "Remove and modify zones not supported\n");
+>> +		sd_printk(KERN_NOTICE, sdkp,
+>> +			  "Ignoring storage element management feature\n");
+>> +	}
+>> +
+>> +	sdkp->early_zone_info.depop_report_supported = false;
+>> +	sdkp->early_zone_info.depop_modify_zones_supported = false;
+>> +	sdkp->early_zone_info.depop_restore_supported = false;
+>>  }
+> 
+> [Severity: Medium]
+> Does clearing the depop flags here on a rescan leave
+> disk->nr_storage_elements stale?
+> 
+> sd_zbc_need_revalidate_zones() triggers blk_revalidate_disk_zones() when
+> the depop flags change, but disk_init_storage_element_mgmt() is only
+> called once during __add_disk().  Neither blk_revalidate_disk_zones() nor
+> disk_revalidate_zones() updates disk->nr_storage_elements.
 
-The queue limits locking was introduced well after this commit in 6.11. So yes,
-1122c0c1cc71 is the right fixes tag as all kernels before that have no mechanism
-to prevent concurrent runtime updates of a disk queue limits.
+I already mentioned that a block layer patches was submitted to linux-block to
+call disk_init_storage_element_mgmt() (renamed to
+disk_check_storage_element_mgmt()) from disk_revalidate_zones(). So this is a
+non-issue.
 
 
 -- 
