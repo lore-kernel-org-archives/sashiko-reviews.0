@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.127.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798585744;
-	b=R+R0NexO49jC/d1frm5PmGCGCkMV29bt2TRS8IdDm6Hd5LRaHzr6/G9W5kr1dR7sqhmP
-	 O+NX/JuPRlsKvCQYko/VbWcJwKubegdecb5O5XuYb78UbFy5Roez/5oSMYAytVqW9P4wf
-	 GbtJq7VQBy00wMOKB0FBwUSyOrzQXHjrZCN77JRZUZQZlwbrYuo/YtVR21SfDcdhW3Ur5
-	 ZF0eGMi2Jp5tIwKcqQcx3k9/o4FJi8vqpGaBJr0/THlIy4n5MX7HIOsbICnXkDvuGmRHF
-	 BnphlBVUfCZ2LGgERQ8TrrLmT5Jaf39jaYvs2QGWJrgtltcvRvyScWbht8Sm7ue8uow==
+	t=1798585747;
+	b=mX6h1JkP/twpsZHy+VwCMJEK0IAzeV1PhGkWolRVUnGoYZa5tWJCJoy6XeumHKFos8+j
+	 3nFdSe1jVM0qjQiZRZtP9kguAetuOMZKminAfLxdMJ8Z3YKk5VbLfw5gE+dMXBcIPXeo2
+	 k17HpbW8zGPsbNhL0fXriz9SVAXFBsSsrVTVdmNLAoZubT231xD+e6s5PmWy1X93NfMu+
+	 h7rBo+iDgETqca6il9yqd1hIUAL7Zs7O8mh9ImtHf92jL+bSC9tc06eYkjQGCESJunckV
+	 hNlsXSHDH4JpG0CPFOjxSWZoURKpmky3t8tBbjnoGMDJ403bjovTRXRy/r1LxbTHrAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798585744;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798585747;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=ifhQgW624zL+DiKM4DC8HACCiEvWryjCUHDFuhSzHrQ=;
-	b=vr9GoxtG91UKPt2r3gWRH4LHluwPZ4pAkcJCHZB1u3Mlt4xjfPuSnNVVSZ0cSGiZqLyS
-	 p7ZNNEqIHtAANBgzMRuDajKHoO3bOVuFcyw7yAmp54SHK9W2juvmQndhrkmdInl30NKqY
-	 ZnI4ZdFcn76sh/ZfLhlhZxBgukWiErjYAgVpzO+fVzUiG86GWoeltac7rvdgdGeygXtw1
-	 jJHrc46Qy7pssFzS506YptIQPRlCckFyCzFLy8VosxboKyOZ/Rrb5RjvNZq8STE+HYmIK
-	 DudEVfe+s3sLxcQxm8ejwlFGzKOfgXT8uSI+EfO1UL/H9aNqHcPMF1Jrdih3Vwm5Sug==
+	bh=yZbhHCmF3vOOIoOF2BsphiREpYjQt4nv5z1FQI67U9Q=;
+	b=mQR2tvve1ifVhk96mUFAKVbB+xqag5n3I6CMFmarayk48sS9D95kd1oOJwtx3ITwqYC4
+	 W29ZKTClj+0dLvcoJvEWj3YsJj37Msmq7slotQsrzht086kLg/hNiZEfteV/iooVs7iBz
+	 RdEDmlXKmE7uSP93/3eXVs6g9UmtYtgRXO+KCWcEwLF3u9uCNpbKMJEDPRd2CjXliM3+j
+	 PrjkwSGt+2fDCRs4QxG5mI2aQrII825Fmv7Nmdz97d5t4TCsrAVMQ11DGRD/QznJGkFXM
+	 IhbsgTC6hAwX8KW8ogYhFmZCJjFXKuz1pScNWtWWphzIDI8ISYrjrwBA8dqE7S7yn6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=szelinsky.de;
 	spf=pass smtp.mailfrom=szelinsky.de;
-	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=k11+YtKa;
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=EDX8WcZo;
 	arc=none smtp.remote-ip=85.214.127.56
 Received: from szelinsky.de (szelinsky.de [85.214.127.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C25A8606A683
-	for <sashiko-reviews@lists.linux.dev>; Tue, 29 Dec 2026 23:09:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C25A8606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 261CE606A69E
+	for <sashiko-reviews@lists.linux.dev>; Tue, 29 Dec 2026 23:09:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 261CE606A69E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szelinsky.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szelinsky.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=k11+YtKa
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=EDX8WcZo
 Received: from localhost (localhost [127.0.0.1])
-	by szelinsky.de (Postfix) with ESMTP id 7194AE83411;
-	Wed, 30 Dec 2026 00:08:55 +0100 (CET)
+	by szelinsky.de (Postfix) with ESMTP id 0198FE83681;
+	Wed, 30 Dec 2026 00:09:00 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=szelinsky.de;
-	s=mail; t=1798585735;
+	s=mail; t=1798585740;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=ifhQgW624zL+DiKM4DC8HACCiEvWryjCUHDFuhSzHrQ=;
-	b=k11+YtKaddF4dYJuIKV/j15cqWvizSLpHfKXjiwmVoXNLeZjOQpz3/S6cF+wzKWT4kZ1eF
-	0NRaiLcpO8xMhyftLkEVBbTH/qm2xGw62PrOyQmsotmke5H11CVGcAA+KOJD7Aa15v4J5T
-	AqXUNWuNUaFGsjQuEKqGWg7plll/Z8pbcDXmTKII8e5zM6giCqtvTj0Tf2sEIp4QGmpqDs
-	3cF8GnTEBcVwarbDA/CyQBOzCUYL7X84ooDxI70oOXsgjYZP8Ygera4WeoodIhuzAgamoD
-	mq7QJG0oztyVLU01sQ9jmcQaIkAo9dAQCTnVYkSisV+KwtZf5p2HdRwy1Pu18Q==
+	bh=yZbhHCmF3vOOIoOF2BsphiREpYjQt4nv5z1FQI67U9Q=;
+	b=EDX8WcZoVFbnkykFnV31x1CCJCu+6nsv4jJq6j9sOnTR23OFt8mepSrLdC0cce+vTXdyxL
+	BKDQlIkgQU/MYkRbVAlhkR7mMNW0NRqUh3D0OVHrChh4SGv1FD2q4Py1QJte3JqvrIFDrJ
+	KUYyggQjaFRibyarKjzLTFvY+OV4+vP7jyKinBp93zsGGw/iGxX99eXpt5Fi/iOryByKzk
+	uYi2Vtsb7CcBlWejQWwX7wR5Lr6xi8WLbfOI9qetRx+62Zh74J2guf0Qq9fWukQNTQ4sUM
+	lAK4myJlE7EmSJwuzk9304LS/9AODKLqQ1IEPWPMJx/d2O5xG41T5nNgV57DvA==
 X-Virus-Scanned: Debian amavis at szelinsky.de
 Received: from szelinsky.de ([127.0.0.1])
  by localhost (szelinsky.de [127.0.0.1]) (amavis, port 10025) with ESMTP
- id hFCijeUlvVEn; Wed, 30 Dec 2026 00:08:55 +0100 (CET)
+ id 2kTgZ0y-CCBX; Wed, 30 Dec 2026 00:08:59 +0100 (CET)
 Received: from p14sgen5.netbird.selfhosted (dslb-088-070-183-026.088.070.pools.vodafone-ip.de [88.70.183.26])
 	by szelinsky.de (Postfix) with ESMTPSA;
-	Wed, 30 Dec 2026 00:08:54 +0100 (CET)
+	Wed, 30 Dec 2026 00:08:59 +0100 (CET)
 From: Carlo Szelinsky <github@szelinsky.de>
 To: sashiko-reviews@lists.linux.dev
 Cc: Oleksij Rempel <o.rempel@pengutronix.de>,
@@ -75,12 +75,12 @@ Cc: Oleksij Rempel <o.rempel@pengutronix.de>,
 	linux-leds@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH net-next v8 1/4] net: pse-pd: add devm_pse_poll_helper()
-Date: Wed, 30 Dec 2026 00:08:38 +0100
-Message-ID: <20261229230838.962143-1-github@szelinsky.de>
+Subject: Re: [RFC PATCH net-next v8 4/4] net: pse-pd: add an LED trigger for PIs
+Date: Wed, 30 Dec 2026 00:08:55 +0100
+Message-ID: <20261229230856.962206-1-github@szelinsky.de>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <sashiko-outbox-290965@kernel.org>
-References: <sashiko-outbox-290965@kernel.org>
+In-Reply-To: <sashiko-outbox-290968@kernel.org>
+References: <sashiko-outbox-290968@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -92,27 +92,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Mon, 28 Dec 2026 22:57:06 +0000, sashiko-bot@kernel.org wrote:
-> - [Medium] net: pse-pd: coalesced polled events fail in
->   pse_set_config_isr()
+On Mon, 28 Dec 2026 22:57:07 +0000, sashiko-bot@kernel.org wrote:
+> - [Medium] net: pse-pd: pse_led_activate() leaves LED on when no PI is
+>   bound
 
-Not new, the IRQ path has the same check. Polled drivers use hardware
-power control, so this code does not run.
+Right. Will fix in v9, the LED turns off until it has a PI.
 
-> - [Medium] net: pse-pd: pse_set_config_isr() double-allocates budget on
->   Tpon retry
+> - [Medium] net: pse-pd: synchronous bus reads in pse_led_bind() stall
+>   probe and locks
 
-Not new either. No polled driver uses the static strategy. I will look
-at a separate fix.
+On purpose, so the LED shows the right state at once. It is one read
+per LED, like one refresh round.
 
-> - [Low] net: pse-pd: inverted registration order in
->   devm_pse_poll_helper()
+> - [Low] net: pse-pd: pse_led_bind() links LED before refreshing PI
+>   states
 
-On purpose. A driver knows at probe if it has an IRQ.
+Right. Will fix in v9, the LED joins the list after the reads.
 
-> - [Low] net: pse-pd: unused exported devm_pse_poll_helper() with no
->   in-tree caller
+> - [Low] net: pse-pd: pse_led_mode_store() clears unchanged mode on read
+>   error
 
-Right. The IP804AR and HS104 drivers use it. I will post them later.
+Will fix in v9, a write that changes nothing returns early.
+
+> - [Low] net: pse-pd: pse_led_sync_sw_pw_control() does redundant
+>   delivering bus reads
+
+Right. Will fix in v9, it only updates "enabled".
+
+> - [Low] net: pse-pd: pse_led_refresh_worker() repeats pd692x0 dev_err()
+>   every 10s
+
+This is the driver. It logs on every read while its firmware is broken.
+That is a fix for pd692x0, not for the core.
 
 Carlo
