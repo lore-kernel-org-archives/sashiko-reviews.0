@@ -1,56 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798546620;
-	b=B8w+h7E/V7fx0fefltfg0oImkQ+DKNHN33i+aBjqH9YWFKeXi9TPc+LAx/NKUif/DHOd
-	 JRbpagF8dZT70bB/92IP5rbCIw5GtmXZe/bbiUg3P9+seQWBMhY0UW6Ogvj9FLV7hwBcK
-	 V1rOwlXxvtyH0jBpNVj/m07FEu31At/V/I94eubmXeaKSnVkVrXJTWgaSw4RwDH8zf7LO
-	 sMncr19WQZZOYpFQCXvkooWhX9lze9WO0DBY5zjZLVCGQM35hI6PcRYuFGzzhvLC7G9hO
-	 vn8WOfC2g+HfYzU/81cB9pW8Yp4Uz8qqdJw2RqUXWwCTtvhT3uUgT1qHumADyQh7+Bw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798546620;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=+vPA7a0bGmqgNOGERd9PL89M2Mdf5+KIs+V2Cd0OuUY=;
-	b=zaGRmjYIX6tgPYoF8jsKNfpwq90pQByiCj0Pqpq2lBo+qHxiJfz8ov2jb7ZOGfDv0TPa
-	 NDSEQQhDoJNC3Fj9o+z/VeY0Ctk9FN2UtmSexLDbn9ifKSlDnjnTcIz9scCezbaK3iUYK
-	 fDTohSmAgQj01roBG0mUwFJtTIrcokGtiB17a+JhSX/B7IuGJEilB5gSsPxDkH8ReQStm
-	 delJSW1goR6zBKllySuHb2B+Q9WoiuIJJFu2J2S25cNNQgeD6wFc7pr1pSEPeLyifC24F
-	 sn0xhLSzC4KzMCf/1VQL0kipJZrB1gHP4NYlAE8fWYkWrCkBD3UnuCeZSdpBE8QkYyg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jJysx4W4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798548238;
+	b=u6VDcVduj0dpKX9BCrgyf1dNHsTwCiK/1jI4GZz8EnBzfr0YE1MYa2FNftW3TGYEK00G
+	 GjASDg78Ycp96wCjfxCmVmBp+vh7JAah7UQemhcXEjwrPGp6vh+KzwCfmBlsTLRY7XUFL
+	 uSi8veHbpfPkrP+rELpD3GRmfybPMAQ7kuxijDdf8WR7VoLAbPiJC1mr35QU02rXYNKiO
+	 P98sncRJqlpvKwKN+6Xyi5ONJa1+T9cRMWHcF4yZ5oS/5Z1czZfoNd1sXn87X855SegIN
+	 uMzB/DUn37ftHZL0cwhKzwX1T9N8esVeYSHu6FD95njJTEo37BMdKz1kQAgqV9MHfMQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798548238;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=TGSY+/yqzBqldHlmh0HhSNuZgIq7Zlo1FTyzXoVxQfg=;
+	b=nKaYnFADRUlCY/32zmNJxBMtpNNIPCGXQK4oB3uvyMVy3yU0VZGpinaUzVWoVNmIAj/b
+	 YoCn8XX/na5f6QRjMSE881pkmXB3AMHQrjTY58KSWwAq+HJHyzfQEBX756CN1muZUZhAF
+	 BOxHFQd2FNKUI8zBIc9tsIecgTMXQkOEwdHEpdZa9YZCoiIoW+YgY74JwPnIOV/KKinh/
+	 h+JDatw3LKyNXLjd5vfYetNccU3eiZlw0CZmtX6Ouik0UorlxhvWglU5N6Z6BPzMQZ3NJ
+	 NN+pUIP5NCS5Ze1ySxOqN6yVEdAh/AV2S3Jnb8qP0Ls8RC5d0Vlhhh4GFu5b/YCDFug==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=KoM4NtAX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD379606A31F;
-	Tue, 29 Dec 2026 12:17:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CBC2606A31F
+	for <sashiko-reviews@lists.linux.dev>; Tue, 29 Dec 2026 12:43:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CBC2606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jJysx4W4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1B471F000DA;
-	Tue, 29 Dec 2026 12:16:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798546620;
-	bh=+vPA7a0bGmqgNOGERd9PL89M2Mdf5+KIs+V2Cd0OuUY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jJysx4W4foae7inDfZ1lcclP4mIlygi0uL3gETk5aoHnClOQLzm8YsxYJoxfauscG
-	 NkE9MZnf8LIPtcwKYeKPXAcQLXZbNjr85RPKTJcA+GA1mozs54IsbuEjQKAWnQS7/J
-	 e3iNtismkRUSh83n4JYvYj6ZVvL07EmLLcIyqIlHYB6zHsYQjZ2qHRiOwlbTtMNvU+
-	 Vt7czirkt4YmZqVnwDOrey0QBioyDtfxhPyFpy5t6EA++qQGi6WCK5Cpg2v+Jgr3n3
-	 O5wJOqFudw+wj6w6rMr6bDr0k7CQeWJ5b9D6kEqtmcdQ+up8HTrUQLbn/wgs2uHQxx
-	 uJ/g17j7YqXPA==
-Date: Tue, 29 Dec 2026 17:46:54 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=KoM4NtAX
+Received: from ptx.office.stw.pengutronix.de (ptx.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::109])
+	(Authenticated sender: relay-from-ptx.office.stw.pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 43D38200D7B;
+	Tue, 29 Dec 2026 13:43:55 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1798548235;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=TGSY+/yqzBqldHlmh0HhSNuZgIq7Zlo1FTyzXoVxQfg=;
+	b=KoM4NtAX0wYTjr2cPWcF01B55IBE/yLOpb+pu6jxflhDOr0IXXAuCldPhIKQacv24kVSZ/
+	4IQ9xbKWINDvhMIfKEPNcI1NMtrhFSUGh9tJBzkwpFS6oPvWdPyzh+XfgYH3HCKYW/+TzM
+	dn5fzAl/EcaLkfLpaaYIu9KE0/xcN9/1IrpcqpyVaZvDXXJB4qSHYQWwnTpLxuF9sUIpdu
+	o9i5nsOFY4IEQ3W2z3oLwPekbE2x1TK9ud6ECCJRfJb4dKbqJ/zdEX1GLqHQtCyyAPlwGb
+	6iRMYh+lmdLjTo8bpNxW0whBdzMx9cLiVG/B34LY3Doi4Q6xvWYBOKfEKJoCag==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1798548235; a=rsa-sha256;
+	cv=none;
+	b=PldsVgb5vK8YCzktZMcIO1Z7HK23GnOTK3M1rShSj3tLnhecth9f50sD4UUXCjNZraJUVJ
+	p+BYUrWw0hzHjFcx3ad+x+QaiMcplQAsal6SS8fpw7QFRI3tqNLKNT3UyN6DTWct+crsL+
+	kwoyr/8vnPOYe35XlqwuyRUhIZFK5vhBL8HRdqHnGCqtgf5BctgnV8ujN9hqyB2Va6eTFr
+	leStC5KGues8zaBbFmAhPSzx/64bTzTT3f2HhW8yT6sqqILLp/KEPxdEGvMJDdRckyu4zF
+	2oU0+C5VG50o5yhabe2R+3ek0WUdFHUU4g0oY10swt/RiOz1u5p2eBsevHIzWA==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=relay-from-ptx.office.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1798548235;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=TGSY+/yqzBqldHlmh0HhSNuZgIq7Zlo1FTyzXoVxQfg=;
+	b=CgVvR7ITFlOUG0kA0LVZtEnsaLwQUp3awMGxjvux9jp4DIQiV4HjbXJcgFLEBmWkwTSR5E
+	UFyczSNm32+jixI8JEgiJWiGZOMJtaimtTSt4YDzDwNtV56Ye5p0O9x96HwrlVJc7XegqC
+	vBX2racYJn51AmozfQxy0KJrSJ3iT7DVLr4M0Se0lC2cnjD3xqa6++ytHNEOVX5cGFXiTu
+	kr7SfUCRrA3otC6HYiMX2fKtqJAkbHhC4Wp9PqjvP9bQqIv6P7MA6BFkLMM439brxl2rH5
+	WDqoHWt/U152CDkLB0lpT8OCGQkQ/BT9qdgthI/1otS8A2anX+m74pgSrnzzPQ==
+Received: by ptx.office.stw.pengutronix.de (Postfix, from userid 1058)
+	id 2AD691BFB70; Tue, 29 Dec 2026 13:43:55 +0100 (CET)
+Date: Tue, 29 Dec 2026 13:43:55 +0100
+From: Oleksij Rempel <o.rempel@pengutronix.de>
 To: sashiko-reviews@lists.linux.dev
-Cc: Aviv Bakal <avivb@amazon.com>, linux-pci@vger.kernel.org
-Subject: Re: [PATCH v4 2/2] PCI: Add quirk to ignore PME from D3 on Amazon
- PCIe switch ports
-Message-ID: <azOg_UTTa7oVJhfB@debian>
-References: <20261216120436.3025160-1-avivb@amazon.com>
- <20261229072854.2096869-1-avivb@amazon.com>
- <20261229072854.2096869-3-avivb@amazon.com>
- <sashiko-outbox-291256@kernel.org>
+Cc: linux-sound@vger.kernel.org
+Subject: Re: [PATCH 2/3] ALSA: usb-audio: Move the Sennheiser PC 8 onto the
+ shared PC 8 map
+Message-ID: <azOrC73iOcUBAsiM@pengutronix.de>
+References: <20261229-pc8-db-range-and-names-v1-0-b26e6309ad32@pengutronix.de>
+ <20261229-pc8-db-range-and-names-v1-2-b26e6309ad32@pengutronix.de>
+ <sashiko-outbox-291522@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -62,44 +92,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-291256@kernel.org>
+In-Reply-To: <sashiko-outbox-291522@kernel.org>
 
-On Tue, Dec 29, 2026 at 07:41:54AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issues to consider:
-> - [High] PCI: quirk_no_pme_d3() clobbers bridge_d3 false state in final
->   fixup
-> - [Medium] PCI: quirk_no_pme_d3() fails to propagate bridge_d3 change
->   upstream
-> - [Medium] PCI: quirk_no_pme_d3() runs after pci_acpi_setup() enables
->   wakeup
-> - [Medium] PCI: unlocked bitfield and TOCTOU races in quirk_no_pme_d3()
+On Tue, Dec 29, 2026 at 12:37:40PM +0000, sashiko-bot@kernel.org wrote:
+> [Severity: Low]
+> This fixes the wrong dB range mapping for the Sennheiser PC 8.  Should this
+> include:
+>
+>   Fixes: ab2165e2e6ed ("ALSA: usb-audio: Add dB range mapping for Sennheiser Communications Headset PC 8")
 
-All these issues could be fixed by simply following what we do currently for
-handling broken ACS capabilities (see pci_disable_broken_acs_cap()). Call the
-quirk directly after reading PME capabilities in pci_pm_init() and let it clear
-the broken capabilities:
+Deliberately not. The series targets for-next; the cover letter says why
+none of it is for stable.
 
-pci.c
-	void pci_pm_init(struct pci_dev *dev)
-	{
-		...
-		pci_read_config_word(dev, pm + PCI_PM_PMC, &pmc);
-		pci_disable_broken_pme(dev, &pmc);
-		...
-	}
+The Sennheiser id has published the old range since 2021. If I read it
+right, a backport would move every saved level at or below 28% of the
+control's travel onto the muted setting, once, on systems where the
+volume works today. For a stable tree that is a worse trade than an
+inaccurate dB scale, and a Fixes: tag invites a backport to be proposed.
 
-quirks.c
-	static void pci_disable_broken_pme(struct pci_dev *pdev, u16 *pmc)
-	{
-		if (dev->vendor != PCI_VENDOR_ID_AMAZON || !pci_is_bridge(dev))
-			return;
+The provenance of ab2165e2e6ed is in the commit message as prose
+instead.
 
-		*pmc &= ~(PCI_PM_CAP_PME_D3hot | PCI_PM_CAP_PME_D3cold);
-	}
-
-- Mani
-
--- 
-மணிவண்ணன் சதாசிவம்
+Regards,
+Oleksij
