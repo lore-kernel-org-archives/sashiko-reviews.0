@@ -1,99 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.24
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798507491;
-	b=mOzKLRCdzX7ROoBg0flfB0PowGrZJKp3a335Ojo3lD4rsCh4HOaXDezkqD5WraGGg0Ez
-	 /zuo7nmEgRsvgcwwXhVFE6s8e0o2ZjMIVJLjJXxbsn0bRyxCA9vfIDmbtBxmzXtgQ9Kl9
-	 hLPAuHtTaWGEYv8IOOK8+UDG94Iu2Z6Nr57fF6j8zkcixwamluiWy0hfQoyvndpe2Cdqd
-	 DwdWRTeYqWVuwNmKrK6pWebOymw6eaBm9/af/UoXFfUmA5PxmgPNkJEbHGzZiOOIiwpuc
-	 XFuDUpEsRPv2OfX7NMIYZtE6xvZ/px1w/mbiGY70kstvNJJDcZKDaZBc/WNAv5l73Xg==
+	t=1798509935;
+	b=zytmn7bpyAbX1UK5LBMb5rSYH5bJzKhiQxkYWnlEhMvds1UAzgR6I9BZh0/GP6YRTsh7
+	 3As4wDWh7faPPblHSOjnAdioSXF18I1uX3J5sg4UTLTfXfiPm+ocpWpq03+/3mnUColUt
+	 ArboUFNJD2cY7TvPzT8q8J8M2MMoUWVLjvr6GLNI0h5Q3wueN1gu9/dhABXCyNSV5WsVS
+	 JpleiR7imBrEZcG6yoqHVUsT6XeAVSA4Ec2aqhzHAEmFSF4NpwFc+yY+omP5pdJPvkGOr
+	 RTYke/mJbhiFo9dmP7CRsjz/XcxbO0BJVLC0KJf7kqTw72ykfAkAKLGljDjcPfnVHzw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798507491;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=/a/OUUcsg8Te5uIFz2UpLmKFFlmAL5aOkT+1DCwLl5E=;
-	b=t79E52Q8uG5nPvda7dAZ0NOLu+Qw6RGRt4Qs6KO0p5/Af+wThcv/kRfY2ZJPxpJvTwot
-	 vexIAZGifI/+COQy+Cr4tn+2GqrFRccYgafM2A2v0E2V1MC0bzmUTbsFjs3bo6L+TLIoz
-	 zCYF9Lj9je+GX/9HnyCniDzcuhsDr2knXgt0kj3RxO1fnbunrIuflTgx/XXJxhBHXoRWc
-	 P+++avBJfZg3woFlH9zP/WidY9f8bd2S7HnxIjHHHeYBnCe2VUIQA2VkW+O/ZmUcGCZaz
-	 JY/t7zoWQITqvESShL86dIqx0w4xSKyGN+H/eBhXm4SlfAFVdl3qpZ4Bbd0VkF0xi0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798509935;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=jJ6+NHTK0KOdkCx3HKPJMwev33bejEZqCF4XxK2W3dc=;
+	b=OoDi6n8QJPbpn9i+dgir/if/PNidjTj/GSAFaMnDvzO4uAdlct3PU6rU+xKwd+ekGiwe
+	 FRZKFHK7GOzZMXIE3ULYwQf0418KzmpFL9cv6rr+XDIP2DS4zpQtbeHihmW1ce34E88pq
+	 y3YpxNRBto4137Q5m5XooRIizHh8RxbMHuTivhIAQppaA+APEzeGhsgDre3+qgBM826/n
+	 1dk/iRITg8np14n3pMJj5XXB+Qbl/DKawQDpS8mE7HI4AzAM0jH24LWGxW+x9HQUA243Q
+	 gjgStKA0/Qhoymrq8NPM+W1tYIFmn8+Y40+KlauXOSOFnzC6rw3sG69H830nzGZutqQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=uoyw1lvX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.24
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011024.outbound.protection.outlook.com [40.93.194.24])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rm8BVZ3o;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
+Received: from mail-yx1-f53.google.com (mail-yx1-f53.google.com [74.125.224.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF889606A31F;
-	Tue, 29 Dec 2026 01:24:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF889606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9545C606A335
+	for <sashiko-reviews@lists.linux.dev>; Tue, 29 Dec 2026 02:05:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9545C606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=uoyw1lvX
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=KWtAakLhiXEbOWoQsJiLE8Tko4u6j1e3rZ24B7k0q97w9xhFnad73zou5H+9C+gahwq5oGXZbLR7PjoXV1WPaIjQlu4TOBp3M/+5qMhHmTx1wQo92nvAIAaqR1jrLYG3LnvWxvBM7jnf9dXZgh7wXVUnNGos1iCcv7R+4FSAS12Wf1lnca4shkFI3LlT+BSnr/uCTe2KX+HP/srNn8DzpesZH4mIACnc1Zf69N8+YR6i/rIugThxFqKwTR48iaCIUg/GD5tUeBiBRWqgD6o6epDX4uILY0+bPdf0OMGkviMXRJYG9kjn8p6/a7RBiExKfabEoTQdUouHkZhLrN1mFw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=/a/OUUcsg8Te5uIFz2UpLmKFFlmAL5aOkT+1DCwLl5E=;
- b=WY5IDcG+OvbMwHi068/DjG4y8MG0Et+r6i4AkQgGC+LnQXmDVSjYp/NF328dDfkkX5Rugl29oxT//fuFTg65XnR5/cp89UaZmxdES45Qiudraki/pUBqBZSXFniXt1UXR3T7sFGoJXlu43q2/7KO4Nbr7mR4dPAtTtl/kRZf4Un7q8EhQy/1SCx7+AtAMwZDJ+454PfRxxHRRtpARg7yMt/vsNAWHzfdlXnQ7WLKr/rBPCP7n77WzfWOGclqH8/IZQV7VDWYEjN+2SRIdMy2OOYhqvGvkUA/z8fT10b9zVQAry7PWBLYh+FWpEjvPFBIkjSvgWQrrQco5hqYpQ4+MQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=/a/OUUcsg8Te5uIFz2UpLmKFFlmAL5aOkT+1DCwLl5E=;
- b=uoyw1lvXI6l9EmQL8qhQpkuaq6YOgkzx+V4tj2TzqJ8zPOOiws9JB063X9CWQ5jhq8rcNwl6GmYSiZKI2j+V9wJzAwd6yV4KTdWdCDclourn53l+ciKOnY8sdNkH1xl6rGlKxrMd3c3aUL9jHun/HJxhF8eIDD1lcJu4CtyKzaag2kubSoXKleXMJsQIDHniaj5nRxaQGw50ZyJZ9fCvDXpPDGFXVE+PmnivIOsmQeUnPAIq37kegKg65lTYx7d0GhZ6VQL7OlCxE2OKl4ukJmapzcpnmLvfnIDAhnrqBudeqVA38WE3Oj8AcWYtHSxUEFar48RhLrqwnmnLnb8nXQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SA1PR12MB5614.namprd12.prod.outlook.com (2603:10b6:806:228::7)
- by SJ5PPFA5F0E981D.namprd12.prod.outlook.com (2603:10b6:a0f:fc02::99d) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Tue, 29 Dec
- 2026 01:24:45 +0000
-Received: from SA1PR12MB5614.namprd12.prod.outlook.com
- ([fe80::1a0c:e9e8:f3a5:d9d6]) by SA1PR12MB5614.namprd12.prod.outlook.com
- ([fe80::1a0c:e9e8:f3a5:d9d6%6]) with mapi id 15.21.0731.011; Tue, 29 Dec 2026
- 01:24:45 +0000
-Message-ID: <a141508c-b88e-45e3-b6cd-a7029d6e3411@nvidia.com>
-Date: Mon, 28 Dec 2026 17:24:43 -0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 5/5] gpu: nova-core: gsp: boost clocks when booting GSP-RM
- on FSP architectures
-To: sashiko-reviews@lists.linux.dev, Alexandre Courbot <acourbot@nvidia.com>,
- Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: Alistair Popple <apopple@nvidia.com>, Timur Tabi <ttabi@nvidia.com>,
- Eliot Courtney <ecourtney@nvidia.com>, Zhi Wang <zhiw@nvidia.com>,
- nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org
-References: <20261228-gb-clk-boost-v1-0-d420211c3024@nvidia.com>
- <20261228-gb-clk-boost-v1-5-d420211c3024@nvidia.com>
- <sashiko-outbox-290537@kernel.org>
-Content-Language: en-US
-From: John Hubbard <jhubbard@nvidia.com>
-In-Reply-To: <sashiko-outbox-290537@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SJ0P220CA0007.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:a03:41b::15) To SA1PR12MB5614.namprd12.prod.outlook.com
- (2603:10b6:806:228::7)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rm8BVZ3o
+Received: by mail-yx1-f53.google.com with SMTP id 956f58d0204a3-68264140deeso1135526d50.3
+        for <sashiko-reviews@lists.linux.dev>; Mon, 28 Dec 2026 18:05:34 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798509934; cv=none;
+        d=google.com; s=arc-20260327;
+        b=L5VBk3Yck6+lAAEBm/YBy+g41D2xcYBVr9ZjBGh1Tb23j2HX6JVDHZSH2f8+WYi+Uj
+         IrtMGZrmiI3WEV5Kj1PHC8JRt+IQSV5dl9m31PC5cGIi1j0iCQ+C3LgpCZ7u6zIM6zBr
+         gXz8TXYgMIeZp7sn+w/ptlsGo2DCCkhq26I3xUcnLSdzBPc6rj1oHeyqcRciOWmKacfC
+         n+DburTKvKj4qpV2u3PcWuWYIlKM+KmttF4cst4qUI7ek0fNJNtMgnvWXfyUOWHGHmdL
+         eeZxJes3LPeDDhALDuO2s4h6bwkWhyzVyGAr41eCTO50tXiny9M7SLZvPSZzoabIsujQ
+         KyzQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=jJ6+NHTK0KOdkCx3HKPJMwev33bejEZqCF4XxK2W3dc=;
+        fh=0tqsJFp1A+pzZ3n8HS4aj7ozD7nxneFXw1MgUJYY8dY=;
+        b=HG1aYd/R66bzlqb/Q5z8Oa5CsPF36XkvEGZYETrPFDk/pDpSODaMojh5vsJVPGnL5P
+         lIMGbzlyFF5DVVy8jrwafbkoJfUdWC7yN8QKKHVLAdM4RUeGGTjKwSDrjswf4RbcN/9N
+         xwan207BZvbVCFb5pC7m9xbx7FhpzbygcNJum9c1PLOYTWPVLepJsVn2zknLNqcN0Ued
+         e13SxhIx6lPg40cCsvfPeKYz9aC7LOA1qYnYfHAfObNnuPYw+/QoSmQXNlKToq85j5+T
+         ybxleDDDkwPKP4Hgm+3Dhcu608OaglSsznoEEKAQsScqSXLgWnYG4gRrLihVpZCvDMHt
+         TvwQ==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798509934; x=1799114734; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jJ6+NHTK0KOdkCx3HKPJMwev33bejEZqCF4XxK2W3dc=;
+        b=Rm8BVZ3oCfkhx7s5RHe/FGmxiA5Stsc8jFFi2zvlMgaQ+rj0vl16Ezeid3CQ6WAtex
+         W1S3tWzorwDvX5ky9gsBZI6uVHACc+Ri8CPwlyGtaO4O7gjWm9QBX6HDKclDUEWn+akE
+         54xts6q9DInjFcfkp9kfBK2MOKBXfJvnrpGVc/8mGbmkfXBm5K7kDlcFPt8MucMx7wE4
+         A52+kRhkK2vZqwF4HQL3hmhxyztolLtFZ+7BNESxyLDEicQNk+BLJGEsv1EBn1oLd+h2
+         GIxveWfzQJMw3D/Z1pljveC131CrZRmer5YnXp6AJD1EJThuUq9A5Iy7SvXd/QTZjRzf
+         hVuQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798509934; x=1799114734;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jJ6+NHTK0KOdkCx3HKPJMwev33bejEZqCF4XxK2W3dc=;
+        b=kl+J9WtYzhT0lMBScIcvP+Cf5xQG0DrBFeiY+UA+0aUSmiC5go4ke3ubtIvkuLqfDG
+         6P/T5/Nlx/u8A8kOGEz+H0p51zOnuvJSn7tZPlR45OlWtt/GdWyHa1692oXaOoFAGSIw
+         +9yZmdir0Q7zOO0y6zUdGc6YjNhSghPzwov1ErhPBWcr+071g5UxZGU6GHBH+5n19r/l
+         YisFQlPleMY01b8ARPk7j3tPkfff5S9opH3PWSTpv8o8ZYjwtLtzyNeq+cw4DOUjkdRK
+         PfujrCsQp3WcV+I+6V+KvqiBZDNxzdZtBTLgQnb4Sg/+hkFB+vsB4K2tnqxBNPNgQrFq
+         x3hg==
+X-Gm-Message-State: AB4q+uFv6mW3TPrA6NEmZWY3e0GOEVVWef+dkrD5aK+h4asD9KbZZwfZ
+	umRE4wgbSftERoVP+L3Xw4q6k5L66JCavkcBprtLMXtGYl2LR55XSEplSYuNAFGrTOqhDnnrHhY
+	AdbLsCJyYNI6TBzPh+Ul4BjLRR3Xr1cV3gLOsk7RpDOLX
+X-Gm-Gg: AZFdTZcoDmWRs00rVcPQMSk0KmDvqk8uSWrMkrOT4gEBHijq8AfSxbkOPAhBKSkAKz+
+	QmF5F0uiKWZo3F8hd8Q6xEfnMtsuT2uWgf4IGDNk3+FX2nRHf0GSR3kUUFYeLVJmuowj6XyatgM
+	ik+naGoH5E+RLa490qDKDZJfwkA4GJbxG/S5cSr2gIuk5l2sE01mEtXg1buRfVZ4PwdETv7MzLE
+	GVOI/Zw2Kn8dn4I8F/2nVnMFHW6l9MznfBNdycCCgLZCG60VhspKVj5tCY1SQRjDyCnWces7M3+
+	KFtcXrokccokSsJ1RnJ6bRrFFlVQTHCxXu+qjxSxGC69r/W3/Kio2cwASIT/om26ytC5ERWOLE2
+	FCtHd3y/+wQbMeixveRXTZtbfK/6tqbJhz62u1IuVkSrJ81yM4nbSMGXwt5IvcxZuxhps0GXqKX
+	OA7wVKv88eXL2rzZczZa9syb36Gm6elJzzuZ9MMsFF7m0A2YA=
+X-Received: by 2002:a05:690e:1698:b0:67d:e6f2:bcec with SMTP id
+ 956f58d0204a3-6820ebd7abemr7193543d50.103.1798509933548; Mon, 28 Dec 2026
+ 18:05:33 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -103,112 +104,98 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR12MB5614:EE_|SJ5PPFA5F0E981D:EE_
-X-MS-Office365-Filtering-Correlation-Id: efe04254-688b-4150-2745-08df654a854b
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|261223233116899003|376014|23010399003|366016|1800799024|11062099010|22082099003|18002099003|10067099003|261022105027099003|261026140227099003|261026121527099003|261028144727099003|7136999003|56012099006|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	yL0rc/l/6KTOExtk0JBtM6B3rdT33SxpFuQy703njmc17hhb39ak29/pFkGL6+XzFp8zgqF1g/mvr+Ji8eby+mDw/VPTQwCmU21y2sQ4NA7eu0iVihrViSx2OdML8ghqP1EyR0ebGTm8llliPIx7TN1QBNkXzw5E/eZIywnD9dDVeJSa/Q5nTgGLsqU6MByb9uZskWhKVvDvycYeHlXEYhjJPcL99sWoi+e2kiZLQjN8TPTWqw8/N2tS+Er4tCzpIZmISOfyWyQTMBFfvAVC6+zbzhq+8hKe2eXVT7BOPJ9TxQfz0/9Kfqj3J3rBOS4uRNHZoDrSxQuE/dUJl+yNN1SDVfM//zmM6k+aNZncOW8p/xKSW+AAEWSE09bQawscwwzjYoP+O37nB+eWL6r1NXP0g4RGKc5A/GL/KiqCrCrGYeqQr/IqAtPk1/qLHVwvI0pDFYZmTWL+cTpY5ENN3xg3eVMPBnpAZvqvLUh6ipatNNnFLmm8nciGGYv/1oJ8N1/7JhYgyeDSuB+cGxDDkjo6E+3JW3zr7dk1HT5IoBjLvTUdG6/4inyJBSmLOuTqsdAJG/hfE4ou1uZj2g1vlbIldH1Luzl05rdDIVaKrfDQ+KysermEXUZwoGlC8s9/bRr1jIp+EZ/jUlRZJ31Ve21ahxIn1olodlqzsMbI/Mg=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB5614.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(376014)(23010399003)(366016)(1800799024)(11062099010)(22082099003)(18002099003)(10067099003)(261022105027099003)(261026140227099003)(261026121527099003)(261028144727099003)(7136999003)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?SDNDS1QreGVVTHdjL0pwbVc3K0FKL2g0VlBlTG5DOWEvOHAwYkpWL0RBV3Rn?=
- =?utf-8?B?bXY2dkpIcnZMaDBOMHVaeUhWTk1KcTVHL1BYeFFKSG1wd2ZqemtkSHc2Q2hZ?=
- =?utf-8?B?TzhKZ0JHUDRvWnNPL3J6S2wrZUthdEo4ME5OZzJZMjNleW15TzN4aTJHZkZp?=
- =?utf-8?B?a0RDRllOSmJMTXBWN2JmeFVnK25JeEFoUHNQNkZJdzY1RW5heFc2eWU4dXZw?=
- =?utf-8?B?dXVSaEtrUUlqV08vRVRCaUoyMVFnTTZGRysxVjY3TVE3OXFYM3IveE9pdDdr?=
- =?utf-8?B?aVhUS1FJcDRwa2VMcDNvOTlFVExvSGtIUE5lYnRWZkJ6YkRrNFk3WktFTjcx?=
- =?utf-8?B?R3U0Z0lFeUJrb2ZWdTFoTGNueXMreTVIRnNjZzVDZC8xRks5bkErdTRWOXlK?=
- =?utf-8?B?K0E1YlZCYWE0MUhlcllZWVV5WDZhTlZnOEtNYWFrU2N2eUZnQldoM2M5ZHpV?=
- =?utf-8?B?WEtPOXFQM0t1K3gwUlNENkFwN2VHclhMVy83c2lTRWo5WTJiMTg2L3p3WWdS?=
- =?utf-8?B?c3lhM3J2Y1E2cy84OEw3dUVLNXdxcStzaDJvVVVtUHdjTjJQaTZzeHVESDBZ?=
- =?utf-8?B?WUg3S3lQSDQrN1V1ak9VejBncnk0UWlnZDByL3RJN3F3SXRiZWd4ZldFRTFS?=
- =?utf-8?B?MWN0cm4raml4a3FmVE00OUZOeDhVQjB6UEgzMGFRVnBOa3RWM2RWTlp5ekpG?=
- =?utf-8?B?T1pVaFI2RkNrUk90dXZvU0E1emZUV1BaK1hDU0NYbHlZRXlDV2w2ZmdqelJw?=
- =?utf-8?B?SUUyL2lNM1Jxd0RDbTlaZ0JpaWkxRHliaDhpVk9KcTA5c1JHTitzM25kLzU4?=
- =?utf-8?B?NzhGZ0ZaUUdtR1Y5N0NPZFhkSkpOYklValNvdk1sZ0t3TEpXc0ZyMWcvV0R5?=
- =?utf-8?B?YW5WUXBCQzhsUnIya0FTWDllVVFHZU5USDcydlhTcU5HelE3cXZ6bjdBQzRS?=
- =?utf-8?B?SHVLVXdDRGZqd09EYTVwUlh3OWhSWFF5TS82NnIxRERIbjlQeXE5dlBVVW1U?=
- =?utf-8?B?bnduVkliSmt1bEY2bkllUExxRktySk9RMjU1L1RseE91U2tQcHROd3ZXdzdi?=
- =?utf-8?B?cE45MU10dXZORzF4UUpWZ1JuRklLdWcrdC9MTm0xYjFhbXV0UUFNMjhVd2NU?=
- =?utf-8?B?YTM1Q3ZvMEpoMjRDc0lhOEZhL1lONmt4ZkFWOWdLeFBXUG9oYUtXZmxsZlFT?=
- =?utf-8?B?WDM4MUhWeEEyRmNPNmFjaC9mMEd2SHd0NTZUSXAyRHlJRUgxc1pvQ0NjYnpu?=
- =?utf-8?B?Z3JNdnRDZUgzQ3Y3U3cyaHlpZWRiQWZJZlBWczJYa0EzWGJYY0RWbHpLdkpC?=
- =?utf-8?B?cHFZbE1GZHNuZm5WeG1XQ1ZyUlM5YWZOSmxCVE00ZjgwMkVSeDcxZnB6OU5X?=
- =?utf-8?B?Ny8xczlVNTdST0hFbkh3UkhORlo2M2VtMDlTM1Y4emZhZk53Qm5UdjFSRFdr?=
- =?utf-8?B?QktjQUhkZUsvR05YYnA5K3dzaldJNE1XTFNkMk9MU0RSY1Noc2M3YjdKSExx?=
- =?utf-8?B?YlJGZ2s0bkMzakxzSnZKRUFOZWgxbU1MYy82Z003NzBGcXBiZHlVSy84aElF?=
- =?utf-8?B?UmQrMHM5cXZvR3FOdkZMbTlWektxR3doTFl4eWF4RmUrWkRkTjB1UThJUHdB?=
- =?utf-8?B?S3llY1RCb2VjRUVhUVppd2grSkw2SFBEWlRrY3I4WTJleFJOKzBYbHBLYTN4?=
- =?utf-8?B?TXExUTRmSWpKTUxJeUpQVEp6K3RSTGFlSXlQODhVNmtOWUx4VDIyRmJjTnh0?=
- =?utf-8?B?NU9DYXFsb2Q4MGxMb3VyeGM3RXdKZDRIUkViMjVndWM5MXkrVE5Oc25qcGpX?=
- =?utf-8?B?aXRGVEMxaVZHcmk2bHh0VE5HVnRhNVh3ejQranFhdHdSRGsxelo2REpZM1pv?=
- =?utf-8?B?QVk4K3kzVEgxN3JsVy93KzkxVUJvd1dFSjN3VGg3SUpzaFhVdFEyRGFjM0N5?=
- =?utf-8?B?MWsrTDdLUXZPcEVIS0tEajErSzdqeGhLMUl0azlSbVIwVXZrYlFxWHhBK3Zr?=
- =?utf-8?B?N0IvaFV5bjdyOEljT3RpYi9YOHVJT25BeHlKYWN0M1ZsQUxnYlR4MDgzcVFV?=
- =?utf-8?B?RWV1RWxpS1NUMTUwN2FHejFacW5aQktrZzFTaWlDYWFMelI4Q1Z3WUhMYy9I?=
- =?utf-8?B?N2JqNzJPUEtha1hQL2dBVE92OW1SUmh2ZTdTMzZIQ285M012KzA4ZUlIL3pK?=
- =?utf-8?B?bUwwWHRiMkVGVXNMcmRSL1MrbGRsMVVnUGptVnhsakxzQ1ZZeGN1S2huNnNI?=
- =?utf-8?B?VzdsUGZSUXp5bUhFb21URFl5NHNzZ3c5ZVJBMFY0c3ZDUGpLWnVtRTlBTExN?=
- =?utf-8?B?R0dEZWdKd1I4clpXdmY5dFIxNkpTNFpVYy9kbG1KeTF3bkxCOHRzdz09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: efe04254-688b-4150-2745-08df654a854b
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB5614.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 01:24:44.9746
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: QW+0+qrm/f2bv5qVDYJAP4uUZ3hI0yYhCIhM8ursU0c9jJPmrpjeIFAXS/nGbU0KX2WMbmcEJBqR9uk8osa1xg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ5PPFA5F0E981D
+References: <20261228-mica-adsp-v2-0-4605bb83dce9@gmail.com>
+ <20261228-mica-adsp-v2-1-4605bb83dce9@gmail.com> <sashiko-outbox-291045@kernel.org>
+In-Reply-To: <sashiko-outbox-291045@kernel.org>
+From: Chia-I Wu <olvaffe@gmail.com>
+Date: Mon, 28 Dec 2026 18:05:22 -0800
+X-Gm-Features: Aa3M54oGmlayD-bMW9OLn7MV2-CdWXLN6Glq55h_dhfO47G7G5zxnedzAUVM_pE
+Message-ID: <CAPaKu7T-aULubYDLtqXgMoZ-WaVPe1gGtDT-22BBirLwOD7hiw@mail.gmail.com>
+Subject: Re: [PATCH v2 1/5] firmware: qcom: make PAS get_rsc_table optional
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	linux-remoteproc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/28/26 6:34 AM, sashiko-bot@kernel.org wrote:
-...
->> @@ -172,6 +184,7 @@ fn boot<'gpu>(
->>  
->>          let fsp = unload_guard.1.fsp.as_mut().ok_or(ENODEV)?;
->>  
->> +        fsp.send_clock_boost(dev, ClockBoostState::Enabled)?;
->>          fsp.boot_fmc(dev, &fb_sizes, &args)?;
-> 
+On Mon, Dec 28, 2026 at 5:45=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] firmware: qcom: racy ops_ptr load in
+>   qcom_pas_is_get_rsc_table_available()
+> --
+>
+> commit ea75a01f58d9886e117a0f3071c9b0f9be8cb6e9
+> Author: Chia-I Wu <olvaffe@gmail.com>
+>
+> firmware: qcom: make PAS get_rsc_table optional
+>
+> This commit makes qcom_pas_ops.get_rsc_table optional, adds
+> qcom_pas_is_get_rsc_table_available() to query whether the active PAS
+> backend provides it, and exports qcom_scm_is_pas_get_rsc_table_available(=
+)
+> for arm-smmu-qcom.
+>
+> > diff --git a/drivers/firmware/qcom/qcom_pas.c b/drivers/firmware/qcom/q=
+com_pas.c
+> > index 7fb3eae7cedd6..ebf3df9821e72 100644
+> > --- a/drivers/firmware/qcom/qcom_pas.c
+> > +++ b/drivers/firmware/qcom/qcom_pas.c
+>
+> [ ... ]
+>
+> > @@ -327,6 +329,19 @@ bool qcom_pas_is_available(void)
+> >  }
+> >  EXPORT_SYMBOL_GPL(qcom_pas_is_available);
+> >
+> > +/**
+> > + * qcom_pas_is_get_rsc_table_available() - Check if PAS resource table
+> > + *                                      retrieval is available
+> > + *
+> > + * Return: true if qcom_pas_get_rsc_table() is supported by the active=
+ PAS
+> > + * backend, otherwise false.
+> > + */
+> > +bool qcom_pas_is_get_rsc_table_available(void)
+> > +{
+> > +     return ops_ptr && ops_ptr->get_rsc_table;
+> > +}
+> > +EXPORT_SYMBOL_GPL(qcom_pas_is_get_rsc_table_available);
+>
 > [Severity: Medium]
-> Should unload_guard be armed after send_clock_boost(Enabled) succeeds?
+> Can the unmarked loads of ops_ptr race with qcom_pas_ops_unregister() and
+> cause a NULL pointer dereference?
+Yes, but similar issues already exist in many of qcom_pas_* functions.
+They should be fixed consistently in a separate series. This series
+can be rebased against it.
 
-OK, this is actually pretty funny.
-
-Let me first say that I deeply appreciate the hard work on the part
-of Sashiko's maintainers. Sashiko has *dramatically* improved on
-Rust for Linux over the last year, and I can see that it will soon
-be indispensable here.
-
-However, in this case, I do think that we can leave things just as
-they are. There is no need to optimize for speed of execution in
-the failure case. :)
-
-> 
-> Because unload_guard is already active here, an error from
-> send_clock_boost() drops the guard and runs FspUnloadBundle::run() even
-> though clock boost was never enabled and boot_fmc() was never called.
-> 
-> FspUnloadBundle::run() then polls for GSP halt and sends an unpaired
-> ClockBoostState::Disabled command, since send_clock_boost() only checks
-> clock_boost_supported().  After a timeout in Falcon::recv_msg(), that
-> overwrites FSP EMEM at offset 0 and adds another 2-second stall.
-> 
-> Extracting ctx.fsp and enabling clock boost before constructing
-> unload_guard would avoid running the unload path on this failure while
-> keeping the same drop order relative to args.
-> 
-
-Maybe so, but it doesn't seem worth it to me.
-
-
-thanks,
--- 
-John Hubbard
-
+>
+> qcom_pas_tee_remove() calls qcom_pas_ops_unregister() on unbind or module
+> unload, which clears ops_ptr with smp_store_release(&ops_ptr, NULL).
+> Without snapshotting ops_ptr into a local variable, the compiler can load
+> ops_ptr for the non-NULL check and reload it as NULL when dereferencing
+> ops_ptr->get_rsc_table:
+>
+> CPU0                                CPU1
+> qcom_pas_is_get_rsc_table_available()
+>   if (ops_ptr)  /* non-NULL */
+>                                     qcom_pas_tee_remove()
+>                                       qcom_pas_ops_unregister()
+>                                         smp_store_release(&ops_ptr, NULL)
+>   ops_ptr->get_rsc_table  <-- NULL pointer dereference
+>
+> Separately, qcom_scm_probe() sets qcom_pas_ops_scm.get_rsc_table right
+> before qcom_pas_ops_register() publishes ops_ptr via smp_store_release(),
+> so a plain load also misses the pairing acquire barrier if a caller invok=
+es
+> this helper without a prior qcom_pas_is_available().  Loading ops_ptr onc=
+e
+> with smp_load_acquire(&ops_ptr) into a local pointer avoids both the data
+> race and the double-load dereference.
+The expectation is that qcom_pas_is_available has been called. Let me
+know if smp_load_acquire is preferred instead.
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-mica-ads=
+p-v2-0-4605bb83dce9@gmail.com?part=3D1
