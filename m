@@ -1,124 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.147
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798650717;
-	b=SnkldiM9AZiYUtlsufSNHy5CLctmiK+pmKt9FD4aLTNecpWuHknRuLjISTk+5Svr+l7c
-	 g7/+Tqdfg74PuzldTx2zR0WEO8P2aT9eZKxQfnbHoB+uPBo7aHIKUkWYKT3j7JBjr03NV
-	 nUS9QkUCD8wPDmIreOwx2YUxVbMy99G+yQ2JkxJO2WcmvEfdobLdRisNJ2HPjdnep9vZw
-	 64RYOoOf0WhtDE3VKnNDSQYQAe03/M3g3mgNQeDcPaM2088PwsaMnYL7OvE9ZYkBcoqbn
-	 ojjooJapJ0dEEHjDUQlRIfPKLu8uJ3n8MnobeLvLN/fBuu/Sj+7sTymvm8yi4xpThSQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798650717;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=pcQnO4xBZv8wBzMPWUnvRVWrjqswXYQeC6tXpDJAM7o=;
-	b=xM7jSM5YwhcUPuZz2uLFar5jZMVH57xVUGphJKVMR7FvA4lq7o5cQPHN4YFHvoSEIiDw
-	 MYe6ciOTFo/K3Vdj6YqhDSJenK99EpmpMX+HZB3K4hjk+ycRYKxniuBH/L0geKsWIDXeE
-	 +/yWqHRbaVDw6azVctTBuqb4BXpyVENvxrto5V9mBa6u1UdA3yo8tBj3lGfTYq9bZcFfU
-	 vHCaPzbejxuqZUaQc3Mg3g/okRB7F2HheY4mbtNJQuE+GRrh0UZXmOicIr//tAVtE1d8Z
-	 ugaQcKzaBugMaEEGc1jy6ZzeqMs+td7dTEJRknD3cqb4AfHhM/xXfEknZ6Q5x8PIvfQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.org;
-	spf=pass smtp.mailfrom=fastmail.org;
-	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=nVdul70R;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=uVpxNl7T;
-	arc=none smtp.remote-ip=103.168.172.147
-Received: from fout-a4-smtp.messagingengine.com (fout-a4-smtp.messagingengine.com [103.168.172.147])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798651312;
+	b=R5X61NSgmQ4QmT1Yf/A5dqk+ZSkNVLRtyxzelhRsIubqtRRbUsFcvV1mnlNjorVqLz59
+	 SiBW7qDx9lY6UlE5eSQIqiX0apu7uNK9cLKLXexGV0gD/Xx5d5RVR+Y9KHZXeN3NPszTJ
+	 hnh3WLfzy1hhKnajPHKh37NWny4MLWWYoCCDOyXnlT5OiKLT3kD9oRTdGsVqNwg8+hkHn
+	 Yv/T42hxFS74kYgs1nC76Wisn+wV3Vme8ZqVK/XNqcQ+WRV4QKIWWySE8oL8/zkz0rNYx
+	 0r8mbE1gGv4Q0OVj3jJRI8nr1vzLl2tWapLMVUVSWy379aIqhym7s708gG50178T26w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798651312;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=iS2jCWOEEH80XmWOX9f9As28nT/Fej1Id0w0crITWxA=;
+	b=IIF/5H3T9Y3A1/BxnGYAGz3cQl9AouMdQq1Kg/dp6puh+PR1eBLk5tJy55KU0qwo624K
+	 2ThDTNuJiZFSDYaLkw823VWi34gVJwcES2nbjSO2z1HW4pTMX45cqTTax7ZQYyDsId9fe
+	 rnCD5LtFXWpG6uRzoCmXpavIHMsa082BZxBvbaNH6Ub2z/QQW12pk2efhuTUv071DbvfY
+	 sLj3SFGNZVdaMWPDj/5MaUkkaEmDodHb9O7B3pHQGMmlutz2/d+mmSXX9Edyn9pAXGfNj
+	 tS4AgZOR4VlFgTkeqOCrPYu2SgzQDFCp/qD3VFM3UdPft6t98SGob/u6xoHi0NMwYPw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e3+0N2Mv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E42AC606A683
-	for <sashiko-reviews@lists.linux.dev>; Wed, 30 Dec 2026 17:11:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E42AC606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BC72606A31F
+	for <sashiko-reviews@lists.linux.dev>; Wed, 30 Dec 2026 17:21:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BC72606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=nVdul70R;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=uVpxNl7T
-Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
-	by mailfout.phl.internal (Postfix) with ESMTP id DC6D7EC0483
-	for <sashiko-reviews@lists.linux.dev>; Wed, 30 Dec 2026 12:11:50 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-09.internal (MEProxy); Wed, 30 Dec 2026 12:11:50 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm1; t=1798650710; x=
-	1798737110; bh=pcQnO4xBZv8wBzMPWUnvRVWrjqswXYQeC6tXpDJAM7o=; b=n
-	Vdul70Ru7O7789vCC3ZCM38n7Ac/6wnidbConh758+uU2Lof+4+CrsCchYzopYDG
-	wYc3oFlesDvaTa6Ty/yw0RQgiSdd4W0ccSWLG93qtRuZJ/8YBsTRMllIraGUJ367
-	6LIvcEPuQ8xmkofQlLy3apOxCBAFt1Mnd6xI6acHPlTGw99Qd2ngMbtFAF7vF9kZ
-	VzK15bhDD3Jp4mWGrtHgz41PqmV7RlN9k/IVQpgktHrjhncmsDsdxL1B2WhHWFS6
-	zTt1BOQITre+vWDQYEETiJ2RSZVfBu2lZBx3gaf2+97BOj6FPr0ctFRcyz3spCFs
-	/oZb+6oPgL4eu5chG5q+Q==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1798650710; x=1798737110; bh=p
-	cQnO4xBZv8wBzMPWUnvRVWrjqswXYQeC6tXpDJAM7o=; b=uVpxNl7T3krKHgoin
-	l+6gxf0nSJfKlraBq1rFC7TQpYBF0/3IRFS8kdnJEzDlLMqsd/AyvYVv+ML7mCtf
-	I2BwaxlrKZ20leIyFLnowN2ukV9XpNKSYLzEXk8Jq3xPZL4gDrhMhx+bI/xaDRl3
-	h9ykLC9UKAETLs6zmNzSG7uY75HMAYrvlzaaTUWakkEBYW+eMB5hQ533ocrx+eOI
-	7coRpFAaxUoKRsZbVB3en0ZBmH5V8Lh787tA/7FzquHUP25HNiPT08JOl05X5YmX
-	a2LIwIsRpHEPeJvtjkhIBeEDSaTUjfBhRKkpYEkMcUcscxgim42XllENTYmzFZSo
-	M07NA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798650710; d=fastmail.org;
-	mf=PGljYkBmYXN0bWFpbC5vcmc+;
-	rt=PHNhc2hpa28tcmV2aWV3c0BsaXN0cy5saW51eC5kZXY+;
-	s=fm1:rsa-sha256:b2Dp1XGfN6d+oCBVPwnrdLITHZHKxUsTW+B+pcuJNwxlAB9
-	Y8pN/GfFM6hNmvjNXw/clMp0a4HyLyJJA4rrQH9h90vv/a0y9tsgUEFAmHtoWUKL
-	Mvinnjze7dTzg6UanD1YJY6F20/uclBjbJeUBFOLZnxd0kHWD532rGVPXZ6LMQ2h
-	HwRtmVIS86C57dQvAyzkR1xRMS+t4lMjRpZjxkGBz9NKjFneiDs69+wGrr8uRnGF
-	1xVHInsyCwSFMN7JSoc6IXU57xGCAbuEsZSRFgioZhcKut/f9jhtJsp4KwRyjWmo
-	XriEtKv7cKzvXblNw1EXMP5HOHliSDHdKE85Izw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:g6bYUw5lS46VajGBNBUHz9Mo/p0COPJy+lTtoPnGZqc=:pcQnO4xBZv8wBzMPWUnvRVWrjqswXYQeC6tXpDJAM7o=;
-X-ME-Sender: <xms:Vjs1a02ETeXXVVZzinhtkNo0XT6Oao_wzBrW8A-2BMBfBQAWi0qOXw>
-    <xme:Vjs1a4byx-dbV9w54jum-hQI2g-mJUmwIhT76dS1cZ0HesaUD5fS_jyZIwm17RANw
-    mDCOPIhmHb6W8rlYMDvb3JzmpE8kg-o-jHWwNorD9pKtTjxVfeabuSD>
-X-ME-Received: <xmr:Vjs1a0J2BII3pJ0eeGRZ08NQIB8yU1VMOfpO4aCiICYMpAA7I4_G2zrZ0keZMNBV>
-X-ME-Proxy-Cause: dmFkZTEcBge113qcnf54MS7ALM3+OzknQ4+F1qqnN6v1pp3We0sR4ywXOS5rsbx6/zUuJV
-    jdZncqe8ytFDkGcZULbOKRy+iwyYmy+vB5aYc5tNm+0Q+By2/VU7TTt38f1Y+Xqfaz9xpq
-    KSamV8jpd/g/Q1XXQU+fxIM2p6N833Ajal6rOqqa+gY3MiIznpRhW3BqaHYPkvp8+ExC11
-    AjWQ1nP0Rc5rOh9S5YF8aBueFWyj18X/eFkCK1MGZ+Q6pfFvRn0FrsiBh9NiPd053Dl3zV
-    YU7a/6Oy0gfRIOu51pXJ0Va9oUpZFq9OePI4vuKlJjVG1Tv8lPSH+0FOhcta0Pphs16EfV
-    Op+kVvZzDVwh1yM3Nbt9YaFwvbdRQoGh4EQjdcrNrLOJyRFezGl63Axq7vwXjiBdXc2OUk
-    WJqR6Qfa5afoLHW1JovFXd0i1TgUli+ltrceaT5NKwAfS8D4d0YGPbMrjheu39W0UjzCr4
-    gqFLGFKM6m3iJDE8CYE9GuYsJCNIi9XtmBDdHIFcsMJdStNLSqOD7w5FjDPSg0hWIQWph/
-    ic/wVK7ETqayHKrpOkaaMTDwa1jwmmAXjvVVN6SLow5ofjYA0ZHbv5c37RPZvPdG+FFcs5
-    7V3N4oJtn65MjlF0Tm/PobwuVvdH5tM6dgDK1oMM0Ha86wofqtOc1gMjNaMQ
-X-ME-Proxy: <xmx:Vjs1a_HELS6oMSHiAYa1joGI3mfH5K-gNclcB8LfycV4gB2RXdy2oA>
-    <xmx:Vjs1azvXoWKqhrOilgtust5zCQQ5IDNbgdDOE5agDNonTnAtmNC9VA>
-    <xmx:Vjs1a2uqefmVvzQZ5mFqQEqD8UN9NiKaDtUXdpI9Yt9ixPNYSmRebg>
-    <xmx:Vjs1a5CN0VedZ9y2jqLfNQaneYfegmlcMgsys9vwOxzQ8ZAPKe9Mkw>
-    <xmx:Vjs1a4RmCYyPjs6OWbRXULTp9MHWjD5xmpF7Ew6rkBagEV91oJXaMe7Q>
-Feedback-ID: ib53e4b78:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 30 Dec 2026 12:11:50 -0500 (EST)
-From: Ian Bridges <icb@fastmail.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: Namjae Jeon <linkinjeon@kernel.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Tom Talpey <tom@talpey.com>,
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
-	linux-cifs@vger.kernel.org
-Subject: Re: [PATCH] ksmbd: do not extend a named stream by a write of no data
-Date: Wed, 30 Dec 2026 11:11:33 -0600
-Message-ID: <20261230171133.803466-1-icb@fastmail.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-293087@kernel.org>
-References: <sashiko-outbox-293087@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e3+0N2Mv
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4f1507310a7so3132482f8f.0
+        for <sashiko-reviews@lists.linux.dev>; Wed, 30 Dec 2026 09:21:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798651310; cv=none;
+        d=google.com; s=arc-20260327;
+        b=RgDhgcGzeZnKW3DHgVq4OkEYGHbc5iOXoRFJb0csbveAL3txcDzZ7RJcM42yzCIAwe
+         /auQ2jJ8xX3ZwPr+pE8qHm9RpH5v4k/Zv2Bquogoxopqu36RvTs9eEObhHuZRDZtlqa/
+         PvaKCLiewyGpoESq8k1o7byDj3oPQyt2IDzr/BDaomNoFzKr65CnD4YJZaD1M/4WamnM
+         PX/pX1lo460GaLZxnmOvJL85emTRT8rUpe1iEggQWAmp9dXGEqJt394xGBkrX6T+5czE
+         un4siuWWV6k537BHeNSYoaqjOM2IEb9ee/1YbQDVFYrZf/0wDV3hrae6w0o3SOAizw8w
+         vgzQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=iS2jCWOEEH80XmWOX9f9As28nT/Fej1Id0w0crITWxA=;
+        fh=UBoFPHsdsl7IKCViqYG5hPiFg6TkkeSkSWqrpK9mzGs=;
+        b=gBP/ecgu/0tbd/h7yHQg4iH9lh8PoweR7rDGP28ID87T2aEkve8FjMEhIxc2r43vcF
+         HUBQD6X68nuQa82bm/SiJTJOs1BV1hC2LMClrXZ6kSE77CtO3ANt8XYr0DOCAKaFl4Ga
+         eUYFX86xXYNmECaMX9cjKyojFZkp9NROU68Hj6iF1Mpg5AT/WLsz3T4hNOFKKO4QT5vp
+         SjMgS0nAFUK2DRHpsXtMlqq/5xGA4L/x3CARe5DKU/s99K0hl9J3pdFVZTxBaqvgK0Uj
+         jSnwaUL1EDbb6M8zmGEw1w7WC5ryFIXQN4FykoRj1iWkOTHAkV5yQyl4hXqUaykr+Z9c
+         J3wQ==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798651310; x=1799256110; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iS2jCWOEEH80XmWOX9f9As28nT/Fej1Id0w0crITWxA=;
+        b=e3+0N2Mvw2OtmNyV1Il97c4GeU//pPa3R5yuU1QUuMuYidE5J67YjfidssYelgmBNX
+         0plzJIf/zzrCfUYsk7qbRsJm0ObM+6XQOAXh8fKo1EsF0gyyb9yT4jRL7Y6PwbnfQ/0d
+         WxlqUG0R3s8PDzIWMbnAYR2Z5UhFEZnnWQ/enJ8F6shFP279ep6XBlG6GV2Jx4ZKHY9H
+         TvUdTXY0wytsHKQeu+Txc5ecRfJNLnHMGnmi0RisCb4V6UBFgR6fNxAhCKrGH0Ho/3k9
+         EYxf6KZLdfglqfPkGzMjq+PaONt1GFlVRBex1t1nWR1+lIAHmnSEEJXAs1nJ8TyNRfeR
+         R4SQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798651310; x=1799256110;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=iS2jCWOEEH80XmWOX9f9As28nT/Fej1Id0w0crITWxA=;
+        b=HHQU6yZLfVICs6dgCp5f5b9g8PtRpueRVN97VSTs6AFmx5OYS/6BYrFogd1wJdJnfB
+         eYkPVDQ22cCRHALgMnRjTCfUx8UZ+YvjIiAh6VKqWkJ8bXGwh2NBXFq4Owb4CvXzLOyu
+         gMylVd7NHZvM0xs1XoJxYUkDDE5fijr32+g/y1yf74i6ULmLWIXA+m8i1iaXKztsWNlB
+         EEEtiQNgS3ZGzwf66e4wjTQfh+V0Uevdr2uvUDdwSixMKzarRQfwAete1nMGRNwbDVp1
+         x4K/cHSz9mJlLaVoo4fYOLt3rEgpYD/pXsYNy3C9IqYznJjfHeEAfkHtliafs1OVdv+X
+         y26g==
+X-Gm-Message-State: AB4q+uEwQeo/bysABoAojmL83D0TOvDAqo/TB/CKPCOIPWGxBbJBODVI
+	eMTKm4pFXbojDcMRlM3zJpei6bIP22/o3OXQ+V0mUHO+z+gX22MaGZR4APoz8e5RQs5PzOp422T
+	AiPTUS60EJYFFTXXybUYg9IXPiUap5veR0cQ7ZTY=
+X-Gm-Gg: AZFdTZcc/rfHcgzVM9oKnXk/6X0fEC0PWkK3I85d5APFOfOnVPvUoWHcO7/PK2hmCsE
+	iUjBNxaudOElWRkAbySLU9rWKeeugu/nYFUU8CiY27XiGmRXiBMkMmUjipMJwckmuwwIZoL5k6r
+	Hh6o6CSbLV3HWvObR70OoidQ6U5Wcj0p7OAbQqbC7QPKXDWHr6fX/TUMekepY5nXk32JxPsGvvo
+	lXGaVdkD2TtQnSvX75pdLqt/5olTLblPFys1Y5MtTwNaEx5vzp2hLBH01hLDLt0Q3bjasUToR6l
+	/MEr/rRzv5xnweJZuQcX476y7PUBt+xOeSfq1G0YDC86j6z/EFdx4NOhEzZKoxuDfwpLLBdy9gW
+	w/av+vDYGtr1EO9rDFw4/9Z0RMLTFU7r6Bq1gzcqKjv480jwU6CXFX+McbMIRyJfxpK0iTKPGOu
+	2TcIK1FAgCmj/cdFNP
+X-Received: by 2002:a5d:5f46:0:b0:4ef:fa1b:df1c with SMTP id
+ ffacd0b85a97d-4effe8b9780mr45427975f8f.5.1798651309680; Wed, 30 Dec 2026
+ 09:21:49 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -128,11 +103,21 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261230152754.8294-1-gyula.sbk@gmail.com> <20261230152754.8294-3-gyula.sbk@gmail.com>
+ <sashiko-outbox-292991@kernel.org>
+In-Reply-To: <sashiko-outbox-292991@kernel.org>
+From: =?UTF-8?B?R3l1bGEgU2VixZFr?= <gyula.sbk@gmail.com>
+Date: Wed, 30 Dec 2026 18:21:38 +0100
+X-Gm-Features: Aa3M54r8IlstPHwjnnK6aySpxgaOtcKaEQZmX-zCQ1WDgGYBCs6Q0eWX4v565qg
+Message-ID: <CADpv5=1-YDmqqL6OLnMurbszsSNJHpZMvuHFJPg2PymcZ+JBHw@mail.gmail.com>
+Subject: Re: [PATCH v2 2/2] drm/amdgpu: compare the userptr pages with the BO locked
+To: sashiko-reviews@lists.linux.dev
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+Content-Type: text/plain; charset="UTF-8"
 
-> Does ksmbd_vfs_stream_write() still reject zero-length writes at offsets >=
-> XATTR_SIZE_MAX?
+> - [Critical] drm/amdgpu: unvalidated HMM range overwrites valid userptr
+>   pages
+> - [Low] drm/amdgpu: Fixes tag cites wrong introducing commit
 
-The finding is correct. I'll send a v2 shortly, as the change is so small.
-
-Ian
+Both are right, I missed that the pages can change again while we wait for
+the BO lock. I'll check for that in v3 and correct the Fixes tag too.
