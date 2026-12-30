@@ -1,96 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798659457;
-	b=mElWIuaeSg7379LvGvjkrfZXzDx0w8K/AtwkTnlm7hYltbdLyan0E8oGzGEhgiE/Fi7k
-	 pzkHicHiVqKrjdwB9Js0PnV0WfmozvZulrS8qGVZi4dKYNqVM0u46AyhMOPjvFy0b6tIL
-	 ij/4p2lsrDDZjEMQhd24GuQD6n1k5cmDORW4g33K4inEiouiRrak5Nmmpke98AGvLTDCK
-	 5heDSLZiRVJybOz33FmUolrsnUKBqIeMttvnEyh2SdS7Fb+pDJDI9t1qraEKK1Op1l7Be
-	 Zby4DyGkqjXNB+KmpvOYgNjCkvTgkp2aK3HfeB3TZkWt0CpJuqReR73mSFVeKKvaQSQ==
+	t=1798659560;
+	b=Bu6o3c+Xf93UXV2BeiXBQwfmcsH+H4UuHP4RfKk8O/DGCidjK9HGRkcqYgxd7s4uCmi+
+	 56OTemjDuLmYnMlsZU0ta9w4zfQcaB9/7VqdqxQnWG4jqL0rK9/anIlJ/BBRlHLIV0pJ/
+	 HRH2x3zrZAeQefbom+FDqVtd9UvJWUy2ZjGGGepQl58bninVOdPKAAs7HGyYyNWasadMb
+	 4E1Edsl6IZKIN8ZKVFES6Rl77ClyiSdkVW25uXjir2jWq1sYCRWonWaBk6k0uvLEzFVWr
+	 A9bPQzILOfkBmjpz1gbSeFfAMO7KHksw4vlp8EhKSPQuY/co5DyNGL5kSWe9f198XJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798659457;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798659560;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=zn564A1eDm+5CKaR8REkL8DJfMZnuhdWG9QPvLlo42M=;
-	b=f2CU8snWVJizub2vEi8O/vcRsVAzD3EEl4ycnxvnlJ9cMlEAmCBEqhUns2q4wJ1ZGasQ
-	 IJtloAGSVYKRVpqxphkW1p2NxP2jfkMyHd9vKhs3h5CKeSad6DUgvZqqG9TnaqocztpvR
-	 xXYblRahZ8QNKzxzj838A7SYpxTRp16no5rhmyNBXzR2ZtFjlhJ8u69BS29bHtDQKVmTU
-	 6Gn46JcF20q6LQC2re/YfWxVLy1ky9JB0yxn2vKNmKIxIgJIK57PNThmVeJc7WKLHobFT
-	 eaZoBsTNQGGu3iC3BSiJd1YPHyvGCswxOAgguk+ukIptjpPi/YzdcLeeDnYFEJEXwUw==
+	bh=GQg5an8jOFSe/oXs6y72QzBN9a+UH4ryun1Z7vM2pFQ=;
+	b=yDIen9qBwL/m2BrLt+1EsRfiweAdz8Tm8mIFhSgHajTmm/k3bl711GHKM0ACeqYM/PZZ
+	 pl6p9MuYs9O90sKHb6ioQa7u39O6T181Yo8wvhRxMngmmc9RtW1g0B+PVoBxIv2YlnisK
+	 V78Ipb0DuaWAcZBOvIRraQFggLw8WS6mGrmw69HStBWWVrUc9Qs57hus7E+IpgPYVPW7u
+	 oUWDZqi4qq1XocwcYvx8/5y+uQ59EqQUPjIkP5w/z6Fr/lQVvumdVmNTai54N7rbF67nx
+	 vVUzqfB47eELLgTSLUZS/pG18GGsi2zEpVTxHMuqxEydjbUkfra5k18erbVLTzDH6Wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=baylibre.com;
 	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=njRdoOKc;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=iVgOSJQt;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6A57606A683
-	for <sashiko-reviews@lists.linux.dev>; Wed, 30 Dec 2026 19:37:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6A57606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 162CE606A31F
+	for <sashiko-reviews@lists.linux.dev>; Wed, 30 Dec 2026 19:39:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 162CE606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=njRdoOKc
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4ef905a69b2so4728271f8f.1
-        for <sashiko-reviews@lists.linux.dev>; Wed, 30 Dec 2026 11:37:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=iVgOSJQt
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4f15e363f36so3656624f8f.2
+        for <sashiko-reviews@lists.linux.dev>; Wed, 30 Dec 2026 11:39:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1798659455; x=1799264255; darn=lists.linux.dev;
+        d=baylibre.com; s=google; t=1798659558; x=1799264358; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zn564A1eDm+5CKaR8REkL8DJfMZnuhdWG9QPvLlo42M=;
-        b=njRdoOKchFqEdoqt2liA2LeswoPUA7iXYQ73efNjppQHWNeHCrulwgalpToKhpO4mG
-         +Kgf7+u+xFpdjkpj4fhfPumOfXbKb9U/P8IFckn6l9gsii+n7mEQpC9mFIv4WP83fpEc
-         VFKQ9V81pw29E5uo/eDK5vMFID/uz4xuHxU6uYfIEgV7XbSq/SLIn27vA7SqfLLM79Al
-         G77aHqoH1PQxPRmysaUSowxnImVQ6OTlQ8N386dH64SD1uNAqItDTb3hCpF/bUdOyR+j
-         dLowSI8q1xtiOBxVwqS1M6Z7amEOhyeEj91bfDNn+P6AwjwWLUhryTX1uu+i4j27ulYw
-         yydQ==
+        bh=GQg5an8jOFSe/oXs6y72QzBN9a+UH4ryun1Z7vM2pFQ=;
+        b=iVgOSJQtoFappNdyNqE2Yzncpj9JBYR/bdWpmRtcYYfyDWmYldo14hhSvnliF0Zr9w
+         aKxU3EwZeQOiYXpTnNCKVdG6i5LG0rXh6WpD3damjoM7TJYAYpFVbSG/UVDkshgJ/hY6
+         0OUBkEdGJgbFJFekIdfD0dCsPTxgmfKNuP0a4mPmegI13kx5uk1WapgsTS8ORmCVfgKF
+         qltb24EXfDJvR1o8hcJwo7EdtO6e7HbuFxfQx1tY5lGP7eBqRI9b23NC51lxgQPIxvA0
+         Bqu7Wr6RFEAMNSmHJ5dNvwQoId5kviq+CYXE6u50dVOJJVrQVjkV7RwW7HmlBproNuj0
+         f9/w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798659455; x=1799264255;
+        d=1e100.net; s=20260707; t=1798659558; x=1799264358;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :references:in-reply-to:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=zn564A1eDm+5CKaR8REkL8DJfMZnuhdWG9QPvLlo42M=;
-        b=reYyigZFLNKp+dNAUbXaQFDMWC2jrYEAU+vdrUpA6wNIQgV+Vt7Luv5q3SEApvwKpU
-         wFKWRg7xEe7En/BcDzbzHJESdYwmFxc0tk9If0KJu42XvDIPTMa9ljtBn1EAblFUgcUa
-         rdIk2bNZGZdy3lpvC7TFQ09oy3qTPAKXtNIIaJS8dlGyxzPPYH+UK4sAHtTgdL1Zz1nG
-         dcgtPHfDI8JN0RpPsiOUwC05lFjvkqxrqBGZFcwKNk6y2dYk5NzbOEfejKj37AXhtmVE
-         aQ8f0j5WVDtYxniZm/Uaw+E1/692U0WA3i2sdkbi+76SunBkeP02VoFWXSB9SuRfJ1zN
-         DyAQ==
-X-Gm-Message-State: AB4q+uG9JF1+5wKpK2MENs4PX9Jnph9JOjWZNjsMhVKqO+6FplpP5YWa
-	XiJPbtaxKyphcxRPsSwPr6g2bC2pfLBXUGw51JBRmivGdG+gDzpsL9Q8CcWnfDZ9ox/BgdeoYmm
-	ist2qVsU=
-X-Gm-Gg: AZFdTZf1DZ/XZYxDaZrpCNdvilSbQa8KtIvRMtbyo+Qn9wC4NxjuJivjgAw2cSzq0Rb
-	LsENsWcbaN5eWFOpvLjtALDn9AxAopPVh2B9jCPFD+PdEi/q16wExFDHmMufIDNx+d3N2E68+Ba
-	FruQkC+pfwFRSBWTgMBsXFJWJ2dyHyf8H4tdnIC2fCbnug5CIBa8LurEgWAVIgjOwSoCffUSCej
-	jTF4kYxETkouxLSCwfq2ag+spKnCa/w5ymmGwBXMN88CpwtGGcQkwxRKkt6zU+AY1rr0O+c00O8
-	APCeGKM/Gtgu3Tzh8wiROJgjadgFwiJeYo81UCTcsCSADTKIGKpYGU/Ts7ROd4g/RreNEUsyGmw
-	1qV77RAcVbHFEp189+HlB2AWqB7giSunItLnxM716w1Q2B8QqSXS0CyAfbOLSornwf6/JBQK5LG
-	bRj/nQYD0tMVJYMfgVJcl2C4FwfOOfdtOks0vAnWoF6JWR71zU3JSsc7naWpt0zVIlzQW2rshSz
-	gQ0MCAVpv0VZq3mRKlDRE1ZvuEehFW/qxmPAme6hIjhl3dFUyIt6Ix1DFZe3b+CCeeanzA6fU3k
-	ad8Cup3qaob3B1joflSKC/hUNMnqs0sm//Ib9hSzB5uctQJckVH+ZMRGBZtlY1P1+lQWug==
-X-Received: by 2002:a5d:5f88:0:b0:4ea:70cc:fbdb with SMTP id ffacd0b85a97d-4effe8b891emr43285611f8f.52.1798659455110;
-        Wed, 30 Dec 2026 11:37:35 -0800 (PST)
+        bh=GQg5an8jOFSe/oXs6y72QzBN9a+UH4ryun1Z7vM2pFQ=;
+        b=vrrnepbXZYl+v2aZBqHB1fpNEtmOArX7hRtnnI2Q67oXuIOeVDDhryRSGNPqgHtO+7
+         +oHE5aXmN6hot5p9+2m1L6mDwC/H04FvenWFvlYJydkPziDM3dEnxlSxxq+IsTvllbSi
+         rSZaymrxZFPeuc+JY3+p8wAYwvxrsg1AnbfaTtdlEv0p+WAxr8kGhzE75qmgrNpno+Mi
+         YcqqPgr4jhmn8/E2cX9hb9K9JK8SD6I0nBLwPpUd1X4ZbmZFhkumMXlo9cnGr01NKF7P
+         khPQ3+Vi/UhPhcOSh5qRieVYI5UMx/k/nv+3VqeJOBQREKLDTOpI+M+H7vHzbZfrDpOb
+         y21A==
+X-Gm-Message-State: AB4q+uFV6+jw+XBOaZs0QgYHnq9wwcWd4KTuZbUnk/fBJnvJIwI8QO4N
+	1SBpOQDse5jaEjPLZUa2nekZONEU+E1KTNnvdvsHJGJ4wnBcmmu+oFT+QeuvAR+ifv+OhQhUmEE
+	OltyRGxE=
+X-Gm-Gg: AZFdTZevzHkP3z9WGYdACav9oD5sOnOMU7ZWEQ+u9KWO0OqJLNIqakpgorsXxf3+x8C
+	ivid9B+MPwz5tRZJK3gQ/QuXOzzOq0SVab5bsp2lOaBANbO3owF/ROBKoknWJGhL/uVAmdwUJRE
+	SlbEvoB6yzSCYN08TDfYJo1OY/B6xMkvhk4MxO7YWYshfNKZ0AU5cyloKIlCcC4RNPG/eDud5GY
+	EcZx7hNtHmeX6/DaoNLVBBUgwx5mXO9Nz7GWtGu1ChHTTahDc9FCZ+YHYUA0WCji8WSAT2FqGhq
+	1IaykmCdsOOcYIvFnA3TfqC6yt7DCJLtI/rdD260f37ycLRtaWV/9Kd8PHqTpNr4GWFrsUoyutq
+	u98iiNEtSpyeb/KpH6rlAmFrgVd7ATlpU98VvuJqUkAf4WCZJZJ+ekuJw1zMAR1b5b8uz6ckQuo
+	c/bL/859I0cV1j4g+Zdc+1w/eFMBbrNpP0eRyxina9R6yEolFG6l6hMrYZPkFxQS5SDbf8Ow/2b
+	T8xBbzBnER+8IzcPOW1rCNs2Y2bp4rMd+GE5HLMUNLGBija+eCHUVIuLnKOAdm/W4C63ftiIDOg
+	OSTlRyHLHyYvTA2hW3jtdY6hn7ej7IsW3MmckZaZxLjQhBrJ/5d0N4q0tunu0p6gEilcaQ==
+X-Received: by 2002:a05:6000:2f82:b0:4ee:6878:e2ea with SMTP id ffacd0b85a97d-4f00dbfda41mr41239531f8f.31.1798659558506;
+        Wed, 30 Dec 2026 11:39:18 -0800 (PST)
 Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f15dfa20e7sm32275700f8f.4.2026.12.30.11.37.34
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef86d7efacsm66381291f8f.38.2026.12.30.11.39.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 11:37:34 -0800 (PST)
+        Wed, 30 Dec 2026 11:39:17 -0800 (PST)
 From: Jerome Brunet <jbrunet@baylibre.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: linux-clk@vger.kernel.org, linux-amlogic@lists.infradead.org,
  neil.armstrong@linaro.org
-Subject: Re: [PATCH 4/9] clk: report a refused parent switch from
- clk_set_rate()
-In-Reply-To: <sashiko-outbox-278496@kernel.org>
+Subject: Re: [PATCH 5/9] clk: move the protection a clock carries when it is
+ reparented
+In-Reply-To: <sashiko-outbox-278489@kernel.org>
 References: <20261218-clk-ccf-range-fixups-v1-0-3c515a04a7f4@baylibre.com>
- <20261218-clk-ccf-range-fixups-v1-4-3c515a04a7f4@baylibre.com>
- <sashiko-outbox-278496@kernel.org>
-Date: Wed, 30 Dec 2026 20:37:33 +0100
-Message-ID: <1j1p6ysgoy.fsf@starbuckisacylon.baylibre.com>
+ <20261218-clk-ccf-range-fixups-v1-5-3c515a04a7f4@baylibre.com>
+ <sashiko-outbox-278489@kernel.org>
+Date: Wed, 30 Dec 2026 20:39:16 +0100
+Message-ID: <1jy096r21n.fsf@starbuckisacylon.baylibre.com>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -103,135 +103,113 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On Fri 18 Dec 2026 at 19:19, sashiko-bot@kernel.org wrote:
+On Fri 18 Dec 2026 at 19:15, sashiko-bot@kernel.org wrote:
 
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [Medium] clk: wrong ABORT_RATE_CHANGE and silent rate update on
->   partial failure
-> - [Medium] clk: __clk_recalc_rates() corrupts cached rate on runtime PM
->   failure
-> - [Low] clk: wrong Fixes trailer for runtime PM failure in
->   clk_change_rate()
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] clk: test: early assert abort in orphan test causes teardown
+>   WARN and UAF
 > --
 >
-> commit 2125a02a46c8d3066f3c34b829513c68aa52b026
+> commit c42fc9cc9a135a47bbcff3b40dea8bffe92b63d1
 > Author: Jerome Brunet <jbrunet@baylibre.com>
 >
->> clk: report a refused parent switch from clk_set_rate()
->>
->> The hardware can refuse a parent switch during a rate change. In this
->> case, clk_change_rate() continues as if the clock has the new parent,
->> and clk_set_rate() returns 0. A failure of clk_pm_runtime_get() is also
->> silent. In the two cases, the notifiers that got PRE_RATE_CHANGE get
->> POST_RATE_CHANGE for a change that did not occur, or get no other event.
->>
->> Return the first error from clk_change_rate(). The clock that cannot
->> change and the clocks below it get ABORT_RATE_CHANGE. The remaining part
->> of the plan is still applied, and the rates are then recalculated.
->>
->> The parent that CLK_OPS_PARENT_ENABLE enables is now released before the
->> clock is gated again. This has no effect on the hardware, because an
->> enabled clock keeps its parent enabled.
->>
->> Fixes: 71472c0c06cf ("clk: add support for clock reparent on set_rate")
->> Fixes: 9a34b45397e5 ("clk: Add support for runtime PM")
->> Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
+> clk: move the protection a clock carries when it is reparented
+>
+> This commit moves clock rate protection from the old parent to the new pa=
+rent
+> in clk_reparent() and adds a KUnit test for an adopted orphan clock.
+>
+>> diff --git a/drivers/clk/clk_test.c b/drivers/clk/clk_test.c
+>> index 26fe5ab4a876e..d31ab87a5147f 100644
+>> --- a/drivers/clk/clk_test.c
+>> +++ b/drivers/clk/clk_test.c
+>> @@ -1613,6 +1613,63 @@ static struct kunit_suite clk_pass_through_test_s=
+uite =3D {
+>>  	.test_cases =3D clk_pass_through_test_cases,
+>>  };
+>>=20=20
+>> +/*
+>> + * Test that the protection of an orphan follows it to the parent it fi=
+nds:
+>> + * once registered, that parent cannot change rate, and releasing the
+>> + * protection releases it on the parent too.
+>> + */
+>> +static void clk_protect_reparent_test_orphan_adopted(struct kunit *test)
+>> +{
+>> +	struct clk_single_parent_ctx *ctx;
+>> +	struct clk *clk, *parent;
+>> +	int ret;
+>> +
+>> +	ctx =3D kunit_kzalloc(test, sizeof(*ctx), GFP_KERNEL);
+>> +	KUNIT_ASSERT_NOT_NULL(test, ctx);
+>> +
+>> +	/* The clock is an orphan: its parent is not registered */
+>> +	ctx->hw.init =3D CLK_HW_INIT("test-clk", "parent-clk", &empty_clk_ops,=
+ 0);
+>> +	ret =3D clk_hw_register_kunit(test, NULL, &ctx->hw);
+>> +	KUNIT_ASSERT_EQ(test, ret, 0);
+>> +
+>> +	/* Protect the rate of the orphan */
+>> +	clk =3D clk_hw_get_clk_kunit(test, &ctx->hw, NULL);
+>> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, clk);
+>> +	ret =3D clk_rate_exclusive_get(clk);
+>> +	KUNIT_ASSERT_EQ(test, ret, 0);
+>> +
+>> +	/* Register the parent. The orphan moves below it. */
+>> +	ctx->parent_ctx.rate =3D DUMMY_CLOCK_RATE_1;
+>> +	ctx->parent_ctx.hw.init =3D
+>> +		CLK_HW_INIT_NO_PARENT("parent-clk", &clk_dummy_rate_ops, 0);
+>> +	ret =3D clk_hw_register_kunit(test, NULL, &ctx->parent_ctx.hw);
+>> +	KUNIT_ASSERT_EQ(test, ret, 0);
+>> +
+>> +	/* The protection applies to the parent: its rate cannot change */
+>> +	parent =3D clk_hw_get_clk_kunit(test, &ctx->parent_ctx.hw, NULL);
+>> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, parent);
+>> +	KUNIT_EXPECT_EQ(test, clk_set_rate(parent, DUMMY_CLOCK_RATE_2), -EBUSY=
+);
+>> +	KUNIT_EXPECT_EQ(test, clk_get_rate(parent), DUMMY_CLOCK_RATE_1);
+>> +
+>> +	/* Without the protection, the rate of the parent can change */
+>> +	clk_rate_exclusive_put(clk);
 >
 > [Severity: Low]
-> Commit 9a34b45397e5 ("clk: Add support for runtime PM") did not touch
-> clk_change_rate().  The silent clk_pm_runtime_get() return in
-> clk_change_rate() was introduced later, so should the second Fixes tag be:
->
->   Fixes: 588fb54b0cc5 ("clk: Manage proper runtime PM state in clk_change=
-_rate()")
->
->> diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
->> index 16ca51eae7507..816a1d4dac6fc 100644
->> --- a/drivers/clk/clk.c
->> +++ b/drivers/clk/clk.c
->
-> [ ... ]
->
->> @@ -2549,14 +2574,27 @@ static void clk_change_rate(struct clk_core *cor=
-e)
->
-> [ ... ]
->
->> +abort:
->> +	clk_propagate_rate_change(core, ABORT_RATE_CHANGE);
->> +
->> +	return ret;
->>  }
->
-> [Severity: Medium]
-> Can this send ABORT_RATE_CHANGE to clocks whose rate actually changed,
-> leaving their notifiers out of sync with the hardware?
+> Can an early assertion failure here trigger a use-after-free on parent-cl=
+k's
+> clk_core during KUnit teardown?
 
-Yes, but this is a limit of the notifiers. They have no event for a
-change that is aborted while the rate still moves. A POST_RATE_CHANGE
-after the ABORT_RATE_CHANGE would be a second answer to a single
-PRE_RATE_CHANGE, which some drivers would not support. A new
-PRE_RATE_CHANGE would offer a veto on a change that is already done.
+This needs an allocation failure, in a test that has then already failed. I
+left the test as it is.
 
-We don't have a proper way to execute a rollback, especially with some
-driver hacking the topology during the walk (like in notifiers).
-This is a pre-existing problem unfortunately.
+The cause is in the core: clk_unregister() ignores that a child can refuse =
+to
+leave its parent. This predates the series. v2 adds a warning when it happe=
+ns.
+A proper solution is a separate topic.
 
 >
-> If an ancestor under top has already been reprogrammed and a descendant
-> fails clk_pm_runtime_get(), that descendant subtree is now running at a
-> new rate.  This path sends ABORT_RATE_CHANGE to it, and
-> clk_core_set_rate_nolock() then calls __clk_recalc_rates(top, false, 0).
+> If clk_hw_get_clk_kunit() fails and KUNIT_ASSERT_NOT_ERR_OR_NULL() aborts
+> before clk_rate_exclusive_put(clk), KUnit tears down actions in reverse
+> order, unregistering parent-clk before calling clk_put(clk).
 >
-> Because msg is 0, __clk_recalc_rates() updates core->rate without firing
-> POST_RATE_CHANGE.  Notifier consumers such as peripheral drivers then keep
-> timings configured for the old rate while the clock runs at the new one.
+> In clk_unregister(), clk_core_set_parent_nolock() fails with -EBUSY becau=
+se
+> test-clk is still protected, but the error is ignored and parent-clk's
+> clk_core is freed while test-clk->core->parent still points to it.
 >
->> @@ -2629,7 +2667,14 @@ static int clk_core_set_rate_nolock(struct clk_co=
-re *core,
->>  	}
->>=20=20
->>  	/* change the rates */
->> -	clk_change_rate(top);
->> +	ret =3D clk_change_rate(top);
->> +
->> +	/*
->> +	 * A clock that refused to move sits below a parent this change may
->> +	 * have reprogrammed, so its rate is not the one cached anymore.
->> +	 */
->> +	if (ret)
->> +		__clk_recalc_rates(top, false, 0);
->>=20=20
->>  err:
->>  	clk_pm_runtime_put(core);
+> Teardown then runs clk_put(clk) -> __clk_put(), hitting
+> WARN_ON(clk->exclusive_count) and calling clk_core_rate_unprotect() on the
+> freed parent clk_core.
 >
-> [Severity: Medium]
-> Does __clk_recalc_rates() corrupt cached rates when clk_change_rate()
-> fails in clk_pm_runtime_get()?
->
-> Inside __clk_recalc_rates(), clk_recalc() falls back to parent_rate (or 0
-> for a root clock) if runtime PM resume fails:
->
-> drivers/clk/clk.c:clk_recalc() {
-> 	unsigned long rate =3D parent_rate;
->
-> 	if (core->ops->recalc_rate && !clk_pm_runtime_get(core)) {
-> 		rate =3D core->ops->recalc_rate(core->hw, parent_rate);
-> 		clk_pm_runtime_put(core);
-> 	}
-> 	return rate;
-> }
->
-> When a runtime-PM-backed clock fails clk_pm_runtime_get() in
-> clk_change_rate(), clk_recalc() fails the same check, skips recalc_rate(),
-> and overwrites core->rate with raw parent_rate or 0, propagating that bog=
-us
-> rate to all descendants.
+> Note that a KUnit cleanup action registered right after
+> clk_rate_exclusive_get(clk) would still run after parent-clk is unregiste=
+red
+> due to reverse-order teardown, so clk_rate_exclusive_put(clk) needs to run
+> before parent-clk is unregistered on error paths.
 >
 > --=20
 > Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-clk-ccf-=
-range-fixups-v1-0-3c515a04a7f4@baylibre.com?part=3D4
+range-fixups-v1-0-3c515a04a7f4@baylibre.com?part=3D5
 >
 > _______________________________________________
 > linux-amlogic mailing list
