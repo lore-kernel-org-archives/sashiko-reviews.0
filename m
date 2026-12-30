@@ -1,100 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798645652;
-	b=MYYJF2T5Uv9I9r5ZFmS1Jt7b04BfzG/A47Bn/ZWJ2jn1DO5D6Md8QGyjYW+Ohkopkzcf
-	 LGPBuILIWFWzl12zz4NccJrUTs63ig+MhcJimj+Js6X7e8cmvKSrNhtg1Fuc4of6lMoN0
-	 InDiuMDolns7l3L/mYiZkT2XdjRxvZU/d4UCvrzknwa5OBnoxOT62mXHinYg1zz/3+Mpi
-	 IVBkpiJo57zkqC04V7e9CQDxUW5a3ntyIwyeqrj2lCNQwTZWTgd3qulnoHryBHP8JWqwM
-	 8hhI6OvLZrLqhZc3BYJK6YpLLk+hJUU5SMMQ2quSsFGJcJW8cysJcx7VhKSyCxIOCOg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798645652;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=/GKEzTgmfWEafzrhmFwj9r7C4y78VZipW4pkIpGk6kQ=;
-	b=JWevfRZr5NSpkA6m+rkIIQVxtVyqgpKGM6D3XY6j4lEGmNEVSjn5jwxqg2KNgBo7vHZW
-	 fpE1lTiB3cPEeryiV8x0Vf0mEIhxMGzk1TTBGxRewBTiVOWXwT+VHNY2Wjq1cSfmF+Tpt
-	 kWS59ImYO5yf9hRNBJ/Al3QoVrkVMK2kMIBr0q38wdQLpM2jS4iqUuvNiZ7e0ED0TGT8g
-	 iAaZiv0GFsYPZc7BJX8cpKrP0czksedWBUwxcKu2Qx4/QaQTegjEGAnCL2vaYXmjr81s5
-	 MyIEMDqI3SManC9FNEn+Rk+fGwydEf/Y6JQHgLhdcwR4lXjHSMc/dYJEefymE8d394Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bZszPEMO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
-Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798648227;
+	b=e/AvF5xJiji+tVT1BJ4CJWBSRsR7p4JRbNuc1Gmue/fx8GEOekTTGcumDeBTFsPjOLUA
+	 5WqeKUiCZtX30PcJnllzUsR0ReNCGWYVTiPsLmr2jZKscI4gf0C1T+KgKFxzkqCkwGuFP
+	 lVtpzU3lG7e6vW9t6QM3OielUeqSQj4C6hKuEf7Q8K48roIENkZ07guQ1sWk2aJHdmhPv
+	 XNhHqTUZgLZWeuV/iQGegaZydLMXo98xBey5GnYSSg68QMqDK6zGjoCZ9PyGn0JD0gYL7
+	 cQqW/BLQPh+miLNShXJqybTzoFjcT0KF09SPG1GbmIKseM8W4WZkY/TNeA832ES8sSA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798648227;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:In-Reply-To:
+	 X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding;
+	bh=RtSMguZ2FscDTNbN/BxZ53SOctyaz0eKeMu9d0+MEak=;
+	b=3h5EBBHMy3L4/UtzgSuz+i/hg050vHA1Rhl4ATg8DMnQOebI9Nu4ZT2qkVtP3G4y+AX4
+	 XIK5cxrZqqK91K49lnHCjiv7ZaKYc4kNZPBKx7YmqzP/FitT3THa6NG8Sge4VIEyYXUR3
+	 xVP//TS6lw0tKd2A2HXGpRUBFWV2lTlilOaQrtwNFMWiTqM5QchnUQxm4ucfMSGFJC6qi
+	 GonXR2r2Zc3Q1webyXTTVSs4rwRnWF/6sZp6OGLJo2QvlLqMiYejVsNOVG4quMApvA211
+	 3jHYnYL4d9tX0m64g9UDNnumaBo2WV4vjXCsllNNAsFsH7Y4vLYN4mszMaTZnta90Hg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YCRqFEik;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 209D9606A683
-	for <sashiko-reviews@lists.linux.dev>; Wed, 30 Dec 2026 15:47:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 209D9606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D95D7606A31F
+	for <sashiko-reviews@lists.linux.dev>; Wed, 30 Dec 2026 16:30:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D95D7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bZszPEMO
-Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b8f6f6b224so67156287b3.1
-        for <sashiko-reviews@lists.linux.dev>; Wed, 30 Dec 2026 07:47:31 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798645651; cv=none;
-        d=google.com; s=arc-20260327;
-        b=cePT6ZskCbdXnJUssj1IzTvsNmkfNJafW8p3g2gbAd71ORygMMYhzZPdpUKu916bLm
-         1EdpXMupWRyDzMsP1yR0Jg466pRKks6mH+UP/kDgqbPaqBcVlHovDK7uA8u4mLQka6Qq
-         a2CWYje8ypXCTRtOTTif+7VeQ+mhVGmB7SALkXuv58E9cuNbBJG4JbIT1Vn1q7Qd6oh1
-         4vIFEXT5DVnP95WqYlxtBxur8pPHeECAHCE2XrTRT0K02Nmge7PFqtXMKqMLiW6D17+T
-         AbzJ828gYAa/xwd+NRlxG5A73OQxz6pYEc0ENxtg9vG46W0TTVvCQO/9vsdZAjCj6/FO
-         gUjw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=/GKEzTgmfWEafzrhmFwj9r7C4y78VZipW4pkIpGk6kQ=;
-        fh=uA360uvxR9S0K/Y4Lovo7aIaGlBwzVBnnb2BKWupr/4=;
-        b=CaHID7g8g6OHK/1mWKGgV/ckcaVj8/CyI2CBM4eLAKIwjxC0VG8CaC5TcZ/TDuPGNo
-         bypvsPCmtEllOg5DZX1enXRo/tQobAvr8QAzkzJ+VYLWuaAHQMkSf6CocEzn2aTlGMQ0
-         m3L13Ajat3qrCVuQ4f+uTN9sui6QeG4VLVh2lrynlIgC3HUi+o7P0BgJqlyUPLxpMNqt
-         Jucszobf1ncov5ogWQIcNWWQFzSzRA6xcuFHFpLacvjTicC09yspT4bPsYRb3dy8A/A2
-         LE4r3W/bu/N+8urog2gA9j2/mu4Iuf1d+3n8zv7g7gjyLTW/29zLHWJvL3F7S64rhM5q
-         +RDQ==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798645651; x=1799250451; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/GKEzTgmfWEafzrhmFwj9r7C4y78VZipW4pkIpGk6kQ=;
-        b=bZszPEMOY1Adx4QHUlLVDkDeG+8jDUonfxt3qdlc51ucsS46q8OwriCxM2L05kPyMW
-         XzPkoOzaWcOLzzseP4fiEqnMlGmu3GdfN+ZE1qVnrrIDGdnJ9yOBWQrgy5OzZC0kZIyy
-         uQl7Q65jbxfv/UG0o6xPIX15KQvO2SyVcR9zEwel3ctyW04NMd3MbGlLRTtcw3mTYJhQ
-         8QszJq1rhINWGsj1c+vMo6cA5HDZvKwHZwfBkN9qNMZVX3oQ43WnBeffsaHjXCTyRqsY
-         E9yipNw3QWLh1jH9hAo71zSBAmPZJb2na7rD34WIbqMdtCW0p6bXJ5vLMcCVyk3ksgXd
-         871w==
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YCRqFEik
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1798648225;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=RtSMguZ2FscDTNbN/BxZ53SOctyaz0eKeMu9d0+MEak=;
+	b=YCRqFEikymr/ZphfbawnZBSiTI53TRYAQncZBfqvdf+XtQA8B/5uP+NrzgLiuovMcfeHNp
+	e3xhIJyIeLYli/ORT6GIPxbEGjX4gHB3T0L3TEts09f/c8qWhlTl7IaLARetm6jCFiPcmL
+	818l5dqnct7KDbti7sooeaUB3WSaf1o=
+Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
+ [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-459-wUcQXtJMM4WEwwpyc_eNQw-1; Wed, 30 Dec 2026 16:30:12 +0000
+X-MC-Unique: wUcQXtJMM4WEwwpyc_eNQw-1
+X-Mimecast-MFC-AGG-ID: wUcQXtJMM4WEwwpyc_eNQw_1798648209
+Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4f16611b2f6so1664819f8f.0
+        for <sashiko-reviews@lists.linux.dev>; Wed, 30 Dec 2026 08:30:10 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798645651; x=1799250451;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/GKEzTgmfWEafzrhmFwj9r7C4y78VZipW4pkIpGk6kQ=;
-        b=gEbMc1avZQRPxE6mTtS7S/WiJsLHu0TnZh2HmTSQ7zHDqphyOIe+R2o8xyJ+kojbDR
-         teTlx4H3brZ9PF7BfER5v6P28oInXKiUzfJiGHiKl6igEMicE6+AtTa/KBMIHVxCvCwT
-         cIW16jImSd1YHWoEYvScb9rIqx2VbAQelWnuoIdfpO5rOX13JFCjFyDS15duFvkPxH74
-         iiDA2pQV64IUP3TWZCl5I+A2Xz4OP6KlHpa/U/dyoU76kdGfaUa9q8bbxswOpD5EA9pP
-         4F2eI6PFKatFtGbG30zajMbnghGzYYS+Kh0vFjQTRxn/ETATdX+pQQ4PSH1rTJPBCu80
-         HM8g==
-X-Gm-Message-State: AB4q+uEafXnmmhrP98YsnYDiJAY4HLKMBoQbAN7Gr/GiwyXbKeVANYn8
-	gMFTnvCUyosc74Tl0XZe7S7SpVOm0PtYle+u9LELlpTNYMlvVpCLh42bg3HeV7hSmXn5gWxhzrg
-	t/RT48i+CEHSWN4Af1NofJyMXFImRzIKP3rH/
-X-Gm-Gg: AZFdTZeBsels++q1QHxfNs6QEc9fySf3xnibD7krHi6HjsfzAVWcyzF5B7bepFyrf+C
-	oDrK0u8imNC5mt+8n4rO4e5J/ztTbbhCvs0foI49AowqX9gSAcdVCRapTU5yFivC2jmRUSW9H4J
-	qtuIHqFXxTUzxZx21COC+7G/JqrHmNHg4ZPHvX6HGWBXXPGXcpvy4tqWmDPPiisGbWbqwl9VvDI
-	+r8fahQOluTL39gCqp0HAuKUWYszQuBgEOUJPQImIkbRLg9JArToUw9WAsiH8wpVSnCawNX1oY4
-	/V7leeKp6k50eL1oxwKX1Bm1NpRPlGdwjFrvVAu4Al2SNYRBtleYMegpa9RlNOXPG97mukweczu
-	1QnTOvVlFos+eHB6phPC+y2zqqYgGQNt7mqkQEb5w0lOZrLqQWJfz27vGDhlneHkxsWydAte97U
-	Pi9pZ+
-X-Received: by 2002:a05:690c:dd3:b0:8b9:3ed7:ed35 with SMTP id
- 00721157ae682-8b93ed7efb5mr51208267b3.93.1798645650967; Wed, 30 Dec 2026
- 07:47:30 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798648209; x=1799253009;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=RtSMguZ2FscDTNbN/BxZ53SOctyaz0eKeMu9d0+MEak=;
+        b=mUkRPSrvYBYDdC59ZO9aCz/1C9I4XkYOa7Uh67vCkUZWZWQOTTqp5lVaBRrZOvGbDg
+         86Gaa/0rd6N8UtqfSrLa+58RIrdKQGtidk2VQdbXxNKh19SkqDqpu7+S7dHiwwp78Dou
+         YgnVFAc7uF2qhZorWkaX++tflfVmuMtomGHwax+8JP6Q2ZDtb7m3wZqiWW0uGc5IS414
+         eIlXvqvpmFF04xQekkX/kMAbCTcop7yMJmPbZVkrPAr0Y6gXlaJtPJ5qFs9GjZm/3WqP
+         8BcrR6RsKaftaXG1531c7iK6Cum09Nc55tBaMeNTFa1S+z5uxkrdSDfi5AwAR/qnVVQL
+         cGvg==
+X-Gm-Message-State: AB4q+uEMxiE6pUOiF0FO5Prvo5VsGo3cUDsxjcLt8NbH0pk5sMBIAhck
+	6QXmiczqW0iH/utO1AL07MeRFLw6hZ8D7Y+0Zb2FrWQFdDvJJhppy50oHCGtej4/riDBk0NpzOF
+	lRyQTioPJe3BUdM6/0KWyrPffs2hfeRPbS3z65hqBJxKxQPE28Xf4KoFdCveTAzAXpeHZ8X6K8T
+	tpKckMyotioUUL2clgjMyHKky59gPJgVoPIU1xpcv4xYm/Z4U=
+X-Gm-Gg: AZFdTZdMAtRCLniNqtQrbdcmfzvp3Aui/qbz5JK9dhXKA1+m5m8i9Q2uXWYOGGeP5qH
+	dYPyC56VWWBLgsgsqT6Fg9CVxr0Y5LDRE+RZj1RbOGN3FepXz3eNwHS1NXnRMegRJlI0a3uFC1L
+	32l2h6OQ5kppOOEhDY7N3UR21/cKSKDUczRzEfKmGRKJt4yY5S8wm/CDFh8VEL5Irg7DycBkb/X
+	4lNeg7D75Z08WrTE3QKipQYS430cyOuQsDw4fCvnpwO+pH9s/cWEprnN8jZUWKQ8Ov6OYPaWtaM
+	tyxEnSOViDUmcCCwemUHYUCG6bFCa2CvZL392B75J04NmS0ZZ2nn8xFjq1ztiQVHo/9ZPNTFRhk
+	e0I0KYX0cj6G7qu1QPZEIu2Sv9reCGsllOMD+bdxEm+rlmHCMYxD6
+X-Received: by 2002:a05:600c:4616:b0:4bd:8206:e828 with SMTP id 5b1f17b1804b1-4bdccf5d191mr326103265e9.12.1798648208434;
+        Wed, 30 Dec 2026 08:30:08 -0800 (PST)
+X-Received: by 2002:a05:600c:4616:b0:4bd:8206:e828 with SMTP id 5b1f17b1804b1-4bdccf5d191mr326102935e9.12.1798648207837;
+        Wed, 30 Dec 2026 08:30:07 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:1401:eb00:f6ac:f9d1:6f57:bfe])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f16fd8fdc8sm15165197f8f.12.2026.12.30.08.30.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 08:30:07 -0800 (PST)
+Date: Wed, 30 Dec 2026 11:30:04 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Shahar Shitrit <shshitrit@nvidia.com>, virtualization@lists.linux.dev,
+	Eugenio Perez <eperezma@redhat.com>
+Subject: Re: [PATCH v2 1/3] virtio_pci: Use GFP_ATOMIC under admin virtqueue
+ spinlock
+Message-ID: <20261230112908-mutt-send-email-mst@kernel.org>
+References: <20261229161905.37776-1-shshitrit@nvidia.com>
+ <20261229161905.37776-2-shshitrit@nvidia.com>
+ <sashiko-outbox-293054@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -104,56 +105,63 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261230154516.153997-1-a.s.protopopov@gmail.com> <sashiko-outbox-292992@kernel.org>
-In-Reply-To: <sashiko-outbox-292992@kernel.org>
-From: Anton Protopopov <a.s.protopopov@gmail.com>
-Date: Wed, 30 Dec 2026 16:47:18 +0100
-X-Gm-Features: Aa3M54ode9QVPlv1JlxfIk8XUikxER13YXpYJAUiHKuzHoDTS1vOQubzM-RrO3k
-Message-ID: <CAGn_itw3krUPRV8P2df3PrL2rrhAx+AABwj6i-hgpaqnYycogA@mail.gmail.com>
-Subject: Re: [PATCH bpf-next] selftests/bpf: Skip bpf_gotox if the kernel has
- no indirect jumps
-To: sashiko-reviews@lists.linux.dev
-Cc: bpf@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <sashiko-outbox-293054@kernel.org>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: 1hKp7r8X0aSMLVX-IzDkJ7Zkux-Q8grfEuwhQRdUWos_1798648209
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 30, 2026 at 4:41=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
+On Wed, Dec 30, 2026 at 04:18:45PM +0000, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Low] selftests/bpf: missing Fixes trailer for bpf_gotox skip bug fix
+> - [High] virtio_pci: GFP_ATOMIC indirect fallback causes unbounded
+>   ENOSPC spin loop
 > --
->
-> commit 0f68335cec008ab549b1a92badc4e3326f82ec4b
-> Author: Anton Protopopov <a.s.protopopov@gmail.com>
->
-> > selftests/bpf: Skip bpf_gotox if the kernel has no indirect jumps
-> >
-> > The bpf_gotox test is skipped if the compiler doesn't support
-> > indirect jumps. This is the case for clang 21, which the BPF CI uses
-> > now. But clang 22 and later with -mcpu=3Dv4 emits indirect jumps for
-> > any arch, while only the x86, arm64, powerpc64 and riscv64 JITs
-> > support them, and the interpreter doesn't. So, with a newer clang, on
-> > s390x or with the JIT disabled, the skeleton will fail to load with
-> > -ENOTSUPP, and the test will fail instead of being skipped.
-> >
-> > Add a helper, is_gotox_supported(), which checks the arch and that
-> > the JIT is enabled, and skip the test if it returns false. The helper
-> > is in testing_helpers.c, so that other tests which use indirect jumps
-> > can use it too.
-> >
-> > Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
->
-> [Severity: Low]
-> This fixes test_bpf_gotox() failing instead of skipping when the kernel
-> does not support indirect jumps.  Should this include:
->
->   Fixes: ac4d838ce122 ("selftests/bpf: add C-level selftests for indirect=
- jumps")
+> 
+> commit 1ea87e9b41d9fdd04e4e806eda990d638f4c3992
+> Author: Shahar Shitrit <shshitrit@nvidia.com>
+> 
+> virtio_pci: Use GFP_ATOMIC under admin virtqueue spinlock
+> 
+> This commit switches the virtqueue_add_sgs() allocation in
+> virtqueue_exec_admin_cmd() from GFP_KERNEL to GFP_ATOMIC so it does not
+> sleep while holding admin_vq->lock with interrupts disabled.
+> 
+> > diff --git a/drivers/virtio/virtio_pci_modern.c b/drivers/virtio/virtio_pci_modern.c
+> > index 28ccb2130e277..78b9972fbb169 100644
+> > --- a/drivers/virtio/virtio_pci_modern.c
+> > +++ b/drivers/virtio/virtio_pci_modern.c
+> > @@ -101,7 +101,7 @@ static int virtqueue_exec_admin_cmd(struct virtio_pci_admin_vq *admin_vq,
+> >  		return -EIO;
+> >  
+> >  	spin_lock_irqsave(&admin_vq->lock, flags);
+> > -	ret = virtqueue_add_sgs(vq, sgs, out_num, in_num, cmd, GFP_KERNEL);
+> > +	ret = virtqueue_add_sgs(vq, sgs, out_num, in_num, cmd, GFP_ATOMIC);
+> >  	if (ret < 0) {
+> >  		if (ret == -ENOSPC) {
+> >  			spin_unlock_irqrestore(&admin_vq->lock, flags);
+> 
+> [Severity: High]
+> Can switching to GFP_ATOMIC inside the unbounded -ENOSPC retry loop turn an
+> indirect descriptor allocation failure into an infinite busy-spin?
+> 
+> VFIO live migration (virtiovf_read_device_context_chunk() ->
+> virtio_pci_admin_dev_parts_get()) passes scatterlists of 256+ order-0 pages.
+> alloc_indirect_{split,packed}() kmalloc 32 bytes per SG entry, so GFP_ATOMIC
+> cannot reclaim or compact for these multi-order allocations under pressure.
+> 
+> When indirect allocation fails, virtqueue_add_{split,packed}() fall back to
+> direct descriptors and return -ENOSPC when vq->vq.num_free < total_sg.  If
+> total_sg exceeds the ring size, the cpu_relax() loop spins forever without
+> cond_resched(), causing a soft lockup and starving vp_modern_avq_done().
 
-Yeah, kinda, because in reality this was never ran in CI. I also doubt
-it needs to be backported. I will add it in v2, if there's one.
 
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230154516.15=
-3997-1-a.s.protopopov@gmail.com?part=3D1
+> Could the -ENOSPC path yield or bound retries when direct descriptors cannot
+> fit, instead of spinning indefinitely?
+
+preferably wait until some are consumed.
+
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261229161905.37776-1-shshitrit@nvidia.com?part=1
