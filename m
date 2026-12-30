@@ -1,74 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.238.129.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798636727;
-	b=zmrucHaiXDdgWdSOu8/xu+HZA6Bh6Hzo3edwrOlrJZHWI+kHPrTO+eyy4L2kSNaJtT/U
-	 otG+atrUyMsXq1BBdHXETXRT48/xXqsdTLgMVYB09fNhLWtIMhvpfnxvm7fqtV40LUwGA
-	 yu9lg9AidOS/JYicTTo3SZbwgV3qA2vEk5ai/eAExnTwa/cdPbmO/RLm9Krfic+jb9/ZL
-	 pEIscu+oQhoO1gguCxDFJqcTFSs21ETRQM+ntuv8JLvTG6NVnoTeYfC+y2oTGXjkbh3eG
-	 OLNOuqyLEOMgB2eBwUE3XXrRJbWDnFGjoPPGJmpAPBx3fZIheaz0SmyWfwwEVWiODOw==
+	t=1798642387;
+	b=0qLGsnznE5e9otVhkAb7udcb3bUOr2Sv3woxWJbg23SDRiV/K7ni6HhFNLr6tuxsuAyY
+	 HKzf315ADS41l8M+FpldoB9wFk3kJ9badOfjGXLcuWwpXXvbsbzgHAd83SSI9LpoaSlCO
+	 NMc+BFIssZfpvcu0HzpjFVK98fX859j49dK0UANGp3ts3IoQ7JibO1XToX8vcDCDVcNMy
+	 LKUAngRH91r5dhqRBTgIuEh3nIelDGSxs464YvR8DAx7Zhj8Y+ZWKVsuFi9jAKxh8kNT5
+	 B+R4iaQPBXxZsqQq36Bd+rKLprcz+Med7su2VMF6k/2W1L+vbfG6CQhQ9+VLXjIllGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798636727;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:
-	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=2WPm0cABESL3FGqd+tNKoqVaxpUDyFOKhQF7w1yn5TU=;
-	b=nvfnEy/6r655JLjWXXaGpwIqXBLDCSa4jAE+Hc76fIdliijloqLRMT3vQe5aUWyE+z7v
-	 U7oA7Mli/8D4TkdHj9eqSX8Rp4ajn7LJ74yE+EgWJ7nzJ0aAejFhWF2K5OZ01XLV0+WWW
-	 qG8KO8yJQCb3Ozztso0MpN6dbhn33409UyFYzf5voK+zIKTKlgRKB6NVPHFCdd3DH6dyI
-	 3INFkyArTI7J7ql/2yDbF/eFrpm620y1UIJIn7CYVBq0BGIwDibLtI6ZM5RSrAQsCazF+
-	 QNt/6AoQm729aPth2XxmpfwaxNWeyDF453h4wzF0ZCMdBKEUWeLwpYcVvFTLFiDPbsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798642387;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=q5LFGRpnpGt2Kcm3XY+VQ2W8k+PMf648tHfQmSqEYhQ=;
+	b=A7nblCFbHsvxai+cPikdZlaljxnZyOV0Q6PHsTrer3IG7YUu7+8CWfEbspOTt53wa9PW
+	 37ZOupN42AKJ+Qyj/5fWuRnQTRsaBk7P3H3JItTeR0gC5CHIrXGPapiKI4uyKLSDl0Tzq
+	 yvrBsChP3hvh7MUZLtuCQLWuZ2K4JSLOANV9ZKPb3twwp+lAlXnnNb9VtZjjgkeG9sYwF
+	 qlhra9ZhXdUskQazCuFXWf7Lb2lD0SClaJcCzWwJTyhFoKWjXz7MeF4i/qn3i/wFvM8ON
+	 cPklNW0eIA5Mm2PWiI+lye8sQA0l6sNaZ3sKTdXMZMx+VKkXh9LkkzjTK0NPci4KCUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=schinagl.nl;
-	spf=pass smtp.mailfrom=schinagl.nl;
-	dkim=fail reason="signature verification failed" header.d=schinagl.nl header.i=@schinagl.nl header.a=rsa-sha256 header.s=mail-9296dc5e header.b=iCWoM4An;
-	arc=none smtp.remote-ip=185.238.129.13
-Received: from 7of9.schinagl.nl (7of9.schinagl.nl [185.238.129.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=bq7FDmQv;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6873606A335
-	for <sashiko-reviews@lists.linux.dev>; Wed, 30 Dec 2026 13:18:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6873606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=schinagl.nl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=schinagl.nl
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E84AA606A697
+	for <sashiko-reviews@lists.linux.dev>; Wed, 30 Dec 2026 14:53:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E84AA606A697
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=schinagl.nl header.i=@schinagl.nl header.a=rsa-sha256 header.s=mail-9296dc5e header.b=iCWoM4An
-Received: from localhost (7of9.are-b.org [127.0.0.1])
-	by 7of9.schinagl.nl (Postfix) with ESMTP id 6DE4B22DFC0C;
-	Wed, 30 Dec 2026 14:18:38 +0100 (CET)
-X-Virus-Scanned: amavisd-new at schinagl.nl
-Received: from 7of9.schinagl.nl ([127.0.0.1])
-	by localhost (7of9.schinagl.nl [127.0.0.1]) (amavisd-new, port 10026)
-	with LMTP id nwFzB-LEx95Y; Wed, 30 Dec 2026 14:18:37 +0100 (CET)
-Received: from dovecot.schinagl.nl (riley.are-b.org [10.2.12.48])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(Client CN "dovecot.schinagl.nl", Issuer "dovecot.schinagl.nl" (not verified))
-	by 7of9.schinagl.nl (Postfix) with ESMTPSA id B971622DFC09;
-	Wed, 30 Dec 2026 14:18:36 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=schinagl.nl; s=mail-9296dc5e;
-	t=1798636717;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=NGHU1AbOYF9MNxFKZMHhOvSREPGgd9Fk1L9xcOPuBpQ=;
-	b=iCWoM4AnjKY5bRHmZt89hj4WGYhvER1KAefh+qic/lrAHCOrA7eM/5peWzQHpdI7ZUV6Sw
-	1kQnMDDtX0HJ73T+HW2ZkzTB8jg7csHlZ2NbgB/TOahqjGAex05ilpa+WNEjPcrwpIeYwm
-	55PIhNsI4M+NqvcCl0VtXndgRRf0U0P32X3o9gaa7K45E41jNmnbW+QR7B49KEFdrSn2FE
-	LmN/zkblO4pLOakwWUCvtG+O8a0a1kxfZlnZ/24rI6i949LzMGEm0Q8KVx/+ueN7uG2DkY
-	klbjS9REU4hqA/m966nf6QywqkOcXJdbPr7A8dmY/cqH9Wj7A42AA6xlK9HVMw==
-From: Oliver Schinagl <oliver+list@schinagl.nl>
-To: sashiko-bot@kernel.org
-Cc: Mathias Nyman <mathias.nyman@intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org,
-	sashiko-reviews@lists.linux.dev,
-	oliver@schinagl.nl
-Subject: Re: [PATCH v2] usb: xhci-pci: Power off Apple SD card reader across system sleep
-Date: Wed, 30 Dec 2026 14:18:32 +0100
-Message-ID: <20261230131832.52660-1-oliver+list@schinagl.nl>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <sashiko-outbox-292778@kernel.org>
-References: <sashiko-outbox-292778@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=bq7FDmQv
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id E354D1A1CB9;
+	Wed, 30 Dec 2026 14:53:03 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id A5464604C9;
+	Wed, 30 Dec 2026 14:53:03 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1CC5F11550051;
+	Wed, 30 Dec 2026 15:52:55 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1798642379; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=q5LFGRpnpGt2Kcm3XY+VQ2W8k+PMf648tHfQmSqEYhQ=;
+	b=bq7FDmQvLcnXgszn5Z4mObQ7nmzL7mdXpFDUU6HVTUiLz+Bo6h5H1i8VCbs8FGW+KPnGka
+	utFxN1BCo/H2vs9FaIP34+QMlimUuWBF4h7Bk0fY6EBEEGzg2B5vYaZgPE2yrX0k+Q9xMo
+	jKKy+LGNxAEV4HpLI/RTLV0b/7LzpXlTTNzTyMOKF+lddGb40s+9Lbv6CokRoLZQixotgu
+	iuDiCKTnU46DQeYhCgenAOjWjYt+rM2YbnjNNq/3XqV+ZoRqF7snENGnvtCAOOKdH1nuhY
+	itfBCCHlzjltmTgp8WUBCzY03JUZ3na85VkhTn3rgPrXgHeHNnWYc+FENvroMg==
+Message-ID: <e1ce00bf-34e5-4203-99bc-96e6424479be@bootlin.com>
+Date: Wed, 30 Dec 2026 15:52:55 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -78,110 +62,114 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] drm/vkms: Register configfs last in vkms_init()
+To: sashiko-reviews@lists.linux.dev, Hwangyu Choi <asdsxc@nate.com>
+Cc: dri-devel@lists.freedesktop.org
+References: <20261227115308.1432-1-asdsxc@nate.com>
+ <sashiko-outbox-289565@kernel.org>
+From: Louis Chauvet <louis.chauvet@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <sashiko-outbox-289565@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi,
 
-Thanks for the review. Most of these are valid, two of them are bugs
-introduced in v2, so please don't pick up v2 as is.
 
-On Wed, Dec 30, 2026 at 12:10:30 +0000, sashiko-bot@kernel.org wrote:
+Le 27/12/2026 à 13:03, sashiko-bot@kernel.org a écrit :
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] drm/vkms: vkms_init() exposes DRM/fbdev devices before
+>    configfs registration
+> --
+> 
+> commit fed21146b91be8e4b9a3c0b4df86e7d08ad4ab22
+> Author: Hwangyu Choi <asdsxc@nate.com>
+> 
+> drm/vkms: Register configfs last in vkms_init()
+> 
+> This commit moves vkms_configfs_register() to the end of vkms_init() so
+> that configfs is only registered after creating the default VKMS device,
+> tearing down the default device if configfs registration fails.
+> 
+>> diff --git a/drivers/gpu/drm/vkms/vkms_drv.c b/drivers/gpu/drm/vkms/vkms_drv.c
+>> index f851cef4ffa68..dcee3d482ef8a 100644
+>> --- a/drivers/gpu/drm/vkms/vkms_drv.c
+>> +++ b/drivers/gpu/drm/vkms/vkms_drv.c
+> 
+> [ ... ]
+> 
+>> @@ -235,14 +231,27 @@ static int __init vkms_init(void)
+>>   		return PTR_ERR(config);
+>>   
+>>   	ret = vkms_create(config);
+>> -	if (ret) {
+>> -		vkms_config_destroy(config);
+>> -		return ret;
+>> -	}
+>> +	if (ret)
+>> +		goto out_config;
+>> +
+>> +	/*
+>> +	 * Register configfs last. Once it is registered, userspace can create
+>> +	 * devices that hold module references, and a failed init cannot
+>> +	 * remove them.
+>> +	 */
+>> +	ret = vkms_configfs_register();
+>> +	if (ret)
+>> +		goto out_destroy;
+>>   
+>>   	default_config = config;
+>>   
+>>   	return 0;
+>> +
+>> +out_destroy:
+>> +	vkms_destroy(config);
+>> +out_config:
+>> +	vkms_config_destroy(config);
+>> +	return ret;
+>>   }
+> 
 > [Severity: Medium]
-> Does reading pdev->dev.power.runtime_status break builds with CONFIG_PM=
-=3Dn?
+> Can calling vkms_create() before vkms_configfs_register() cause a
+> use-after-free of the module and vkms_config if configfs registration
+> fails?
+> 
+> vkms_create() publishes /dev/dri/cardX via drm_dev_register() while
+> vkms_init() is still in MODULE_STATE_COMING.  Because module_is_live()
+> is true in that state, userspace can open the device and take a module
+> reference via drm_stub_open() before vkms_configfs_register() runs.
+> 
+> CPU0                              CPU1
+> do_init_module()
+>    vkms_init()
+>      vkms_create(config)
+>        drm_dev_register()
+>                                    open("/dev/dri/cardX")
+>                                      drm_stub_open()
+>                                        fops_get(vkms_driver_fops)
+>      vkms_configfs_register()
+>        /* fails */
+>      vkms_destroy(config)
+>      vkms_config_destroy(config)
+>    free_module(mod)
+>                                    ioctl() / close()
+>                                      vkms_driver_fops  <-- use-after-free
+> 
+> On a failed init, do_init_module() drops only its own module reference
+> and calls free_module() without waiting for open file descriptors.  Any
+> later ioctl or close on that fd then dereferences freed module memory;
+> /dev/fbX registered by drm_client_setup() has the same problem.
+> 
+> Even with the pending module-loader patch that waits for module
+> references, an open fd keeps insmod blocked.  Because vkms_destroy()
+> uses drm_dev_unregister() rather than drm_dev_unplug(), an ioctl on the
+> open fd can also reach vkms_connector_detect() and use freed config.
+> 
 
-Yes. runtime_status only exists with CONFIG_PM, and xhci_pci_suspend()
-is still compiled without it. I only built with CONFIG_PM=3Dy.
+This is maybe an issue, but this patch is already an improvement of the 
+situation.
 
-> [Severity: Medium]
-> Is it safe to write PORTSC here after xhci_suspend() has already run?
+Reviewed-by: Louis Chauvet <louis.chauvet@bootlin.com>
 
-No. v3 clears wake on disconnect before xhci_suspend(), and only if the
-controller is still accessible.
-
-> [Severity: Medium]
-> Can powering off the reader during hibernation freeze break thaw?
-
-Yes. v2 powered the reader off in the freeze phase as well, which v1
-did not do, and it isn't needed: restore power cycles the reader
-anyway. v3 leaves it powered during freeze.
-
-> [Severity: Low]
-> What happens if a wakeup races with xhci_pci_suspend() during system
-> sleep?
-
-SPWR(0) followed straight by SPWR(1) is fine on this machine: an
-immediate off/on recovered the reader every time I tried. The 50 ms on
-hibernation restore is only a margin. I'd rather not add a delay to
-this path without a machine that needs it.
-
-> [Severity: Low]
-> Should xhci_portsc_writel() be followed by a readback to flush the post=
-ed
-> PCI MMIO write before SPWR(0) cuts power?
-
-Yes, added in v3.
-
-> [Severity: Low]
-> Can this unconditional write to apple_sdcard_off data-race with readers
-> of sibling bitfields in struct xhci_hcd?
-
-Yes. v3 makes it a separate bool and only clears it when it is set.
-
-Mathias, Greg: the first and third point come from the same thing, and
-I'd like your opinion before sending v3, as the fix is bigger than this
-patch. pci_suspend() can't tell system suspend, hibernation freeze and
-runtime suspend apart, because it only gets do_wakeup, while
-pci_resume() already gets the pm_message_t. v2 worked around that by
-looking at runtime_status, which is what broke.
-
-What I'm testing now is a two patch series. The first patch passes the
-message to pci_suspend() as well:
-
-  include/linux/usb/hcd.h:
-  -	int	(*pci_suspend)(struct usb_hcd *hcd, bool do_wakeup);
-  +	int	(*pci_suspend)(struct usb_hcd *hcd, pm_message_t msg,
-  +			       bool do_wakeup);
-
-  drivers/usb/core/hcd-pci.c, suspend_common():
-  -		retval =3D hcd->driver->pci_suspend(hcd, do_wakeup);
-  +		retval =3D hcd->driver->pci_suspend(hcd, msg, do_wakeup);
-
-uhci-pci and xhci-pci only change their signature. ehci-pci and
-ohci-pci share ehci_suspend() and ohci_suspend() with about twenty
-platform drivers, so rather than touching those they get small
-wrappers, like the existing ehci_pci_resume() and ohci_pci_resume():
-
-  static int ehci_pci_suspend(struct usb_hcd *hcd, pm_message_t msg,
-  			    bool do_wakeup)
-  {
-  	return ehci_suspend(hcd, do_wakeup);
-  }
-
-That's 6 files and about 25 lines, with no functional change. The
-SD card reader patch then only needs:
-
-  sdcard_off =3D (xhci->quirks & XHCI_APPLE_SDCARD_POWER) &&
-  	     msg.event =3D=3D PM_EVENT_SUSPEND;
-
-  if (sdcard_off && HCD_HW_ACCESSIBLE(hcd))
-  	xhci_apple_sdcard_disable_wake(xhci, pdev);
-
-  ret =3D xhci_suspend(xhci, do_wakeup);
-  ...
-  if (!ret && sdcard_off) {
-  	xhci_apple_sdcard_power(pdev, false);
-  	xhci->apple_sdcard_off =3D true;
-  }
-
-PM_EVENT_SUSPEND covers system suspend and the hibernation poweroff
-phase, not freeze or runtime suspend (PM_EVENT_AUTO_SUSPEND).
-
-The alternative is to keep everything in xhci-pci.c and wrap the
-runtime_status check in a CONFIG_PM helper. That fixes the build, but
-it still looks at PM core internals and doesn't fix the freeze case.
-
-Is the hcd-pci change acceptable, or would you rather see this solved
-differently?
-
-Olliver
