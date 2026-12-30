@@ -1,47 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798603298;
-	b=CFIPzuOvoTdTWMt0SpWP2iJhEw9VvbU3xf+TXGAG4t6COb15JuRE8Yn76zgEBbXVAL1k
-	 0EwFKisbIi5IH938bfOeHeqGQMECANA/zwOTBj0qLqfDi+0d0cnme1TxCfATy0T/eVvqQ
-	 zWPT9h+eYiZWZ5++e8AVihBcmBpNFUM9xN2LPBsIVralJAtz5UsrVpNqDUgLZcygTsfSp
-	 luAyg43ou8PUIptiuNTqKf8hktclJav+DyRwzJFnLX8DRe+ULkLOVwXRClv/0R7SvqFQW
-	 hr6YtkR9E+We0k4iJRBYwzaYToBDUP42F2Sq4HoMz5/DcMr/EtS03JYk6Q7jSbi8h3g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798603298;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:Content-Language:From:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=WBAru/AU8ix0iACYGUsFa9TEVr2geVmZa7w0e6FSaTk=;
-	b=RTaHjy8bxffaxmhevl3CSEVpK9MdtVHzgULkylwl/sKS4tF/phGtVawpYUw1Feq8EouF
-	 R162iLjCvYMV3bBBXsHUSxO3gDl3+TsjiZ59chlt9SQmGmaN1tt1W0P7D+2KyMt2yM3qa
-	 LmiokhE9kretEJ2ZR43tXTmlgcCQ7gAGEZJWK5pLfalEic28TP8439hCDNxY37cHfFjK+
-	 LODQcNnuCf3/rEyfWh5eLuoWNp94pmPAO6iCCo0scqYXT4bLwunzXSkCd78pdBlJe79h2
-	 d9HtWi7wWB9orKuVrAyW+JFgGAUPJgk2xHtUPmZtGUWFlQQf1HKuqP+swhJUOrStdaw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NbSzuwl/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.173
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798604300;
+	b=oOig7v2vPfm0plQlPC3HjQ8VsXisVS9yX934aTFBCpkgoJrXxrjUtyCbwFejibu4CYb+
+	 kJuTqeBXz701Jt+RBh7VZBNkmcD+4f55IiY+4pamdDJPJtO+ds7ZIGPSY1XTDJNXj7xG1
+	 e53/+/S8W0Tx8XFzTW2UY9lxXOmYa82T04h7v6aawHqW3HBe5ok2EXRjesvBpGlBnFWi6
+	 hICCyY8O5e4AbMxvwU9jkb8WRQp4tRJV2nPqZugYUMEOWgdlNC/P7a8j0cSqYbLUJCuyY
+	 /e9dCSTRs3OVzcC6LUZ4fyRvqraJE5pPen3n4xidPmhxS4BuBJ5m/ZGwsvWsCIhddlQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798604300;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=qo+2mZpU4vlSJ11bbkvjzARgQMSgJKnYr/k1OBS4qd4=;
+	b=myUT3OZE8GL9owt8j2sEpMZSkmPRstXCfHTfNcs3CcxrehI5VRuD+CZ4RPjj6AAb1c8S
+	 o7Bx1MW+mE99sD9CE4xQmbViZ/gfDdfrtryCYjjdYKdM0FfIl2J+vDqKnI9otkhpBhb6v
+	 VItgCwonk+rXM20Aah0a7V+LP37F2bQpvNQANCkuVsDmBkqFZY7qZlq9j73TCz6hsGBaC
+	 2zBCkswXillxSoLINd3x2kB4jqQQQgihCjK5Yg2wyObZZhFuDqZthzxcrFF3W+/YamfiD
+	 viMw4wbHuCCpSwSEWcLNy7DjTNo8swlrrpjIxRP/0JGc7vf0gbMSjgGCpEBVGUw4jmw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j4PUILoG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.173
+Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E415606A31F;
-	Wed, 30 Dec 2026 04:01:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABF03606A31F
+	for <sashiko-reviews@lists.linux.dev>; Wed, 30 Dec 2026 04:18:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABF03606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NbSzuwl/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8C511F000DA;
-	Wed, 30 Dec 2026 04:01:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798603298;
-	bh=WBAru/AU8ix0iACYGUsFa9TEVr2geVmZa7w0e6FSaTk=;
-	h=Date:Subject:To:References:From:In-Reply-To;
-	b=NbSzuwl/qG9PMbsF3ZVS5H54f2O/Zq4MI8n7/3zCTKJKrUnXTUx2/qmhzGZ0CUzKc
-	 OJJyLn8pY5KDqXPqAscQjeDAtkMZ0iHYprJR8CygXaT/229Zxmi3fhm3tYX06eN4rJ
-	 ZiGUN9ZkT8mZ2S0HTvwfdoH6cX+hSY5Yw+MyX1wtYDohTAQ+ZXyvv2JETk3LzZVVm8
-	 xhIWGgW4kHHo2bpRcru9EEotHWN7a3AVZMUbUoRkAVjb8J3je7trbSaWM+kIYA1VXu
-	 ExJ7xz+xIP/2Jol+ER8xjj+jC84At6Qoj+G9plIOC6/43/oRHfaCG5h6F/+0ZveHVS
-	 o1iJTWuym7tpw==
-Message-ID: <518da215-f979-4bf7-8e98-dad265fb3fd6@kernel.org>
-Date: Wed, 30 Dec 2026 13:01:36 +0900
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j4PUILoG
+Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-93a40a9a01aso906349385a.0
+        for <sashiko-reviews@lists.linux.dev>; Tue, 29 Dec 2026 20:18:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798604299; cv=none;
+        d=google.com; s=arc-20260327;
+        b=PZDywb8ChVOu5hW4EAtM+mySMRfg42Y2Qasjkg3WRGnW1UfCBLA9IoP5ULMQI4zv6g
+         mpmKI9Gezk4g8+LHeNqmm73/Gzjtgn9L2OH4OKCBNi3L1mVGf6Zr7APj+JY869QjmLBA
+         1x3GLiXm3YxFAMqAMmirgnlHstZpakGcTPHNQAHA3UmUyjofn8aRLxhK/V9LMWLY7aGJ
+         yHEx19Ttn92yA5rL79Haqv6F34GFbdnBQ7FWRon4bQ7NvQHU6vvcSDO2HRlwHBewgUVA
+         +uHBn8QROgdsZZhDsoGUNoS8zBtIoUrZKBpNBDkSxdmxa3K57pdUUIldKteACRC7Whxn
+         C4xg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=qo+2mZpU4vlSJ11bbkvjzARgQMSgJKnYr/k1OBS4qd4=;
+        fh=WlVUBH3ISxBVSLmNDvDMmEz23bpaV81KLWDE/fxFr4Q=;
+        b=dB5g0V9+Q8l5NNUl+ySmJ6lJQH8hmuRFsB7JSddlxh/op/7Gvf3LDJ2lsAgQPFeBlI
+         KI+oQiWPUKMW7iKZQusJiE376aOunTzzhs0YYWp/hdFwQ2rOjAFnoPNR/ZgcXp9usNuY
+         UqJ+xZB3RSeAyT8uw4FYrG8WX1BREi2cL/+BWQ7Aq6D2JYsujuyJAC8DJ8u3m0Fw2reM
+         RZrIw4hmOFa02/A4YLf3lbT0T1uBlP4Cg8uOGOU4K0OgBOUeLZLxsgdiv/V3NYN00d1u
+         2MVuvfIP0LIDPYWAVuTjobUDUXNXFc9FIkrHb7ZJsulBd6fZjICNciIgjUipa40Sa9Ji
+         SuRw==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798604299; x=1799209099; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qo+2mZpU4vlSJ11bbkvjzARgQMSgJKnYr/k1OBS4qd4=;
+        b=j4PUILoGF1eTk2kOiyvZh2dIitYfScqe7YaWhYuB1YVDDRdtGYtCQrgEOU0tF80N+3
+         GG6aTEY0rvnPhTMsmFThdr6kNtSKUpIgkfxX/fc0jyV1LkPQJaaeEaXYIN9E5ZwoNPak
+         FX+ibmxcSY2WwcwXOjnEfbhdpbpNjYuXaxNXNg5SdMu8KajaCKmYAQg0sCkBZItGIriu
+         OuhGTTbPp8Tl+UTjivWBRJEHasMh23RuewSDzyC9Be/01NrSTbJWdL1xJrnmePS+SWfF
+         pnKewQS8Ma4oiFYZFlZ28BKGSjQaRM3H0Qwirs8NtMmCJ7GA/wIqcdbU61RPwE/KOS4B
+         1HNg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798604299; x=1799209099;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=qo+2mZpU4vlSJ11bbkvjzARgQMSgJKnYr/k1OBS4qd4=;
+        b=zGw8Ih5+5VxmSmLTaQ9oojC9BfHDkiltnsiFu/IEehBJ8Cgm0PHTQ/PGAe8p4QK/wz
+         zNFBlRnBjqTIQ1PA/ZlXpNsRnVUarhhdjEQmxILts5FcQBnQJflFPNsyJi5Bm+3DCcdo
+         /umXcBwX60DQDFSGoQ7fFwdFF4wu4cbNvewSBUCGVRrd+3vYL0qmbESOwHrp1V6JYFcP
+         pm6kRQtZvN1iMlTF6/5VZVc6nDa1Wt0WEF44pbzZLeCR+0FjTTrCwALc5HKxLF3dHrSk
+         D7hos5vBq5e2kfo+wxIDv9+uwcfTwik91YNjtp/tcbmhLsIW3uvZugeOQo2ehH/nVv39
+         MSmA==
+X-Gm-Message-State: AB4q+uElwlIifJvQwJhUPfTfWF44+XtDi7SHZhuFZEezVNFpLotkI19h
+	IMAoBYIjaaUMJOmYcLXLs1e9Fm09VOodUV4tJaM10tuUBBs6QaKZDC6mgjx5XKVOl1N6HNB+Fim
+	BOpjdsGjiSHddR0TMUOUVcNkMLLor5M4=
+X-Gm-Gg: AZFdTZfkFfi9tOni5xALwse8g2Am2tsbugagBFFz0rje7HknjP85yArpYUAGl91Nqbj
+	AhDF1Kgi1pdDVUBUsj9zREvhKoe3C438pzmDWf7IvDmoS99U2FeCLtlI45uzC/Gm6KhWwAGuB2Z
+	DAmtEf6lQCOHsiVcZRxX0eFA4VLPG+PD5JQfXar+OwISrKaA7zZ10QUGx8S2e5tUMDoz1dpcPRo
+	JFjpklIueAB4t7HelR534Crqgzmi/Hk5GLHvKAYVAz/5iqD7k3zfj6H2A1zpQ1B2NN2L7snHXcW
+	yDVwJYCTmzxskphE0e+/SUknPNVDJdqyVUOBKuC61oURfeLZBwy5zlcGE+sHzDq2TB+1NPlcY0F
+	wR+6tsqzC/tAubhmQoTCTXZU4kAtot+ZA4xKTm/VK1DfY9Jg5Ojpk+vi5ItUiJweien7fYl93vS
+	3IRdjmuisir9ZdCIkIwFrcXftkFrmhBu4TTjYxcdAXbEAwo7c8Ar7GVgo26L4cKi6moyNHFg+G5
+	B2miHa0clCSJes+chqYDCYm
+X-Received: by 2002:a05:620a:2247:20b0:961:e6ff:8ed1 with SMTP id
+ af79cd13be357-961e6ff96aamr1159796385a.2.1798604298642; Tue, 29 Dec 2026
+ 20:18:18 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -51,141 +104,41 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 4/5] scsi: sd_zbc: always revalidate zones if depop
- support changes
-To: sashiko-reviews@lists.linux.dev, linux-scsi@vger.kernel.org
-References: <20261230021359.617093-1-dlemoal@kernel.org>
- <20261230021359.617093-5-dlemoal@kernel.org>
- <sashiko-outbox-292254@kernel.org>
-Content-Language: en-US
-From: Damien Le Moal <dlemoal@kernel.org>
-Organization: Western Digital Research
-In-Reply-To: <sashiko-outbox-292254@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261226191451.45645-1-soumyadipsaha1990@gmail.com>
+ <sashiko-outbox-289205@kernel.org> <CAF+NdqFAZxdg6VZ3Fk_1uMLynunj20uAUDiUr6Yc9VKJtgRQMQ@mail.gmail.com>
+ <20261229191618.GB1108563-mkhalfella@purestorage.com>
+In-Reply-To: <20261229191618.GB1108563-mkhalfella@purestorage.com>
+From: Soumyadip Saha <soumyadipsaha1990@gmail.com>
+Date: Wed, 30 Dec 2026 09:47:55 +0530
+X-Gm-Features: Aa3M54qYh0dmY83xmIEvv-Ii3XTedAtrDzfool_15pbtmQabWWo9lL-HbMbZrmA
+Message-ID: <CAF+NdqE0s5Ebvbc7_pNLjendXFXSxUatUPgSzGvf=P9wB_e1DQ@mail.gmail.com>
+Subject: Re: [PATCH v2] nvme-fc: fix use-after-free of the controller in nvme_fc_fcpio_done()
+To: Mohamed Khalfella <mkhalfella@purestorage.com>
+Cc: sashiko-reviews@lists.linux.dev, linux-nvme@lists.infradead.org, 
+	kbusch@kernel.org, axboe@kernel.dk, hch@lst.de, sagi@grimberg.me, 
+	nareshgottumukkala83@gmail.com, paul.ely@broadcom.com, hare@kernel.org, 
+	shuangpeng.kernel@gmail.com
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/30/26 11:23, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] scsi: sd_zbc: blk_revalidate_disk_zones() does not update
->   nr_storage_elements
-> - [Medium] scsi: sd_zbc: unsynchronized memcpy() of sdkp->zone_info
->   races with readers
-> --
-> 
-> commit 6264d04bed3f31ca2bab8a28dd669823abffa080
-> Author: Damien Le Moal <dlemoal@kernel.org>
-> 
-> scsi: sd_zbc: always revalidate zones if depop support changes
-> 
-> This commit moves the depop support flags from struct scsi_disk into
-> struct zoned_disk_info and refactors sd_zbc_revalidate_zones() to trigger
-> blk_revalidate_disk_zones() whenever storage element management support
-> changes.
-> 
->> diff --git a/drivers/scsi/sd_zbc.c b/drivers/scsi/sd_zbc.c
->> index 42897cf4ffdbb..3ee4bf8ab1543 100644
->> --- a/drivers/scsi/sd_zbc.c
->> +++ b/drivers/scsi/sd_zbc.c
-> 
-> [ ... ]
-> 
->> +static bool sd_zbc_need_revalidate_zones(struct scsi_disk *sdkp,
->> +					 bool *geometry_change)
->> +{
-> [ ... ]
->> +	/*
->> +	 * If there was a change in the depop feature support, revalidate so
->> +	 * that the block layer can adjust the support exposure.
->> +	 */
->> +	if (sdkp->zone_info.depop_report_supported !=
->> +	    sdkp->early_zone_info.depop_report_supported ||
->> +	    sdkp->zone_info.depop_modify_zones_supported !=
->> +	    sdkp->early_zone_info.depop_modify_zones_supported ||
->> +	    sdkp->zone_info.depop_restore_supported !=
->> +	    sdkp->early_zone_info.depop_restore_supported)
->> +		return true;
-> 
-> [Severity: Medium]
-> Does blk_revalidate_disk_zones() actually update the block layer's storage
-> element support exposure?
-> 
-> disk_revalidate_zones() never calls disk_init_storage_element_mgmt() or
-> updates disk->nr_storage_elements; disk_init_storage_element_mgmt() is
-> only invoked once during initial disk registration in __add_disk().
-> 
-> If depop support is enabled at runtime (for example after a firmware
-> update), disk->nr_storage_elements remains 0 and
-> blk_ioctl_zone_storage_elements() continues returning -ENOTTY.  If support
-> is disabled at runtime, disk->nr_storage_elements stays stale and
-> non-zero, so report queries with elements == NULL return the stale count
-> and remove/restore ioctls still flush, truncate cached data, and drop zone
-> write plugs before failing in se_ops with -EOPNOTSUPP.
-> 
-> [ ... ]
-> 
->>  int sd_zbc_revalidate_zones(struct scsi_disk *sdkp)
->>  {
-> [ ... ]
->> +	if (!sd_zbc_need_revalidate_zones(sdkp, &print_zones))
->>  		return 0;
->>  
->> -	print_zones =
->> -		sdkp->zone_info.zone_blocks != zone_blocks ||
->> -		sdkp->zone_info.nr_zones != nr_zones ||
->> -		disk->nr_zones != nr_zones;
->> -
->> -	sdkp->zone_info.zone_blocks = zone_blocks;
->> -	sdkp->zone_info.nr_zones = nr_zones;
->> +	memcpy(&sdkp->zone_info, &sdkp->early_zone_info,
->> +	       sizeof(sdkp->zone_info));
->>  
->>  	flags = memalloc_noio_save();
->>  	ret = blk_revalidate_disk_zones(disk);
-> 
-> [Severity: Medium]
-> Can this memcpy() into sdkp->zone_info race with concurrent readers?
-> 
-> sd_zbc_revalidate_zones() holds only sdkp->revalidate_lock with the queue
-> unfrozen, and overwrites sdkp->zone_info before
-> blk_revalidate_disk_zones() acquires disk->zone_revalidate_mutex:
-> 
-> CPU0                              CPU1
-> bdev_remove_storage_element()
->   lock(zone_revalidate_mutex)
->   sd_zbc_remove_storage_element()
->     ...
->                                   sd_revalidate_disk()
->                                     lock(revalidate_lock)
->                                     sd_zbc_read_zones() fails
->                                       memset(&early_zone_info, 0, ...)
->                                     sd_zbc_revalidate_zones()
->                                       memcpy(&zone_info,
->                                              &early_zone_info, ...)
->     sd_zbc_parse_storage_element()
->       sd_zbc_zone_sectors()       <-- data race, sees zone_blocks == 0
->                                       blk_revalidate_disk_zones()
->                                         lock(zone_revalidate_mutex)
-> 
-> With the new memset() of early_zone_info on error in sd_zbc_read_zones(),
-> a failing revalidation during an in-progress removal or restoration
-> immediately zeroes sdkp->zone_info before blocking on
-> disk->zone_revalidate_mutex.  Concurrent sd_zbc_parse_storage_element()
-> calls then see zone_sectors == 0 and report element->nr_zones = 0, while
-> lockless readers in sd_zbc_cmnd_checks() fail zone management commands
-> with BLK_STS_IOERR.
-> 
-> Even on non-error revalidations, the unsynchronized memcpy() races with
-> lockless readers in sd_zbc_report_storage_elements() and
-> sd_zbc_cmnd_checks(), and exposes unvalidated depop flags if
-> blk_revalidate_disk_zones() subsequently fails.
+On Wed, Dec 30, 2026, Mohamed Khalfella wrote:
+> Your fix is addressing an exising issue and it should be
+> merged and not wait for CCR patches if it is ready.
 
-A revalidation failure is "game over": disk capacity is dropped to 0 and nothing
-will work anyway. So exposing unvalidated fields is not a big issue. Everything
-can be corrected with a subsequent rescan/revalidation (assuming that does not
-fail again).
+Thanks for looking at it. From my side v2 is ready, unless Keith or
+Christoph prefer the flag in struct nvme_fc_ctrl instead of taking
+ctrl->ctrl.lock.
 
--- 
-Damien Le Moal
-Western Digital Research
+It touches the same lines as Sasha's AEN patch [1]. If that one goes in
+first, I will rebase, keep his ordering and retest.
+
+> IMO, a cleaner solution is something like ib_drain_qp() for LLDDs,
+> which returns only after done() has returned for all outstanding ops.
+
+That makes sense to me, and I agree that it is separate from this patch.
+I would like to understand the LLDD side better before I take it on, so
+I will write to you first if I start on it.
+
+[1] "nvme-fc: mark a completed AEN op idle before it can be resubmitted"
+
+Thanks,
+Soumyadip
