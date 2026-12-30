@@ -1,95 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798668754;
-	b=GNNUvub0R3U5bWptAGSLLD8HJKCm2nnVmlrqEDz35ifbt3SO5/1a202F9nUidn2vXdCH
-	 rH+xwyNbWMDoliv+SubwCIxtMe67OVO3s2wrwyFD1AEI2d4o4JqqPHjOO2CcA6Z7+U42n
-	 fd2a1NPLL3ExncP5fia8ws/aQKtxNwgMXyliZj4P1zwWnFwaxEjd7yaLODXAFeMIz5GXe
-	 pzzAcbBXi7hwBTi1E0aW6FefbVOwjP4x66WU6ookpWv0q4e6qm7ERubA6usuARRysdq5z
-	 mKTf/x5CRoQblaGU+cPRf+zBO+NHf0LFPWy6f8VyccrBtf2SwMcTO9ZVxdb4595hQjw==
+	t=1798669748;
+	b=LKn7NLcKp/hleJbnkmIWlH/klYtJG8ILkIVuOYaAm/F6D9UCpE1pfZmbLtFkL9mDeEyD
+	 JEfz9D5mwkobZB1LFPQMNUekGS4CpOvOOERV8618S+Wh1F8boqQC0tacazilEGR81D1x1
+	 0tkZYPcZKl8sdTzaGAr/tOWmhGvVsRzZth1U9dvyKBLCaJEnptUyWd01UfgB0JxAJsIw2
+	 hXPW2+hYxiFrXj3Z0Xzg2eZfV7J8+I5K5JfQq7XjMuS7Pi7UGmU2FeVbWGXq7oELzdYN4
+	 MTdUp0ahRToMcQPjexcC+6eD0CPSx0ewLSwGVE13wdhg+yaVuQsTyja+CDnYOVPL0rA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798668754;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798669748;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=okVn6ZwE7y5ZNHW9Y2vma5x+QPIqqoFQFlJxMtujk3M=;
-	b=LnzFX2FfGcc2IB/oyJK3xjTajcB7nZetXPf0Bob/UNAvYrF6FZjl/tNMjk+jY7eVVCAJ
-	 /WNjzPYn5ghzeedAsdorozN4tK9Xu+5YgERMBYSIIjQxGfq461JPgjnIELoa/BC4UxVVk
-	 ZVeeExZq+8yziGVo5OZoU56lhrCEOXOmH4ITUn7GlNpwtzOb4aQ93Fbprh/Kdst+8kK9F
-	 0lIHTtkT4AyjM76PdjKQuCVPQ6YwpcXqPJ5lNrGYgiy87Q60fmQw18//av8qQBkVNkl9X
-	 1rTs7Jj4sxy+OCma2WZydXknhrBtlZekrtpEhvmKCNRXIxS5mH6dpbufUC/y7ZYxyGA==
+	bh=+kOdPHOm8T7MxQpUzznrcGlsXT3pbihvGwZYb3dB44E=;
+	b=LMGFPnT+kEsSmB/Jpyh3sKtuiAymyCozsiTcABz22XfuZ50efKXgr02FHc/3VrmtJrGE
+	 TnPNCrcncy7QaVS6fSdcZ0uTKmTvOzvKuDhSKNPgYXcKOQIakUmaJr6KcYFHQ+SvfrX2S
+	 YxDqGoQaIVWFEoVXmVBTk2hI9hWmowCG0WiEdA2Mmg8nuo33mDncMlLAldYIkGQMGpy75
+	 I3p7ytShNXnfR7Uda6woC6hApBfVmAh+Gms89WkB8oZZBaqgLXsWS509KPu7Q68jkKopf
+	 RWgNn5uCvM6KsPYVY+yHaJoWQ4ypdo1O9Jw4fvaqu5mtYVxkBn/pEajGswUqqJIB7fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=purestorage.com;
 	spf=pass smtp.mailfrom=purestorage.com;
-	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=E8iDv8uX;
-	arc=none smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=IKpdRPZl;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD167606A31F
-	for <sashiko-reviews@lists.linux.dev>; Wed, 30 Dec 2026 22:12:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD167606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29A2D606A31F
+	for <sashiko-reviews@lists.linux.dev>; Wed, 30 Dec 2026 22:29:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29A2D606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=E8iDv8uX
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1d46385cc5aso2189313c88.0
-        for <sashiko-reviews@lists.linux.dev>; Wed, 30 Dec 2026 14:12:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=IKpdRPZl
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso13779788eec.0
+        for <sashiko-reviews@lists.linux.dev>; Wed, 30 Dec 2026 14:29:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=purestorage.com; s=google2022; t=1798668753; x=1799273553; darn=lists.linux.dev;
+        d=purestorage.com; s=google2022; t=1798669747; x=1799274547; darn=lists.linux.dev;
         h=in-reply-to:content-transfer-encoding:content-disposition
          :content-type:mime-version:references:message-id:subject:cc:to:from
          :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=okVn6ZwE7y5ZNHW9Y2vma5x+QPIqqoFQFlJxMtujk3M=;
-        b=E8iDv8uXYDmpbB8BrDJxAWm273yTjEV2TDcSeVZmk4OP5ca5Y0fj3eRdXXWy0Hv/wn
-         YNyE8POuIJY9YTBGi4CyuIQjs4Qvpd505DP237SGT2RHt5uyhp+SieGUygDNZr3UAdSY
-         OT3NJSUqOq91JKPm/Ss7ut4mwlMRNs32O2myzdLOGJG5uqIhiFR/spUImEP2fdDXhHcr
-         a2a0m8rn+QSCaCOUIgk0NoTJCjvIBHz2ewimPwxCk3K4Vqo5AVHEWMF5E2tlvIQXkTnE
-         0L08FcZb/0CA3N/lQvYpR0koJtb3zz2pejhQUNpKEtLeLXpdkOwjwG/DQskxQExaWj13
-         eKrA==
+        bh=+kOdPHOm8T7MxQpUzznrcGlsXT3pbihvGwZYb3dB44E=;
+        b=IKpdRPZl0P2E/4LJMW5OyqqwRK4asMxFTL00JzG1FwkqqMsLjVU1MEQUIBq5GLaYS6
+         xS1iJRUMcRaPl5rU9pwVXdW7IfKbQYUftiqtIpICSj5Mujgx9QRjeFEcywFxUI0daqVo
+         9HGitFg8I6FVMPvcGMsUi4AQKOZt82CB406mj0++JMXHE53h29Nwuiob1qmyO73c/sYj
+         uzoRjkru3K45gw+LYRWkm+Pv7nR0XdPuJLckSn5ibOR7ZE7V1GZKKdpk6lupxGDAGN0P
+         ZYoAA4bk4Wfy6FwIcc/NdtQy0yVkO4K1BrxhD5D4wEbTMPwMBUH91E7zDP4iO5cJNEVK
+         Z19w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798668753; x=1799273553;
+        d=1e100.net; s=20260707; t=1798669747; x=1799274547;
         h=in-reply-to:content-transfer-encoding:content-disposition
          :content-type:mime-version:references:message-id:subject:cc:to:from
          :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=okVn6ZwE7y5ZNHW9Y2vma5x+QPIqqoFQFlJxMtujk3M=;
-        b=dcsKTrNMxHb5jbRbVeTHjRW8sTB1ku0L6VsQuP3+ZelaUl1Z24U899GC/jF+A0/S4Z
-         89TLXVlCHuKd2vZKLY4PKj5CjakVYR4aTOMd6JuCR+DO9JddaPHQBHSHv5uZw9X9gDJK
-         EkmSMTtUS5jZmZ1o4r3MEqVahQxeKCbF2As1b6meNmycLm3Guri/2r5SAX8uJV84UpiK
-         mDoLWAnCxHqlikVrVgSZd3xhsarvPYTizgjHUjo5hXEU0/XO8/v8Cxx3ldaGoBCf1G6O
-         B5JXtzoxfcfOoxa+3Uq+lBInPORyndtpnfID+pnSwtSnAwGqlLDJu7tI7K5MmfdA2b/c
-         ye2w==
-X-Gm-Message-State: AB4q+uFaccnnNExal2iXnPaATu/J8a8GINrGq7hwljD2H2cN7ShNr6zF
-	TBeMJ0h++ONSy73OnZjJ+ZZWPmcSfZponC2yBzPMsmFFUXmfYG772IbxHpDglMG4u5Lc2WRjkim
-	brO9izDUvvKQXF0Majnaih+PYqCMDNLAsriGSTjtoWHg9ERf4Uqw/weIOq2cSIvloa0/jXWCqk+
-	cSt4ELGg7kpsaLIL4+ZoptQWVipBJLoPfYPWHt19RYhutXB0tgw6jKs5fewbPT
-X-Gm-Gg: AZFdTZeUhtWU1zG9Tx1awnq8nZyX7I74F8mhNZsKa9vzr1Hcmqwz8vsKi/XNdxBcpeN
-	OVXncwUCIlxl025Zv/2VbSunP605Fk5k8smo0zIMbobYq8p0Z11xujovVCZ5Nx/9EIlqpuAt7l3
-	9hiwYobsLmrViqIqo8rmsXtpWSzWIpzA4s73TEe5VgjktqQ+OaTQXohRY3Zj90H7UzcW7ea6Z4X
-	CEQld/jYPZMLujrBVmt1JaSJD5XGhUojv8C5JquiqwSFEb7JOynZb5vEXjALrmMWFCSAtwJ6rvV
-	GmPpMPZ8Il/dt6Bddxikx8u55Q6Q9eWNYoIW0z1TCzgRkixv9IjNGcAKdJ38ZtIkiaUt2rxIxK1
-	fQOL9hmBD7zflMXe/7vqZFRw4Z6cOL4HllKdLIFgMwJKrlYWdOOYZme8orUHAVFICDgF4phqNJV
-	6QWQAwGGYnUL/3IZnpEyX14xWkzmrpzB1++KpVIkJRgqrGScQDEBNf0BLvme+c+ELVLb+b1e5rs
-	5lUZOY+2qN/BZ/JKf6TPm9n2g91SbV1a/sM7f2o1+YIoivssPx10+OOMjI4UoPPHuRDvfPLK+TV
-	NfwGZYz/BuUYs+XRWsHhRv6kGU2bPiD1QQyGxiy4cD2lvgDN2yh0SO9dOwEqsixNlk0pgzw=
-X-Received: by 2002:a05:7022:b18b:10b0:187:c940:21b9 with SMTP id a92af1059eb24-1c9b96c91c5mr25531759c88.30.1798668752123;
-        Wed, 30 Dec 2026 14:12:32 -0800 (PST)
+        bh=+kOdPHOm8T7MxQpUzznrcGlsXT3pbihvGwZYb3dB44E=;
+        b=c2q6XO//94sjehqzh6Lx4AkW/wc/K78X4s4LbJhI5coVH5t36ZdGAJCR1895VAgq9a
+         Wc2v13FcKRzedCyNFPk7rVIwUBwzxacWRfOGPguGlDy4WL7QK+oycbyk6xTxtPD7N7Xh
+         60ASupC/k+lfNgtYzr6MINsY/5Um5aaoljUCxJqnbm53UQdNm/kZvFFfcwcIyxzYDJpO
+         NtoqZ/jo6U/I3Zu/tjLMQuHayX2dsdtXPqUneg20zxnO1c/I3CmFB/67bkrmUXYLNw69
+         eawKHD2Kp4ZcLdJAwLT531jwjLapYX2QLR2c/oFgweUrNNVFSI2rvg9wMHUkSSKQPh+b
+         rZfA==
+X-Gm-Message-State: AB4q+uEDeReQKmeO/72mwExq0JnyRsNbPWa6CjFkyBAv27T/rvmWhg0q
+	Hj9TaqtGmoYLsGbAKp9MpzR5YvTJZCQH4eBazuInz2IZpzR4XIFXqv94jbHuHZB1o7s8W0NbtJ5
+	I7Tx4HhAsHshTyeFPnDO/CqLCI5c60P60X77H9NRSG2vvqZ9gVRk6P4VoAQSMgRjkOOKwj2emhx
+	G1YB9F+5VsGYDKsTgdSrYhdUOUqlxSYXye7gIPKFNMLu9yZQvJGmSky3CF0jFp
+X-Gm-Gg: AZFdTZcxdVaXwfZ5UR4kd3o62BBx2kl8yCc5UbPbOn4KUeTUA4ItS6okEcYOtJ4tr97
+	W9PK62QW/sbzHp1AtzMJTZLYU7cnzAYcPuJsBxefllHQabN70DZ5R818VUz/7UECBCyNJLtbZW3
+	98eXec6+sJ7Vas+Edp5sOWKikFy/pYW9tdV008X9EI+T/NUtQoh6TKDN6nMoOwcpEIdyGErIX10
+	emetVi9e6FwI0D43eMXaKJzl1wVMbV0D6y6KiOopwb9DNcIZATYqhrQuw9bBhehF8lCGoRah94f
+	Pb8aLKhpX+KcIpu25F/ffh5pbq7gD4SlFh+/iQOh0OzF1gT/xzNITOnkez84hDSWKI3KhrARL/D
+	guvp9yg9SsUWMWG3QQK9ZhfcZ9/wHLrNuErK3wrYtyAGCh7/3PvauvbTNenbUs+jMhO8Ob8m1TG
+	kfnENll4FQqkC0KELNRXceXWWPG98uNINzXTkpkgtDLfIiygXwPsJIF4ElKhujQwlog5QzXd/ua
+	6pF89FZmPf/gfAiPRueJEkLpIrzEyU8GpSRwa7Kl6Lmn2bOkyXHp9TOCe2mkV6ZZK4dIo/zTqzV
+	23qGxxLGTiq/DtfXTsxq75x67gJsU2yg00A9/ODAc9HUlt3ZThr8VgF6Sq7t0Wjww4zm6Rw=
+X-Received: by 2002:a05:693c:41dc:10b0:38c:6400:f717 with SMTP id 5a478bee46e88-38c6400f907mr26642068eec.6.1798669746771;
+        Wed, 30 Dec 2026 14:29:06 -0800 (PST)
 Received: from medusa.lab.kspace.sh ([208.88.152.253])
-        by smtp.googlemail.com with ESMTPSA id a92af1059eb24-1c15eb45204sm102556776c88.6.2026.12.30.14.12.31
+        by smtp.googlemail.com with ESMTPSA id 5a478bee46e88-38d3c3397f5sm50682353eec.6.2026.12.30.14.29.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 14:12:31 -0800 (PST)
-Date: Wed, 30 Dec 2026 14:12:30 -0800
+        Wed, 30 Dec 2026 14:29:06 -0800 (PST)
+Date: Wed, 30 Dec 2026 14:29:05 -0800
 From: Mohamed Khalfella <mkhalfella@purestorage.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: linux-nvme@lists.infradead.org
-Subject: Re: [PATCH v8 15/17] nvme-fc: Hold inflight requests while in
- FENCING state
-Message-ID: <20261230221230.GL1108563-mkhalfella@purestorage.com>
+Subject: Re: [PATCH v8 16/17] nvmet: Add support for CQT to nvme target
+Message-ID: <20261230222905.GM1108563-mkhalfella@purestorage.com>
 References: <20261224041350.4091690-1-mkhalfella@purestorage.com>
- <20261224041350.4091690-16-mkhalfella@purestorage.com>
- <sashiko-outbox-286879@kernel.org>
+ <20261224041350.4091690-17-mkhalfella@purestorage.com>
+ <sashiko-outbox-286867@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -102,213 +101,195 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-286879@kernel.org>
+In-Reply-To: <sashiko-outbox-286867@kernel.org>
 
-On Thu 2026-12-24 04:48:51 +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 4 potential
+On Thu 2026-12-24 04:36:35 +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 7 potential
 > issues to consider:
-> - [High] nvme-fc: fencing_work races with delete causing UAF and double
->   completion
-> - [Medium] nvme-fc: AEN error races with teardown and reinit in
->   nvme_fc_fcpio_done()
-> - [Medium] nvme-fc: held requests keep streaming DMA mappings past
->   localport_delete()
-> - [Medium] nvme-fc: nvme_fc_fencing_work() runs nvme_fence_ctrl() after
->   ctrl deletion
+> - [High] nvmet: NULL dereference of delete_ctrl() in
+>   nvmet_subsys_attr_cqt_store()
+> - [Medium] nvmet: sscanf() in nvmet_subsys_attr_cqt_store() wraps u16
+>   and allows garbage
+> - [Medium] nvmet: race between nvmet_alloc_ctrl() and
+>   nvmet_install_queue() misses cqt
+> - [Low] nvmet: data race on subsys->cqt in nvmet_subsys_attr_cqt_show()
+> - [Low] nvmet: nvmet_subsys_attr_cqt_store() duplicates
+>   nvmet_subsys_del_ctrls()
+> - [Low] nvmet: missing configfs ABI documentation for attr_cqt
+> - [Low] nvmet: sparse endianness mismatch in
+>   nvmet_passthru_override_id_ctrl()
 > --
 > 
-> commit 57ff698482f19a264e4e7e0e2f7f930004cf145c
+> commit f512deeea60247fbafed0ec025dcd2f10fd431e4
 > Author: Mohamed Khalfella <mkhalfella@purestorage.com>
 > 
-> nvme-fc: Hold inflight requests while in FENCING state
+> nvmet: Add support for CQT to nvme target
 > 
-> This commit splits nvme_fc_delete_association() into association teardown and
-> a separate flush of held requests so that inflight requests failing while the
-> controller is in NVME_CTRL_FENCING are held in FCPOP_STATE_HELD until
-> nvme_fence_ctrl() finishes.
+> This commit adds Command Quiesce Time (CQT) support to the NVMe target by
+> exposing a subsystem configfs attribute attr_cqt, copying it into new
+> controllers for Identify Controller responses, and disconnecting existing
+> controllers when attr_cqt changes.
 > 
-> > diff --git a/drivers/nvme/host/fc.c b/drivers/nvme/host/fc.c
-> > index dba0dbb062c9d..e2174eb45607b 100644
-> > --- a/drivers/nvme/host/fc.c
-> > +++ b/drivers/nvme/host/fc.c
-> 
-> [ ... ]
-> 
-> > @@ -1890,12 +1900,14 @@ static void nvme_fc_fencing_work(struct work_struct *work)
-> >  	 */
-> >  	nvme_stop_keep_alive(ctrl);
-> >  	cancel_work_sync(&ctrl->async_event_work);
-> > -	nvme_fc_delete_association(fc_ctrl);
-> > +	if (test_and_clear_bit(ASSOC_ACTIVE, &fc_ctrl->flags))
-> > +		__nvme_fc_teardown_association(fc_ctrl);
+> > diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configfs.c
+> > index c60d6c8949d27..8a601858b3ab9 100644
+> > --- a/drivers/nvme/target/configfs.c
+> > +++ b/drivers/nvme/target/configfs.c
+> > @@ -1817,6 +1817,41 @@ static ssize_t nvmet_subsys_attr_pi_enable_store(struct config_item *item,
+> >  CONFIGFS_ATTR(nvmet_subsys_, attr_pi_enable);
+> >  #endif
 > >  
-> >  	rem = nvme_fence_ctrl(ctrl);
-> >  	if (rem)
-> >  		dev_info(ctrl->device, "CCR failed, starting error recovery\n");
+> > +static ssize_t nvmet_subsys_attr_cqt_show(struct config_item *item,
+> > +					  char *page)
+> > +{
+> > +	return snprintf(page, PAGE_SIZE, "%u\n", to_subsys(item)->cqt);
+> > +}
+> 
+> [Severity: Low]
+> Can this plain read of subsys->cqt race with the plain store in
+> nvmet_subsys_attr_cqt_store()?  Configfs allows concurrent reads and
+> writes on separate open descriptors, so this triggers a KCSAN data race
+> without READ_ONCE()/WRITE_ONCE() or locking.
+
+This is not a real issue. cqt is a u16, so the read returns either the old or
+the new value. Other attributes like attr_qid_max are read the same way. I
+will leave this as is.
+
+> 
+> > +static ssize_t nvmet_subsys_attr_cqt_store(struct config_item *item,
+> > +					   const char *page, size_t cnt)
+> > +{
+> > +	struct nvmet_subsys *subsys = to_subsys(item);
+> > +	struct nvmet_ctrl *ctrl;
+> > +	u16 cqt;
+> > +
+> > +	if (nvmet_is_disc_subsys(subsys))
+> > +		return -EINVAL;
+> > +
+> > +	if (sscanf(page, "%hu\n", &cqt) != 1)
+> > +		return -EINVAL;
 > 
 > [Severity: Medium]
-> Should nvme_fc_fencing_work() skip nvme_fence_ctrl() if the controller has
-> already moved out of NVME_CTRL_FENCING?
+> Can sscanf() with "%hu\n" silently wrap values above U16_MAX and ignore
+> trailing characters?  Writing 65536 becomes 0 (disabling CQT), and inputs
+> like "100ms" are accepted as 100.  Using kstrtou16(), as in
+> nvmet_subsys_attr_vendor_id_store(), validates both range and syntax.
 > 
-> If nvme_delete_ctrl() (for instance from nvme_fc_unregister_remoteport()
-> with dev_loss_tmo == 0) transitions the controller to NVME_CTRL_DELETING
-> while __nvme_fc_teardown_association() is waiting on ioabort_wait,
-> nvme_fence_ctrl() still runs.  That stalls earlier-held requests, leaves
-> queues quiesced, and blocks nvme_do_delete_ctrl() in nvme_fc_stop_ctrl()
-> for up to the full CCR/CQT timeout.
-> 
-> Checking nvme_ctrl_state(ctrl) != NVME_CTRL_FENCING after teardown and
-> jumping straight to nvme_fc_flush_held_requests() would avoid the stall
-> and align with nvme_tcp_fencing_work() and nvme_rdma_fencing_work().
+> > +	down_write(&nvmet_config_sem);
+> > +	mutex_lock(&subsys->lock);
+> > +	if (subsys->cqt == cqt)
+> > +		goto out;
+> > +
+> > +	subsys->cqt = cqt;
+> > +	/* Force reconnect */
+> > +	list_for_each_entry(ctrl, &subsys->ctrls, subsys_entry)
+> > +		ctrl->ops->delete_ctrl(ctrl);
+> > +out:
+> > +	mutex_unlock(&subsys->lock);
+> > +	up_write(&nvmet_config_sem);
+> > +	return cnt;
+> > +}
 
-Same as the comment on patch 14. The check would not change much. If delete
-starts right after it, the fence still runs and delete waits for it in
-->stop_ctrl.
+Right. nvmet_subsys_attr_cqt_store() now uses kstrtou16(), so values above
+65535 and trailing characters are rejected.
 
-> 
-> >  
-> > +	nvme_fc_flush_held_requests(fc_ctrl);
 > 
 > [Severity: High]
-> Can nvme_fc_fencing_work() race with controller deletion and cause a
-> use-after-free of fc_ctrl and its tagsets, or double-complete held
-> requests?
+> Can ctrl->ops->delete_ctrl(ctrl) trigger a NULL pointer dereference when a
+> PCI EPF controller is attached to the subsystem?
 > 
-> nvme_fc_start_ioerr_recovery() transitions to NVME_CTRL_FENCING, logs
-> dev_warn(), and only then queues fencing_work without pinning a
-> controller reference.  Because NVME_CTRL_FENCING -> NVME_CTRL_DELETING is
-> allowed, a concurrent delete can flush fencing_work before it is queued,
-> and nvme_fc_delete_ctrl() never calls cancel_work_sync(&ctrl->fencing_work):
+> nvmet_pci_epf_fabrics_ops in drivers/nvme/target/pci-epf.c does not set
+> .delete_ctrl, yet nvmet_pci_epf_create_ctrl() adds the controller to
+> subsys->ctrls via nvmet_alloc_ctrl().
+> 
+> Merely skipping a NULL delete_ctrl would also leave attached PCI EPF
+> controllers reporting a stale ctrl->cqt, since ctrl->cqt is only copied in
+> nvmet_alloc_ctrl().
+
+Right, but this is not specific to attr_cqt. nvmet_pci_epf_fabrics_ops does
+not set ->delete_ctrl, so writing attr_qid_max or attr_tbkas has the same
+problem today. This should be fixed in pci-epf by adding ->delete_ctrl, in a
+separate patch.
+
+> 
+> [Severity: Medium]
+> Can a concurrent Admin Connect miss the delete_ctrl() disconnect and keep a
+> stale ctrl->cqt?
 > 
 > CPU0                                CPU1
-> nvme_fc_start_ioerr_recovery()
->   nvme_change_ctrl_state(FENCING)
->   dev_warn(...)
->                                     nvme_delete_ctrl() -> DELETING
->                                     nvme_do_delete_ctrl()
->                                       nvme_fc_stop_ctrl()
->                                         flush_work(&fencing_work)
->                                       nvme_fc_delete_ctrl()
->                                         nvme_fc_delete_association()
->                                         nvme_remove_io_tag_set()
->                                         nvme_remove_admin_tag_set()
->                                       nvme_uninit_ctrl() / put_ctrl()
->   queue_work(..., &fencing_work)
->   nvme_fc_ctrl_put(ctrl)            <-- ctrl freed
->                                     nvme_fc_fencing_work()
->                                       nvme_fc_flush_held_requests()
->                                         <-- use-after-free
+> nvmet_execute_admin_connect()
+>   nvmet_alloc_ctrl()
+>     ctrl->cqt = subsys->cqt
+>     list_add_tail(&ctrl->subsys_entry, ...)
+>     mutex_unlock(&subsys->lock)
+>     up_read(&nvmet_config_sem)
+>                                     nvmet_subsys_attr_cqt_store()
+>                                       subsys->cqt = cqt
+>                                       ctrl->ops->delete_ctrl(ctrl)
+>                                         queue->nvme_sq.ctrl == ctrl (false)
+>   nvmet_install_queue()
+>     cmpxchg(&req->sq->ctrl, NULL, ctrl)  <-- survives with stale ctrl->cqt
 > 
-> Even if fc_ctrl stays alive (e.g. an open char device),
-> nvme_remove_io_tag_set() and nvme_remove_admin_tag_set() free the tagsets
-> and destroy admin_q without clearing ctrl->tagset or ctrl->admin_tagset,
-> so the unconditional nvme_fc_flush_held_requests() still dereferences freed
-> structures.
-> 
-> If fencing_work instead runs concurrently with nvme_fc_delete_association(),
-> it skips teardown, unquiesces queues mid-teardown, and races
-> nvme_fc_cancel_held_request() on FCPOP_STATE_HELD ops: the cmpxchg from
-> COMPLETE to IDLE leaves op->state as FCPOP_STATE_HELD, so both threads can
-> call nvme_cancel_request() on the same request.
+> Because nvmet_alloc_ctrl() drops subsys->lock and nvmet_config_sem before
+> nvmet_install_queue() sets req->sq->ctrl, transport delete_ctrl() callbacks
+> (such as nvmet_tcp_delete_ctrl()) do not find the in-flight controller.
+> The controller then finishes connecting and reports the old CQT value.
 
-Right. nvme_fc_delete_ctrl() now calls disable_work_sync() on fencing_work
-before nvme_fc_delete_association(). A fencing_work that is queued late does
-not run, and one that is already running finishes before the association and
-the tagsets are torn down. So the two can not flush the held requests at the
-same time.
+Right, the window is there, but it is small and attr_qid_max and attr_tbkas
+have the same one. The controller reports the old CQT until it reconnects. I
+will leave this as is.
+
+> 
+> [Severity: Low]
+> Could this reuse nvmet_subsys_del_ctrls(subsys) instead of open-coding the
+> subsys->ctrls loop?  nvmet_config_sem is already held for write here, which
+> excludes nvmet_alloc_ctrl(), so calling nvmet_subsys_del_ctrls() avoids
+> duplicating the controller teardown loop.
+
+Right. nvmet_subsys_attr_cqt_store() now uses nvmet_subsys_del_ctrls().
 
 > 
 > [ ... ]
 > 
-> > @@ -2104,22 +2116,63 @@ nvme_fc_fcpio_done(struct nvmefc_fcp_req *req)
-> >  	terminate_assoc = false;
+> > @@ -1859,6 +1894,7 @@ static struct configfs_attribute *nvmet_subsys_attrs[] = {
+> >  	&nvmet_subsys_attr_attr_vendor_id,
+> >  	&nvmet_subsys_attr_attr_subsys_vendor_id,
+> >  	&nvmet_subsys_attr_attr_model,
+> > +	&nvmet_subsys_attr_attr_cqt,
+> >  	&nvmet_subsys_attr_attr_qid_max,
+> >  	&nvmet_subsys_attr_attr_ieee_oui,
+> >  	&nvmet_subsys_attr_attr_firmware,
+> 
+> [Severity: Low]
+> Should /config/nvmet/subsystems/NAME/attr_cqt be documented in
+> Documentation/ABI/stable/configfs-nvmet alongside the other subsystem
+> attributes (including its millisecond units, default value, and controller
+> disconnect behavior)?
+
+Right. attr_cqt is now documented in Documentation/ABI/stable/configfs-nvmet.
+
+> 
+> [ ... ]
+> 
+> > diff --git a/drivers/nvme/target/passthru.c b/drivers/nvme/target/passthru.c
+> > index 9f5d0e7284122..cfc5a4fc6ac60 100644
+> > --- a/drivers/nvme/target/passthru.c
+> > +++ b/drivers/nvme/target/passthru.c
+> > @@ -106,7 +106,7 @@ static u16 nvmet_passthru_override_id_ctrl(struct nvmet_req *req)
+> >  		goto out_free;
 > >  
-> >  done:
-> > +	/*
-> > +	 * Start recovery before completing or holding anything. A held
-> > +	 * request is only completed by nvme_fc_flush_held_requests(), which
-> > +	 * fencing_work runs once the fence is over, so a request may only be
-> > +	 * held once FENCING has been claimed and fencing_work is guaranteed
-> > +	 * to run. If the claim fails because a reset or a delete already owns
-> > +	 * the controller, the request is completed below and that owner
-> > +	 * tears the association down.
-> > +	 */
-> > +	if (terminate_assoc) {
-> > +		nvme_fc_start_ioerr_recovery(ctrl, "io error");
-> > +		hold = nvme_ctrl_state(&ctrl->ctrl) == NVME_CTRL_FENCING;
-> > +	}
-> > +
-> >  	if (op->flags & FCOP_FLAGS_AEN) {
-> >  		nvme_complete_async_event(&queue->ctrl->ctrl, status, &result);
-> > -		__nvme_fc_fcpop_chk_teardowns(ctrl, op, opstate);
-> > +		op_term = __nvme_fc_fcpop_chk_teardowns(ctrl, op, opstate);
-> >  		atomic_set(&op->state, FCPOP_STATE_IDLE);
-> >  		op->flags = FCOP_FLAGS_AEN;	/* clear other flags */
-> > +		if (op_term)
-> > +			__nvme_fc_fcpop_count_one_down(ctrl);
-> >  		nvme_fc_ctrl_put(ctrl);
-> > -		goto check_error;
-> > +		return;
-> >  	}
+> >  	id->cntlid = cpu_to_le16(ctrl->cntlid);
+> > -	id->cirn = id->ciu = id->ccrl = 0;
+> > +	id->cirn = id->ciu = id->ccrl = id->cqt = 0;
+> >  	id->ver = cpu_to_le32(ctrl->subsys->ver);
 > 
-> [Severity: Medium]
-> Can starting error recovery before the FCOP_FLAGS_AEN check race with
-> teardown and reinitialization of aen_op?
-> 
-> For a non-aborted AEN transport error, op->state was already exchanged to
-> FCPOP_STATE_COMPLETE at entry, so nvme_fc_abort_aen_ops() does not
-> increment ctrl->iocnt and teardown does not wait for nvme_fc_fcpio_done():
-> 
-> CPU0                                CPU1
-> nvme_fc_fcpio_done(aen_op)
->   atomic_xchg(&op->state, COMPLETE)
->   nvme_fc_start_ioerr_recovery()
->                                     nvme_fc_fencing_work()
->                                       __nvme_fc_teardown_association()
->                                         nvme_fc_abort_aen_ops()
->                                           (state != ACTIVE, not waited)
->                                         nvme_fc_term_aen_ops()
->                                       ... -> nvme_fc_create_association()
->                                         nvme_fc_init_aen_ops()
->                                           memset(op, 0, sizeof(*op))
->   if (op->flags & FCOP_FLAGS_AEN)
->     (false; falls through)
->   nvme_try_complete_req(NULL, ...)  <-- NULL pointer dereference
-> 
-> If CPU0 resumes after a new AEN is submitted, setting op->state to
-> FCPOP_STATE_IDLE overwrites FCPOP_STATE_ACTIVE, letting a later teardown
-> free aen_op->fcp_req.private while the LLDD still owns it.  Since AEN ops
-> are never held, starting recovery after handling FCOP_FLAGS_AEN avoids this.
+> [Severity: Low]
+> Does chaining this assignment across __le16 (cqt), __u8 (ccrl, ciu), and
+> __le64 (cirn) trigger sparse type mismatch warnings under make C=1?
+> Evaluating (id->cqt = 0) yields restricted __le16, which is then assigned
+> to __u8 id->ccrl; zeroing each field separately avoids the sparse warnings.
 
-Right. AEN ops are never held, so there is no need to start recovery before
-handling them. nvme_fc_fcpio_done() now starts recovery for an AEN op after
-it is done with the op, and before it drops the controller reference.
-
-> 
-> [ ... ]
-> 
-> > +	if (hold && atomic_cmpxchg(&op->state, FCPOP_STATE_COMPLETE,
-> > +				   FCPOP_STATE_HELD) == FCPOP_STATE_COMPLETE)
-> > +		goto check_op_term;
-> 
-> [Severity: Medium]
-> Does jumping straight to check_op_term leave streaming DMA mappings active
-> past localport_delete()?
-> 
-> Skipping nvme_fc_complete_rq() defers nvme_fc_unmap_data() until
-> nvme_fc_flush_held_requests() runs after fencing, while decrementing
-> ctrl->iocnt lets __nvme_fc_teardown_association() invoke
-> nvme_fc_ctlr_inactive_on_rport() and localport_delete() immediately.
-> 
-> If the HBA unbinds or is hot-removed once localport_delete() completes,
-> DMA-API debug flags pending mappings and PCI removal can release the IOMMU
-> domain before fc_dma_unmap_sg() runs.  Calling nvme_fc_unmap_data() before
-> holding the op avoids keeping DMA mappings past teardown.
-
-Right. nvme_fc_fcpio_done() now calls nvme_fc_unmap_data() before it holds
-the request, so the data is unmapped before the teardown stops waiting for
-the aborted requests.
+Right. Each field is now set to 0 on its own line.
 
 > 
 > -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261224041350.4091690-1-mkhalfella@purestorage.com?part=15
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261224041350.4091690-1-mkhalfella@purestorage.com?part=16
