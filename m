@@ -1,51 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798611365;
-	b=SL2XBcfdsSx/q46lpCvcwLoJrp1YoECkqn33V1z6XKxoA/ry5pKuQOu93jYroukv+8ZU
-	 E5WXodh9riATBAklu6R1dLgjRKLoKaYcEgCe66PfZ5v7YTauvyYDFvZIv/8dHXiZO9l3t
-	 SMQsRSPLAHshD5GU1Zy/i1kPqzgdp2KnPHnzlxBA+yxBysp+Wz6L2IXxA9bC0jbql60U+
-	 hZ0qbbxXJxsu1k6shPEModOMd39Nd87dgfYYHHLY3RtyTd2tWf6dr8A197KPt9BJuJs2z
-	 a+cMWuGtXq+QXSqFKTOwXFt6lTCejvRTU9+iJYwBzJmxwXcnU/QdB7FW89LhNlIY+kw==
+	t=1798613045;
+	b=h7j61OkTjHARLuQ75b/rOqbkROCG+X5XFPo3ycsDYL02+UWkWCHs7/jNNTsF3kMBp++2
+	 kw3mkEzqrIjrD2GR0RX6RDoBY5e+5iTPeORaXiCwXRvOh2yyoAXNEKK4qJKXi+BR9Jadt
+	 B2IelSnohKZ92bo5Zie4GgQDYShutxKqm5nzYmUkfVpm5Rg1nnNmmNHWafa3SUSmwecpb
+	 cASkUCAt8Fn82HbuVtuAGKK8cIvIHCeyi2EGhy18TyXPGP9n1t2ndA2ITIeI9WPtgNiuX
+	 FPVyfqIdLQWLLnTarobrAbuOO9j/WAaogUdk7lO1uskvxVDV3zMiCk1rm1AtN8q1zcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798611365;
-	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
-	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
-	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=/z7iJQgO0c2resId5rEx8DB7sHo2Nm0Yg+Gbd8ynBBs=;
-	b=oVTqMtCPd6RLU5kgmcLn7iObyvjDUxNSpbZ/bylRX7N4JVgEPmCP257OvJDFKuOaPrmv
-	 lO0xtNxnc+Ptm9L4REGkVxn/cngQ+wj2aPJZEs6dddTVeXuqneqJNqWLJYQo47elLdOVD
-	 +Io2wJwAYQtKlBJlchPQG+rhZ38+g1X9L+98YEkLYdvzIMDOob7suGuFP+W5kpzNVgPBT
-	 m9cTJlhY9ltmPta4qalmUy2PJcbg7PLwM/AZ5uT1kuAel9ezcXj60st19WEi0xx0bKps7
-	 NiE8XxMYIE/A4EGjI0ACLGf6bv1HPBFkHBIisJSG1s9RUMp+QFms8mHyrAhSjLfewFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798613045;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=hcB9BOin7duvAQUQhH2Xj/kD5HYRZtHEGcs4kBnNmkQ=;
+	b=W0VukPPg0QKxwAkKQZLaT82B7aLcdQBmUECifpGuZAR3NhslZwxpgTXqjYAKdCnVrczD
+	 LdYrP0S6bTewQPxFTmEiZePwgFzXn8aCLoQXQ8t6j6enrG9dXGx8gOaqKcjyqNzyNEy+G
+	 Bny1psXLcWx2pQiBH9rw7kXjIl2aEGg92TV7Qw1ELqyOj2iWFNgbeOQCKh7j0+GL0yoPX
+	 wJjfQ7brVZ/tsdavKpTPTpmRNUKzTb6hIAFlvBzEF0iFYmecmkcT+3MYfPNXr3LwGNuXa
+	 FmU623Fx+E40h9R6JiHdkQQRL6vHDyDK5c9y8x7UUDIasFTL5+aOPC2C2+h60h98amA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1FC41606A685
-	for <sashiko-reviews@lists.linux.dev>; Wed, 30 Dec 2026 06:16:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FC41606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [10.20.42.62])
-	by gateway (Coremail) with SMTP id _____8CxQNGfoTRrn3QtAA--.16269S3;
-	Wed, 30 Dec 2026 14:15:59 +0800 (CST)
-Received: from [127.0.0.1] (unknown [127.0.0.1])
-	by front1 (Coremail) with SMTP id qMiowJBx77KfoTRrm6kAAA--.38S2;
-	Wed, 30 Dec 2026 14:15:59 +0800 (CST)
-Subject: Re: [PATCH v3 5/5] LoongArch: KVM: Free page table immediately in
- kvm_arch_flush_shadow_all()
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=er3ER3ro;
+	arc=none smtp.remote-ip=209.85.215.181
+Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8701606A31F
+	for <sashiko-reviews@lists.linux.dev>; Wed, 30 Dec 2026 06:44:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8701606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=er3ER3ro
+Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-cc4aa18f9afso2414515a12.3
+        for <sashiko-reviews@lists.linux.dev>; Tue, 29 Dec 2026 22:44:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798613044; x=1799217844; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hcB9BOin7duvAQUQhH2Xj/kD5HYRZtHEGcs4kBnNmkQ=;
+        b=er3ER3roQ1X9KV6+RXzs+/esh5LXBgpdzMBY2Vj+i8c/CgzEebr7cQ/kJ4o3tRv8ST
+         +MqFxLT2y1H65O4Lpp0oPDLmBIBTMQZc9uKNUw4oFgjq1RkZCfEi044pMZEM5YYz/lUe
+         BDdzIGEU+nPb8OzcXccMVXqBMap6tKOAaSjvESRGT7Ulwof+fDVPFbFxsV66x1naVYzV
+         fNFnat7H20nFvLBXiuRXBaglO6E4PU0SvLPE69NCcjPSiu2Aa9GmOaoIaYsKVAUrqZhO
+         jXo2zexYUWLfx3fvSLYbPfUPaq9d5Nn+lelDn2k/U/QrhAX5LdstkWmdCKAJewS59pSe
+         8ObA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798613044; x=1799217844;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hcB9BOin7duvAQUQhH2Xj/kD5HYRZtHEGcs4kBnNmkQ=;
+        b=LKFGyMOlY4wRO0Xi6/C2tlsNHBr7cusWGxs7T+PSBHvOemxVEFLv/lcZLiyxq2dM58
+         oFDG9ZBBPh+ck8yZu2mNkGN/Y0PDpDSAxKEzdN7GNYIsiK6UJjDvbkcP8UtL6EvY03W3
+         kef/UgEey9HotlPz0OeGYIKBwMdA0ozdzwymkY1zS45LYN8LCfoXIiOnoN+N08gWDNpv
+         XreN9uStx3sJL53O0yfPFzNdFvwmKPZbEsO5eCG3VAfublypQgGeI2xsWIsm1oqMTeif
+         IplstMo7i1fzm10JVtOmqtNBrIWOdQxrZ4OOwz7ihjtIR1dm73qHqinAAltO5AGEj5VO
+         mHKw==
+X-Gm-Message-State: AB4q+uFPDeErj6gToMQvWBBZbP7KEI8aQ1+18eGObZh6AC2RvPKz5GzF
+	CgmLVL9LQarDLJYmN2jhCborq+JljPW3G6Rik0LSA1OzHl/kxPfcKCWDge7OIEwWPRj3zg==
+X-Gm-Gg: AZFdTZcm5miZ87ehAhdqXPfosOPiF399UX0DspeHaq/7K+wQA/IHVNWtVMXGdeq63QH
+	ZMjlCQzK22HM6KSMwWpbTV/nEpCt45I5wtc6KpaScov6+Hi3EOOa2nQWQ7nys44MXD5Q010tieI
+	CroAtySHOZrWFHsRBaosQI2/9+9s81LGms8gOHA6SU73/ctNzsIOYXswqe3+mrjgBKFWd/IWwXO
+	qw7sEUgta7e8xTmxTBYV5Id4oAIk3j6KQGs0IOUIsiP3uRQ4y/5SGc8BD+BMe7shw2PR/Pp2TrD
+	oAnD/acGoBYrPGJ2xexwjqIMNKG+gYp5qLlRsDE6i35RScpALVsyHHNihrYe32U0OcJ+hbYhEuD
+	PvfWeqoKaG/+V2WCIKy3aC/C0OGrV9isOzLxDywUpEH+BkfdBFPqDAcS285HQNlFKHPKVNDubkY
+	uU3XrGncnFV0qjwjcd3Dh+lh8bzuCF4GdKqMzK82Uunv56pZW3eC/+a/0aQvVaAoqrTPMnyNS0A
+	pgIFp+2UBfCVMBDLclm3H3850vDcDdDb7P1W6nYRSrH5fbg3532nTCzl5orxvhlRTIDC6GWTapr
+	HVWquwyvUBorKImHslvqQTthKwYOSkvyr9g=
+X-Received: by 2002:a17:90b:39a4:b0:3bc:8d0a:ff57 with SMTP id 98e67ed59e1d1-3bc8d0b020fmr7035850a91.50.1798613043387;
+        Tue, 29 Dec 2026 22:44:03 -0800 (PST)
+Received: from dell ([82.117.226.23])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc453f585dsm25749702a91.7.2026.12.29.22.44.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 22:44:03 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
 To: sashiko-reviews@lists.linux.dev
-Cc: kvm@vger.kernel.org
-References: <20261229081811.3406003-1-maobibo@loongson.cn>
- <20261229081811.3406003-6-maobibo@loongson.cn>
- <sashiko-outbox-291279@kernel.org>
-From: Bibo Mao <maobibo@loongson.cn>
-Message-ID: <edac3a73-60e5-ff63-52d6-2009379c5e86@loongson.cn>
-Date: Wed, 30 Dec 2026 14:17:06 +0800
-User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
- Thunderbird/68.7.0
+Cc: Mathias Nyman <mathias.nyman@intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org
+Subject: Re: [PATCH] usb: xhci: dbc: remove sysfs groups before stopping DbC
+Date: Wed, 30 Dec 2026 14:43:58 +0800
+Message-ID: <20261230064358.1395496-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <sashiko-outbox-291346@kernel.org>
+References: <20261229100907.2935134-1-0xbeac@gmail.com> <sashiko-outbox-291346@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -55,113 +97,18 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <sashiko-outbox-291279@kernel.org>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-US
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJBx77KfoTRrm6kAAA--.38S2
-X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
-X-Coremail-Antispam: 1Uk129KBj93XoWxuryDZw4fXr4xAF47GFyDJwc_yoW5Zw4fpF
-	W3AFnxtFWrJrs5KFnFvFn8WanIqr47JFWxuF1YkFyjyFnxZa12vFyfWFyfXF1rXr1rWF4I
-	qF45K3s5uF4ktacCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
-	0xBIdaVrnRJUUUv0b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r106r15M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_
-	Gr0_Gr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx1l5I
-	8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AK
-	xVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7I2V7IY0VAS07AlzV
-	AYIcxG8wCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E
-	14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jrv_JF1lIx
-	kGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAF
-	wI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r
-	4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU8czVUUU
-	UUU==
 
+On Tue, Dec 29, 2026 at 10:21:50AM +0000, sashiko-bot@kernel.org wrote:
+> - [Low] usb: xhci: dbc: unlocked read of dbc->state in
+>   dbc_poll_interval_ms_store()
 
+Agreed, while transitions into and out of DS_DISABLED are serialized by
+dbc->enable_mutex, xhci_dbc_set_state() updates dbc->state between
+enabled states under dbc->lock without enable_mutex.
 
-On 2026/12/29 下午4:31, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] KVM: LoongArch: undisclosed smp_wmb() in kvm_ptw_leaf() and
->    kvm_ptw_dir()
-> --
-> 
-> commit d1cd377ec71d0bd0f420212c31d679be06ca44a9
-> Author: Bibo Mao <maobibo@loongson.cn>
-> 
-> LoongArch: KVM: Free page table immediately in kvm_arch_flush_shadow_all()
-> 
-> This commit adds the _KVM_FLUSH_LOCKLESS flag so that
-> kvm_arch_flush_shadow_all() frees page table pages directly in
-> kvm_ptw_leaf() and kvm_ptw_dir() instead of deferring them through
-> ctx.list.
-> 
->> diff --git a/arch/loongarch/kvm/mmu.c b/arch/loongarch/kvm/mmu.c
->> index 144c5757d95d7..57a31486bf8d8 100644
->> --- a/arch/loongarch/kvm/mmu.c
->> +++ b/arch/loongarch/kvm/mmu.c
->> @@ -203,9 +203,15 @@ static int kvm_ptw_leaf(kvm_pte_t *dir, phys_addr_t addr, phys_addr_t end, kvm_p
->>   	if (kvm_need_flush(ctx)) {
->>   		size = 0x1UL << (ctx->pgtable_shift + PAGE_SHIFT - 3);
->>   		if (start + size == end) {
->> -			list = (struct list_head *)child;
->> -			list_add_tail(list, &ctx->list);
->> +			/* Clear page pte entries before dir entry */
->> +			smp_wmb();
->>   			*dir = ctx->invalid_ptes[ctx->level + 1];
->> +
->> +			if (!kvm_flush_lockless(ctx)) {
->> +				list = (struct list_head *)child;
->> +				list_add_tail(list, &ctx->list);
->> +			} else
->> +				free_page((unsigned long)child);
->>   		}
->>   	}
->>   
->> @@ -247,9 +253,15 @@ static int kvm_ptw_dir(kvm_pte_t *dir, phys_addr_t addr, phys_addr_t end, kvm_pt
->>   	if (kvm_need_flush(ctx)) {
->>   		size = 0x1UL << (ctx->pgtable_shift + PAGE_SHIFT - 3);
->>   		if (start + size == end) {
->> -			list = (struct list_head *)child;
->> -			list_add_tail(list, &ctx->list);
->> +			/* Clear page sub-dir entries before dir entry */
->> +			smp_wmb();
->>   			*dir = ctx->invalid_ptes[ctx->level + 1];
->> +
->> +			if (!kvm_flush_lockless(ctx)) {
->> +				list = (struct list_head *)child;
->> +				list_add_tail(list, &ctx->list);
->> +			} else
->> +				free_page((unsigned long)child);
->>   		}
->>   	}
-> 
-> [Severity: Low]
-> Should the smp_wmb() and reordered *dir write be part of this commit?
-After thoughts of one day, smp_wmb() is not necessary here. 
-kvm_ptw_dir() is clear PTE entry of old dir, and then set old dir entry 
-with new invalid dir entry. The sub-dir entries of new dir page is set 
-at boot state already, so  smp_wmb() is not necessary.
+I will send a v2 that reads dbc->state under dbc->lock in
+dbc_poll_interval_ms_store() to avoid the unmarked data race.
 
-Will keep the minimal modification and remove smp_wmb() in next patch.
-
-Regards
-Bibo Mao
-> 
-> The commit message only mentions freeing page tables directly in
-> kvm_arch_flush_shadow_all(), yet both kvm_ptw_leaf() and kvm_ptw_dir()
-> add smp_wmb() and move *dir invalidation before list_add_tail() for all
-> _KVM_FLUSH_PGTABLE callers.
-> 
-> Because kvm_flush_range() also uses _KVM_FLUSH_PGTABLE, this silently
-> changes store ordering and adds a write barrier per freed table page on
-> the live kvm_arch_flush_shadow_memslot() path.
-> 
-> On the detached _KVM_FLUSH_LOCKLESS path in kvm_arch_flush_shadow_all(),
-> kvm->arch.pgd is already cleared under mmu_lock, so neither smp_wmb() nor
-> clearing *dir is needed before free_page().  If the ordering change is
-> needed for kvm_flush_range(), it should be split into its own commit.
-> 
-
+Thanks,
+Yuansheng
