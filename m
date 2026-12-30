@@ -1,56 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798615785;
-	b=p6XZ4fBe4tUrE6/r7PwbAybm/zm5cPL4APG3ipj6PlEDAi+VUNs1mSH4S+Aeeb5TZyo8
-	 /MS6RkDI+VRmIlVlYMbJASxCpFkFcfVBZPSdMpb6+Lgiy13lCIhBGqW3X54Q2fnUv0Ady
-	 X4BVZOq2GSvwpnTiqNmuNaK1N/nV/+0mNY7kQYcS9vhFr7EfRllE35B/KOHf415AWWlxk
-	 XRj916k+TxLU8csxTuZmxZi+HsuYBc601adsMx+R7PbSYWlgYgwcab1TsyRM5N/ioV5zH
-	 7pNA38b5mS36qS+L1XAymQi/iSrkgwc72+tIwjAeKSZw7ZSQJmCODXdEIqJ1XZdta8A==
+	t=1798617727;
+	b=wGvcD+JhZC6E6aRsM4uCV5YapXRWiYBHOFgNMpX9+YiYJxggLzALRPl7igx/JBOWf21P
+	 m4xGTnnY4WQtYtrutbTgfFHIB4XVXpCMZgI9lBMLaFWfoChrHC2E1Rl027fHQKQBRBKip
+	 85LGVhhxuSd2YCCnDETYcf/AqAUOF+GtiZaZhDrg0ZgMt8YiyPCSS6zSJT4fZ3djR92vA
+	 d4nxpqRu3mhgZsfs6OILeczGwO4qKw+OWsbbgq+498pPCGnPeCP94Vj7g0OkffA1t00Lc
+	 SVBAgjj0U2X6j6Ro25BW6US0x8q6vESR2snq6ETNsdC6jprg5SUeav0Djluouc+3AcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798615785;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=u6nrnZJksGisyQB5pCYchytTiRMSruQZDMpFT5yVNNw=;
-	b=bzICUGNSVekRKL5IkiaWoBZdalVejrvwgfhbZ71Wdxzfl6MjRPldRoNmZEFQh1su0/K2
-	 ZqkvcAIt0EaM80/PyuVpYJpYE05kVStyBnT/Kg1thKFgSLEfXCZyX8uejTAF5beBkntS+
-	 ASn4LlLyKuC82dkTOTT9ry+5CS4zh8CRaEe1+/oT/0BkqbkwhCumlVjhw36JQQA/Alb7c
-	 VfcWEPZWjTmN7JEwoqV8KsXgQeJwfBvc6KRM3lClZ3qhhja+t1btfksWsTijSjK1/Th2B
-	 AQUtUilD8KXKwlzmmfqHWBZP2YNO2Ty2WhT5DMXH5NpAPPfwJM6JmtuEfM1oaZC482Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798617727;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=rEhJkXT87Ze5x+QRk8CXleBu3r6mW85+czeVlytS01A=;
+	b=LCz6MsiDDhpIRUkJOiVKZOVMQC/2aDczkUdVQVYzr0xOro+CwJ0ra49NdArlhcBN0Zaw
+	 1vCgaRyJCfN8wMPOCl0KuFp/MS2YbKUAQM+gzLDHIJQKYANTbIO7hFbvPtWQXgfdH6LfZ
+	 vWFPTvpZ2btsSxSTTDCuHNdZx38CsowOCc4o7gV8TYxkBHU7MLMtZfUyjlL8PS98Wz5jG
+	 Jj+8MGx5khgfhRf3TMxBY1tx03e4ZjWEJ4XGMqBY2GbImv+kMaOf3hVEEkf72XGSQ5F/u
+	 +R5ZFvqR0PggsjtlPglC7hlgkCpit8f0u6zJr9eSyo9l1vKgR4TWCs1i/QxN97ZOLSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ejilZow5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=pVR2N6wK;
+	arc=none smtp.remote-ip=109.224.244.16
+Received: from mail-24416.protonmail.ch (mail-24416.protonmail.ch [109.224.244.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 745F5606A31F;
-	Wed, 30 Dec 2026 07:29:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68679606A335
+	for <sashiko-reviews@lists.linux.dev>; Wed, 30 Dec 2026 08:02:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68679606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ejilZow5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 892551F000DB;
-	Wed, 30 Dec 2026 07:29:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798615785;
-	bh=u6nrnZJksGisyQB5pCYchytTiRMSruQZDMpFT5yVNNw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ejilZow5PZRIsRrtqhLrNergkY8snSp/Fn49602ij2SiMT5w8FDEekb2zROcMHFdb
-	 B4C1asvdiZNrwCuZS1JaC+ajQKVxTFgWF1LVUwwPJ8Xu1wdbP9L1ZVScGmtD/D/LYC
-	 ZGZ+ExOgESSXSabKpWlOTEPlA3+lmVi612vJhGk3pOA/7U/GjcI2Z/HF5qpVJ/GMnv
-	 izY2rDtO2jvZDIiys87RW/fkrEWPgIR4RFQjyUbX2l/kIEcDU+CFNewAGzdZ0CXnvu
-	 yz9ZhvPM6kl0HxUp0wOIhon0T7vfkb2RAOM7go2OE7nznHu9ociMX7r1nlCJVBgaL9
-	 bp0NZguwctOUQ==
-Date: Wed, 30 Dec 2026 12:59:37 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=pVR2N6wK
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1798617723; x=1798876923;
+	bh=rEhJkXT87Ze5x+QRk8CXleBu3r6mW85+czeVlytS01A=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=pVR2N6wK6qyalm1q7owTmBf3edRm/EGBW5Wfmz/qvMdLat92UIbd583IV/4ALURy2
+	 Cw7T/oICfymqrefRaWs83VeKmdq9gnciCNvj72GAhxD3+DkZU0pENwZ/nOqrNiO9wv
+	 y6yDEkiJpW75NANd8oqZbPxocxSMQq3eFvDfWdkDXUAhj4De2H9d/hT2JcGqErDsL/
+	 waF3YGmLsJeom0gbRAAjYpzyKuzQijjHn6pvxBw0rokJNmnuXN7cMsg9AC9p6YXFk0
+	 WlcjAB7RqQsBtOMReYysVXDMlqAzCJzQW3PRhna36BfR3jZj8kbx/7/e2ewnb2Izki
+	 26QcrKuFke/jw==
+Date: Wed, 30 Dec 2026 08:02:01 +0000
 To: sashiko-reviews@lists.linux.dev
-Cc: Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>, 
-	linux-pci@vger.kernel.org
-Subject: Re: [PATCH v4 3/3] PCI: qcom: Reinitialize MSI on resume for
- firmware-managed controllers
-Message-ID: <azSygbG-fQS78OIn@debian>
-References: <20261222-pcie-controller-reset-v4-0-e95dc45e9ea2@oss.qualcomm.com>
- <20261222-pcie-controller-reset-v4-3-e95dc45e9ea2@oss.qualcomm.com>
- <sashiko-outbox-283303@kernel.org>
+From: Lee Keon-Hyeong <leegun25@proton.me>
+Cc: bpf@vger.kernel.org
+Subject: Re: [PATCH net v3 3/3] selftests/bpf: test End.DT6 decapsulation in End.BPF
+Message-ID: <sLeaDuQ1ICIzErOYM757L-L-fmHITKAlnpGACzjU7VBIb2lEf2j4cPF8OnSLb9AjPZ-4vJb1qP5cX5NwSBwldiZjU7KXPimHdoGS6q_HFN8=@proton.me>
+In-Reply-To: <sashiko-outbox-291252@kernel.org>
+References: <20261228163024.2263747-0-leegun25@proton.me> <20261228163024.2263747-3-leegun25@proton.me> <sashiko-outbox-291252@kernel.org>
+Feedback-ID: 167971190:user:proton
+X-Pm-Message-ID: 8ca899c362548154cb4a25146de39a833ddd31e4
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -61,86 +65,77 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-283303@kernel.org>
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 21, 2026 at 08:50:48PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
+On Tuesday, December 29th, 2026 at 16:31, sashiko-bot@kernel.org <sashiko-b=
+ot@kernel.org> wrote:
+
+> Thank you for your contribution! Sashiko AI review found 2 potential
 > issues to consider:
-> - [Medium] PCI: qcom: unlocked dw_pcie_msi_init() race in
->   qcom_pcie_resume_noirq()
-> - [Low] PCI: qcom: missing Fixes trailer for firmware-managed MSI resume
->   fix
-> - [Low] PCI: qcom: redundant of_device_get_match_data() in
->   qcom_pcie_resume_noirq()
+> - [Medium] selftests/bpf: linux/seg6.h included before libc headers
+>   breaks musl builds
+> - [Low] selftests/bpf: non-conforming multi-line comment style in
+>   run_lwt_seg6local()
 > --
-> 
-> commit 2ffcae5d28d3f9fa8c83c954ee37358310daae8f
-> Author: Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>
-> 
-> > PCI: qcom: Reinitialize MSI on resume for firmware-managed controllers
-> >
-> > On firmware-managed PCIe controllers, hardware context is lost across
-> > system suspend. While firmware reinitializes the controller through
-> > the power domain framework during resume, the DesignWare MSI registers
-> > are not preserved across the power cycle and must be reprogrammed by
-> > the driver.
-> >
-> > Reinitialize the DesignWare MSI configuration during resume for
-> > firmware-managed controllers to restore MSI functionality after
-> > the controller is power-cycled.
-> >
-> > Signed-off-by: Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>
-> 
-> [Severity: Low]
-> This fixes broken MSI delivery after resume on firmware-managed
-> controllers.  Should it include:
-> 
->   Fixes: 5af84e8928cb ("PCI: qcom: Skip system suspend/resume for firmware-managed PCIe")
-> 
-
-Correct.
-
-> > diff --git a/drivers/pci/controller/dwc/pcie-qcom.c b/drivers/pci/controller/dwc/pcie-qcom.c
-> > index 23acb564ae8ae..afe06dea44600 100644
-> > --- a/drivers/pci/controller/dwc/pcie-qcom.c
-> > +++ b/drivers/pci/controller/dwc/pcie-qcom.c
-> > @@ -2608,13 +2608,15 @@ static int qcom_pcie_resume_noirq(struct device *dev)
-> >  	int ret;
-> >  	const struct qcom_pcie_cfg *pcie_cfg = of_device_get_match_data(dev);
-> >  
-> > -	if (pcie_cfg && pcie_cfg->firmware_managed)
-> > -		return 0;
-> > -
-> >  	pcie = dev_get_drvdata(dev);
-> >  	if (!pcie)
-> >  		return 0;
-> >  
-> > +	if (pcie_cfg && pcie_cfg->firmware_managed) {
-> 
-> [Severity: Low]
-> Now that dev_get_drvdata(dev) is checked first, is the
-> of_device_get_match_data(dev) lookup still needed?  Both
-> platform_set_drvdata() sites populate pcie->cfg before publishing
-> drvdata, so checking pcie->cfg->firmware_managed directly would match
-> qcom_pcie_shutdown() and drop the redundant match-table walk.
-> 
-
-Correct.
-
-> > +		dw_pcie_msi_init(&pcie->pci->pp);
-> > +		return 0;
-> > +	}
-> 
+>=20
+> commit 78d22a69c3b940df045cd60d05ba529fc8af05e2
+> Author: Lee Keon-Hyeong <leegun25@proton.me>
+>=20
+> selftests/bpf: test End.DT6 decapsulation in End.BPF
+>=20
+> This commit adds two local-delivery End.DT6 subtests (end_dt6_local and
+> end_dt6_ip6cb) to the lwt_seg6local BPF selftest alongside the existing
+> forwarding test.
+>=20
+> > diff --git a/tools/testing/selftests/bpf/prog_tests/lwt_seg6local.c b/t=
+ools/testing/selftests/bpf/prog_tests/lwt_seg6local.c
+> > index 1b25d5c5f8fb8..47b9f73b2d7eb 100644
+> > --- a/tools/testing/selftests/bpf/prog_tests/lwt_seg6local.c
+> > +++ b/tools/testing/selftests/bpf/prog_tests/lwt_seg6local.c
+>=20
+> [ ... ]
+>=20
+> > +#include <linux/seg6.h>
+> > +
+> >  #include "network_helpers.h"
+> >  #include "test_progs.h"
+>=20
 > [Severity: Medium]
-> Can this dw_pcie_msi_init() call race with MSI mask/unmask updates on
-> pp->irq_mask[] and PCIE_MSI_INTR0_MASK?
+> Does including <linux/seg6.h> before "network_helpers.h" and "test_progs.=
+h"
+> break builds against musl libc?
+>=20
+> <linux/seg6.h> pulls in <linux/in6.h> and <linux/libc-compat.h> before
+> <arpa/inet.h> and <netinet/in.h> are included by the selftest headers.  O=
+n
+> musl libc, this causes <linux/in6.h> to define struct in6_addr, struct
+> sockaddr_in6, and struct ipv6_mreq before <netinet/in.h> defines them
+> unconditionally, failing the build with struct redefinition errors.
+>=20
+> Moving #include <linux/seg6.h> after "network_helpers.h" and "test_progs.=
+h"
+> avoids the conflict.
+
+Confirmed with musl 1.2.6. Moving <linux/seg6.h> after the selftest headers=
+ fixes the build.
+
+I'll address both issues in v4.
+
+pw-bot: cr
+
+>=20
+> [ ... ]
+>=20
+> > +=09if (test =3D=3D DT6_IP6CB) {
+> > +=09=09/* The raw socket may also receive the IPv6 header
+> > +=09=09 * if the transport header has not been fixed.
+> > +=09=09 */
+>=20
+> [Severity: Low]
+> BPF code uses the modern kernel multi-line comment style with the opening
+> /* on its own line.
+>=20
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228163024.22=
+63747-0-leegun25@proton.me?part=3D3
 > 
-
-Same issue reported in previous patch and a fix was proposed.
-
-- Mani
-
--- 
-மணிவண்ணன் சதாசிவம்
