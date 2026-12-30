@@ -1,106 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798613202;
-	b=TziBTTMVWZR4+gdH4TZC2eqiy0qTQq9xOm9fBRDgrCgd/WpiOPuJ/liKeQq/EC2oRr6Y
-	 0ieq2dMEasbh9E9OMlGRc0Y52XPvv3GLudIU02fWo6wqFMZIffZFDM4pTg4YffpzTI4uT
-	 pdFxpX6FOZxjeuafgnz7zHjU5k8oqWDkH2ZZ5ojswVb2YdjHevFZn8WAifOMF1hsK2QwQ
-	 d50Mz3OsgnMGOYXQ7zj3cMhIT8/jcUBswdcTZF1Hqj2Orpqq//KDMQBOMucZLDwv6cBFF
-	 lSKu8QOoXUr9V9lUSZhXkScuceS4Fs2Kre4W/Exgs5RzyERX6DEa34xeagF74LojuVw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798613202;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798613397;
+	b=t0cLLCf7JYWv9y7zsypG+wU50zXuno2u0u+TaCHMtmfZRk3stJlcdhDmHH+pSEsYTsey
+	 XfEkQgdo6xqXa6OjiyTh3Q/pVGsY7USzJCq1N610QQMOezTcgj7SXUSS1878gq/j7JIYZ
+	 13tv7NZBteBf4hjtHgiKesh6mF/zJ0/Gppb+V/JqIwYz9yux/SgyguDs0b7jAFwgFww9S
+	 67tUKHJBDvA/YnZTFyRaqCXJSqvTzj38jmqo5uCuCNK+jPAhaqe+Q+zirOqvT6jbAK7h+
+	 zfOHO8YP0mH9uMaHrbWLciFShVlvtzssYD56s6K26SfCAl+nLMLgaOHaAYtLUY84+yw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798613397;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=AD4yYsDwBFsZSzQMZJlrTseYWEtQ8z9gCSy6r9F6tD0=;
-	b=zpo2TsNkt3wt6zTmE/LB+AC3QwTdZzrN0alMQijsZTd6PUlFKzZ1E7jkEL3YUiDiZs84
-	 QpwkeyslRCV40uhbPP4hleMnpK5OyP1TfnZ7MCnfunmVS0ekhF+BsGaf5Gp6+KzmXKa0w
-	 C07Dhi6Guihe2BC4/f/zQKRVTSLjqjLlbupdquTPMQFNpzlevpShAguCs7MswaQXHahR4
-	 qDO2gFrC3Y2Yyc526EXG5mNt5hV994Nfx65LHXlDg38DubzwGgN1kgwJYuFiDWbgp5W/Y
-	 u9saaMPhdxWGNTovlRJBxcgJqDKZjDlJY2A4lGqLqckLoxF8Lijp/jJpOF0XR1D6cWQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sifive.com;
-	spf=pass smtp.mailfrom=sifive.com;
-	dkim=pass header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=mtQPNBmb;
-	arc=none smtp.remote-ip=209.85.215.172
-Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
+	bh=HhNv5ZlAIsZGHKFOz7vRA4B3iW6tiFsBMESc5Tt/t8Y=;
+	b=JUptBfBhPcYl8/D7kWNstKBEsVGwk+fcsXrIcLxjjyC3Rmed6PpqLgP+ehKdl5yJSbrN
+	 rODIrAKu8TUOT3ZPB1f7YQO36waYs4WPRZDwb0OVExuEvw7Md262d9Q8kORSTgMZ5ZOqT
+	 ii5VObGsUGoDtTGane+ZvilclwqLNG616kfTTNyXecpQHrHYWWm+ZVyRLCaRLhasxYYKs
+	 ynq/U3qAii8HTXg2TuHvFOMSEw/+CESVl/DMjSZH1h1cVpsEV0J4PTxO6OUMxrSVrJZ9G
+	 zqKEiuEcUGP6JGPkbMVefCy0CVR2BYlf3tXuOQ0juGZXjiD+LiZleN9Vwd+7jP6YJpA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=dz.ax;
+	spf=pass smtp.mailfrom=dz.ax;
+	dkim=pass header.d=dz.ax header.i=@dz.ax header.a=rsa-sha256 header.s=google header.b=pGDr8A7x;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.50
+Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 001DC606A682
-	for <sashiko-reviews@lists.linux.dev>; Wed, 30 Dec 2026 06:46:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 001DC606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=sifive.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sifive.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B795606A68D
+	for <sashiko-reviews@lists.linux.dev>; Wed, 30 Dec 2026 06:49:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B795606A68D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dz.ax
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dz.ax
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=mtQPNBmb
-Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-ce15b24ec2fso2742011a12.3
-        for <sashiko-reviews@lists.linux.dev>; Tue, 29 Dec 2026 22:46:41 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=dz.ax header.i=@dz.ax header.a=rsa-sha256 header.s=google header.b=pGDr8A7x
+Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3bb70e0be6fso4409077a91.2
+        for <sashiko-reviews@lists.linux.dev>; Tue, 29 Dec 2026 22:49:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798613395; cv=none;
+        d=google.com; s=arc-20260327;
+        b=iIjQH1Ogzex3Z6dGMZGR3PT6yyexeu7ulS2ZFiUyy6qaDIVjNcVlATjf4at/7l+S+V
+         HpbU3GCDGtqZxAxyL+oR3D0B6rX+xbzJuTH6ObNYplVgPC4oULybExy/KzPNHbX9AIp/
+         9ygscom4UusGQiRO3YSSb/mckco8/OaW4Bf167mza2KaGvjyReDkHuov5NOsH1g1i1eX
+         LyjQZFeneBVh9SZwV9bsSS9dEZzfGnulA4leztT6j69caFESIJWEfhxr+5WbzakCb4HD
+         t/VsLXtMMlwWd1ee/Oui0SThjnRDmxdm1lijEl7TjIpouk3Tt0wOt7/ZDhYzbjp1qBYX
+         R8lQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=HhNv5ZlAIsZGHKFOz7vRA4B3iW6tiFsBMESc5Tt/t8Y=;
+        fh=s4TwEGnvh+wSGxVMvlD1k3G65sdBGZ2UVE/81x0IH+g=;
+        b=ow1Jb8jhXVDtmjvNehBF2AwjNN6B94u92hqFB8dLYx9ZjMu9ajkHVhLHP4Qwa/7hIP
+         /9RkDsXB401ZoFIrSIZTU5BkpJVpo27Q6ZXaFxWNFwYz0T9cyXOjjvE0XA5cn81iRzsA
+         pQqIbI1IeVB2grmLmCKIX5X5Wk8e7n1rS6Rng9TRvklpmyqmKeaF8KbcoRwc2SCOFlWG
+         L/Q/WoRwNNIlBY/JLLxrbZEML2nqgWn6QLmt28uJdBSKDt/14oeC5ooY12NRY9pgbWw6
+         GCWGs3rZYm2uMEXniQ+90nzElpANMhXIuiaCjf4SD6FL2wSp6pYMl6fbR5SfGMnfZowY
+         Ukdg==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sifive.com; s=google; t=1798613201; x=1799218001; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+        d=dz.ax; s=google; t=1798613395; x=1799218195; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=AD4yYsDwBFsZSzQMZJlrTseYWEtQ8z9gCSy6r9F6tD0=;
-        b=mtQPNBmb8U82E6AchDa0kdgLlVWLQZvQG8BFEfGnhQ4+rPCps1bDxvH3OdqoSr5Mp/
-         K+CFqFvGFBqx9iaTcqADm8dDWSY28gT8GTnhwvsJknj6chQTOOkbEi95N9Pfnx2/Zh/r
-         QqzaMVhwXquxcFayHyTJiCNX+RczY5TkRYPCjYyqgn8cViFds0KRrcBaiYhkk2lLHgSF
-         S657Z0Wwr7AP5VBFI6Y7YYF4k9zb9zjdVvOkuMMHDlwcL7BkGriFIfcCD+m8NZPksgrB
-         sxOqM68qkx02TTLu3Q1KVrWPHDfP9do6BNwBsg5NOJyiq8gUgfvX6BWzd4fPAVCA5vPo
-         qV/Q==
+        bh=HhNv5ZlAIsZGHKFOz7vRA4B3iW6tiFsBMESc5Tt/t8Y=;
+        b=pGDr8A7xSF/VovN+gru+wNn8k4HbYHdfPBrkKEMO/XFNh+EpCT2qlFEWz1A+aMDB8A
+         fkwbnG0OiAShjxURpsylWidvhvZeKt/JMkDTQaA2d6lR5XtAHdsY8OME3ePb8tsAoLj5
+         QVrYxpUZ0gj5CylragIV4ICQSFoNf3paQIl2rKd88k7lrjiWEh5409v6l2Bk5XBSeA97
+         uVx1VHW34Nk7d3KbKKiCFvnS6wwi3Mw9J0VYh/2rwoVwpxPvYW53r9B/APYGqctiCjRY
+         jGPWHYTzlA5ZMPbQSxuv7vQS8T7dp4eA5ubA8LjhmcXVzz6X/USOSsmi/uUO2LvnmiV1
+         mO7Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798613201; x=1799218001;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1798613395; x=1799218195;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=AD4yYsDwBFsZSzQMZJlrTseYWEtQ8z9gCSy6r9F6tD0=;
-        b=QPmZCttoNrTyHYS+4LFoGV/mhXs43eZ+W5MOyFjPLz++GT4itOdtOfc8kFQ5d1Ok78
-         Dja10VLhAQDgf/Qv01sL230mXeAINEw5Pqp3u3sAgoaErCthNsDQD2RGGeKsUU8V5Iya
-         u4HA2TRCbWDm84UAe56L6XC8G2b3Vxj8Sdksc2vxhHsuaEctkGI44MNTt985xuv+S1Jp
-         BN+0oq/7oyHN0qHaJI+KjRFuiJ5tfz/r+o1cSiTWFV48JZvzWH9LmCr+ftnw/IQN8hTI
-         6jBtJvBNVVN/lmpfAUvUoIHcjO8+Xw56/qsjrymcoiGxnvPulQXCCWuAlZMcGw1NFLqz
-         /giA==
-X-Gm-Message-State: AB4q+uG5kssApwBYUaovccmIq/VqDST8VvjyUKmQSLhHYcL9tQNy1Zns
-	A9CvSJWL1tFxGWB5rHw+G2szeCFxtq1A64rpdq2ThgKpUzXTYsSTQddK7J0coedCuQ+YARlIUrg
-	6J0uzALgp8JhIY7coA+gyhjqPr0kgAU/yCSFJ5spUs83KsUbF6g3wq0MsmELBKI29Q9Uz72EfrH
-	IX/k5pWbCHa4T9X4CMJG+laLiA10L2VMozS3oth/b/GMvaqJK3XOCrzvNe
-X-Gm-Gg: AZFdTZfx8Z0dV4l0Ex0xFWG8K6leC+TRRdLgpPx9P8ZJdM0BUndmjSA4CaURYbsVLuh
-	8MAbqT21EeXMQe4Zy4FK+mZXULDh83YPr/d1gAJr4dy97RkcIEqmqA2mCoHzhSi65qMYBRVjM0Y
-	SjBMGs+YBOYVk+iQYTD/ock5EMkJHEAEKve4F8vqAFUcRZHDZkV1rSFnwnC75P36lA+i6qNM+hs
-	lrGMs75CaBQwXR11UGNN+nEItVOvxdqdlSPFLzTeA3rUu6az6Dkb3koBNInzvgHAj6AJaZO43ho
-	toUBwMgfhhJ+Uo8aPvjwsLQzPM9I3uy/cbrEWECORfBdAHEHjEsNEE6An+hCKH6ly7oK0+4K1dv
-	1fYlLIELTcJoMfJjuIfbMvKxxHWA+qFiumXtC2ze183vrSMss2DUWPuyn4mHWKLcSsRM4jQWybB
-	6DPk7+/lFvo+V00O5/STdse8mMh34cSvKfyiee5moxIqbWOeEBpQFp74DVfjtazFSd/RVaKUFp/
-	1V2xBNY51l3CTSm5RX2/tlyW7OjOUaptMLQXTirUbZFwqTfJWlrn1G+q5CHm/gQqGsG+LPNzq66
-	6OrVOY+2wMdbgTD8aGQcciA2WCr6Zb0eZT/yJUIqu1iZHFZKesxlbPb9DOHGcNTifY89tw==
-X-Received: by 2002:a17:90a:6c90:b0:3bb:bc5b:a344 with SMTP id 98e67ed59e1d1-3bbbc6ae7d3mr13298647a91.44.1798613201044;
-        Tue, 29 Dec 2026 22:46:41 -0800 (PST)
-Received: from localhost ([136.226.240.189])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd5be0efcsm41333303a91.11.2026.12.29.22.46.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 22:46:40 -0800 (PST)
-From: Yu-Chien Peter Lin <peter.lin@sifive.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: sashiko-bot@kernel.org,
-	devicetree@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	samuel.holland@sifive.com,
-	jim.shu@sifive.com,
-	zong.li@sifive.com,
-	greentime.hu@sifive.com,
-	robin.randhawa@sifive.com,
-	raymond.mao@riscstar.com
-Subject: Re: [PATCH] dt-bindings: access-controllers: Add SiFive WorldGuard Checker
-Date: Wed, 30 Dec 2026 14:46:38 +0800
-Message-Id: <20261230064638.4144215-1-peter.lin@sifive.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <sashiko-outbox-258551@kernel.org>
-References: <sashiko-outbox-258551@kernel.org>
+        bh=HhNv5ZlAIsZGHKFOz7vRA4B3iW6tiFsBMESc5Tt/t8Y=;
+        b=OZMu1B5wqhmnY1cTnRCtDc7Om4AjA9/V+C6rFvSHyd7TmYnionWnXiLXIcpEap9nrl
+         OrXApxbU33R+OEgy8HwYEG6PqzjwlapCEaG3I2qQLija5p7lLgVwWZxnE4gSp6CuvoOx
+         3Kky7sQixbUMq+SxcAQMDcLIafQT/PakaPYFAtXf+EbZCVMLRUpJp6uusqp1xekRMrNu
+         Ouk7ihNm8FSVqS94Bn+EakzTC3ne8xG20T8KN535DN6asoKFiXtOzfdgOkqmBPRJ92Zl
+         NvLYhFpty8ontSTSbhTv51NnX9A5FwDCfx2XA5ZJTRNMglUmcDtko3i5OfAAoCom+8QP
+         kOnQ==
+X-Gm-Message-State: AB4q+uGRXEbIRbpz/0OOHXRi/oqOXvzksVjnD++hQQqGLbw/5JSfuctz
+	zz8W1lSUBdpxb9q/rpB/vmJna/9dFL7N9ojIja8s8VbREeAzbOr4Tcw7N5vn7NQtTqnK/78G4nf
+	ifH7vbNrT6GDEvqgYe2CuvtzGfdb8tgAl/02kAir3pWKhsKzLpU3ixQ/Ew50=
+X-Gm-Gg: AZFdTZfVfTWs1ogHKnj53Q9YFeGymMmbwDU7DnVXMyGPGN9ntf4O6t2zcUWdGlMcAha
+	7KRAeff/N3l0jRyOfmU/QIegYm0a7+JChW3Nkv9DRZCOr1y7dFJajefhh/ucADDHdPF7MWXLUqZ
+	E48SY7SpJ6qNe/VQ4foQAZ5W210XkSfLzrQUUnAKn6HOgMSbHCQpbnFodycZMN3MLk3FtsZxz4z
+	g4N58y9dCPmwQudAjdQ91N2+0kBdS+dO4MIMZQF7Eyk5YJLCxv4SI3G+vT8gJ2+ToFfxN8uXTc/
+	pc/DUwE+tIoNdKIp+9M+g01WerGN1Fd7rTi9oxZQqUxXf1mDQUNeWSuJfuCEGP37cLZCDBxAvPv
+	oMArKgUaS3qHcxFYgQxlLaCpxQgbwksARB4LtWBFO9p94iH6Sk9kTBg9z6Ek3OW61bsPSWbQ5O8
+	BCH8Pnecvu7BzRw2FHj7UbCAFGZIKRFqwur8gHJPfkJxwC
+X-Received: by 2002:a17:90b:4f44:b0:3b9:4b07:8b2c with SMTP id
+ 98e67ed59e1d1-3bbbb48d982mr19024036a91.17.1798613394570; Tue, 29 Dec 2026
+ 22:49:54 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -110,137 +104,105 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261228-mremap-softdirty-v1-0-3c73d5dfbedc@dz.ax>
+ <20261228-mremap-softdirty-v1-1-3c73d5dfbedc@dz.ax> <sashiko-outbox-292318@kernel.org>
+In-Reply-To: <sashiko-outbox-292318@kernel.org>
+From: David Zhuang <i@dz.ax>
+Date: Tue, 29 Dec 2026 23:49:43 -0700
+X-Gm-Features: Aa3M54od9jeZXjIZ-YBjkj1g5-K6Rg3IkUwc5itFkUcRVr7yHsugU96AH6W8JIw
+Message-ID: <CAKK0itdmaHA-rzuHXwr1C2HGM2k38yt_cvTKexCnuuVm-wzdiQ@mail.gmail.com>
+Subject: Re: [PATCH 1/2] mm/mremap: mark the VMA soft-dirty when moving whole
+ page tables
+To: sashiko-reviews@lists.linux.dev
+Cc: David Hildenbrand <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Pedro Falcato <pfalcato@suse.de>, Shuah Khan <shuah@kernel.org>, 
+	linux-mm@kvack.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi,
+Good catch, thanks.
 
-Below are my responses and planned updates for v2.
+Calling vma_set_page_prot(new_vma) right after setting VMA_SOFTDIRTY_BIT
+is safe here (mmap write lock and the VMA write lock are both held) and
+keeps vm_page_prot in sync for writable shared mappings without
+page_mkwrite/writeback such as MAP_SHARED shmem.
 
-> [Severity: Medium]
-> Can the 0xFFFFFFFF sentinel in #access-controller-cells actually guarantee
-> that no access is granted?
->
-> Because wgChecker matches by address range, omitting a partition only
-> denies access if an unspecified catch-all deny policy is active and no
-> other partition overlaps the consumer.  Standard DT marks inaccessible
-> devices with status = "disabled" or omits the node instead.
-
-Agreed on the 0xFFFFFFFF sentinel. In v2 I will remove the sentinel and
-change #access-controller-cells to 0 so all partition child nodes under a
-wgChecker are active and enforced by the provider, with non-overlapping
-address ranges.
-
-I will also document the default violation reporting and lock properties
-(sifive,bus-error-on, sifive,interrupt-on, sifive,lock) directly on the
-wgChecker node so the catch-all policy is explicit.
-
-> In addition, sifive,wg-region manually splits 64-bit base and size into a
-> four-cell uint32-array instead of using standard DT address/size encoding
-> or uint64-array, and duplicates a peripheral consumer's reg without
-> defining mismatch or overlap handling.
-
-wgChecker is not a bus container (a single memory region can sit behind
-multiple wgCheckers on different ingress paths), so ranges does not apply;
-and the protected address range is not a register block belonging to the
-wgChecker itself, so it is kept out of reg. Keeping a 4-cell
-<base_hi base_lo size_hi size_lo> uint32-array follows the usual 64-bit DT
-<hi lo> cell convention without requiring /bits/ 64 in DTS, while
-uniformly covering 34-bit physical addresses on RV32 and 64-bit physical
-addresses on RV64.
-
-In other words: sifive,wg-region is not a 1:1 duplication of a consumer's
-reg:
-- A single memory node is commonly split into multiple partitions for
-  different worlds.
-- Conversely, one partition may cover multiple adjacent MMIO peripherals,
-  or a device with separate MMIO domains (e.g., APLIC M-mode and S-mode
-  domains) may need distinct partitions with different world permissions.
-
-> Finally, reg allows an arbitrary 32-bit partition ID while sibling
-> properties configure hardware checker slots, without specifying whether
-> reg maps 1:1 to a hardware slot index, how overlapping regions are
-> prioritized, or how the default catch-all slot is configured.
-
-In v2:
-- Because #access-controller-cells is now 0 and there is no runtime
-  partition-ID lookup, I will drop #address-cells, #size-cells, and
-  partition reg altogether, using named child nodes matching
-  ^partition-[a-z0-9-]+$ instead. This removes the unused numeric ID and
-  avoids any ambiguity about mapping to hardware slot indices (the trusted
-  agent allocates hardware slots for each partition).
-- Partition address ranges within a wgChecker are required to be
-  non-overlapping, so no overlap prioritization is needed.
-- Default catch-all violation reporting and lock configuration are
-  described on the parent wgChecker node via sifive,bus-error-on,
-  sifive,interrupt-on, and sifive,lock.
-
-> [Severity: Medium]
-> Should M-mode firmware security policy and raw hardware register bitfields
-> be encoded in the Devicetree binding?
->
-> The partition child nodes embed software-chosen policy as raw register
-> values: arbitrary DRAM splits, a 64-bit WID permission bitmap in
-> sifive,slot-permissions, and hardware slot control bits (bus error,
-> interrupt reporting, and slot lock) in sifive,slot-config.
-
-Agreed on avoiding raw hardware register bitfields. In v2 I will replace
-sifive,slot-permissions with semantic uint32-array properties
-(sifive,read-worlds and sifive,write-worlds) and replace sifive,slot-config
-with semantic properties (sifive,bus-error-on, sifive,interrupt-on, and
-sifive,lock).
-
-> Existing access-controllers provider bindings in the tree (such as
-> st,stm32-etzpc.yaml, st,stm32mp25-rifsc.yaml, and fsl,imx8mp-aipstz.yaml)
-> do not embed firewall policy tables, permission bitmaps, or lock register
-> bits as DT child nodes.
-
-Unlike those bindings which only describe the Linux-visible side of a
-peripheral firewall, this binding is consumed by the trusted agent
-(holding the trusted WID) — e.g., M-mode firmware such as OpenSBI, and
-possibly other DT-based trusted S-mode OSes — to configure static
-boot-time hardware partitioning on Worlds-capable platforms. Having the
-partition schema here allows the complete platform DT to be validated
-with dt-schema in one place.
-
-> Indexing sifive,slot-permissions directly by numeric WID also freezes a
-> WID-based DT ABI before any RISC-V Worlds or WID bindings exist under
-> Documentation/devicetree/bindings/riscv/, risking an incompatible ABI
-> once those bindings are defined.
-
-World IDs 0..31 are the 5-bit numeric IDs carried on the interconnect and
-matched directly by SiFive wgChecker v2 hardware. Referencing those
-numeric WIDs in sifive,read-worlds and sifive,write-worlds reflects the
-wgChecker hardware interface itself and does not depend on how future
-RISC-V ISA DT bindings represent Worlds extensions on CPU nodes.
-
-For the preview, the next version of wgChecker node will be:
-
-  serial@c0000 {
-      compatible = "ns16550a";
-      reg = <0xc0000 0x1000>;
-      interrupts = <10 4>;
-      access-controllers = <&wgchecker0>;
-  };
-
-  wgchecker0: access-controller@c1000 {
-      compatible = "qemu,wgchecker2", "sifive,wgchecker2";
-      reg = <0xc1000 0x1000>;
-      #access-controller-cells = <0>;
-      interrupts = <80 4>;
-      sifive,bus-error-on = "read", "write";
-      sifive,interrupt-on = "read", "write";
-      sifive,lock;
-
-      partition-uart {
-          sifive,wg-region = <0x0 0x000c0000 0x0 0x00001000>;
-          sifive,read-worlds = <0 3>;
-          sifive,write-worlds = <0 3>;
-          sifive,bus-error-on = "read", "write";
-          sifive,interrupt-on = "read", "write";
-          sifive,lock;
-      };
-  };
+I'll fold this in, along with a skip reason string for pmd_psize() =3D=3D 0
+in patch 2, and wait a few days for any other review feedback before
+sending v2.
 
 Thanks,
-Peter
+David
+
+
+On Tue, Dec 29, 2026 at 10:41=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] mm: missing vma_set_page_prot() in copy_vma_and_data()
+> --
+>
+> commit da170c99d58978ca2028bef9d068eaeadb6510f0
+> Author: David Zhuang <i@dz.ax>
+>
+> mm/mremap: mark the VMA soft-dirty when moving whole page tables
+>
+> This patch tracks when move_normal_pmd() or move_normal_pud() relinks a w=
+hole
+> page table during mremap() and sets VMA_SOFTDIRTY_BIT on the destination =
+VMA
+> in copy_vma_and_data() once the move succeeds.
+>
+> > diff --git a/mm/mremap.c b/mm/mremap.c
+> > index a06cbf63c1bad..5ab2e48bfe4c1 100644
+> > --- a/mm/mremap.c
+> > +++ b/mm/mremap.c
+>
+> [ ... ]
+>
+> > @@ -1305,6 +1307,15 @@ static int copy_vma_and_data(struct vma_remap_st=
+ruct *vrm,
+> >               vrm->old_len =3D vrm->new_len;
+> >               vrm->addr =3D vrm->new_addr;
+> >       } else {
+> > +             /*
+> > +              * Moving a whole page table leaves its leaf entries unto=
+uched.
+> > +              * Mark the destination VMA soft-dirty only after success=
+ so
+> > +              * rollback leaves any merged neighbour clean.  The flag =
+covers
+> > +              * the entire VMA and survives subsequent merges.  See
+> > +              * commit 6707915e030a ("mm: propagate VM_SOFTDIRTY on me=
+rge").
+> > +              */
+> > +             if (pmc.moved_pgtable && pgtable_supports_soft_dirty())
+> > +                     vma_set_flags(new_vma, VMA_SOFTDIRTY_BIT);
+>
+> [Severity: Medium]
+> Should this also call vma_set_page_prot(new_vma) after setting
+> VMA_SOFTDIRTY_BIT?
+>
+> On a shared writable mapping without writeback or page_mkwrite (such as
+> MAP_SHARED shmem), clear_refs_write() clears VMA_SOFTDIRTY_BIT and calls
+> vma_set_page_prot(), downgrading vm_page_prot to read-only because
+> vma_wants_writenotify() returns true while VMA_SOFTDIRTY_BIT is clear.
+>
+> After a PMD- or PUD-aligned mremap(), new_vma inherits that read-only
+> vm_page_prot.  Setting VMA_SOFTDIRTY_BIT without vma_set_page_prot() leav=
+es
+> vm_page_prot out of sync with new_vma->flags, unlike __mmap_complete() an=
+d
+> clear_refs_write().
+>
+> As a result, subsequent read faults install read-only PTEs and trigger
+> unnecessary write-protect faults, and do_numa_page() downgrades writable =
+PTEs
+> to read-only because vma_wants_manual_pte_write_upgrade() now returns fal=
+se.
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-mremap-s=
+oftdirty-v1-0-3c73d5dfbedc@dz.ax?part=3D1
