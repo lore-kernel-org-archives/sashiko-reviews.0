@@ -1,91 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.116
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798609811;
-	b=pR9uGBa0RuIPo27bqOasjaswRXpXOBmvwkm9BLYWhksEvgTXwuO9KdNrRXVlO1oaaaW2
-	 P0IbJX22zMblNFQuSBJzptPS+kCXHDb6ntSUzGJ1d2Emit85wztF4Im6tJRTA/AJFbkjr
-	 DdQYhBtLzzDv88VVOK+e3lDr46Mt3ZhmCEmDEhLUT+eVZPD8oITrRNiN0Pp+1gahE00KA
-	 10Vug/WdfqgYoqpAwGCbeEpVcO4661y1yQqAf4plepKXOXl/jtnO7dcGFbhJZoqgVVdtS
-	 JTiJJ5wgv8utwk7MJYCQkwzMjMWTk62dxyBOO8CdMLoGqyGaCBLrpvecSj14IivVEdA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798609811;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=hpswwMfB+nZp7nk2cTisGFNIenLJv7DAx8hemViFtmc=;
-	b=GQOW6+i7IbFsAgJ/mAQaSGKO0cXhmqy0tMLLkha8f2rGqPc4GopJivURBJMorQ8vtG4L
-	 fBXeDTO4FS2JbR5uQtZC/e4phls3XBu8qM3LKphDun9a5MFZk4kvxRtHhaiYRtmhPEj1g
-	 a9p+TKsBv9HJejfyM80+XTBRsD4VuzmIgHD0BWhWEmsPyShXEEHrN/LIt8NHedOCvRIMd
-	 fboLFT2ySR3CJatScmml7MVvU+yKEkMTn8h959un6UH7c4S58qtjSHVV8aQOsPQCH1zzw
-	 Ogd31eyXLCuQ1U+7OUQKKX25cGnCTwM8t9c9odIYYCNNX9MZU8aVDuRBM0QRHmSQGBA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amlogic.com;
-	spf=pass smtp.mailfrom=amlogic.com;
-	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=ln+AnvZ8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.116
-Received: from TYDPR03CU002.outbound.protection.outlook.com (mail-japaneastazon11023116.outbound.protection.outlook.com [52.101.127.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8E18606A31F;
-	Wed, 30 Dec 2026 05:50:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8E18606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=ln+AnvZ8
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=dqUcj1KSrMqrvqaR/lvqEypnHOJFeqN25X39jyN/UVV7tZtMPivD6f18yYIHQoY15jIEd/dpNhK8oRD7rpXB9Itzon76/Lz4cfwknaxNitzLh3h2y4B6wUPO2ogjqJDODLRNVu8MGTxY0+Y1kOz40WtSwCiKcBMMqB5+7zji/TzEE38keCghUxUED/I3PoS2p7BE1Nr+UEWIOoAtfu73OxltGr+xIfwDJIj+WO3AKTN+vlNtM9qjxVytoM4bV96n01Bm++JZqOpoR551/kZMLADtTPKa9yVzi/R4GIN+lHnUtYsjuWnCKXieH/kL/tg9itet4xtb4X+e2YZ+7eXoyg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=hpswwMfB+nZp7nk2cTisGFNIenLJv7DAx8hemViFtmc=;
- b=GZAbPurCehauNJdd+tVCeqEFGA6aSTE4ntOiscF7SS2+VxtKtkdXO6NBTYtt2lTyL1lRtAhvkwPlaj/kVc/98VXWgAZtqSCDqVTp5S66qLGLKlA6eKNnKQ4gCPZF/HpFKoIBv9Pjgm9kcl217Vp2SvevcI2zhjZsGJSHemKi9VDsoygU9F91pmsJ2JlzlEVRzHX0jK5uBUuV/agffxsC/Men9EG25ktg6xg+YAaK8+V5FUR2g+jH5Adn4gUc800o0HuInt1nZPWbGbv9PMS+Sz2FsvC1jiEjjwk9qR354kMwBeEDLFKD1eTcN+JPcGxplJvhQJu+kiklv+fl40N9Jg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
- dkim=pass header.d=amlogic.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=hpswwMfB+nZp7nk2cTisGFNIenLJv7DAx8hemViFtmc=;
- b=ln+AnvZ8MIPSyPMEuPEpfLVwk7YFfqKaMGEa/gwIJkWdLh56K/lhadCur1CvZ3gtlEbfD68k98fDQrrBACUeX5Fr3OJop1MV74w+5Fu1OvH6CdM3QQv38Ryi9jl8ZXYFJg/83LNlE4cIYFQ48ouUUkXPO2krnxGMQuIoCT/07fn6yAbiv9skKL5Si9gSGyFp9e3hZJ2oUjsQGe+PBhiIIcjhLPhL+iwNFnO1YoMLrYpGEp28+CBrACFXHPhK5ouvTueXQMcOXaklF/GxxggsSGjRKLaSVH/1aVbx+9GBRjCivyjj4o+vJOIG6O1uDsviiWW3ZP1+dVn8lskuN5bQnw==
-Received: from KL1PR03MB7149.apcprd03.prod.outlook.com (2603:1096:820:ca::7)
- by TYNPR03MB9924.apcprd03.prod.outlook.com with HTTP via P2P; Wed, 30 Dec
- 2026 05:50:05 +0000
-Received: from KL1PR03MB7149.apcprd03.prod.outlook.com
- ([fe80::2f06:12a:fff0:6506]) by KL1PR03MB7149.apcprd03.prod.outlook.com
- ([fe80::2f06:12a:fff0:6506%4]) with mapi id 15.21.0779.007; Wed, 30 Dec 2026
- 05:50:05 +0000
-Message-ID: <4b948a0f-6d96-47b9-8679-f8237d2e90ec@amlogic.com>
-Date: Wed, 30 Dec 2026 13:50:02 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 12/12] drm/msm/dsi: Handle divider_get_val() errors
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798611365;
+	b=SL2XBcfdsSx/q46lpCvcwLoJrp1YoECkqn33V1z6XKxoA/ry5pKuQOu93jYroukv+8ZU
+	 E5WXodh9riATBAklu6R1dLgjRKLoKaYcEgCe66PfZ5v7YTauvyYDFvZIv/8dHXiZO9l3t
+	 SMQsRSPLAHshD5GU1Zy/i1kPqzgdp2KnPHnzlxBA+yxBysp+Wz6L2IXxA9bC0jbql60U+
+	 hZ0qbbxXJxsu1k6shPEModOMd39Nd87dgfYYHHLY3RtyTd2tWf6dr8A197KPt9BJuJs2z
+	 a+cMWuGtXq+QXSqFKTOwXFt6lTCejvRTU9+iJYwBzJmxwXcnU/QdB7FW89LhNlIY+kw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798611365;
+	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
+	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
+	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=/z7iJQgO0c2resId5rEx8DB7sHo2Nm0Yg+Gbd8ynBBs=;
+	b=oVTqMtCPd6RLU5kgmcLn7iObyvjDUxNSpbZ/bylRX7N4JVgEPmCP257OvJDFKuOaPrmv
+	 lO0xtNxnc+Ptm9L4REGkVxn/cngQ+wj2aPJZEs6dddTVeXuqneqJNqWLJYQo47elLdOVD
+	 +Io2wJwAYQtKlBJlchPQG+rhZ38+g1X9L+98YEkLYdvzIMDOob7suGuFP+W5kpzNVgPBT
+	 m9cTJlhY9ltmPta4qalmUy2PJcbg7PLwM/AZ5uT1kuAel9ezcXj60st19WEi0xx0bKps7
+	 NiE8XxMYIE/A4EGjI0ACLGf6bv1HPBFkHBIisJSG1s9RUMp+QFms8mHyrAhSjLfewFQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1FC41606A685
+	for <sashiko-reviews@lists.linux.dev>; Wed, 30 Dec 2026 06:16:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FC41606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [10.20.42.62])
+	by gateway (Coremail) with SMTP id _____8CxQNGfoTRrn3QtAA--.16269S3;
+	Wed, 30 Dec 2026 14:15:59 +0800 (CST)
+Received: from [127.0.0.1] (unknown [127.0.0.1])
+	by front1 (Coremail) with SMTP id qMiowJBx77KfoTRrm6kAAA--.38S2;
+	Wed, 30 Dec 2026 14:15:59 +0800 (CST)
+Subject: Re: [PATCH v3 5/5] LoongArch: KVM: Free page table immediately in
+ kvm_arch_flush_shadow_all()
 To: sashiko-reviews@lists.linux.dev
-Cc: linux-clk@vger.kernel.org, linux-sunxi@lists.linux.dev,
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- wsa+renesas@sang-engineering.com
-References: <20261229-clk-divider-get-val-checks-v1-0-7a2384e5ab56@amlogic.com>
- <20261229-clk-divider-get-val-checks-v1-12-7a2384e5ab56@amlogic.com>
- <sashiko-outbox-291473@kernel.org>
-From: Jian Hu <jian.hu@amlogic.com>
-In-Reply-To: <sashiko-outbox-291473@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: SE2P216CA0038.KORP216.PROD.OUTLOOK.COM
- (2603:1096:101:116::13) To KL1PR03MB7149.apcprd03.prod.outlook.com
- (2603:1096:820:ca::7)
+Cc: kvm@vger.kernel.org
+References: <20261229081811.3406003-1-maobibo@loongson.cn>
+ <20261229081811.3406003-6-maobibo@loongson.cn>
+ <sashiko-outbox-291279@kernel.org>
+From: Bibo Mao <maobibo@loongson.cn>
+Message-ID: <edac3a73-60e5-ff63-52d6-2009379c5e86@loongson.cn>
+Date: Wed, 30 Dec 2026 14:17:06 +0800
+User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
+ Thunderbird/68.7.0
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -95,136 +55,113 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: KL1PR03MB7149:EE_|TYNPR03MB9924:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 58cac6ec-5686-49d0-b761-e86fe2ce0f7a
-request-id: 6e3b919f-70dc-41f8-34f5-08df6638c116
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|376014|1800799024|261223233116899003|22082099003|18002099003|10067099003|261022105027099003|261028144727099003|261026140227099003|261009223027099003|11063799006|4143699003|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	MJ1XPu2AJ8DkYV9wsgnjmqE8lXhjBOqLksevF/wR1aBVmNYa6fieki6a8NSUVYMhr65z+DP7VsdgIDr3dYIq9tonueGcDqxvjr2ruGsVio0lLnxvt1SuOauoh/kvIbYb4AEJvyR2ePJfQnycANS40ETIchs3QVxVVVz4EyJNvW/yJnQ8LxSpO6BNMW1u4Z3aBij0D2VzaBbhngIBTOm6mXMYXcbW0U/VHU38ojknJThMTP0MXQjSboQp0Je7T80c6MaZYxwwVcrMc8bxIT6atX30uBApJT/WSR+G7TY1NmY2Y1TRVZodyY2Og7MGgJIei5BTrZb7tw/MmXm1alk0W3/DJGDTvXiBOsTs/eFv/1XIi1k24avd4Cw4XZH+qNXdkwuAxIx1Wm57G4gA+pRMgedR1eM0QRylEIEvzl0+rrqZ833vVe2LyUtabxugxwF/hfH32mu9p0qVNZvE69GiQZtP8IUxskMWINyVHG4jozfr6OCOWtJbQmvEF60F7+EMwWIRlRKr9Q/qjkJSAYbmaiRTyNNFs2oRe98SpW0VudmnhdhaUDYatf807q+hXp6OBifFlHnAJkY0DwS0dqlbwRZZsHib1FEZ/YJPx6RUe0A=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(1800799024)(261223233116899003)(22082099003)(18002099003)(10067099003)(261022105027099003)(261028144727099003)(261026140227099003)(261009223027099003)(11063799006)(4143699003)(56012099006);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?ejUwdENZU3B4amdsTzN3Y3lERjNYZG0wRnlsaHdFTnZaRGhVTEIzTHZpNWR0?=
- =?utf-8?B?NnNvcjN0MGF3c3B0dTdTNmszaXpiM0RmRkNac3dMc1hZamZNalpqWDNCMWpx?=
- =?utf-8?B?bEVEdC9UNWxsZU91cUV1L0tVM0VsRHlKTno2blV1M3lvUUMrbG9Ub2c4QWxV?=
- =?utf-8?B?WHdZT3hYSis5NngyK1RMbVBiQldsM3Raa0VlcTQrTEE1MVdJUkJLZnJMTFcv?=
- =?utf-8?B?T0prYlpLY3VjZk9SL3I4RjA1V2ZEWXlqZndqZHlNR1RLWlNFajdYRGpNZGVv?=
- =?utf-8?B?SmF4OFF2YXlVRGJpeEx5K053UWwvUm9WU3NCYlJ3ekMrdms5SDUyVmhVQ1Vl?=
- =?utf-8?B?R3oxOEQxSDhMSStKQW9tYU11QzlPTU41NE9pY0p5bklQUXpKcDc5MWZqRHhM?=
- =?utf-8?B?ZitxcW40WEhIU1FiWlRPYXo5YktqTVJBRDZvUXZhZ1NnTXRteEZpZi9ZSlVW?=
- =?utf-8?B?cnFrTm9wa2VlMCtpTjFKVHMrbmhHdUlhSzBreHpySUdna1lRam9Td2t1dWFO?=
- =?utf-8?B?d1JGTC82ZE1TTUNXS0h2Q1pIY09MME5BbFZzRXlRSitEbXJPbXVxVUhmeXNR?=
- =?utf-8?B?cDVoY0NDNUdnQ3d4QlF2R3VWQnhZR1hMNnUwcDZFd3l1NnlUSnZaWkZCSDFF?=
- =?utf-8?B?ei9ucVEyVFhPbjRxM1ZYMnNiS05KOTJqT21jMHJOUm9Pb3JmZWFlQ3hEcGk2?=
- =?utf-8?B?MElRUmFFaEQ1NGFTWWl4cW0wZ0JWVVU4clRvcWtTb2JqQzVyODlKTjg0d0RK?=
- =?utf-8?B?ZkNaMnBXZjVTOXNLdE5mZmEydUsxVnBVUE1WNUhMOWJWNmxaOHlSVkhZVUNG?=
- =?utf-8?B?L284dkppYlU2Mm1aRGZIMDVISDR0UnFuT2VqOGJxZUxWR2tNdTcyYlp5ZnYx?=
- =?utf-8?B?aXRBSHk2TG1MdDQ4MzF4MStZdFJjNi9sSklCNWRyczZPTGV4SVZNbit6bjlS?=
- =?utf-8?B?YWFEN1pjRm0wZi9aZVpGRHNOUEJsazJMVFNqbTByZVgrS3NpR2NYOWxzQi9U?=
- =?utf-8?B?U09MMUFZM3ZkU2ZOUzlsSXBoRUFjWHdkdGN5RmpmT0JEdHJjYytNQTkxRDN3?=
- =?utf-8?B?L2VJK2tUaGJsZ01jNG5iNG0wY016KzhOUjYrZmlnMjdLMnZFOUhEdTUrNkVr?=
- =?utf-8?B?dEE4Y2ZiVWNIL1ZITlpyWFhhVWpTZk1SNHdzTXVobmJtSXNtdFhTdGhxM2VF?=
- =?utf-8?B?dnRpc3RiYUo1YnNldDJQOU9iRHZyT0pxU2NvRWlsT2YxdmE2NFg4SVBBVHQw?=
- =?utf-8?B?bW1ZV0Z0c3ZDZTlwMXF4dWdzV3MwYnEvUnE5ME93V0JOUWZIcmdkSVNGUmJz?=
- =?utf-8?B?YkZEWE1HMTVvcUEydXgwOUk0NE9NMFhLMk5NeFl3YXV5dU1QK3pwMEs0bVcv?=
- =?utf-8?B?dE1UY0RiQkJRWVlONklQZ0lvLzVNMXEwQ04reUNNNStoTHhXemZ5OTB5eXZs?=
- =?utf-8?B?WllWWVp3NU1zeC9aRmUrTmptanpNaEN2Tmx6MjhNT2txR0NTWTJlTVdQMlow?=
- =?utf-8?B?Zjg2OE0zWkpudnVLZldPZHl6eUMxNGpDZWdrY29uekt0K3FoR3ZoSk1BV3VH?=
- =?utf-8?B?S2ZiL2hQZ1F0MG5vcHp0RkxiVnNQUGhFYkMxcHljKzMxMFUwWEs3TGQ0Lzl5?=
- =?utf-8?B?UVlKRG9TRnd6WSt5SkREL3ZLaGliaU92M0UvTzZ4VmdIUjUyZEFDWDY4MGw5?=
- =?utf-8?B?UVd3UXJ4MXN6YW9jZWpnU1RHZjJHTEtBNmh3aTZvNFJReldXcUVvdy94Kzcv?=
- =?utf-8?B?bU5HcjVISEhhZFY5cFBOYTBPbUdMWU8rMmxQRHpDakJ0eWlFc2ZEK1Z1YVYz?=
- =?utf-8?B?SnMrbC9SbmRvaHBBYmM4dlF1Rm9PNTB2azJwYmNKb0ZYWTJoN1JCOHBWZ3Ar?=
- =?utf-8?B?QmphU243UmI1MXp2TWwrNStPeTlNV1hEYVBCSU9ycFVmR3NDM1FXNnRBVlBB?=
- =?utf-8?B?a0RaVFMvcHpIWDdYRVBqSnc1NE0wcHdnYVNnZEhicDJOUzNWRzlzakJNZWk3?=
- =?utf-8?B?WENJQk9yODZ3NlJHbHBVRzZSbW04N05Wc0x1YmRibllvWmpVaWRFYm1OM09M?=
- =?utf-8?B?cDdjWTIxR1RETnVHVEQveUE1bDVlT0hqOWQ3UElIb0hndjgrN3F0VEo1cXlK?=
- =?utf-8?B?bjFuNTdDNUVNWVpock1QTHVZdkZFUFBHNVpVd0orNC9Wc2FUOXVnTlJMR3hp?=
- =?utf-8?B?RUNxRW5ZWEtMMTV3bWJXcmNvNnI4WXR0a1ZUM3ZRdThyT1ZKVTZ6ZURLZnZw?=
- =?utf-8?B?aUYyVDl0V1l4UTJ4eEV6ZUtKTGk5NHZUVG5nNGZRaVpSSHZBV2RGcnk4bFdC?=
- =?utf-8?B?UExac2ZKcDFnU2ZZdEpNK1FnVldWRmZMbUdPRTNpdkxaWk16eVZaZz09?=
-X-OriginatorOrg: amlogic.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6e3b919f-70dc-41f8-34f5-08df6638c116
-X-MS-Exchange-CrossTenant-AuthSource: KL1PR03MB7149.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 05:50:05.4706
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: dkVkSU0pmDD7Z2rbkjB6HiuUUV1nTmOssP3U20e5WDQpnN/0JHJs9zcxckLQxrx3Z3WZc/IbTbM2C7a+t4uybw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYNPR03MB9924
+In-Reply-To: <sashiko-outbox-291279@kernel.org>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-US
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:qMiowJBx77KfoTRrm6kAAA--.38S2
+X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
+X-Coremail-Antispam: 1Uk129KBj93XoWxuryDZw4fXr4xAF47GFyDJwc_yoW5Zw4fpF
+	W3AFnxtFWrJrs5KFnFvFn8WanIqr47JFWxuF1YkFyjyFnxZa12vFyfWFyfXF1rXr1rWF4I
+	qF45K3s5uF4ktacCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUUv0b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r106r15M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_
+	Gr0_Gr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx1l5I
+	8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AK
+	xVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7I2V7IY0VAS07AlzV
+	AYIcxG8wCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E
+	14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jrv_JF1lIx
+	kGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAF
+	wI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r
+	4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU8czVUUU
+	UUU==
 
 
-On 12/29/2026 7:58 PM, sashiko-bot@kernel.org wrote:
+
+On 2026/12/29 下午4:31, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Low] drm/msm/dsi: unreachable divider_get_val() error check and wrong
->    Fixes tag
+> - [Low] KVM: LoongArch: undisclosed smp_wmb() in kvm_ptw_leaf() and
+>    kvm_ptw_dir()
 > --
->
-> commit 0fa57b5f2190c26517854015fc68be44a21c2ccc
-> Author: Jian Hu <jian.hu@amlogic.com>
->
-> drm/msm/dsi: Handle divider_get_val() errors
->
-> This commit stores the return value of divider_get_val() in an int in
-> dsi_pll_14nm_postdiv_set_rate() and returns early if it is negative.
->
->> diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_14nm.c b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_14nm.c
->> index a156c7e7cea83..264efd80c1b14 100644
->> --- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_14nm.c
->> +++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_14nm.c
-> [ ... ]
->
->> @@ -649,13 +649,15 @@ static int dsi_pll_14nm_postdiv_set_rate(struct clk_hw *hw, unsigned long rate,
->>
->>        value = divider_get_val(rate, parent_rate, NULL, postdiv->width,
->>                                postdiv->flags);
->> +     if (value < 0)
->> +             return value;
+> 
+> commit d1cd377ec71d0bd0f420212c31d679be06ca44a9
+> Author: Bibo Mao <maobibo@loongson.cn>
+> 
+> LoongArch: KVM: Free page table immediately in kvm_arch_flush_shadow_all()
+> 
+> This commit adds the _KVM_FLUSH_LOCKLESS flag so that
+> kvm_arch_flush_shadow_all() frees page table pages directly in
+> kvm_ptw_leaf() and kvm_ptw_dir() instead of deferring them through
+> ctx.list.
+> 
+>> diff --git a/arch/loongarch/kvm/mmu.c b/arch/loongarch/kvm/mmu.c
+>> index 144c5757d95d7..57a31486bf8d8 100644
+>> --- a/arch/loongarch/kvm/mmu.c
+>> +++ b/arch/loongarch/kvm/mmu.c
+>> @@ -203,9 +203,15 @@ static int kvm_ptw_leaf(kvm_pte_t *dir, phys_addr_t addr, phys_addr_t end, kvm_p
+>>   	if (kvm_need_flush(ctx)) {
+>>   		size = 0x1UL << (ctx->pgtable_shift + PAGE_SHIFT - 3);
+>>   		if (start + size == end) {
+>> -			list = (struct list_head *)child;
+>> -			list_add_tail(list, &ctx->list);
+>> +			/* Clear page pte entries before dir entry */
+>> +			smp_wmb();
+>>   			*dir = ctx->invalid_ptes[ctx->level + 1];
+>> +
+>> +			if (!kvm_flush_lockless(ctx)) {
+>> +				list = (struct list_head *)child;
+>> +				list_add_tail(list, &ctx->list);
+>> +			} else
+>> +				free_page((unsigned long)child);
+>>   		}
+>>   	}
+>>   
+>> @@ -247,9 +253,15 @@ static int kvm_ptw_dir(kvm_pte_t *dir, phys_addr_t addr, phys_addr_t end, kvm_pt
+>>   	if (kvm_need_flush(ctx)) {
+>>   		size = 0x1UL << (ctx->pgtable_shift + PAGE_SHIFT - 3);
+>>   		if (start + size == end) {
+>> -			list = (struct list_head *)child;
+>> -			list_add_tail(list, &ctx->list);
+>> +			/* Clear page sub-dir entries before dir entry */
+>> +			smp_wmb();
+>>   			*dir = ctx->invalid_ptes[ctx->level + 1];
+>> +
+>> +			if (!kvm_flush_lockless(ctx)) {
+>> +				list = (struct list_head *)child;
+>> +				list_add_tail(list, &ctx->list);
+>> +			} else
+>> +				free_page((unsigned long)child);
+>>   		}
+>>   	}
+> 
 > [Severity: Low]
-> Can divider_get_val() ever return a negative value here?
->
-> pll_14nm_postdiv_register() sets width to 4 and flags to
-> CLK_DIVIDER_ONE_BASED, and table is NULL.  In drivers/clk/clk-divider.c,
-> _is_valid_div() always returns true without a table or
-> CLK_DIVIDER_POWER_OF_TWO, so divider_get_val() clamps the result to [0, 15].
->
-> That makes the value < 0 check unreachable dead code, so an invalid rate
-> cannot corrupt REG_DSI_14nm_PHY_CMN_CLK_CFG0 as the commit message claims.
+> Should the smp_wmb() and reordered *dir write be part of this commit?
+After thoughts of one day, smp_wmb() is not necessary here. 
+kvm_ptw_dir() is clear PTE entry of old dir, and then set old dir entry 
+with new invalid dir entry. The sub-dir entries of new dir page is set 
+at boot state already, so  smp_wmb() is not necessary.
 
+Will keep the minimal modification and remove smp_wmb() in next patch.
 
-Agreed. In 10 and 12 patches the divider_get_val() error path is currently
-unreachable:
-
-- clk: sprd: sprd_div_helper_set_rate() passes table = NULL and flags = 0.
-- drm/msm/dsi: the 14nm post-divider uses width 4,
-   CLK_DIVIDER_ONE_BASED and a NULL table.
-
-> If this is kept as defensive cleanup, the commit message should say so and
-> drop the Fixes tag for f079f6d999cb ("drm/msm/dsi: Add PHY/PLL for 8x96")
-> to avoid unnecessary stable backports.
-
-
-In both cases _is_valid_div() accepts every divisor, so
-divider_get_val() cannot return -EINVAL today. I will keep the checks as
-defensive programming, update the commit messages to describe them that
-way instead of claiming a reachable register-corruption bug, and drop
-the Fixes tags from both commits.
-
-An updated revision will follow.
-
->
-> --
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261229-clk-divider-get-val-checks-v1-0-7a2384e5ab56@amlogic.com?part=12
-
---
-
-Jian
+Regards
+Bibo Mao
+> 
+> The commit message only mentions freeing page tables directly in
+> kvm_arch_flush_shadow_all(), yet both kvm_ptw_leaf() and kvm_ptw_dir()
+> add smp_wmb() and move *dir invalidation before list_add_tail() for all
+> _KVM_FLUSH_PGTABLE callers.
+> 
+> Because kvm_flush_range() also uses _KVM_FLUSH_PGTABLE, this silently
+> changes store ordering and adds a write barrier per freed table page on
+> the live kvm_arch_flush_shadow_memslot() path.
+> 
+> On the detached _KVM_FLUSH_LOCKLESS path in kvm_arch_flush_shadow_all(),
+> kvm->arch.pgd is already cleared under mmu_lock, so neither smp_wmb() nor
+> clearing *dir is needed before free_page().  If the ordering change is
+> needed for kvm_flush_range(), it should be split into its own commit.
+> 
 
