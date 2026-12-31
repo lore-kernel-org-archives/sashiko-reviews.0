@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798699060;
-	b=HoBtZ68ZofLEEs9udRDJ5bR4okre18zYtg0DivKb2xr4P/7uKYGs4+zyd0M5n3kpLIy/
-	 tQ4MH37hh5gI4L8idfhc4jrfdd5nmMGHRuW24yvo480yGrh84TI+MBo/29adxAYk5DNIY
-	 KM/V/IbQZ4AzCkL1Y4qCvQtrmoJmoHSPYh8dNmyhcvIVJrt7N56N1mmwmlmqRMCeEVGhF
-	 YfpC2KH1h4SgFX4lxzbT0SLM3wbizeiplvAYyZUZO4ZLmjXchpBxdWaJneBJjsUS7tmf0
-	 vToL0mNprPEi3giwsMKvlY397CqlYyqlkklv8vK9rrbETw1OC6bMN51Jv+6+yld0dxw==
+	t=1798699061;
+	b=EytjGRwuEmuXc5W9QLUOktwO0L7d0oGUYsKf/kmdpFvWW36mb7Kj604RZX99tjkQnFtK
+	 Mk/9E+SuF4Hir3atdKeOLUdAID4d6DrnnoZ7gV99R2yZ6JkdAG3tRoyvolg+7J7Em/r8H
+	 XX9oWlDc26F1FSJLXZVMvHuzgouFk3kNKEM+kSF67hSprEhSSCmby1JX2+bPfF32woWKw
+	 HV9qzwI0b920IVjjLhtnhd+Za2Qbt9CCTeCW69Au4e7ybslcaw9KF4X0kOPTX/VlXMyke
+	 8H/o0iw3FbCHq85RIuDuBJYvFdCZvInm6zBbPz6swzUYezG5P9Ri3jZcjBpegXFgJwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798699060;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798699061;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
-	bh=Pe/Wpb6b5Os849tDimnJPKlAiG28ndcNa+nEHZ+BQjE=;
-	b=xTFvIHM5ubMVsx/g7ks0YFN6/HmLOGMO4WBv2EEGpwfUdE1suCCrnvCpXrE2/92en9lV
-	 cQZFzsnVuighi2HHjEfj4ABQGfXk4z/g4BMZMwHErU4cjASQPVMEE1/FQ05/EM8f9vhUi
-	 t5jVJOeIC+S8xJKov+FdDfr7g/5zu8a+9EfFjIvd4JNrKMgDZwYIm5FW4UwevzhUXwW0L
-	 IXiKkfrNsrk1+6GbV2Jn5Y2cJT3GUeclkwSaJHHRujVnpfSyyV/mKZqAPOfK9sW3KtDLZ
-	 wOOrhaiv1gT8p454ahmFWvPqXVnjATDLeIBnuVaw9N+d7WGAamCL3UaYhYgeDuJrmNg==
+	bh=mpzI2pGXtD+M349Kg6Yo4ZcMdf8orSk46b0Te+7nFN0=;
+	b=fp9n5PNJW7i/17Ltmz0q3hB6uelMBB3RSXj85m9bpuzYdOq7SC9J59pYCg2Re0VdJYsf
+	 sSSSA+ChFl3jJVRPiIKjvju2jmsZdQ73bRh37T1b3D4ksJcJVrJYbwol1ph2KJ4eAKtWr
+	 3D5FkHgZzXllwya2f50ZVTJlEyMLhLs4wZNImcbKN/MXMiClvmvyCInDXXuRDY8lwx6CT
+	 D9Q/4T8QJj/EaRGkdw7/9pk33ai0/b97D6jNN+vC/8n3EqVkEsMI81tpdsBN6vQ+nwzNt
+	 Aq15urE1fvBayP4pm9bCFGKgFQPmOFhVvAE2eMNbMfBiRhsY3yt2Y177ie8HeBZaP/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.microsoft.com;
 	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=jZJcEEjg;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=a5QU1b8j;
 	arc=none smtp.remote-ip=13.77.154.182
 Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EF462606A31F
-	for <sashiko-reviews@lists.linux.dev>; Thu, 31 Dec 2026 06:37:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF462606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 964CD606A686
+	for <sashiko-reviews@lists.linux.dev>; Thu, 31 Dec 2026 06:37:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 964CD606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=jZJcEEjg
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=a5QU1b8j
 Received: from weh-cvm-dev-vm.y50bckvjo0hefgfnzfztsfttff.phxx.internal.cloudapp.net (unknown [20.169.55.37])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 3A4B820B716E;
+	by linux.microsoft.com (Postfix) with ESMTPSA id C85A620B716A;
 	Wed, 30 Dec 2026 22:37:34 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 3A4B820B716E
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com C85A620B716A
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
 	s=default; t=1798699054;
-	bh=Pe/Wpb6b5Os849tDimnJPKlAiG28ndcNa+nEHZ+BQjE=;
+	bh=mpzI2pGXtD+M349Kg6Yo4ZcMdf8orSk46b0Te+7nFN0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=jZJcEEjgFoWI5w1Yu/nTxIbg8L1T02O+tiufp0rH5wglWd0vguIGFslkP0dHqDfyO
-	 MleMYDoAJ0wK/hAeIwCEl0qm2wph/GBOHoFHMMep8BSp0AScqmtcVaIShC/V7pYTqI
-	 kkI+XxcIc7i0hCyja1PSvV4qrMdVDXPxAuYIbKU8=
+	b=a5QU1b8jAzfZN6zgN++vQ8Tli5btaiLDlb3Tmxg7UtINFVzDuPKRh1aqNRxNq8kpX
+	 tvDXAM3jVvrXU/7aQckmpLCOES5Uw/ZJgTA2fCHYda8mJcYeSLcC7MmnZXwU6t52ot
+	 24jNVgRIG5qc4aA+rJ4Vs4CHf5UbRP4llAVA5KdI=
 From: Wei Hu <weh@linux.microsoft.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: linux-hyperv@vger.kernel.org
-Subject: Re: [PATCH v9 08/13] mshv: track per-page host access for encrypted regions
-Date: Thu, 31 Dec 2026 06:37:22 +0000
-Message-ID: <mshv-snp-v10-reply-p08-weh@linux.microsoft.com>
+Subject: Re: [PATCH v9 09/13] mshv: add ordered SEV-SNP teardown and retired-region reclamation
+Date: Thu, 31 Dec 2026 06:37:23 +0000
+Message-ID: <mshv-snp-v10-reply-p09-weh@linux.microsoft.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <sashiko-outbox-290222@kernel.org>
-References: <20261026141512.2987985-1-weh@linux.microsoft.com> <20261228101345.4087506-1-weh@linux.microsoft.com> <20261228101345.4087506-9-weh@linux.microsoft.com> <sashiko-outbox-290222@kernel.org>
+In-Reply-To: <sashiko-outbox-290227@kernel.org>
+References: <20261026141512.2987985-1-weh@linux.microsoft.com> <20261228101345.4087506-1-weh@linux.microsoft.com> <20261228101345.4087506-10-weh@linux.microsoft.com> <sashiko-outbox-290227@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -61,75 +61,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Thanks for pointing out the cleanup and scan costs in the PFN audit.
+Thanks for the review.
 
-> - [High] mshv: IRQ-off xa_destroy() stall and slab bloat in PFN
->   duplicate audit
+> - [Medium] mshv: NULL deref in partition_debugfs_remove() on failed init
+>   rollback
 
-For v10 I'll erase the successfully inserted PFNs one at a time and
-reschedule periodically outside the XArray lock. xa_destroy() can
-then handle any small remainder from a failed insertion rather than
-walking the whole populated array with interrupts disabled. The alias
-checks, including the checks against retired regions, stay in place.
+This is the same missing stats entry noted on patch 02. V10 checks for
+the entry before removal and still lets close retry finalization.
 
-> - [Medium] mshv: quadratic O(M * N) PFN rescan under pt_mutex on region
->   mapping
+> - [Medium] mshv: hv_call_set_partition_property_raw() misses
+>   hv_deposit_memory() retry
 
-This doesn't reduce peak temporary slab usage or eliminate the scan of
-existing pinned PFNs under pt_mutex. Rescheduling doesn't drop that
-mutex. I'll defer changing the scan or adding a persistent PFN index
-until measurements show that the cost justifies the extra bookkeeping.
+The two teardown property writes don't use the userspace passthrough
+deposit-and-retry path. That's also how the 6.6 and 6.18 Dom0 teardown
+paths worked before the raw-status helper was introduced. A failure of
+either write doesn't skip the checked finalization, and we still retain
+the backing if finalization fails.
 
-> - [Medium] mshv: bitmap_fill() overflow in
->   mshv_region_host_access_init() near UINT_MAX
+I traced the final raw statuses after any async completion on Hyper-V
+10.0.29708.1003. For three normal v10 SNP guest shutdowns, clear-control
+returned 0x0 and INSECURE_DIRTY returned 0x100000000 (success in the
+low 16 bits). Incomplete cases that reached the writes returned 0x7
+or 0x1005 for clear-control, and 0x7 or 0x100000000 for INSECURE_DIRTY.
+The created-only case did not reach either write. None of the observed
+statuses matched hv_result_needs_memory(), and the partition and pin
+counts returned to baseline. I'll leave the retry policy unchanged in
+v10; this does not rule out a memory-needed result on another setup.
 
-Thanks for catching the arithmetic wrap. I checked the allocation path
-on the posted x86-64 base. Every affected page count requires exactly
-2 GiB for the four bitmaps: BITS_TO_LONGS() rounds in 64-bit arithmetic.
-That exceeds the kmalloc() size limit, and kvmalloc() rejects requests
-above INT_MAX before trying vmalloc(). The allocation therefore cannot
-succeed, so neither bitmap_fill() call is reached. The reported
-incorrect host-access state cannot occur on this base.
+> - [Medium] mshv: unbounded pt_retired_regions scan under spinlock on
+>   region creation
+> - [Medium] mshv: missing cond_resched() across small regions in
+>   mshv_check_dup_pfns_list()
 
-> - [Medium] mshv: single-partition PFN audit allows cross-partition SPA
->   aliasing
+For the scheduling points, v10 checks retired overlaps under pt_mutex
+after dropping the active-list spinlock. It also reschedules between
+regions in the duplicate-PFN scan so the inner-loop check isn't the
+only opportunity to yield.
 
-The PFN audit is intentionally partition-local: it protects MSHV's
-per-partition bookkeeping, not cross-partition isolation. Hyper-V is
-responsible for enforcing backing-page ownership and permissions across
-partitions. MSHV relies on Hyper-V to reject conflicting changes without
-changing that page's state. I'll keep the audit partition-local in v10.
+> - [Medium] mshv: redundant mshv_region_invalidate() pass in
+>   mshv_region_destroy()
 
-> - [Low] mshv: undocumented locking contract on new host-access fields
->   and helpers
-
-For host-access state, v10 documents that pt_mutex serializes the live
-ioctls. Final reclaim is exclusive after the last partition reference
-and takes mreg_mutex. This documents the locking; it doesn't change it.
-
-> - [Medium] mshv: per-4K-page atomic assign_bit() overhead in host-access
->   updates
-> - [Medium] mshv: mshv_region_share() demotes 2M pages to 4K on unaligned
->   run ends
-
-I ran three four-vCPU, 1 GiB Cloud Hypervisor SNP guests on each revision,
-using the same VMM and images on Hyper-V 10.0.29708.1003. Median
-v9/v10 launch-to-login time was 19.23/19.28 s, and API shutdown-to-exit
-was 308/320 ms. The region bitmap-update loops used 21.49/21.87 ms of CPU
-over the guest lifetime, including 10.72/10.96 ms in terminal reclaim.
-The ioctl bitmap-update loops used another 4.17/3.77 ms. These are loop
-costs including bookkeeping, not timings of the bitmap operations alone.
-
-Terminal recovery used both page sizes and completed the full 1 GiB:
-v9 submitted 207-252 batches of 4 KiB entries (32,256-33,280 entries)
-and 2-3 batches of 2 MiB entries (447-449 entries). V10 submitted
-242-268 and 2-3 batches (32,768-33,280 and 447-448 entries). These
-are helper-level batches, not counts of internal hypercall retries.
-
-This covers mixed-granularity recovery on normal shutdown, not an
-injected live PSP failure. The Linux bases differ, so the elapsed times
-don't isolate any one patch. I'll keep the bitmap updates, state-run
-recovery, and 2 MiB checks unchanged for v10.
+The second invalidation scans the already-cleared array; it doesn't
+unpin the pages again. On the 1 GiB SNP guests I matched the destroy
+scan to the earlier reclaim of the same partition's 262,144-page
+region. The median wall time for that second pass was 0.255 ms on v9
+and 0.257 ms on v10 (three runs each). I'll keep it for now rather than
+change the per-region reclaim ordering or add a skip without tracking
+that invalidation completed.
 
 Thanks,
 Wei
