@@ -1,59 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798684056;
-	b=SW3ckrlBZFvhoOWTU9iMg4ZDesIl9b8fqNAhZQQSA4c0xN+XR1KOwIFqJFzubokcjFd1
-	 dSWFrq7AFIMe0ijcXeFC5/Wz+vM4qsi4/zUYrq9Eox6srI+snPDtca78FF4Qlt1bYO7hJ
-	 j8cnsicFVRaUlbDSrDvSJ4mII5pP2o2LKy3fBXimXyc1iEwZB/4+mNOT12escE1CCUNz6
-	 /WhZUOth57iOh8AxTbTLVQxAe1MuxdOQKFMpATcg0Q48ZBP1SdPnwvqZ9fRg9PY1NMZmU
-	 pdhnBtdlBxKBY2nAm/IavoUWEhtHIqdUcNeyjxY7DiAz6zNNv+FfEHmc6KC8DF+2H0w==
+	t=1798684112;
+	b=hfFMx5Bdr/HoNoYFbRneCdZnRb9OXp0xioirpYHAIbeoGSfM1Lb5m6pqoC111YZDWjew
+	 xbVK7Vl6nD6ZxJxt2c9tsTS3Plvbl1VX5ehzWaP5yG4L0iEBLYx2rsGoeoWHccdTg6NKN
+	 LkGh9B3/l0WtT62EEkcDy+DHqfjc7RipSRjB/fr0qztDBm2a6WWd3KPFhov7tA0U0pN6U
+	 IwXQK4rKle20fmGwCgOY9Iy9Y1O9S9N9YjER5SJh1kNvOGtcwnoncf6dfd1P1ADTniQ+J
+	 IPbWbNJrjXAsIr6Ai1euktn7uBKhwMzxMmLypwuNqgibxAonJmbAeCs852f/4l7M4gQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798684056;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=znEZVpbCEgxo+o6ZKqXzt+IPSYqGyW8xxmLzzTMrRWg=;
-	b=zPvgUvA/8cjhI3hHo0eGZnMHflSW2K0JboFZ1wuKktq2qxSl+6WcxZBMc4+XjVxALpGf
-	 W8VC+j7EweOY3NHWiQwc6jq8E+M7puTda6eQlONe4ZKPrpeva4EdtKXxJcvLTBRBCcTmD
-	 e9oFqmnSNM5KrZmobzugY4IdvQQVO5DHbcdyWh3p9mQegD/Vt0G2x4XPbdg4zluRcI0gf
-	 xabcvfL4nHiAFdtMP8BjPmWJ5Gj+x6EHRUucD/wSN92qK0IzYffUnqcpHW6GaEcl/2GkV
-	 FMP9xtd3YqqlN0ocUR7bS7nyo5paPzCZb+hAxjnW+Ovli+kcxglvzL41Wsr2XnzS0jg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798684112;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=yYcoV3dAqjlvSjFy0ocMAnnCN5xurEkoZh9DoOQ/gG4=;
+	b=KBpehlUrANuRPXVg7En3UoyZ7yoBIbHLpitEFe+PwvxfBsBx1fbeX4X/jGU2ukRe+UFZ
+	 PXyUXxBi4Mn2vS/qQtGUxLbr5SlN8pKIq4QzXEWMyzQgLmJS0B9SZr5t3dRlLLeQ+fA6G
+	 sUEr3sKgWaWPjjFCC0EENFxXAjso+Jtuj5Mizd653/ZIaP/idqyxkO99CMIqVw0GIkKvg
+	 FktFWQPihQhC60doAwwBwH5pmHuXe7OGGpxDjPEWmiQWEZmuts1nLw43yCjxy/6oscXIP
+	 uOflQfJaM7OgwfaOJs05D2OWiuDuVKRn3nWLEahzgyhMWOp8D1Pg75RU9J0DDS4VakQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ygqs8jzm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=pN+Xk+yW;
+	arc=none smtp.remote-ip=115.124.30.99
+Received: from out30-99.freemail.mail.aliyun.com (out30-99.freemail.mail.aliyun.com [115.124.30.99])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B39BF606A31F
-	for <sashiko-reviews@lists.linux.dev>; Thu, 31 Dec 2026 02:27:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E1E5606A31F;
+	Thu, 31 Dec 2026 02:28:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E1E5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ygqs8jzm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2ACB71F000DA;
-	Thu, 31 Dec 2026 02:27:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1798684056;
-	bh=znEZVpbCEgxo+o6ZKqXzt+IPSYqGyW8xxmLzzTMrRWg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=ygqs8jzmAlR4h0jDgJj5jH0M54NhkW1gTuha6nZSM0mAAAxkbtA9l96e1YkswFp/P
-	 9oEkYcIDPusA8b6418TnrGemYgQ5Ykr6EylKAu29VZq3lNymM7Qc0J1k3e6Tp2Irn2
-	 xr53fFGp9fT4tMWIx2Ol5+ph4M/5xo+vJsphTO84=
-Date: Wed, 30 Dec 2026 18:27:35 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: sashiko-bot@kernel.org, "Michal Hocko" <mhocko@suse.com>,
- linux-mm@kvack.org, "Robert Kolchmeyer" <rkolchmeyer@google.com>,
- "Johannes Weiner" <hannes@cmpxchg.org>, "Shakeel Butt"
- <shakeel.butt@linux.dev>, "Muchun Song" <muchun.song@linux.dev>,
- "Roman Gushchin" <roman@kernel.org>, "Michal Hocko" <mhocko@kernel.org>,
- "Roman Gushchin" <roman.gushchin@linux.dev>
-Subject: Re: [PATCH 3/4] memcg: do not skip draining completely on
- contention
-Message-Id: <20261230182735.0772a508c8b171a42b03e08e@linux-foundation.org>
-In-Reply-To: <sashiko-outbox-293480@kernel.org>
-References: <e0a356c2f0bc4db08483e21f4409601e.0@linux-foundation.org>
-	<e0a356c2f0bc4db08483e21f4409601e.3@linux-foundation.org>
-	<sashiko-outbox-293480@kernel.org>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=pN+Xk+yW
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1798684108; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=yYcoV3dAqjlvSjFy0ocMAnnCN5xurEkoZh9DoOQ/gG4=;
+	b=pN+Xk+yWMjJvxq2X5kwC82tupEtIoqsXRKm/M0rJAfBjVyFzhQE6Vb57QJA8DEVp217IHSkgFIKmh8+hy5oYZH6hXSvvjxXeD18MbP24mTWKBYVkZJX12shQex5/kqseqrwZ3fqtiNZZXSN0PPJGFa59zzvSvvoat2knbDhn6fU=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R151e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038246;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=9;SR=0;TI=SMTPD_---0XJ6jw86_1798684107;
+Received: from 30.180.33.101(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XJ6jw86_1798684107 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Thu, 31 Dec 2026 10:28:28 +0800
+Message-ID: <cf33ae12-162b-4ed4-a38d-c71ea7ea2924@linux.alibaba.com>
+Date: Thu, 31 Dec 2026 10:28:26 +0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -62,408 +52,135 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] jbd2: use BH_Verified instead of NULL j_sb_buffer for
+ superblock validity
+To: sashiko-reviews@lists.linux.dev, Jan Kara <jack@suse.cz>
+Cc: linux-ext4@vger.kernel.org, ocfs2-devel@lists.linux.dev, tytso@mit.edu,
+ Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Heming Zhao <heming.zhao@suse.com>
+References: <20261231013641.1686263-1-joseph.qi@linux.alibaba.com>
+ <sashiko-outbox-293475@kernel.org>
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+In-Reply-To: <sashiko-outbox-293475@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On Thu, 31 Dec 2026 02:06:25 +0000 sashiko-bot@kernel.org wrote:
 
+
+On 12/31/26 9:46 AM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [High] jbd2: BH_Verified on superblock aliases ext4 metadata causing
+>   OOB read
+> - [Low] jbd2: unconditional -EIO overwrite of writeback err in
+>   jbd2_journal_destroy()
+> - [Low] jbd2: inaccurate commit message rationale for superblock writer
+>   guards
+> --
 > 
-> > memcg: do not skip draining completely on contention
-> >
-> > since 6d3d6aa22af3 ("mm: memcontrol: remove synchronous stock draining
-> > code") drain_all_stock bails out if there is other caller trying to do
-> > the same. try_charge_memcg and other callers will not try to drain more
-> > than once. If the initial run bailed early while contending caller
-> > ran under an unrelated hierarchy we end up reclaiming or even OOMing
-> > while there are pcp cached charges still lingering.
-> >
-> > Fix this by returing early returin from drain_all_stock so that callers
-> > can decide to retry later on.
-> >
-> > Link: https://patch.msgid.link/20261230095927.237372-3-mhocko@kernel.org
-> > Fixes: 6d3d6aa22af3 ("mm: memcontrol: remove synchronous stock draining code")
-> > Signed-off-by: Michal Hocko <mhocko@suse.com>
-> > Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-> > Reported-by: Andrew Morton <akpm@linux-foundation.org>
-> > Tested-by: Andrew Morton <akpm@linux-foundation.org>
-> > Cc: Robert Kolchmeyer <rkolchmeyer@google.com>
-> > Cc: Johannes Weiner <hannes@cmpxchg.org>
-> > Cc: Shakeel Butt <shakeel.butt@linux.dev>
-> > Cc: Muchun Song <muchun.song@linux.dev>
-> > Cc: Roman Gushchin <roman@kernel.org>
-> > Cc: Michal Hocko <mhocko@kernel.org>
-> > Cc: Roman Gushchin <roman.gushchin@linux.dev>
+> commit 3d13539b196a515bcf4160a96c4c7e056068ce07
+> Author: Joseph Qi <joseph.qi@linux.alibaba.com>
+> 
+> jbd2: use BH_Verified instead of NULL j_sb_buffer for superblock validity
+> 
+> This commit replaces the NULL j_sb_buffer sentinel with the BH_Verified
+> buffer bit to track whether the journal superblock passed validation,
+> guarding superblock writes and teardown with buffer_verified().
+> 
+>> The other two writers only run on a loaded journal, and
+>> jbd2_journal_destroy() already checks the bit before calling
+>> jbd2_mark_journal_empty(), so they need no extra guard.
 > 
 > [Severity: Low]
-> Does the Fixes tag point to the right commit?  Commit 6d3d6aa22af3
-> ("mm: memcontrol: remove synchronous stock draining code") was a
-> refactor that folded drain_all_stock_async() into drain_all_stock(); the
-> mutex_trylock(&percpu_charge_mutex) bailout was already present from
-> commit 26fe61684449 ("memcg: fix percpu cached charge draining
-> frequency"), and the one-shot !drained guard in try_charge() was
-> introduced by commit b70a2a21dc9d ("mm: memcontrol: fix transparent huge
-> page allocations under pressure").
+> Is this rationale accurate for jbd2_mark_journal_empty() and
+> jbd2_journal_update_sb_log_tail()?
 > 
-> Should this be:
+> jbd2_journal_wipe() calls jbd2_mark_journal_empty() while asserting
+> !(journal->j_flags & JBD2_LOADED), and journal_reset() calls
+> jbd2_journal_update_sb_log_tail() during jbd2_journal_load() before
+> JBD2_LOADED is set.  They remain safe because jbd2_journal_wipe() runs
+> before journal_reset() can fail and journal_reset() returns -EINVAL
+> before updating the log tail, not because they only run on a loaded
+> journal.
 > 
->   Fixes: b70a2a21dc9d ("mm: memcontrol: fix transparent huge page allocations under pressure")
-
-yup.
-
-> > diff --git a/mm/memcontrol-v1.c b/mm/memcontrol-v1.c
-> > index b7f2868885071..332b3ea6c99f3 100644
-> > --- a/mm/memcontrol-v1.c
-> > +++ b/mm/memcontrol-v1.c
-> > @@ -1457,8 +1457,7 @@ static int mem_cgroup_resize_max(struct mem_cgroup *memcg,
-> >  		if (memcg_is_dying(memcg))
-> >  			break;
-> >  
-> > -		if (!drained) {
-> > -			drain_all_stock(memcg);
-> > +		if (!drained && drain_all_stock(memcg)) {
-> >  			drained = true;
-> >  			continue;
-> >  		}
+>> diff --git a/fs/jbd2/journal.c b/fs/jbd2/journal.c
+>> index 1351d6d012cc5..7833c62aadfad 100644
+>> --- a/fs/jbd2/journal.c
+>> +++ b/fs/jbd2/journal.c
 > 
-> [Severity: Medium]
-> Can mem_cgroup_resize_max() now fail immediately with -EBUSY when
-> percpu_charge_mutex is contended?
+> [ ... ]
 > 
-> Unlike the other callers, mem_cgroup_resize_max() has no retry counter
-> and breaks out with -EBUSY as soon as try_to_free_mem_cgroup_pages()
-> returns 0.  Skipping continue on contention falls straight into reclaim
-> without re-checking page_counter_set_max(), so if the excess usage sits
-> in per-CPU stocks or no pages are reclaimable, the resize fails with
-> -EBUSY without ever retrying drain_all_stock().
+>> @@ -1492,6 +1491,7 @@ static int journal_load_superblock(journal_t *journal)
+>>  		journal_fail_superblock(journal);
+>>  		return err;
+>>  	}
+>> +	set_buffer_verified(bh);
+>>  
+>>  	journal->j_tail_sequence = be32_to_cpu(sb->s_sequence);
+>>  	journal->j_tail = be32_to_cpu(sb->s_start);
+> 
+> [Severity: High]
+> Can setting BH_Verified on the journal superblock buffer bypass ext4
+> metadata verification and cause an out-of-bounds read?
+> 
+> For an internal ext4 journal, jbd2_journal_init_inode() shares
+> sb->s_bdev's buffer cache with ext4, where BH_Verified is already used as
+> an untyped flag indicating a block passed ext4 metadata checks (in
+> __read_extent_tree_block(), ext4_validate_block_bitmap(),
+> __ext4_read_dirblock(), and ext4_xattr_check_block()).
+> 
+> On a corrupted image whose journal inode extent tree has a second index
+> entry pointing to the journal superblock physical block,
+> ext4_setup_system_zone() -> ext4_protect_reserved_inode() maps that block
+> via __read_extent_tree_block(), sees buffer_verified(bh) set, and skips
+> __ext4_ext_check().  ext4_ext_binsearch() then interprets bytes 2..3 of
+> JBD2_MAGIC_NUMBER (0xc03b3998) as eh_entries = 0x9839 (38,969) and reads
+> ~228 KB past the 4 KB buffer.
+> 
+> Conversely, ext4 paths calling clear_buffer_verified() on an aliased
+> buffer will cause subsequent jbd2_write_superblock() calls to fail with
+> -EIO.  Tracking superblock validity in a journal->j_flags bit instead of
+> BH_Verified would avoid cross-layer aliasing.
+> 
 
-Yes.  Previously we'd give page_counter_set_max() another attempt even
-if the drain was skipped.  Now we can go straight to reclaim and return
--EBUSY if that frees nothing.
+This looks real, and seems we can't reuse BH_Verified here.
+Or we can introduce a new jbd2 flag, e.g. JBD2_SB_VERIFIED(0x040) to do
+this job.
+Hi Jan, what's your opinion?
 
-Probably of little consequence.  The extra attempt would only have
-succeeded if someone else had reduced the usage sufficiently in the
-meantime, and the interval between the two attempts is very short
+Thanks,
+Joseph
 
 > [ ... ]
 > 
-> > diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-> > index e870722173e1a..241638971ac47 100644
-> > --- a/mm/memcontrol.c
-> > +++ b/mm/memcontrol.c
-> > @@ -2413,14 +2413,15 @@ static bool schedule_drain_work(int cpu, struct work_struct *work)
-> >  /*
-> >   * Drains all per-CPU charge caches for given root_memcg resp. subtree
-> >   * of the hierarchy under it.
-> > + * Returns false if bailed out due to contention.
-> >   */
-> > -void drain_all_stock(struct mem_cgroup *root_memcg)
-> > +bool drain_all_stock(struct mem_cgroup *root_memcg)
-> >  {
-> >  	int cpu, curcpu;
-> >  
-> >  	/* If someone's already draining, avoid adding running more workers. */
-> >  	if (!mutex_trylock(&percpu_charge_mutex))
-> > -		return;
-> > +		return false;
+>> @@ -2186,7 +2193,8 @@ int jbd2_journal_destroy(journal_t *journal)
+>>  	}
+>>  
+>>  	if (journal->j_sb_buffer) {
+>> -		if (!is_journal_aborted(journal)) {
+>> +		if (!is_journal_aborted(journal) &&
+>> +		    buffer_verified(journal->j_sb_buffer)) {
+>>  			mutex_lock_io(&journal->j_checkpoint_mutex);
+>>  
+>>  			write_lock(&journal->j_state_lock);
 > 
-> [Severity: Medium]
-> Can returning false on all percpu_charge_mutex contention amplify a
-> single cgroup drain into N serialized global scans?
-
-Yes, although tasks can exhaust their reclaim retries without ever
-acquiring the mutex, and later scans needn't find any work to
-queue.
-
-Potentially significant on large machines with many tasks hitting the
-same limit simultaneously.  Even if there's nothing left to drain, each
-successful acquisition of the mutex can result in a walk of all online
-CPUs and examination of both sets of stocks.  OTOH, these tasks are
-already performing direct reclaim, which can be considerably more
-expensive than the stock scan.
-
-> > @@ -2911,8 +2914,7 @@ static int try_charge_memcg(struct mem_cgroup *memcg, gfp_t gfp_mask,
-> >  	if (mem_cgroup_margin(mem_over_limit) >= nr_pages)
-> >  		goto retry;
-> >  
-> > -	if (!drained) {
-> > -		drain_all_stock(mem_over_limit);
-> > +	if (!drained && drain_all_stock(mem_over_limit)) {
-> >  		drained = true;
-> >  		goto retry;
-> >  	}
+> [Severity: Low]
+> Does keeping journal->j_sb_buffer non-NULL make the else branch
+> unconditionally overwrite err with -EIO?
 > 
-> [Severity: Medium]
-> Does skipping goto retry on contention regress blocking __GFP_NORETRY
-> charges in try_charge_memcg()?
-
-Also yup.  We've lost a retry which these callers previously had.
-
-Probably a small effect for THP allocations.  We've already tried
-direct reclaim and found insufficient margin, and a missed THP
-allocation will normally result in fallback to smaller pages.  However
-the lost retry could matter if another task has already initiated a
-drain of this memcg's stocks.
-
-Perhaps we should retain the unconditional retry after the first
-attempt to drain the stocks, then permit subsequent unsuccessful
-mutex_trylock()s to consume reclaim retries as usual.
-
-> > @@ -5119,8 +5120,7 @@ static ssize_t memory_max_write(struct kernfs_open_file *of,
-> >  		if (memcg_is_dying(memcg))
-> >  			break;
-> >  
-> > -		if (!drained) {
-> > -			drain_all_stock(memcg);
-> > +		if (!drained && drain_all_stock(memcg)) {
-> >  			drained = true;
-> >  			continue;
-> >  		}
+> Since journal_fail_superblock() no longer clears journal->j_sb_buffer,
+> journal->j_sb_buffer is always non-NULL here.  When
+> jbd2_check_fs_dev_write_error() returns a non-zero error right above this
+> block, it calls jbd2_journal_abort() and sets err = ret, so the else
+> branch always runs and overwrites err (such as -ENOSPC or -EROFS) with
+> -EIO, making err = ret dead code.
 > 
-> [Severity: Medium]
-> Can these reclaim loops still reclaim prematurely or trigger OOM while
-> drained is false under percpu_charge_mutex contention?
+> Also, after a journal_reset() failure with no writeback error,
+> jbd2_journal_destroy() now returns -EIO instead of 0, which is not
+> mentioned in the commit message.  Guarding the assignment with
+> "if (!err) err = -EIO;" would preserve the original writeback or
+> checkpoint error.
 > 
-> In memory_high_write() and memory_max_write(), skipping continue on
-> contention enters try_to_free_mem_cgroup_pages() immediately while
-> per-CPU cached charges are still lingering, without re-checking nr_pages
-> against the limit.
-> 
-> Because drain_all_stock() returns false without waiting, a memcg with
-> empty reclaimable LRUs can burn all MAX_RECLAIM_RETRIES while
-> percpu_charge_mutex is still held and reach mem_cgroup_out_of_memory()
-> (or mem_cgroup_oom() in try_charge_memcg()) with drained still false.
-
-Yes.  Also, even if we successfully queue the drain workers we can
-exhaust the reclaim retries before those workers have run.
-
-This is presently the most concerning Sashiko finding.  Particularly on
-large machines with small containers and little reclaimable memory. 
-Reclaim can exhaust its retries in a fraction of a millisecond while
-enough unused charge to satisfy the allocation remains cached on other
-CPUs.  I've reproduced unnecessary OOM kills by artificially delaying
-the drain workers.
-
-This problem predates the patch, which should reduce its frequency
-by giving us additional opportunities to initiate a drain.
-
-I've been looking at performing an unconditional drain scan immediately
-before the last counted reclaim retry in try_charge_memcg(), bypassing
-percpu_charge_mutex and waiting for outstanding drains with a timeout
-covering all CPUs (below).  It's a good patch but I think far too much
-for a -stable thing.
-
-I'll do another round of targeted testing, see which (if any) of
-Sashiko's findings are worth addressing here.
-
-
-
-From: Andrew Morton <akpm@linux-foundation.org>
-Subject: mm/memcontrol: avoid OOM kills while stock drains are pending
-Date: Wed, 30 Dec 2026 02:23:49 -0800
-
-Robert Kolchmeyer reproduced an OOM kill in a container using only
-about 29MB of its 50MB limit [1].  A charging task can exhaust its reclaim
-retries while other CPUs still hold enough unused charge to satisfy
-the allocation.
-
-Michal Hocko proposed calling flush_work() for each relevant page and
-object stock before decrementing the reclaim retry count [2].  If
-either kind of work was flushed, his patch retries the charge without
-consuming a retry.  This can repeat the scan on each unsuccessful
-pass through reclaim.  Completing a work item need not free enough
-charge for this task.
-
-Even repeated attempts to acquire percpu_charge_mutex can fail if
-other tasks are scanning the CPUs.  And a successful scan can cover
-the wrong subtree.  For example, a charge which initially failed at
-a child's limit can subsequently fail at the parent's limit.  Unused
-charges for siblings may then be enough to satisfy the charge.
-
-Before the last counted reclaim retry, scan for the memcg which is
-now over its limit, even if an earlier scan succeeded.  Bypass
-percpu_charge_mutex for this scan.  The mutex limits concurrent
-scans.  Each stock has its own FLUSHING_CACHED_CHARGE bit which
-scanners test and set atomically before requesting a drain.  The
-drain itself still runs under the local lock.
-
-Wait on FLUSHING_CACHED_CHARGE for page stocks which hold unused
-charges for this memcg or its descendants.  Request object stock
-drains as usual but do not wait for them.  Wake waiters when a
-worker clears the bit, a drain cannot be queued or a CPU goes
-offline.
-
-Check the available margin before each wait.  Share a 100ms timeout
-across all CPUs.  An unnecessary OOM kill is expensive enough to
-justify giving a delayed worker time to run, but the worker may
-itself be waiting for memory.  A fatal signal ends the wait.
-
-Do not repeat the wait scan if OOM handling restarts reclaim for the
-same charge.  Skip costly allocations and __GFP_RETRY_MAYFAIL charges
-because neither can invoke the memcg OOM killer.
-
-The final scan can overlap other scans.  Remote isolated CPUs are
-still skipped.  A different CPU can return enough charge while the
-task waits for the selected worker, and another task can consume
-returned charge before the retry.
-
-This patch changes only the charge path.  A blocking memory.max
-writer can retry a skipped scan, but once it has scanned the CPUs
-it does not wait for the workers.  If reclaim fails it can still
-call mem_cgroup_out_of_memory() and kill a task while other CPUs
-hold unused charge.
-
-Five such writes on an emulated ppc64le kernel with 64K pages caused
-no OOM kills.  Those runs used an earlier version with a fixed 1ms
-sleep in try_charge_memcg() and no retry of a skipped scan.
-
-Link: https://lore.kernel.org/20261228175443.1531068-1-rkolchmeyer@google.com [1]
-Link: https://lore.kernel.org/azOARAprF9M7BUnp@tiehlicka [2]
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Robert Kolchmeyer <rkolchmeyer@google.com>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Roman Gushchin <roman.gushchin@linux.dev>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Muchun Song <muchun.song@linux.dev>
-
-
- mm/memcontrol.c | 73 +++++++++++++++++++++++++++++++++++++++++-----------
- 1 file changed, 58 insertions(+), 15 deletions(-)
-
-diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-index 2416389..65e8047 100644
---- a/mm/memcontrol.c
-+++ b/mm/memcontrol.c
-@@ -45,6 +45,7 @@
- #include <linux/export.h>
- #include <linux/list.h>
- #include <linux/mutex.h>
-+#include <linux/wait_bit.h>
- #include <linux/rbtree.h>
- #include <linux/slab.h>
- #include <linux/swapops.h>
-@@ -2270,7 +2271,7 @@ static void drain_local_memcg_stock(struct work_struct *dummy)
- 
- 	stock = this_cpu_ptr(&memcg_stock);
- 	drain_stock_fully(stock);
--	clear_bit(FLUSHING_CACHED_CHARGE, &stock->flags);
-+	clear_and_wake_up_bit(FLUSHING_CACHED_CHARGE, &stock->flags);
- 
- 	local_unlock(&memcg_stock.lock);
- }
-@@ -2410,18 +2411,10 @@ static bool schedule_drain_work(int cpu, struct work_struct *work)
- 	return true;
- }
- 
--/*
-- * Drains all per-CPU charge caches for given root_memcg resp. subtree
-- * of the hierarchy under it.
-- * Returns false if bailed out due to contention.
-- */
--bool drain_all_stock(struct mem_cgroup *root_memcg)
-+static void __drain_all_stock(struct mem_cgroup *root_memcg)
- {
- 	int cpu, curcpu;
- 
--	/* If someone's already draining, avoid adding running more workers. */
--	if (!mutex_trylock(&percpu_charge_mutex))
--		return false;
- 	/*
- 	 * Notify other cpus that system-wide "drain" is running
- 	 * We do not care about races with the cpu hotplug because cpu down
-@@ -2441,8 +2434,8 @@ bool drain_all_stock(struct mem_cgroup *root_memcg)
- 			if (cpu == curcpu)
- 				drain_local_memcg_stock(&memcg_st->work);
- 			else if (!schedule_drain_work(cpu, &memcg_st->work))
--				clear_bit(FLUSHING_CACHED_CHARGE,
--					  &memcg_st->flags);
-+				clear_and_wake_up_bit(FLUSHING_CACHED_CHARGE,
-+						      &memcg_st->flags);
- 		}
- 
- 		if (!test_bit(FLUSHING_CACHED_CHARGE, &obj_st->flags) &&
-@@ -2457,11 +2450,53 @@ bool drain_all_stock(struct mem_cgroup *root_memcg)
- 		}
- 	}
- 	migrate_enable();
--	mutex_unlock(&percpu_charge_mutex);
-+}
- 
-+/* Return false if another caller is already scanning the CPUs. */
-+bool drain_all_stock(struct mem_cgroup *root_memcg)
-+{
-+	if (!mutex_trylock(&percpu_charge_mutex))
-+		return false;
-+
-+	__drain_all_stock(root_memcg);
-+	mutex_unlock(&percpu_charge_mutex);
- 	return true;
- }
- 
-+static void wait_for_stock_drain(struct mem_cgroup *memcg, unsigned int nr_pages)
-+{
-+	unsigned long deadline;
-+	int cpu;
-+
-+	/*
-+	 * Earlier scans may have lost the trylock or covered only a child
-+	 * of the memcg now over its limit.  Scan even if another scan is
-+	 * in progress.  Each stock has its own bit to exclude other drainers.
-+	 */
-+	__drain_all_stock(memcg);
-+
-+	/* Give all pending page stock drains a single timeout. */
-+	deadline = jiffies + msecs_to_jiffies(100);
-+	for_each_online_cpu(cpu) {
-+		struct memcg_stock_pcp *stock = &per_cpu(memcg_stock, cpu);
-+		unsigned long now;
-+
-+		if (!test_bit(FLUSHING_CACHED_CHARGE, &stock->flags) ||
-+		    !is_memcg_drain_needed(stock, memcg))
-+			continue;
-+
-+		if (mem_cgroup_margin(memcg) >= nr_pages)
-+			break;
-+
-+		now = jiffies;
-+		if (time_after_eq(now, deadline))
-+			break;
-+		if (wait_on_bit_timeout(&stock->flags, FLUSHING_CACHED_CHARGE,
-+					TASK_KILLABLE, deadline - now))
-+			break;
-+	}
-+}
-+
- static int memcg_hotplug_cpu_dead(unsigned int cpu)
- {
- 	struct memcg_stock_pcp *memcg_st = &per_cpu(memcg_stock, cpu);
-@@ -2477,7 +2512,7 @@ static int memcg_hotplug_cpu_dead(unsigned int cpu)
- 	 * clear the flags here to make these stocks drainable again once
- 	 * the CPU comes back online.
- 	 */
--	clear_bit(FLUSHING_CACHED_CHARGE, &memcg_st->flags);
-+	clear_and_wake_up_bit(FLUSHING_CACHED_CHARGE, &memcg_st->flags);
- 	clear_bit(FLUSHING_CACHED_CHARGE, &obj_st->flags);
- 
- 	return 0;
-@@ -2933,8 +2968,16 @@ retry:
- 	if (nr_reclaimed && nr_pages <= (1 << PAGE_ALLOC_COSTLY_ORDER))
- 		goto retry;
- 
--	if (nr_retries--)
-+	if (nr_retries--) {
-+		/* Wait only once, and only if this charge can invoke OOM. */
-+		if (!nr_retries && !passed_oom &&
-+		    nr_pages <= (1 << PAGE_ALLOC_COSTLY_ORDER) &&
-+		    !(gfp_mask & __GFP_RETRY_MAYFAIL)) {
-+			wait_for_stock_drain(mem_over_limit, nr_pages);
-+			drained = true;
-+		}
- 		goto retry;
-+	}
- 
- 	if (gfp_mask & __GFP_RETRY_MAYFAIL)
- 		goto nomem;
-
 
