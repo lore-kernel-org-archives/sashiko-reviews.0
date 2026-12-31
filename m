@@ -1,66 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798682072;
-	b=sox53X7tDXqKBNHaDn20twfO1zetR3YskuRaxe3KT+ObVPtwx2mZgBYV1Aoizy/xLHMv
-	 tL1fAzdLKoXaBLvm7uWzHqjO4KqKZoGbU+ti4g2CYlmrn/0xBy+37V1gTezOBipgb2fOh
-	 /z0Wk1mo2ToGFoF3R+N7gF6hE+F/Jb+TGL5LnuRMq7/g/I5xHXZjpgcUkFZ1ZFEFVctu4
-	 nxXrFOp3eQUxXBHz51qz79O8vzOLcIStvy3m5HjYbPnFzhEGZSEz8rJJrV81nfyIX0Vqw
-	 Pch6WnRF/4ccT0RjmUnTkEl2Xm0K1AuEdJmtW4h7JL4chL925KDWr6O0+lfUz0B9mnw==
+	t=1798682657;
+	b=SKJ7iQ4/CqWavqdwGWPCQpi+eEkg0Yfh8INaS1BDCQXEAE8eoImbu3mjcZtXxfDpt0EK
+	 9D3H4ot/HVJSgdaThQdL1w8D202V0g/3NNdPvxIZ/gKBkx6zVR89zjX0XWq16CQoyG4ym
+	 sl9rEeXknlWK0pJpHrewtGoQL2kcosStl5DpOM/Wv9Q8R/d8ROT2CdUcDpy1xmzl2oRDe
+	 rBw0EzQa7mCF6SVzEFccpU6Lo/IN5cBTU+s5On8yYmYUKhplwLecPiBDlfDHg516Ar966
+	 K6vL+mDrSWTwnhA936PxNqnUz8NsLnM6b5c9X6iv9ZpjHa8TV330bW3zCb2WG8SqTxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798682072;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=UV+Hmn+lBmVSR429fQHRytc8dEKnxob4wHetDgLGmRo=;
-	b=MSYwNr2lxzm34lU17eDQuKAuStGulhNgPceyCF5DgGO9SfkujQmBVp59GujcDSNe42qb
-	 ggquss6e0K/Gii9Ut6a1PpI2ZlTF5hVXpnC3b8C5nDuAX1dJIJOBpu930flxfYrK7TIpN
-	 q9Ccj8Js5jbODAKYAs+6irYRxUzpoNP+B6qa7HjYEICtwGnOzJpXJLISGeKEUhRknxtC4
-	 gY6aEF7256UQDhuX+h+/Ma+9qPW+yjCJYsrZP1rP01e4JvbtHDK5JpQtPHE4ZTN3pMETn
-	 euSKjq/VvFsgt2cJmiVPLoG1/pim6cr0IhuO2hbroOggiRFY3p7JH/JVLw7PiqHaeQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798682657;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=lbE4g6NW/SBLykF/4tKCAbRYcV9g0UY40c3rZyVhKj4=;
+	b=k9XxRvgPdWGg/J7Xf9sL2yknogZhm7juUg5GJWxmUU94Or7jWLxFVT9tvEIt63NITI/f
+	 NF2Pfk9mhlOMRtmuHDqGDdZtWhmqWEiiFl//N8L7xJCmaSGHqLFDNmmUbHtFW3u0O3/pj
+	 6iR8a0ZoSt5efqxMsI09lIeorCSl5rfKn4W4W1W8AkL1T9gW66kZvktcKoqSAuKCJcteR
+	 BSk6i6DVbY9SDbU0Wj/DMkaiCjwGmBIKLypJ+/G7Pz/3w5/RgMludo1NB1khKk31KCsH2
+	 bp/ins2GS7xh20Ipq6aWjdurJ+JnvkvyNxfh8n595BDi1Hs1XpFGPLuNQfNBSqKqkyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=acm.org;
-	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=OZFqy+YY;
-	arc=none smtp.remote-ip=199.89.1.16
-Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LRHgl0xu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E34C606A683
-	for <sashiko-reviews@lists.linux.dev>; Thu, 31 Dec 2026 01:54:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E34C606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C90ED606A31F;
+	Thu, 31 Dec 2026 02:04:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=OZFqy+YY
-Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4k093q5qh6zlfvpW;
-	Thu, 31 Dec 2026 01:54:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
-	content-transfer-encoding:content-type:content-type:in-reply-to
-	:from:from:content-language:references:subject:subject
-	:user-agent:mime-version:date:date:message-id:received:received;
-	 s=mr01; t=1798682070; x=1801274071; bh=UV+Hmn+lBmVSR429fQHRytc8
-	dEKnxob4wHetDgLGmRo=; b=OZFqy+YYpFBdaq/rqKKm1WGBWMBZiDgLXxpW+b18
-	rkrotRalZA2vvJmfvJQiNHGFS2QTEwIY7S8ZsXQ5dMaTMZyRdCEjw7ye2ZkuygdV
-	rLmzbA+8agpCFLeHCabZMXAIwukOKt9ShoE6v2SnA18E6IbWJ2nEOuDR90d4v5J6
-	8+K7BaopKgmGygAmtN6ume7tmCwFqc0Mlr11CQEUmkAkWY6sgkPxgbKs1qyifSnv
-	nb8geeaz4yvlEpBf1Vh8pQTH6NJdx+fCv1et5cYm7PRlNqkIzsBlRsdOrlxK3Ope
-	fuRRm5K3F0AhoF4qYhCKiHjIa86rfQf2q0BxJdfybINPmw==
-X-Virus-Scanned: by MailRoute
-Received: from 013.lax.mailroute.net ([127.0.0.1])
- by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id INhI0LtqwWzp; Thu, 31 Dec 2026 01:54:30 +0000 (UTC)
-Received: from [192.168.51.14] (c-24-6-239-25.hsd1.ca.comcast.net [24.6.239.25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4k093p4qjyzlfvpM;
-	Thu, 31 Dec 2026 01:54:30 +0000 (UTC)
-Message-ID: <4f14d7ec-5e07-4e90-b6ed-b39defa1878c@acm.org>
-Date: Wed, 30 Dec 2026 17:54:27 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LRHgl0xu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E50511F000DA;
+	Thu, 31 Dec 2026 02:04:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798682657;
+	bh=lbE4g6NW/SBLykF/4tKCAbRYcV9g0UY40c3rZyVhKj4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=LRHgl0xutCgPtUAqny9bT81gW60wNedjOWxsozqG4eMNc1NUMy08N0+5BWo7HyIuS
+	 gJD7F9ZND65Nin/UoYlhukKVpU0EHS49YOKI3tf4IhLI35gouNBqRqEhWiZL3UySku
+	 u9Helb7q2KgumD5ZDi5dJbpfrb9b7JEdgDKQswN79Kct7P2GUiK0lB9akFjwG50WK+
+	 G3ObxRuzk/8SUuF7T36X0G9aDvJNKLc3yGzPzo/DaMGA7wJEUzM5pWhwMldTLGgtEc
+	 BXifKDn+kRIH5ruHP8ISR/yv59f8JC+84TfdTwOlJzJTARUH+JZQnuRrc0k3ZCycvA
+	 iw/UQuACLg/WQ==
+From: Sasha Levin <sashal@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+	linux-usb@vger.kernel.org
+Subject: Re: [PATCH 3/4] usb: dwc3: gadget: fix the return value when an isoc start fails
+Date: Wed, 30 Dec 2026 21:04:15 -0500
+Message-ID: <20261231020415.325942-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <sashiko-outbox-293066@kernel.org>
+References: <20261230161227.2525169-1-sashal@kernel.org> <20261230161227.2525169-4-sashal@kernel.org> <sashiko-outbox-293066@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -70,28 +59,33 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 4/4] scsi: ufs: core: enable clocks before IRQ in EH
- prepare
-To: sashiko-reviews@lists.linux.dev, =?UTF-8?Q?Andr=C3=A9_Draszik?=
- <andre.draszik@linaro.org>
-Cc: linux-scsi@vger.kernel.org
-References: <20261230-b4-ufs-core-fixes-v2-0-7be11f7743e8@linaro.org>
- <20261230-b4-ufs-core-fixes-v2-4-7be11f7743e8@linaro.org>
- <sashiko-outbox-292706@kernel.org>
-Content-Language: en-US
-From: Bart Van Assche <bvanassche@acm.org>
-In-Reply-To: <sashiko-outbox-292706@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/30/26 2:43 AM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] scsi: ufs: EH prepare skips IRQ on clock failure but still
->    proceeds into EH
-Please fix this.
+On Wed, Dec 30, 2026 at 04:27:24PM +0000, sashiko-bot@kernel.org wrote:
+> DWC3_EP_PENDING_REQUEST stays set until endpoint disable. After an
+> isochronous transfer stops, an earlier request R1 queued while
+> DWC3_EP_END_TRANSFER_PENDING is set stays on dep->pending_list because
+> dwc3_gadget_endpoint_command_complete() does not kick isoc endpoints.
+>
+> When req is then queued, dwc3_prepare_trbs() maps dep->pending_list in FIFO
+> order starting with R1. If R1 fails DMA mapping with -EFAULT, this removes
+> and rejects req instead, leaving R1 stuck at the head of dep->pending_list
+> holding its runtime PM reference and breaking every later queue.
+>
+> If R1 maps and moves to dep->started_list before req fails mapping,
+> __dwc3_gadget_kick_transfer() returns -EFAULT without starting the transfer.
+> Removing req strands R1 on dep->started_list with DWC3_EP_TRANSFER_STARTED
+> clear, so dwc3_gadget_ep_dequeue() cannot stop or clean it up.
 
+req is the right one to remove. The error is the return value of its own
+usb_ep_queue(), so its function driver takes it back. R1 was accepted with
+0 earlier, so dwc3 has to keep it.
+
+R1 ends up on the same list without this patch, and the next
+usb_ep_queue() or XferNotReady tries again to start it. That fails again if
+the mapping still fails, and dwc3_gadget_ep_dequeue() can't clean up a
+started request while no transfer runs, but neither is new.
+
+-- 
 Thanks,
-
-Bart.
+Sasha
