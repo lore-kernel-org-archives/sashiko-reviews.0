@@ -1,92 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.138
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.177
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798702637;
-	b=MFmcJdRJdOuAWGHKlToZxq2N2Bv6ZBdQz9wIax4tI2QyymBb+Aq1+GMOBlbkcI7YiiB4
-	 i89w0W0nIamkB4Ve4/WXWEW+g3bE6NwBBxlge/9E9JY+c59zzpUQiUKwm9WUZbgJFMmLY
-	 HwkxBC2ro2wgQRBeVeTXOg7n3Rsfwdtf2jqKHeCwKWdeIFNHNp+VSsWhyB0ziFUbxUPmC
-	 RJVzESie5aiazUG+OudgHPgxBu4iI+px1bzy9cKIIMqgTb0udwghRN824DhPxi5/WSLuL
-	 eWLpXqK1/cPVyF836Gfecnnq+YXdK2uGBNFUsEfhQO3X9r2KhTUz+8cmbIUcJLAgSfw==
+	t=1798703594;
+	b=nRgMNMvnzpYliFIUY6blg/yZQ2JU4D3LGinIQNhGTa/kX4GT4b/9nqOTnH1U2I34BJih
+	 2ux1d8KgXBoL6OAmXnC58WnPyYS5OZv0xZbfO8G0bh91Ex8iyx5kAAKCSOynt7bk6jjXS
+	 Figb/M6WawBXcY8SxyUneoJPryhIj/sbsxMBfiAVsPtRfiacLDPVi7gyWNyeMToMuOiUV
+	 LkJs03es+ILSmUNLpNSEClzKb/Y5dBrAIZoMFFt4QGdDtgtu92+BJ5HcSx7r59MNNtSFB
+	 L7EOOdBC8Ov1Zi1aosIdjAehUojGZZLcLfDgp8nW2/FTb3LVNFfOYRXzLiejV5JUT1A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798702637;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=wo5Giqfswi6+PMlqSj6WF9gTpRVBY8kpld6mlE7Dt5k=;
-	b=MpAC0PbzoMhgwLLYfpmOIMkXf+q0QLryycR1XdAlBJRos3x6Gilt/SZ8SsQ9+oBcWP25
-	 tWcGQrlMeCDE28foYUjMcL4SquEm7I49v/CmKpHpywqcyBz/GvvdDHA5WrDxW416AGBqZ
-	 GpcYwiPzYxb9ucsB3JZBd91lrjDUghGevts1By43rHC1jplZK7Ev7rmK7HKclj5DlnyBP
-	 yaBG3h0miaiFjmO7aNH8qPAkNC+4VYmvFQEc1zCE5PcPUmkXrCOq837Z346rXlvo9hm/9
-	 e+e+v5MuxLq7laM8wxj9FngqmcW707K/Ito2c8BBnPALQrTdtBgS38ps6ezsSdy+Ttg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798703594;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=cMlSDSH5y/bRdG81NEbLPsvdfGblIIPxapJO7bf/DCs=;
+	b=y9GB1OlMYqNR8i6QD40KieueMUMuOrZn88F6rPtz3j5CgEWMHMpvSEpximUSi9fH2Ekr
+	 e/uJRtKLeYCVSc1T3d7L2318ha5sXKH2wCHzR35dDN7YYOzHVluMAEWpMsNPzFO9YJd1P
+	 I0YWg0rVd4HPyo+5w6bXxe/NfkPbxLFN9nqYjjhKAlm9GXqLESbvO/ECfNhYFYmF4S6JV
+	 WxR78dR4jOfFRYXBeZmpyMgX44IdVFAkC/UV/7FTWMMdlGMVRJKSl2Dc+oscLGiUMZSjI
+	 IVb/Ws8CcGRYwAINHt/k3LVXK/vh013miOIzAs/M5NnpswcGvrmMVB6lHG5Ez2Fu0Pg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amlogic.com;
-	spf=pass smtp.mailfrom=amlogic.com;
-	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=pktJYk7h;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.138
-Received: from TYDPR03CU002.outbound.protection.outlook.com (mail-japaneastazon11023138.outbound.protection.outlook.com [52.101.127.138])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YDeFRqO9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.177
+Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com [209.85.160.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53B8F606A683
-	for <sashiko-reviews@lists.linux.dev>; Thu, 31 Dec 2026 07:37:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53B8F606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2084606A31F
+	for <sashiko-reviews@lists.linux.dev>; Thu, 31 Dec 2026 07:53:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2084606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=pktJYk7h
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=v8eMnFAdYGjRdFmq76mJuO0hd4h2OvdBothGAdS7Sp+Hrp0yPvq20dQRPy1aSpEe3nk8wo5XzmaGavb02WUYC2G7MqiUalvFCn3lXJ5AhDVOaZJsQfW6/uTE3Kcr6UoXLb6WVh1w24+LFoFV8p54Xwg1DhxP+W4yF6TyFcJvRWQvYgq2brTbfF3EkYdPL2lpu7MHKENQ2x3kA+DXtQKngulgAoDHIQjJVxdypk58cQ5jSbnwgEy8wv6gQFwEXa4YWewxoJPvDJZK0ObC+PETw1jso5bD7QQrizl4qgu7hj9q5cKxzpuYX5K6rmQ7LeIbCSsT3OVH6MKgCKzXZHtybw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=wo5Giqfswi6+PMlqSj6WF9gTpRVBY8kpld6mlE7Dt5k=;
- b=Ho4HGY9xnsMo3Kcs15d/QJX0lb7Sh6MGJlwXRv0FTcHb9MR8B00Y40GjBXX+mH9074kswJsT8hxcb2R8qrfd3FgUB73nQ1AvyBiYpj/XRfAATFsUqqPRi7dnHFQx3KqTZ/pgCgsYq+33aD1GvlSzW7RRUSt/5ggOENI/P0ArS1eXiKGC3CYXNqZlp0KIbAtS30PZBhTAk8iZzglQAMZSFWZSpn2aKGAHTe4+1jYY+DbLcPESC/9Xrs9CRxV7ujpPzDQid1p4vgZqCdatGeVp3uHc4JhIX8KOeInSgQHtPZI9Bn1vo0Lq+D8E8NkLbxqM0nXOElnlnDNKkkibfndTzA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
- dkim=pass header.d=amlogic.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=wo5Giqfswi6+PMlqSj6WF9gTpRVBY8kpld6mlE7Dt5k=;
- b=pktJYk7hC5QmCT4rp0Yp0zS1PMy/43VBZDzXsRRutPnHPwQ4DbYvkDbi3t6I29fmVctGMpnW8nuYTEaOAnRu5uq5/A5+FuaJLIMem17YCXaSgN6ikxQz/2N1UN9SqoJxH2JV949Di/ZaPH0h2zj+3NBsrFhy1hLsZr+OxebbQTg/Iofltncld6e4yeawcEitIiVeiPPkE9AqiyBVH+STu7AebsqoD5vHZY3MoP+UJ07WeBKnautcj6pcN0ixsxIYVHf2l2Jid8+5hGq6MgF71uiozBSkfZtXyL+ERc9m3iNxi0HMYNEle0CQShDZhdFJVis5rlHQimJ4oyQL6FmRww==
-Received: from KL1PR03MB7149.apcprd03.prod.outlook.com (2603:1096:820:ca::7)
- by SI3PR03MB9933.apcprd03.prod.outlook.com with HTTP via P2P; Thu, 31 Dec
- 2026 07:37:13 +0000
-Received: from KL1PR03MB7149.apcprd03.prod.outlook.com
- ([fe80::2f06:12a:fff0:6506]) by KL1PR03MB7149.apcprd03.prod.outlook.com
- ([fe80::2f06:12a:fff0:6506%4]) with mapi id 15.21.0779.007; Thu, 31 Dec 2026
- 07:37:13 +0000
-Message-ID: <506a98be-791e-4c2e-9728-aea7b4598db2@amlogic.com>
-Date: Thu, 31 Dec 2026 15:37:10 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFT v5 02/16] clk: divider: Reject a zero rate in
- divider_get_val()
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-clk@vger.kernel.org, linux-amlogic@lists.infradead.org,
- devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org,
- neil.armstrong@linaro.org
-References: <20261230-meson_refactor_n-v5-0-d2400c9284d9@amlogic.com>
- <20261230-meson_refactor_n-v5-2-d2400c9284d9@amlogic.com>
- <sashiko-outbox-292795@kernel.org>
-From: Jian Hu <jian.hu@amlogic.com>
-In-Reply-To: <sashiko-outbox-292795@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: SE2P216CA0146.KORP216.PROD.OUTLOOK.COM
- (2603:1096:101:2c8::6) To KL1PR03MB7149.apcprd03.prod.outlook.com
- (2603:1096:820:ca::7)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YDeFRqO9
+Received: by mail-qt1-f177.google.com with SMTP id d75a77b69052e-5607159eb85so96718221cf.3
+        for <sashiko-reviews@lists.linux.dev>; Wed, 30 Dec 2026 23:53:13 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798703593; cv=none;
+        d=google.com; s=arc-20260327;
+        b=NFCFjgg5XumExbjVCKQr/nrSRG7b8Sc/9n4Wx6WXX82+NwlajJ3g/cFCV89XQiLzm9
+         t4tQVOoQKgeOPcGKb06w/2JWU1EoRc0zYlPdUVI96KwwG1AWBWsqUh7sY3N9eLTVgd5y
+         yatztOg2ZBQ3abDLhapLuJVGXZpEWCZNh4FNRBsv4TlpwqCFNFmh8fMMCYUeUeUc7F/P
+         O9ok8MxRT12AvMQ7D7A5O5rCDRYQpjkH54aeub7yRz/Rs0iDeeVUeiS6+Z37VsZEoBOo
+         4UOcumKOyQ62NKciUX/cfJ8t5z1flW7bC2aMXxiGGbRjrJjmM/2ZOffphXOACRJRF/gv
+         XHPQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=cMlSDSH5y/bRdG81NEbLPsvdfGblIIPxapJO7bf/DCs=;
+        fh=d7cfnV0/qjDX7MN45c9gyxtLrjBkywXJNuBPrevr0L0=;
+        b=hT2ZhGDcZ/1w+CZTfzmaNujFQIkQGB6hDIXEuK8PWv8cHbowpa/tKZ3sYnwtRlAFIv
+         aBtAKXgEp/FliToAdKsLenCfp4dQYteHi808NkBpD8dr8jnrFy2ckX8tqVFi6wBhLiLD
+         vfQk+dcbHgWfb5oOMlXXgs9cm3V6Z0b6fG/SgRLuUNBGomlAgx2gV0vdMuISRMIrzdb3
+         +XaVQzWyJvMkU4bGXat4qjhVWWGz0tfgLhTVacIjHHXTRdi32YSLqwrVWWqX1/epMzBw
+         YvAri/zSP9i0gJqzJ4mfzjiFye1uQ0mind+nxx6X8e4zHLtuPtIuoK9Xsy7ZoLQh2+bg
+         Vf/Q==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798703593; x=1799308393; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=cMlSDSH5y/bRdG81NEbLPsvdfGblIIPxapJO7bf/DCs=;
+        b=YDeFRqO97oIz7e6mx8lllDgsLT3kDedMwet8fJ86MUgORNXXip4IHRXJFTt/rGcouP
+         LhrG2a7Zt8+65AAyWbKQHt19bsOnek/0DpFz1xZhH18JFPxgiEJp5iG4eNKdEFnFVW9W
+         DN0VvXJNAx3T6JGJzb3kMZduDXrN+jDXH6+SZUVFS6gtsmAxwFzHYl4f2p5MYBEKlFYa
+         +CO93TxLACM5jCg6o7n4/hllXHK2RcbaiFxm33RqKclR5EZnOG9x+TQWPXCJTfXvlN/d
+         cBwKLqslAaS5hmkTQg02M1pfvGepjlpFEoNUsyC4KPEIzDTuCCjxrjxAz6qcwn0nYEqs
+         jUXw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798703593; x=1799308393;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cMlSDSH5y/bRdG81NEbLPsvdfGblIIPxapJO7bf/DCs=;
+        b=ao4boLz5olMsMwYVXsRv6+dJvN/bCpBMAo5qwu8ffMtWEvs4fuv/EOHITBYx/iRf8O
+         19wGQxBbZNsDYUMM0IIaYac0OtZygwFvUY1GWBmTAWv+daWv3opeA2r59aUxx6X6j7ON
+         1qoiRl+yzROa3v4VGoXUGiABP37jAFM9bZVuR0Xe9FTQ4DqKQ6SuBqu8ncLScMmnf54e
+         GjogDRYU2qnKZtxC8tpohqHdblOCVX7qGD4BH8y0h35CuEvwsgmNdJZLVFUZZuuOhrai
+         fNFJU04/EsvDLKBEoCtH9UoxIxdtXaCYJFxp8IL7hEL2Q1aywUTt+OGTP4eEG2P2EhEw
+         oBzg==
+X-Gm-Message-State: AB4q+uE2ud2tm2XPgVyi756d+mp3dYxeYZvumN1pc0V1jdr5l7SBQGXN
+	5XD1zMsdKFcKcYHTF+pE/ILxZc+nhwi50wzugNYyPPuIn3xwgyWNlzdUdKziGXu/7eqfuQ9mkX1
+	L6S2J1ko7LOKNnCL5ab4phSXN4OKRRjl/CVxfIRLmrQ==
+X-Gm-Gg: AZFdTZd7+jGDRp/Nz+NNj69LZSHQ3H6i8S1Lqxm62sHJcVbz0GHpCXUIdd4Hp6EHr7g
+	929ps+VAupvCQAbuSvQNk5MuPIAyuGpCTZd5Mt1BKzn7JZYY2p/J3DlHhm8Te8sBePa6GzSZdRD
+	yr2xW7KkLMT+HdwG08kqjIyT9sQbpZgMg9ujqZQPQ2dxuHgl//m8/a3VJjUcaXiEhB4B82Bc1aO
+	ObWvwcQNcyvZtPcZuuaAS7atViTqBGDvmGwrfZYvZRK/6lOxPxy4ahbVBcuSOd/dLW8XjFM+gkp
+	mcILIWegZC78ONGJxeqpzE3aJpHb3w8Wlh5ke9jClXDtZz3YawJO+Iq2Fycvcxcl2+CpYQ0Ehw/
+	oSj7yeiDYLinGHBv7GSXBadJZDRMMMot0FYMZ6bC13Hm7QM85zu72rbLxbz4=
+X-Received: by 2002:a05:622a:305:b0:562:4f80:cce6 with SMTP id
+ d75a77b69052e-5624f80cef2mr122184731cf.16.1798703592724; Wed, 30 Dec 2026
+ 23:53:12 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -96,131 +103,105 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: KL1PR03MB7149:EE_|SI3PR03MB9933:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: ea3175c9-264f-4e79-a543-b5299d541cea
-request-id: cde37fed-f50a-45de-c664-08df6710e29c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|261223233116899003|376014|366016|1800799024|11063799006|56012099006|4143699003|261009223027099003|22082099003|18002099003|261026140227099003|261102123227099003|261028144727099003|261022105027099003|261021121427099003|261026121527099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	A2qk/Fy0RNEC75hrR6f9qG/j3r5W1J1Hi8EKnbkiYZAN3kFPw0WZSsnBKQ2zRmyKqcWfrAZfeuFFaJG1VeCj5fSbHXRyUVAuCDPjsGDWmijPevtgESO9Cwmv8ah8TmQYZXQnxdveenlqxPEmPXf2ikt6p8MM2qjLsLknjVNu8122iNbmrRIBwqFp9w1nq/X88k7wGCalzD3ETSwsW1Em1Slhh0Pe/gcARKCuhk322mB/xJfGKrT7V6Hgl5wfSyQrpQ5+a1vqvYA5gUZaWVaXpcwBk5ROWUZ7G57dwoP74P5GbKOBNZDSLeeb3l6zpQBnAJmW+Ymq+4CbcvUhEEbqESX/XI10OPBIv/KfQMzh94qdEHY8Zaq3YzPGW20MPQMYqzBzNTLgmBwitEwfWyCl2aESYw5O50Kz1z0L5RDdfoJvoahd3enrvSlPVYCFKOQC4G11UESBs5Z8ifetKMkiUZOyMZic5uj0pZMBEkP6NykyAYl/yi6l9QOd91HD8JgUs1/vDKEC6ic/vOQ2BmVJCmaWvVR45HxymgKninf+foPb3Y63gdG5cofyHfhRuJcF5MtF8kDgbmjoEmXE1yrFUXKMXALAmq4r/qcw8pMYDdY=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(376014)(366016)(1800799024)(11063799006)(56012099006)(4143699003)(261009223027099003)(22082099003)(18002099003)(261026140227099003)(261102123227099003)(261028144727099003)(261022105027099003)(261021121427099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?REdTeWkzSTIrV2NVY09tWjIzM0NEdUVpdGJ0Nlk4NEowdjl1VUlxd1hiMUpL?=
- =?utf-8?B?RytnMVZ3andpaUNBY0NFQU5uR2VqZWRuUVQzMGZObWJRVmxpRkZpbzFzd1Mw?=
- =?utf-8?B?SDRVZFRhaXFJd0NwdDlLM0JLMHBwSjlTR3NlM3J6Zit4OVg0SExaUjVUNlFi?=
- =?utf-8?B?MkcrN3d4Q0hiWGR5SEE1NlFmUmJ2ZVBkYmlzY3NGUkZZalBkeStybE50aklq?=
- =?utf-8?B?Vm1WTEl4bWZRcWdsUGJPeEN0UUhtaTNzUjlSRnF0RHhxQWVFLytFbXlRNmRY?=
- =?utf-8?B?YUxGY2NYYkRlbGQyL2N2ZmRMZDkzbEdwK0V6N3dDTHdHNDVOL1l3Y2x5THFI?=
- =?utf-8?B?TGZLcXBQamFZRXZUL3hDTGdUZk9aRGVaOUpUaWsvQk1ZWUNIN1RqMjV4aGd2?=
- =?utf-8?B?YVMxQjNtSkxCZjhHY0tyUkRrQzUrTXZvSDdrdnRWWmhRcFNHTSsxTGM3RXJo?=
- =?utf-8?B?R3JzZ2pJcitPelo3T0RXdXIxUHBYYVcwV1pUSkh0YWdnWmFkNVJNVEY0YjVz?=
- =?utf-8?B?TkZydVdEU2VlUDFLcmZnejhCWlFqZ01zVHpPZ0RjaVZQQktOS1RhUmRFRVQw?=
- =?utf-8?B?RDg5Y25Jam9sTk85Z0Z6RU5OQWZOOThzMDROVVZzQ1VZWU40ZVpYOS8yeHBL?=
- =?utf-8?B?WEpxa3NiendBUVRZV2tXTGlDdHNNOEI1RExkb0tnaVJIOFhFbGI3VDNEL29y?=
- =?utf-8?B?dWMxbzdiVmRNY3N0TjdPeUZyalN6UzZKdFJzK3pJZGladTBhMTYzZndZM1l6?=
- =?utf-8?B?aU1nM2VCM25QRUVuQWxTeHNkSStiS3ovMDdTOHN1M2RUQUhZcXdhQjF3Znc3?=
- =?utf-8?B?RytZWmNuSHkxUElIZjhsVW5WUW5MdzQyWUVzTmRVd0ZJdjZ2dmlkZ1h5Tjhi?=
- =?utf-8?B?cktTb28vUGI2WWZIclpJWWlYT2Fwc091RTRCUHFSK3BMc05tdTdIYXI4YmR4?=
- =?utf-8?B?b2tORzhraStpb2lySjIvbDJ3ZWJVYTVCVE9WMVJaaXd4YkpLeU93SDF2Tk5y?=
- =?utf-8?B?RlRHSmhNdW43TkdncktQZmQxc0tZWitKdm00RUJxMmY3ZGxFaDlyenNBeXIv?=
- =?utf-8?B?NlowNzBUTnlzNDc0ZExmcEpQc0twV2ViMU0rbjZDMHh1U3JsMVRGY3ZlYWR5?=
- =?utf-8?B?UjJNNVkwdkp0UkpFWk1vRnNza1hsRzl3ZWRqTGxTSWdaQjNWQ0M2QTFxUnhQ?=
- =?utf-8?B?b0c0Q3JGQzhYWmZER1RwV016ME5rMzZtb215WEt4MkI1dElMQm9uNnNOQ0FN?=
- =?utf-8?B?SzhEWWlQM0RheExkb0VoK0d3UW1mTThxVS8rZ0t6bnozeUp5V1N2YUNoRU5O?=
- =?utf-8?B?ZzdiYmtocFFIVEJkVldLK0hkQUwyWnBaSmt2RnpaUHhHd2lIZGFyekFOU3Bo?=
- =?utf-8?B?QUJCN2Ewa1dVYjNEeGdCcmdzWTg0aW10dFdsT2hRVXVuNnowaWVMNWFmd1Jx?=
- =?utf-8?B?UW9jRXNCcTQ3dzQ5enRGRUZmY1VKMXlveE9TWjVGdWlSbjhNYlR0OGJndUVH?=
- =?utf-8?B?WVRTS09pcVFCaCtqSzVJWlk3ZWtoMnpvVUhjaU1wZnpzVDdCNHJHZTJpVVZH?=
- =?utf-8?B?akE1UzBPZzZoZDA1QWt0YytyNUcwRnk0YTNhcmNwS2F3OTUrTFAyNURScWNq?=
- =?utf-8?B?R3Flbi91WUN2eUVienZjVmJlMkVZNWQzSC90eVMvalFOc1F6dGQvNFNDOTdE?=
- =?utf-8?B?dDNZVmFsVVhrcTZ1d3IrZnJpbktERmF1NDgvRjFqQ3NhTVI3ZGNQTkxOVmxD?=
- =?utf-8?B?UDBnNWdVL1o1S25nVWdIS1hnNEZCTjFnQ3FweGg4MndLcTdNSUdQb1hVQjBU?=
- =?utf-8?B?cVdrUWdrSnc4SGxYRkd5MEhQM0RzUWMwbnNzT1oxbFNzK0gzU3FVM05mVmxB?=
- =?utf-8?B?YmZ0NTJlaVE0QlczeDF6c0M3a3JrZ0pxSmVmWnpqT1NXY3pUZDNxRXVRT0xZ?=
- =?utf-8?B?Q0V2R1htQllHbkxmU2txZzhOaFRUMlNKSzZiYklHRXUvQjRQOU1IZ0VGRys5?=
- =?utf-8?B?UitWc3NadklQRk43bVZrTmpySXpwU1JhZG1POXlMNmo5aVltMW5OUkx0T1oz?=
- =?utf-8?B?UFJSQWFkbjFneVVSYkg4dEd6M3Z3U254UnNQYjYvc2g5aXBMemZ4NndrbkZ4?=
- =?utf-8?B?U1EwV0Ivc0hGeE8wRnFDWHl6eFphR2tDQi9lMzZKbjlBbnBMQ2daMEFxdDFP?=
- =?utf-8?B?OGJqQ0ZyTEdOV0xQeXlSaTZPbzg2ZmVrS3BQUVZ2TEFrcVdvbHlLZDIvOE9N?=
- =?utf-8?B?YlRhdXZFdkk1WGQvd0NDRFpHdFhTYW5Ed3hzWGZ6YkV4ZWJnbGdjZ2ZXcDBO?=
- =?utf-8?B?a2NZMmppUWk1UXJzSSs4OGhxaHY2RW9pV2UwQXRsR0M5cjBuYmlnQT09?=
-X-OriginatorOrg: amlogic.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: cde37fed-f50a-45de-c664-08df6710e29c
-X-MS-Exchange-CrossTenant-AuthSource: KL1PR03MB7149.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 07:37:13.0619
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Xvoiq1i12DldMpy/HLp2qy04WeiOqDSmgTwyzXjelELXhVm+GHy0MxSeSVhWofX3YwrOocu1j6cEnQfe4iT7hg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SI3PR03MB9933
+References: <20261230132311.3226013-1-r772577952@gmail.com> <sashiko-outbox-292887@kernel.org>
+In-Reply-To: <sashiko-outbox-292887@kernel.org>
+From: Jiaming Zhang <r772577952@gmail.com>
+Date: Thu, 31 Dec 2026 15:52:30 +0800
+X-Gm-Features: Aa3M54rF7xmh1FOagXXwgxsdkFNSNV0WbiIM3gekxiPGQp4VbAsYcAHDWUOvGLA
+Message-ID: <CANypQFbCnvTv2YAyUQCUTN4sQzNVJbHtW-m2SXBvFkcfrkd_Lw@mail.gmail.com>
+Subject: Re: [PATCH] printk: ringbuffer: annotate speculative reads in desc_read()
+To: sashiko-reviews@lists.linux.dev
+Cc: Petr Mladek <pmladek@suse.com>, John Ogness <john.ogness@linutronix.de>, printk@lists.linux.dev, 
+	Steven Rostedt <rostedt@goodmis.org>, Sergey Senozhatsky <senozhatsky@chromium.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-
-On 12/30/2026 8:31 PM, sashiko-bot@kernel.org wrote:
-
-
-[ ... ]
-
-> [Severity: Medium]
-> Can returning -EINVAL here corrupt clock registers in callers that do not
-> check divider_get_val() for negative errors?
+<sashiko-bot@kernel.org> =E4=BA=8E2026=E5=B9=B412=E6=9C=8830=E6=97=A5=E5=91=
+=A8=E4=B8=89 21:36=E5=86=99=E9=81=93=EF=BC=9A
 >
-> Previously, when table is NULL and CLK_DIVIDER_POWER_OF_TWO is unset,
-> _is_valid_div() always returned true and the result was masked to width
-> bits.  Now a zero rate from clk_change_rate() returns -EINVAL (0xffffffea
-> as u32) to callers that store it unsigned and write it unmasked:
->
-> drivers/clk/sprd/div.c:sprd_div_helper_set_rate() {
->      ...
->          val = divider_get_val(rate, parent_rate, NULL,
->                                div->width, 0);
->
->          regmap_read(common->regmap, common->reg + div->offset, &reg);
->          reg &= ~GENMASK(div->width + div->shift - 1, div->shift);
->
->          regmap_write(common->regmap, common->reg + div->offset,
->                            reg | (val << div->shift));
->      ...
-> }
->
-> Writing an unmasked -EINVAL << shift into shared clock registers clobbers
-> adjacent gates, mux selectors, or sibling dividers.  Several other drivers
-> (including dsi_pll_14nm_postdiv_set_rate(), sg2042_clk_divider_set_rate(),
-> rzg3s_div_clk_set_rate(), and ccu_div_set_rate()) have the same issue.
->
-> Callers of divider_get_val() should store the result in a signed int and
-> return early on negative values before modifying hardware registers.
-
-
-I agree that callers of divider_get_val() must check for negative return 
-values before modifying hardware registers.
-
-This is a pre-existing issue in upstream callers. divider_get_val() can 
-return a negative error, but some callers store
-
-the result in an unsigned variable and use it without checking.
-
-I have submitted a separate series to fix the affected callers in the 
-clock drivers and the MSM DSI PHY driver:
-
-https://lore.kernel.org/all/20261229-clk-divider-get-val-checks-v1-0-7a2384e5ab56@amlogic.com/
-
-This series needs to be applied before the N refactoring series to 
-ensure all affected callers handle the error correctly.
-
-The fixes are kept in a separate series so they can be reviewed and 
-merged independently.
-
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] printk: data_race() in desc_read() masks reopened descriptor
+>   ABA race
 > --
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261230-meson_refactor_n-v5-0-d2400c9284d9@amlogic.com?part=2
+>
+> commit 1356d403c213c9ca810d78ffcff87714da3a1592
+> Author: Jiaming Zhang <r772577952@gmail.com>
+>
+> printk: ringbuffer: annotate speculative reads in desc_read()
+>
+> This commit wraps the reads of desc->text_blk_lpos, info->seq, and
+> info->caller_id in desc_read() with data_race() to silence KCSAN data-rac=
+e
+> reports.
+>
+> > diff --git a/kernel/printk/printk_ringbuffer.c b/kernel/printk/printk_r=
+ingbuffer.c
+> > index 46a79ec0940a7..8f109b7b271ac 100644
+> > --- a/kernel/printk/printk_ringbuffer.c
+> > +++ b/kernel/printk/printk_ringbuffer.c
+> > @@ -492,13 +492,13 @@ static enum desc_state desc_read(struct prb_desc_=
+ring *desc_ring,
+> >        * cannot be used because of the atomic_t @state_var field.
+> >        */
+> >       if (desc_out) {
+> > -             memcpy(&desc_out->text_blk_lpos, &desc->text_blk_lpos,
+> > -                    sizeof(desc_out->text_blk_lpos)); /* LMM(desc_read=
+:C) */
+> > +             data_race(memcpy(&desc_out->text_blk_lpos, &desc->text_bl=
+k_lpos,
+> > +                              sizeof(desc_out->text_blk_lpos))); /* LM=
+M(desc_read:C) */
+> >       }
+>
+> [Severity: Medium]
+> Does wrapping the memcpy() of desc->text_blk_lpos in data_race() mask a r=
+eal
+> ABA and torn-read race on reopened descriptors rather than a benign KCSAN
+> report?
+>
+> The commit message assumes a concurrent writer always changes the descrip=
+tor
+> ID so desc_read() will return desc_miss on the second state_var check.  T=
+hat
+> does not hold for desc_committed descriptors: desc_read() only exits earl=
+y
+> for desc_miss and desc_reserved, and does not remember that it started in
+> desc_committed.
+>
+> CPU0 (reader)                     CPU1 (writer)
+> prb_read() -> desc_read()
+>   read state_var: desc_committed
+>   smp_rmb()
+>                                   vprintk_store() -> prb_reserve_in_last(=
+)
+>                                     desc_reopen_last()
+>                                       state_var =3D desc_reserved (same i=
+d)
+>                                     data_alloc()
+>   memcpy(..., &desc->text_blk_lpos,   writes d->text_blk_lpos  <-- torn r=
+ead
+>          ...)
+>                                     prb_final_commit()
+>                                       state_var =3D desc_finalized (same =
+id)
+>   smp_rmb()
+>   read state_var: desc_finalized
+>   return desc_finalized  <-- stale/torn lpos accepted
+>
+> When prb_read() passes that torn or stale desc.text_blk_lpos to copy_data=
+()
+> -> get_data(), get_data() can fire WARN_ON_ONCE() and return NULL (-ENOEN=
+T),
+> causing _prb_read_valid() to permanently skip the valid finalized record.=
+  If
+> data_realloc() wrapped the block, prb_read() can also return stale text.
+>
+> Rather than hiding this race with data_race(), should desc_read() bail ou=
+t
+> early on desc_committed when desc_out is non-NULL, since every caller pas=
+sing
+> desc_out already rejects desc_committed?
+>
 
---
-
-Jian
-
+Thanks for the review.  I have already sent the v2 patch.
