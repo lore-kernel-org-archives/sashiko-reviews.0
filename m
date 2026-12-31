@@ -1,86 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798712544;
-	b=Gn+sWc/MU1eU8Scy9z3Upuup3PlT3gqIuCTcqoUX8gXhzjg4WQ8elvG/XrjaTFquO4TC
-	 +40rII4ArHD8soEMb8sJm/eLV0/PzazoN3MqPw0f9WIiLH7Iqena6SPRnyW9vi9u8NKU0
-	 SwntP6C95DB2iULp78BrDBQhlNIjufV58Q+XpB1uh6Ug3wttai6W1YSVvXlHClTqBJLlR
-	 OIzrk9Bc6KuR6dwQS0T+e2e/WlWXDCw/pmAvIZO8bAMEHRpVj2fl4szZCVzhmT+yZRf3W
-	 jnXNVbj96YWWtB5KLp3nywqESh80EDcprTY1OC9BP/tV3+5sVC2Aeyk0YI1q0xJX/qA==
+	t=1798714292;
+	b=Ar4pZnnbLpPQQLN0jL9lasW/mnrQPZvAc1cIrL9IzPoDLK4m9hJzuGRcd4LHSS7j1mCA
+	 38A4BG3jK8SmYup46DKNU3154CajH9eh1xJdI49Axu9a7+vSgKoYTcc/R5r6fU7HTd5Co
+	 eEJq6po7qaFt25K9d/WsjDpwiyzVc+waKmJ2uf4AfgcZrWd6Ev4Q8+imRA3VgcJxEHOLi
+	 5IZLvaiLLBtNOsiLZVHfXFistuPWw8qxdp//9FW6EbbxdOnZdjoVKqNVKnC2KTcS0luoi
+	 xh9ecEMPvxZ/XLtC5+Ix6+fgR44I688LvzNwEgzfhJtEGtrwHGKlrMsHuaJIK+otOGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798712544;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798714292;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=A5MzdaQNtGiyP3oVanG90UCnJVJB3eAC8FOhWFc6ZoE=;
-	b=GlwxS5QcDKTNPnpjWGZGc0C49Mq7NEV7TZNiSErmriT9FKmtZhFka0leuKsCwNH7U0Up
-	 yxBTl1gNxkAXE2SKqWqhpYlXcA9jO5JTctkV2liZZuSjjheCtsGh9JslyylRrzw7o+V2p
-	 Dy0mJFNtks3jnESTAwED6PYcral2ShHIDhTS6FUyvtEzhuxjzFy0YkVMgxVAOdoNaTynN
-	 TA0yA5uhI7KG4no8qBLtviwpWoIvfogTP8tI8P0gWDqyPac0W0RBgbTAn2W2hJzt1p31r
-	 9t85UPf7j1I0vDLfVQbq9Y9AG8SraYrdqSHOBBeiq31cp62HuMSkbsejoWuBv5+JnSw==
+	bh=Y09JbKvfMO9UPdVenUJB22n+aeeL4ge33yWMMRFJEiA=;
+	b=2ZOt16LGdSiE52i0epu9w5q1FqfvxEvJDhRpnBXx4oWVgS1jbQWbswX0uFkScCSg8zQt
+	 LDkImVKk3CPPa08qFQGH3P//I+37XQpYMtaYMantDZEodMgiUhEy6GhY+w8oUSL1yehhH
+	 5os81lpcei15qhQJ+56F+XduYYzgdqPaKc/wrd02Z425S0Y6A+5c2iMBZgGCqZy8/sZPP
+	 LyJDNt9y32ZsWDWlqOYx+i4z89cFoBzkA4ZnrNaw0q3n4bTs2sciV8LRgamROhMN5qBU6
+	 gcuNAZh17TxJ9Zq52wdjbBgMordoHXCxVoB/M2WYwK/DK9WevEmXsqq1FB0bAmIR+yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=MFHvSHsq;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=VyEI5VJf;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5611B606A683
-	for <sashiko-reviews@lists.linux.dev>; Thu, 31 Dec 2026 10:22:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5611B606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A6AE606A31F
+	for <sashiko-reviews@lists.linux.dev>; Thu, 31 Dec 2026 10:51:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A6AE606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=MFHvSHsq
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so71998675e9.2
-        for <sashiko-reviews@lists.linux.dev>; Thu, 31 Dec 2026 02:22:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=VyEI5VJf
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4f10ba7c8e8so5197533f8f.0
+        for <sashiko-reviews@lists.linux.dev>; Thu, 31 Dec 2026 02:51:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1798712543; x=1799317343; darn=lists.linux.dev;
+        d=suse.com; s=google; t=1798714290; x=1799319090; darn=lists.linux.dev;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=A5MzdaQNtGiyP3oVanG90UCnJVJB3eAC8FOhWFc6ZoE=;
-        b=MFHvSHsqi0icfz1p0rxpRTI3M7URWWjdQecnTPrXZp6a6vBt45ugDy3XAcXZ6+MAik
-         AKQXEbWipBI0TFEshOsRa9s3yLn1ln+VQ04Ip60DLF0h/+/VK36P5C7OH7U0THNfs2e6
-         N+ZKHYYxgA6RoayzTezN1LoJzCnsLCZRMuWiizVlpEMkPK5t6/1LGSn3TpZgI2u6uHWW
-         MqXNRFXRLzTXkPBXaoD0pob4MPUOrWOMh6RbX3RVIbCZuHysjkscW229vjXMWS958Abu
-         ryrg7dH4JXwf9HTcPKIXWSBRn/kwRR0Mh4Oyoq8UsxHg0jdvjaWl+Eiv75cPkpq3JbWN
-         btXA==
+        bh=Y09JbKvfMO9UPdVenUJB22n+aeeL4ge33yWMMRFJEiA=;
+        b=VyEI5VJfAbIfH8ue2WOXpaEwUE00MSzCFQ3nDoZnSEbuDSIrwxcSislW3EDkaFxxRc
+         0HyQyuiPRYvvCEAWbmD+34/4vdIy/s/0GiNrAoY/tbfRG9Q67O/+RZUUqBYc3dcpfocu
+         UwYWbqTouRnDQrUeOtHKfRsVX16Gn22J4d81AdZEgL7acBGII6iClu7Gb5G28sOQQxQp
+         bMYzSuTV//x/9jsaMXrwy5ErD8GBZxooyy0axHuZwWuU65v7zdTLtPDWx21b06J9Yb4D
+         HY4R+J723xoIYPAVzyHIgfLCfzvLmAylPsMvqp8qnK+hkctTFTlmce0L1bAeHJ8H/xLT
+         Mr3g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798712543; x=1799317343;
+        d=1e100.net; s=20260707; t=1798714290; x=1799319090;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=A5MzdaQNtGiyP3oVanG90UCnJVJB3eAC8FOhWFc6ZoE=;
-        b=kebY+K16ulp2+CPaHyxUEUOqcii2Nq/VH8He5uvMDb5MMkPPUJPqQGaOtkSzf0W0VM
-         ht5NefjEsluFlA4wIJ75JZFIgx0M6a259LEXHW0z+aJF3VSmVIOA8npn/S/FARW8hiQk
-         IMyhtdraLJdmhQHbSalssW9B9uJRfM5AfBoLGcFHQwPoMqr+7nbJa3A3WW8Vcut/8qgq
-         yWIMICu/90VR94i76jKh2E71owy60oAUZZ3t8DvC8eejzEBjx8MPpRXLZm95sjTVBvHb
-         7fk4yl7cLF2dmkTyRRV7ZcpAuWnSVKHYJxqGIqKz3o/yOEIcOj5DcNPiPyAl7dNTdHfq
-         O0Mg==
-X-Gm-Message-State: AB4q+uGwxENaATYPrVIA+0CuPZ66eMVZVdHOx281K815xY3//JU/RlkD
-	rPFWWVV+cmnFRh5/Xl4jZAvabE6WTOpFEDWoWqCseHu0mA+cWa9MvNSuJII2tBu/akY6nmSpjfn
-	RNBAmIcA=
-X-Gm-Gg: AZFdTZcSYNMsVYW7arJe34QYhEGwewEO6R+s6hX2jMkt3Y1cMBOJ8k/GlgdQnRE0zYU
-	2FBHOYMT000XR4JC3Clb5CmkhrSWFbwxA7qPm6kA4W/3It8gW4oMoi3skyhdoyHdLBlwIfRGgUF
-	Sp5CnLWwydz17/Bw7qcpjz5TkGzKTbsc9owSQVFqckjz9KtUmMZ99ySuc9hewPy3k+9lhWvtFnf
-	hQNfqO3Nq1nyaaMCOhbdScpJfj97JtR0Jy1D0+Sjl99TDmUzJsHmDnbZLfwfowEwsPu8i/A4vWr
-	5mZD8rM/SgWraQ4Kg+OJVEKEtoL29LwsFMozwtm+XolPjpwuJB/Db4sCfnDI0GO/TshnfQ/KL22
-	Ps+CvxPGShsaYYgQAma0G4gR4q099Hh64w7Yoip65aTwazbTbU2mLGSRmDL4fuC+sfq6fryjBfc
-	v3ojgoo/ys3Y8k7NaBAXsL8ShMV74JNXy6MViHkSrZs8QeAza64reMNb2T9X/uA1hxDAhJb9OFo
-	PISaZmVdjKqR38f4mlFxPFi305KnXth1kiEPlORxH9R+F0ldegm7LONWgqQtLDTImXTkEteuoSP
-	28DUV5QyYAmE9bzYbCdJFiAtsmPuraR8eTtOPpWEafA8s8OvO0Fwk1AXI2eMZbY174MeklxRsOq
-	TOYsXvM1k
-X-Received: by 2002:a05:600c:4ecd:b0:4bb:5c92:ce22 with SMTP id 5b1f17b1804b1-4bdcf8b9332mr499782515e9.8.1798712542656;
-        Thu, 31 Dec 2026 02:22:22 -0800 (PST)
+        bh=Y09JbKvfMO9UPdVenUJB22n+aeeL4ge33yWMMRFJEiA=;
+        b=Z874UPPwCGeIL7EHMQ0+km/bQ88KA3eKibtDd3NZhntmwOuia9odcjNLsfmBu1FuHn
+         qAazW2XDAds6AQOsnT0H4fppvvUV3Da1Q+WNo0g0ocAYG8gjIDnarB6uNfReGXtcmDK/
+         LmLgnIEM5McuYv3tILE8zykyv/7ZDuOgULrwyjbkFsMsoTqVNXMiwmS2MjAQ9Yuyd0/K
+         PP0dLDSYtIonIlxwzBi3ZmHSq193CbeqKaWop/eAInRVylcfJ0N8ZdMuZ5OpO1CuyrkN
+         k9j9Bei95QBt/aZC27Xqd1Em/bh1opQ44TyUvmj3I2jDOWF1yRXoXxlTkbxZRnvPICGZ
+         L5TA==
+X-Gm-Message-State: AB4q+uHZqhLnVJlUORWOsxRNKBAe9rg+PRbaSeUbDE9Sac/N4Jq1dpA3
+	Gkg75QGaPnQtupxQS7iXwKB3DwYAuktYrfpx2A1KGZq4A8VZN5Ukm1/RTJqBprqACiKfdpjBuOh
+	SQse30GQ=
+X-Gm-Gg: AZFdTZfBZIORVb5o3LTi1WD7Tfl7aeexjXCZr7FwfWQORCldAQitrXkZeI/htfiMM06
+	qOQb1gVVkhtCXl37eTxtT+8gVvEtyarQf7eNUC2Wqj9YfGGCVZZOJSniRBy8ZewVgIrCFj5dM3+
+	ny2zdzo/bulZ17cPunolB7vqF2Td9bdG+stEdyIZvogfpln2CuBpTdACIskZT2+nasHUN1aZOXc
+	/6c/bW0y+kcK1TKB6TxTjVW3cvFDErQu8az22DZ1ovDqMUJIyNhH6BTa6w12+hAYJC2yY2iu6yG
+	8AxwSW9XQuyBVIXTdNoIeSNtHeQGSMBMAnuCixnOockZPMHUxwmH3CmXvSqEHKqJoewfXCxdtMl
+	N7gjxTZ1oo2TQCEfvxy0eOEfgCgLntzQfUfijqLNAXIkzE1DDVy1UGAxFz+pqxSOkKyv6HgadTO
+	lSTOJbLXjE24spYZj2Ljo9ojJh4/PGTd6O1qtnI1G3Bi8PlTkPIkOV2GTPHyg/A9iMDZLrB5TjF
+	oLZoGc6mJW604HEkLgHj3/b/NChZen/k4/p+ym4hBrYadfGatkrj+89HJjHunpq+X1ucGG/mLlN
+	SXzAj8jfL54+a4oYvhobQqvIfyvWK4ejYT7mLAybN03OH9BEqm/FAKLkAKr3mQ==
+X-Received: by 2002:a05:6000:2011:b0:4e3:a4e:4370 with SMTP id ffacd0b85a97d-4f00deea025mr43971076f8f.34.1798714290449;
+        Thu, 31 Dec 2026 02:51:30 -0800 (PST)
 Received: from localhost (109-81-35-19.rct.o2.cz. [109.81.35.19])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f6307sm1005147605e9.13.2026.12.31.02.22.21
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1cd030asm74671273f8f.50.2026.12.31.02.51.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 02:22:22 -0800 (PST)
-Date: Thu, 31 Dec 2026 11:22:21 +0100
+        Thu, 31 Dec 2026 02:51:30 -0800 (PST)
+Date: Thu, 31 Dec 2026 11:51:28 +0100
 From: Michal Hocko <mhocko@suse.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: linux-mm@kvack.org, Robert Kolchmeyer <rkolchmeyer@google.com>,
@@ -89,12 +88,11 @@ Cc: linux-mm@kvack.org, Robert Kolchmeyer <rkolchmeyer@google.com>,
 	Roman Gushchin <guroan@gmail.com>,
 	Andrew Morton <akpm@linux-foundation.org>,
 	Muchun Song <muchun.song@linux.dev>
-Subject: Re: [PATCH 3/3] memcg: do not skip draining completely on contention
-Message-ID: <azYs3ZEvA5Rh_0tG@tiehlicka>
+Subject: Re: [PATCH 1/3] memcg: make MEMCG_CHARGE_BATCH page size aware
+Message-ID: <azYzsGozPa-4Mr_l@tiehlicka>
 References: <20261228175443.1531068-1-rkolchmeyer@google.com>
  <20261230095927.237372-1-mhocko@kernel.org>
- <20261230095927.237372-3-mhocko@kernel.org>
- <sashiko-outbox-293835@kernel.org>
+ <sashiko-outbox-293833@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -106,67 +104,122 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-293835@kernel.org>
+In-Reply-To: <sashiko-outbox-293833@kernel.org>
 
-On Thu 31-12-26 10:00:05, sashiko-bot@kernel.org wrote:
+On Thu 31-12-26 10:00:02, sashiko-bot@kernel.org wrote:
 > [Severity: Low]
-> Is 6d3d6aa22af3 ("mm: memcontrol: remove synchronous stock draining code")
-> the commit that introduced this bug?
-> 
-> That commit only folded the existing drain_all_stock_async() into
-> drain_all_stock().  The mutex_trylock(&percpu_charge_mutex) bailout came
-> from 26fe61684449 ("memcg: fix percpu cached charge draining frequency"),
-> and the one-shot drained guard in try_charge() was introduced by
-> b70a2a21dc9d ("mm: memcontrol: fix transparent huge page allocations under
-> pressure").
-> 
-> Should the opening sentence and Fixes tag point to:
-> 
->   Fixes: b70a2a21dc9d ("mm: memcontrol: fix transparent huge page allocations under pressure")
+> The "Cc: stable" trailer is missing an email address, which
+> scripts/checkpatch.pl rejects and automated stable pickup can miss.
+> Should this be "Cc: stable@vger.kernel.org"?
 
-Yes, this is a better fit for the fixes tag indeed. I have fixed that up
-localy.
+Fixed
 
+> > diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
+> > index 886ca2fe62106..a2703af7b71e8 100644
+> > --- a/include/linux/memcontrol.h
+> > +++ b/include/linux/memcontrol.h
+> > @@ -360,7 +360,7 @@ struct mem_cgroup {
+> >   * TODO: maybe necessary to use big numbers in big irons or dynamic based of the
+> >   * workload.
+> >   */
+> > -#define MEMCG_CHARGE_BATCH 64U
+> > +#define MEMCG_CHARGE_BATCH (SZ_256K >> PAGE_SHIFT)
+> >  
+> >  extern struct mem_cgroup *root_mem_cgroup;
+> 
 > [Severity: Medium]
-> Can mem_cgroup_resize_max() fail immediately with -EBUSY when
-> drain_all_stock() contends on percpu_charge_mutex?
+> Can this leak offlined memcgs on CONFIG_PAGE_SIZE_256KB kernels?
+
+Is this a real thing?
+Hmm
+arch/hexagon/Kconfig:   select HAVE_PAGE_SIZE_256KB
+arch/powerpc/Kconfig:   select HAVE_PAGE_SIZE_256KB
+
+> With PAGE_SHIFT == 18, MEMCG_CHARGE_BATCH becomes 1 and MEMCG_STOCK_LOW
+> (MEMCG_CHARGE_BATCH / 2) truncates to 0.  On a second 1-page uncharge for
+> the same non-root memcg on the same CPU, refill_stock() sees
+> stock_pages > MEMCG_STOCK_HIGH and writes 0 to stock->nr_pages[i].
 > 
-> Unlike the v2 callers, mem_cgroup_resize_max() has no retry counter:
-> skipping continue falls straight into try_to_free_mem_cgroup_pages(), which
-> returns -EBUSY immediately if it reclaims 0 pages.  When the excess usage
-> is held only in per-CPU stocks with no reclaimable LRU pages, the shrink
-> fails on the first iteration without ever retrying drain_all_stock().
+> It then uncharges the pages without clearing stock->cached[i] or calling
+> css_put(&memcg->css).  When that memcg is offlined,
+> mem_cgroup_css_offline() -> drain_all_stock() checks
+> is_memcg_drain_needed(), which skips slots with stock->nr_pages[i] == 0.
 > 
-> Even when reclaimable pages exist or the contending drainer already covers
-> this hierarchy, skipping continue regresses by entering reclaim before
-> re-checking page_counter_set_max().
+> The dead memcg CSS reference then stays pinned indefinitely until other
+> memcgs evict the slot or the CPU goes offline.
 
-I do not see this patch would be changing the actual behavior much if at
-all in that respect. If we had a contention then we simply follow the
-same path.
-
-> [Severity: Medium]
-> Does returning false unconditionally on percpu_charge_mutex contention
-> defeat same-hierarchy drain coalescing?
-
-It doesn't change the existing behavior at all. It just allows user to
-retry which was not possible before.
+yes, all correct. I will fold the following in
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index 56bfb621034a..e9e9bef6520c 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -2327,6 +2327,17 @@ static void refill_stock(struct mem_cgroup *memcg, unsigned int nr_pages)
+ 		if (unlikely(stock_pages > MEMCG_STOCK_HIGH)) {
+ 			WRITE_ONCE(stock->nr_pages[i], MEMCG_STOCK_LOW);
+ 			stock_pages -= MEMCG_STOCK_LOW;
++
++			/*
++			 * Odd page size configurations when MEMCG_STOCK_LOW
++			 * is 0 need to clean up the slot to not leak the slot
++			 * memcg ref. count. This should be compiled out by
++			 * default
++			 */
++			if (MEMCG_STOCK_LOW == 0) {
++				css_put(&cached->css);
++				WRITE_ONCE(stock->cached[i], NULL);
++			}
+ 		} else {
+ 			WRITE_ONCE(stock->nr_pages[i], stock_pages);
+ 			stock_pages = 0;
  
-
-[...]
-
 > [Severity: Medium]
-> Can __GFP_NORETRY charges fail prematurely with -ENOMEM when
-> drain_all_stock() returns false?
+> Will reducing MEMCG_CHARGE_BATCH to 4 pages on 64KB kernels cause an
+> atomic contention regression on many-CPU systems?
+> 
+> On 64KB kernels, per-page workloads such as socket accounting
+> (mem_cgroup_sk_charge() via sk_mem_pages(), which rounds small buffers to
+> 1 page) hit hierarchical page_counter_try_charge() atomics up to 16x more
+> often and trim refill_stock() down to 2 every 3 uncharges.
 
-Again, not a new thing and the patch doens't make the behavior worse or
-different.
+Yes, this is a price to pay for a smaller caching. Long run we will need
+to make this more dynamic and adaptive to the workload.
  
+> Commit 1813e51eece0 ("memcg: increase MEMCG_CHARGE_BATCH to 64") already
+> measured a 38.5% netperf throughput drop on 72 CPUs just going from 64 to
+> 32.
+> 
+> Folios larger than 256KB on 64KB pages also bypass consume_stock() and
+> refill_stock() unconditionally, and on 256KB kernels (batch of 1)
+> try_charge_memcg() never prefetches stock at all.
+> 
 > [Severity: Medium]
-> Do memory_high_write(), memory_max_write(), and try_charge_memcg() still
-> trigger premature reclaim or OOM on percpu_charge_mutex contention?
+> Should the rstat update-count thresholds in memcg_rstat_updated() and
+> memcg_vmstats_needs_flush() be decoupled from MEMCG_CHARGE_BATCH?
 
-Same reply here.
+Maybe yes, but that should happen outside of this simple fix IMHO and
+with some solid data to back that additional complexity.
+ 
+> [Severity: Low]
+> Should the userspace MEMCG_CHARGE_BATCH mirror in
+> tools/testing/selftests/cgroup/lib/include/cgroup_util.h be updated to
+> match?
+
+Yes, it should. Is the following sufficient? I do not see a consistent
+use of PAGE_SIZE in selftests
+
+diff --git a/tools/testing/selftests/cgroup/lib/include/cgroup_util.h b/tools/testing/selftests/cgroup/lib/include/cgroup_util.h
+index 5307f3bf32a0..5248f9dda8bb 100644
+--- a/tools/testing/selftests/cgroup/lib/include/cgroup_util.h
++++ b/tools/testing/selftests/cgroup/lib/include/cgroup_util.h
+@@ -22,7 +22,7 @@
+ #define DEFAULT_WAIT_INTERVAL_US (100 * 1000) /* 100 ms */
+ 
+ /* from include/linux/memcontrol.h, which userspace cannot include */
+-#define MEMCG_CHARGE_BATCH	64
++#define MEMCG_CHARGE_BATCH ((256 * 1024U) >> PAGE_SHIFT)
+ 
+ /*
+  * Checks if two given values differ by less than err% of their sum.
 -- 
 Michal Hocko
 SUSE Labs
