@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798696301;
-	b=FIQS0h/WeEEkrYuZOQcDd7Gya/UCrQPOL2Ia9ey1zPVgTy/w2U9o1D8LGNfzVGZ0SPw5
-	 dmw1D0JfdYQqpwrG2CdFABOqfA/5SlBhxjyeJaxLPD74tclIUqwmlChbXK2WepVVOVTdC
-	 9qh7wc3TmC6IbYIYnk3KAiwWO5cMSr3PBqf2FN3+rnQkWMU/4MkkQe1rKqe4twVImMcMc
-	 VqX6QhXeHiPe4EuBKceMdpemcQ5WoMmuE6DRyWLI4EquibXdpVDQIbgOomas/cgKYL4T4
-	 Eh/zZgpgEc+799R01FyElGJwJjHa5rGPBZIETTzUWkE/oRmeqZHHdmSEW/UJiGGrEgg==
+	t=1798696312;
+	b=qQEV3a+0mGpqIZ7ML+J6Zp9g2Zhf5viWao9vapyKprSFJZ8UX5v5P5VSo0UrpLMJRYnW
+	 ThUn12nip30NlIztMBNbQa9pH7a4Vaw1P+Z5nLUk/4/R3uMJq7yJu+qPiHm0SgvTKq3mv
+	 QL9bx3LOgnMT3CNm4tWpD4TxaLvTPkNbHCOmrYsnU9hYeTmjD09MQzKn4/eg/wpNxrrse
+	 Z2I/fDzTVNN+5FXlyTZUkvY/3nAZ+heDazH9hOZI6HytEzDPvb5dNDC0NVQEbbJG6+S7f
+	 U4vIPPvQJT3x7VTLMM1yJGvw9+BE8NtImDZa0jfS6rA/jL3vJmwwPI/dPp181sej42A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798696301;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798696312;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=zLoV1YjyRi/v2SRDg9rH8glWOqWVSvJIL+QToXRVoQw=;
-	b=kM+yesZJfVPjQGD1U56d/Uy4ze022BF0TRbTpX1PpCuu5PJEGKePJYvoe3QZ5poorK/i
-	 2gD6keDWP44fO5RlUOdGvazz0uQZ7pwFmk7YesqyA0HJcSen717IcFtejsgDw4Hk59VbZ
-	 GnYMKG0BnBBHHUMsTtRYaHwklgDbqZXIRvq/L6p8+4KaGMdV23jYTgrBFwMwG/glmvQul
-	 bbU5bAgmlO+RoYxu9li5ebdp3WmRK11G0Ul0RByK+ZWndDqCmRONpOX8jS0UGeJ6RSlOM
-	 9x2RXo3bAFrXmLQlmg/vBWy6HOJ5RNVjif2FACMGblY08kh2LkfeHIqAlO1TSqysJeg==
+	bh=RRCTGZOSQaLCzjxO/yX3A3daJQikVX76Hu63k/peOHA=;
+	b=3vbQXRrGUXOcsCt8DugMbW4kwMCfsP8jqfyirZukSg8qU/hRRJcLce76RbAwB6F0NMHB
+	 POk1/Cf/QIH/6eForrf08PseAZ5hPvPTEk47hVkRqCBP03tsHKacOPHJgTP4rNVLuK9OU
+	 ShDefz/Ntm+pteTS2w0W72rkiQBghKw1yl7Mbdzrn5WaKS1/H0GIw7RpGlFE4st5xX5rY
+	 yQGmmxRxKiPH5C2jwGFKbSFiUOopr02v7HjIkoE2Y2kGB6eQsxA9362+md0c8cszBNBba
+	 wm27a8tBrB2O8f2+btLz295NKXT80oggS/ax49kZSSb8Bdi+N7bYxQXMhBYVJOK4u6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RnFYfEcZ;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZSKp3tpp;
+	arc=none smtp.remote-ip=209.85.210.171
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B0E7606A683
-	for <sashiko-reviews@lists.linux.dev>; Thu, 31 Dec 2026 05:51:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B0E7606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1C5A606A683
+	for <sashiko-reviews@lists.linux.dev>; Thu, 31 Dec 2026 05:51:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1C5A606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RnFYfEcZ
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-3282db206d3so13618149eec.0
-        for <sashiko-reviews@lists.linux.dev>; Wed, 30 Dec 2026 21:51:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZSKp3tpp
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so8483235b3a.0
+        for <sashiko-reviews@lists.linux.dev>; Wed, 30 Dec 2026 21:51:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798696300; x=1799301100; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1798696311; x=1799301111; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zLoV1YjyRi/v2SRDg9rH8glWOqWVSvJIL+QToXRVoQw=;
-        b=RnFYfEcZAI34W9FEF8md3hSW0S2DBUE3HOa2bSEXUoKBmnIvWu2yBXDGYjP2JUwJ9K
-         8+qywg9CtGW9asxr7Ae2u0yK4RH+tERzRoK4PqUrdX2Vw/fCKlk0NRGpdEfnWm4/44dD
-         WO7CRKSt6kvKfHh6MznHGkRCSDla8jXHS2ERBwnYafrudh88vvKVqs1DKx81et75YK5z
-         71WVUmB56InHS8s+3wnt9CHyQlfKb9Ahye7gcv0ZcF+VwxO3HDEnGDw8xQzjxGk4SsIJ
-         JTyCWuNnnFBavoG4ycy1pVPFaAHHVUceEFvJeHxqCI7cOadpOmC4ckJL0g8lldkx6/g2
-         1Xkg==
+        bh=RRCTGZOSQaLCzjxO/yX3A3daJQikVX76Hu63k/peOHA=;
+        b=ZSKp3tppcaTN/z2Y4qx8WVlFDTc71WKVvOjYdBa23O3WTX+5rg1qsd/uHdd2uFQ7Hy
+         1g+l2X1jaHh1/JsYWAthrlgH9aCv5qHPkP3i17p8Gy2Jv6yGsFoDcLYaHU+NMiEvGGs8
+         vLzbhw126J3QzOeyfjgvAuQ0ONkm3WMCiAOKR4XExAIv7X7GUjRNa0O9FQgQfcsC5zGP
+         JaiyS4zuGVRCNvszmeQHXdleCV28w0t2XRqQ6XTQHfwz7A4j2KLgPwcTid1QY/xYrpas
+         6GFVgMgWyj3XHCFiHgX4MaZwc7pWL+4xNudeZayYEuO2IQ+WBsGSRefa12PTyXXdArH3
+         qN5A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798696300; x=1799301100;
+        d=1e100.net; s=20260707; t=1798696311; x=1799301111;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zLoV1YjyRi/v2SRDg9rH8glWOqWVSvJIL+QToXRVoQw=;
-        b=iylp0nsQh9Agn6tStDvoLzQXDK8iPmXvGxvfBTJD+6EUISnIe/QA8ipJ3Q+VrFd2ri
-         4OqlDelySxzNyOooLFAHvLSXlkPh5Z+zTpgc/Knp8P706CQaC/tiBs/Me7X7ywbkbOT7
-         4Yy5fbNsII3lTh8cfX2a2pXEt3J/ImXczZeOkEi0+VZ13tMuIdRABAaIPfRoLp35GGjr
-         y8Lnsm6PXFVxnOzZuv7J6eubKphJnCcAXlkeboOrV9pxRRC9a49/zbZCGrbQclGXvO4v
-         mZeKYRuZ7Dew5VwujMVl5MseugcVx+ZEZWoD/FKK130s2JNnL1l12cP5Io2Xsui2erh0
-         0VXg==
-X-Gm-Message-State: AB4q+uE5Uz76Lt1n6FPbgw492w6b9vLhydQ2wA9dpkZb12mqmzzjqitI
-	tJnQmX5U7q47MMmGon/TbDJbcqz6ySN9R7mx9hr//7g4/PjkamzNbfpqMfSwtbefJ78=
-X-Gm-Gg: AZFdTZcTnMYQc63kA9fHy+Ev45zoSXceKszmZxYtNTTO297xLlAk5CZpDmdy2K5xdaJ
-	kiMNBktO4YdfAJNab4ymUBDpbpf6EFJoW0Nv48r5DcXChzu9EtfyFWMQEzPcmLMoNhQOtmGj6cv
-	ShCWJEe9myosZRtIGEDs2Bk+gviChaLDAEwN2PK8cKwadquMt7LvGZjqoSWiEkJRJzXDc+OzSKD
-	hH2QpINon6mwGnAT6oacHzALr5TOmgLUHC21hWz2geqDbXHMiXyG5g6fRFC3P80QgZYTZyrr8Ks
-	yxKhTnROqnv73H5WFBuNtTdhH+JwiPtkSoQ6EvhAyXbwC0860MF2n5PSEnXtR1IiR5FhGHy3PrV
-	Fp+KOTsbfYZqwZKRdFkQ8VZgN1QPvpECH0+ODwwgEVGAQedMqFdotRKYxpek/GIWRrIqUqA1g+9
-	Acu68FOGsFc5s760aMv0PSkAFrcNxLG6VkZOrodAf5mNwavKLRh8veAKZEtrgrDMCtRKFZUchZH
-	Hxy6bxSfriNalGL1ngAd9PjDL04m6qWOiULA+lYGuYC+kWq4t01N5eljvjMGtWXz9iQehh+Qy4T
-	aIwV7oLfcxnitBa1/MiywMQLG9E4k9TzyIM=
-X-Received: by 2002:a05:7300:2302:b0:377:678:2309 with SMTP id 5a478bee46e88-38b2790fa5fmr42575310eec.15.1798696299472;
-        Wed, 30 Dec 2026 21:51:39 -0800 (PST)
+        bh=RRCTGZOSQaLCzjxO/yX3A3daJQikVX76Hu63k/peOHA=;
+        b=ZeOMr3tHIe3HRAiSWwxPZ4s9eskAiqTBae8mIdQaXCoGE79s5HycZsGgGeKkhBQWg2
+         EwQ1aLxuV4TQ6NVjnuCAxr3Uu7PRbV9m32FGXfYzGfBLOxCMlkiJ2Vw7fDuwa4Njde6P
+         unucqb5aVsdB12BZ3SpUk9f/MTstKSP8Ts5ItGpEBepa7W4J+DoDUrFJgK1joN6i129N
+         2klMjt7YJQbMVjye3frf347SjFNR2mWIDm/iu1QrTxs3JIIwBlWcu1n4Sk5E62vlddDp
+         iturKXBQmFGWrTBloT0pMJeriMDgSBvekioSovySuPdiAaSNV1B570Pr1f4c41vLzFJ2
+         wjMA==
+X-Gm-Message-State: AB4q+uFl09KmFnVv2dR69Q36hpHOHwHyy7XXCGNunXpEy1WDg3FYbTkU
+	XRjT4tzORbbmkbAfa3qWWaHsboX0RyTFQvqnXcF11HWz+UTxvzdZy1sJsF1U6OkXzVM=
+X-Gm-Gg: AZFdTZcPM471PPQ+4qz1dRxs09bevFoTkimvsMUpHvSORJxqC8efOi16ZA3dk6Ev9Qd
+	2DM4RP3RGZvcC+tZkxVSu7j9bnOP6EyWrxip3KYMT0eCgAFDeMt+kiNew1+2Ufy+ykaDGhVzUjx
+	xmFmGI8Li8FdXkCpwo3V9m0PTSf05KVKchloeTJUFixvbdEuPe+B8bG8U0sT8RPxtI0OaMGyijz
+	N8Zu/KsODxc/t7f8nXYwPIT62q2FbEUWkUH7S0EMzxiL8ZmSa/ZTkKJj36KQGV+OPPiLwXZFUcW
+	rNxC7RgdvS2ixJWBY6CuBzhnIkND02PX5hLlTXq10AOSCB/bhAaJxvpMNlGmsX7jNVjlNrtsgG7
+	dM7uZShnHcsk/XY5EFkgFDI+7rSljqPRqZSa1AYDCOJInmpnJ2poPZtgwCgWnEg6dvLD/Vq87Nv
+	HZpaYPesf6nXQ2m4FYsUJ7ywgJ3UH0drwAUQ9of1YI9FaFm6uP711s76tGm6FWhWPhS/NnbLcq0
+	EewVfD1fMDXZiUyjqOEncMdzHQPwFUnkPXSDGvoiODdz3zCbxA3s8nnKfs7yaceB8Sfdae68rol
+	CLI5ybo8gtjwQmU30TL0P6LPdV6DqgM1QE4=
+X-Received: by 2002:a17:90a:c097:b0:3bb:b5bc:ef80 with SMTP id 98e67ed59e1d1-3bbbb450b1bmr15362663a91.14.1798696310685;
+        Wed, 30 Dec 2026 21:51:50 -0800 (PST)
 Received: from dell ([82.117.226.23])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38bfd67a38asm90318100eec.3.2026.12.30.21.51.34
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9ae221f3esm63618791a91.0.2026.12.30.21.51.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 21:51:39 -0800 (PST)
+        Wed, 30 Dec 2026 21:51:50 -0800 (PST)
 From: Yuansheng Yang <0xbeac@gmail.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: Neal Liu <neal_liu@aspeedtech.com>,
@@ -89,12 +89,12 @@ Cc: Neal Liu <neal_liu@aspeedtech.com>,
 	linux-aspeed@lists.ozlabs.org,
 	linux-crypto@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH] crypto: aspeed - free IRQ before tasklet_kill() in aspeed_hace_remove()
-Date: Thu, 31 Dec 2026 13:51:32 +0800
-Message-ID: <20261231055132.2176587-1-0xbeac@gmail.com>
+Subject: Re: [PATCH] crypto: aspeed - free IRQ before tasklet_kill() in aspeed_acry_remove()
+Date: Thu, 31 Dec 2026 13:51:43 +0800
+Message-ID: <20261231055143.2176681-1-0xbeac@gmail.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <sashiko-outbox-292995@kernel.org>
-References: <20261230153507.1757728-1-0xbeac@gmail.com> <sashiko-outbox-292995@kernel.org>
+In-Reply-To: <sashiko-outbox-293000@kernel.org>
+References: <20261230153458.1757591-1-0xbeac@gmail.com> <sashiko-outbox-293000@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -111,20 +111,21 @@ Hi,
 Thanks for the review. The finding is valid:
 
 > - [High] crypto: aspeed: freeing IRQ before crypto_engine_exit() breaks
->   teardown
+>   remove()
 
-Agreed. aspeed_hace_unregister() does not drain requests already queued
-or executing on crypt_engine_hash and crypt_engine_crypto, and both
-engines depend on aspeed_hace_irq() -> done_task to finalize requests
-and clear engine->busy. Freeing hace_dev->irq before
-crypto_engine_exit() stalls crypto_engine_stop() for 10 seconds per busy
-engine, skips kthread_destroy_worker(), and leaks streaming DMA mappings
-while devres tears down the buffers and device state.
+Agreed. aspeed_acry_unregister() only stops new algorithm lookups and
+does not drain queued or in-flight RSA requests in
+acry_dev->crypt_engine_rsa. Freeing acry_dev->irq and killing done_task
+before crypto_engine_exit() prevents active requests from calling
+crypto_finalize_akcipher_request(), causing crypto_engine_stop() to
+stall for 10 seconds, return -EBUSY, and leak engine->kworker across
+devres teardown.
 
-In v2, I will keep crypto_engine_exit() for both engines before
-free_irq(), tasklet_kill(), and clk_disable_unprepare(), and switch
-from devm_request_irq()/devm_free_irq() to plain request_irq() and
-free_irq() since aspeed_hace_remove() always frees the IRQ explicitly.
+In v2, I will keep crypto_engine_exit(acry_dev->crypt_engine_rsa) before
+clearing ASPEED_ACRY_INT_MASK and ASPEED_ACRY_TRIGGER, freeing the IRQ,
+and calling tasklet_kill(&acry_dev->done_task), and switch from
+devm_request_irq()/devm_free_irq() to plain request_irq() and
+free_irq().
 
 Thanks,
 Yuansheng
