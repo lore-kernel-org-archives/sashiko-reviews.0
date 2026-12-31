@@ -1,57 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798738539;
-	b=fTstEp3vpKtwL01gOdtK+jY8KKH+kZZgWT5xTqAU9h3VYh7dslEPp4UwXjYoY5RItbxM
-	 wk6XdDCEbDiF3PopU2qOCnCxfklYecxLr3L2Wzm1P1XHoyulKYJcHmTKo2mADDKkLCjXn
-	 xxrQv5DvWHthPvS5m1kdsjC5J3JTXOPWU/SRITzH0tvcG49QFOF/6+nrIboK662Z77E6v
-	 5ib4w9tlbfTunewinntACjKeCoaztZ9F3v91SlXhcQULIIDOikvxl9EWI2mR4RNFFfGKO
-	 c/BtwKuI11mfs1WbfQlAv8PPQ8EtqTrdm01py/N04r7l7LfySunoji8BBDHTpMSdOFA==
+	t=1798739228;
+	b=jST8ccqxgnqpPEkXygTGpX93HbCTwlus1Aw1LON+rRaKwSjSXnRz4Pm5xSfi8VTMVFSn
+	 LOr8rVNqjfyDUI/qmxhxU9J2z1Zmx90DNJfnV3BMoWIF14QHQF8ncwvTUXtD/6/IEsBBX
+	 iSZVri+turFqebEWj5ll7QDtE1R3skvtOBSqnc58CIywglVOaPURATIjjRwmVN7jp8V3F
+	 B6vmsHQGng7fwngH8SfWWvwol5wR+RY27oUpi24NwGBj6bf7l0gkb1+vABoSCONLjnP/L
+	 dqU45pUDrce9k+ZGB2Cpkhe/jafj9iNy0+xh9caUloSt+dwu0p9A7aRP5dq+xPirPHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798738539;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798739228;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=LEA+d1O7aVtMA0A3aBzMJbM8trpsFTqk4kFL5oEiRGI=;
-	b=DTZCwLhqUzODKAUQN2O3WqCRZoFJ3rpX0ukfIQo+Kt7eucCrl4uOJt5596pTNuntp5Mm
-	 5NYlsfvQIAEjAV9RP3TsJ00h/k/steJpX0Rl4+652q/+Wsrd2RsxMpKCt3OEja/BLCWgk
-	 bFydqTeYZ1w9XLOo5vBgKtdFC8/coVABvCDp3sqkXtDius+fe0QbffpGb6Xgv+2/w/tEy
-	 zs9MnaT7xyOXgKSjfhsm0Dx3UcDTsrwJvigTwFkWxJeGZ7M3rSvwZhFnGik3QBtnJPoUB
-	 Ud/UIZsfYqs5TDbmfwdZ2afbtur+nCuUIU+IENiCLKI3MP0IACP1UaG8D4zW+dhsRBQ==
+	bh=VDzIIZktRqdrDqPKur8H2R3ORvpIOT4xlDKxKo7s3aw=;
+	b=w/tN5ztknAaAanfRKYWgTgI1kQbaYy7jN/ih9/mGTMkdCiuOsMmQas5v8aqqfG03X0Yn
+	 fllgqMp7OThZjtlG5u66yx18Us6k99uyx3iv1IlijwpPtDjsaZQyW2N1IxD/CSxgLl/UG
+	 XYCpZnUbfbGRpRTlUXMTpvoVUorK2qUyv+hzgYNX3VAgvuku/KtFXykfdjdJxQs/VXOph
+	 mrDZfW7w762lf6md1s7de6Nua4mPjeQGZSHs7CCcMc6tvOOS44R9TYGvpnfoRwqsYikvf
+	 lEXHADoStraj+OaIyqrc3U2VCAUv9dRk6sT3FpOTrtFmY3Ufb4rJC9rZr2ANsctIs3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eVqd54ME;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X6UlAVRT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A87E606A31F
-	for <sashiko-reviews@lists.linux.dev>; Thu, 31 Dec 2026 17:35:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70277606A31F;
+	Thu, 31 Dec 2026 17:47:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eVqd54ME
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B93C21F000CA;
-	Thu, 31 Dec 2026 17:35:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X6UlAVRT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A65661F000CA;
+	Thu, 31 Dec 2026 17:47:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798738539;
-	bh=LEA+d1O7aVtMA0A3aBzMJbM8trpsFTqk4kFL5oEiRGI=;
+	s=k20260515; t=1798739228;
+	bh=VDzIIZktRqdrDqPKur8H2R3ORvpIOT4xlDKxKo7s3aw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=eVqd54MEULlP/k6XtSB8asX2XpXZnpsWWwuBq5QCrXYt9/d4EguCggzz8nZ+sUA5U
-	 0n9GaU1sMsDljp+DxEIIZ9EsWpScn7pcgdrKLpf1uJBqSvVzBuFJL9d9A6G58DhKpG
-	 fh3tFe3wdqSQWWqIut5dMm6lRvv+zRI2GX+pLXFlowbIHpRedOW8Q3YNXFjuCAn4lL
-	 7fjrJbpcfWQ1+z/qGN1AJ5RqEyQB6y2tTf7tTptILZQSjmkcO8hmJziNu47lplCk9m
-	 pyVRSjoq+FsHQ8KhZZCWWW9Mq90m1FnWwD+7Hlmn3pXrlMfilCIv34/LngxCvE+ckv
-	 5ESAOQmxcIsMw==
-Date: Thu, 31 Dec 2026 17:35:37 +0000
-From: Harry Yoo <harry@kernel.org>
-To: Michal Hocko <mhocko@suse.com>
-Cc: sashiko-reviews@lists.linux.dev, linux-mm@kvack.org, 
-	Robert Kolchmeyer <rkolchmeyer@google.com>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Andrew Morton <akpm@linux-foundation.org>, Muchun Song <muchun.song@linux.dev>
-Subject: Re: [PATCH 1/3] memcg: make MEMCG_CHARGE_BATCH page size aware
-Message-ID: <azaMrG4OEoFftzsp@kernel.org>
-References: <20261228175443.1531068-1-rkolchmeyer@google.com>
- <20261230095927.237372-1-mhocko@kernel.org>
- <sashiko-outbox-293833@kernel.org>
- <azYzsGozPa-4Mr_l@tiehlicka>
+	b=X6UlAVRTvup6NJ7CDFYt8Oj73EMw22o+P7SBNRKS/D3BAKz3Z14IM+dkfTisgwnuY
+	 diiCaX4ubS15tpuLt5+NHFkAi0F0dG5xcVYd43fZgsYKPbJrZWtEdrSoY2FtETZSLV
+	 1Y4jHWTuV2ToBFefuQfryxQ4zL0Slo/cRKcJc6peR8kQ+Q7MyBOT3AlDBlwkt7vBzV
+	 9KNSQLs+quqzgRbCnYzOJzC1TeP9W++wFQZkAkfzmma6Hsvqlmuh+QRNd7tbGgwqhV
+	 QFy0ey5xMlWheAGYY1F3SQjwtdhhFQgVbnKMiOmQTvk/TRu9zeFtwmOsJ195FhL0lD
+	 xtsABY++mp0Ng==
+Date: Thu, 31 Dec 2026 11:47:01 -0600
+From: Rob Herring <robh@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: Bruce Tsao <bruce.tsao@analog.com>, devicetree@vger.kernel.org,
+	conor+dt@kernel.org
+Subject: Re: [PATCH v3 2/9] dt-bindings: iio: dac: adi,ad5758: add AD5413
+Message-ID: <20261231174701.GA539161-robh@kernel.org>
+References: <20261231-ad5413-upstream-v3-0-cdb880ce3280@analog.com>
+ <20261231-ad5413-upstream-v3-2-cdb880ce3280@analog.com>
+ <sashiko-outbox-294025@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -63,92 +60,91 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <azYzsGozPa-4Mr_l@tiehlicka>
+In-Reply-To: <sashiko-outbox-294025@kernel.org>
 
-On Thu, Dec 31, 2026 at 11:51:28AM +0100, Michal Hocko wrote:
-> On Thu 31-12-26 10:00:02, sashiko-bot@kernel.org wrote:
-> > [Severity: Low]
-> > The "Cc: stable" trailer is missing an email address, which
-> > scripts/checkpatch.pl rejects and automated stable pickup can miss.
-> > Should this be "Cc: stable@vger.kernel.org"?
+On Thu, Dec 31, 2026 at 02:53:55PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] dt-bindings: iio: dac: unwieldy per-compatible conditionals for
+>   adi,ad5413
+> --
 > 
-> Fixed
+> commit 1d9dc4a92d6b6dcdcdd532a082d98e63c460e493
+> Author: Bruce Tsao <bruce.tsao@analog.com>
 > 
-> > > diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
-> > > index 886ca2fe62106..a2703af7b71e8 100644
-> > > --- a/include/linux/memcontrol.h
-> > > +++ b/include/linux/memcontrol.h
-> > > @@ -360,7 +360,7 @@ struct mem_cgroup {
-> > >   * TODO: maybe necessary to use big numbers in big irons or dynamic based of the
-> > >   * workload.
-> > >   */
-> > > -#define MEMCG_CHARGE_BATCH 64U
-> > > +#define MEMCG_CHARGE_BATCH (SZ_256K >> PAGE_SHIFT)
-> > >  
-> > >  extern struct mem_cgroup *root_mem_cgroup;
-> > 
-> > [Severity: Medium]
-> > Can this leak offlined memcgs on CONFIG_PAGE_SIZE_256KB kernels?
+> dt-bindings: iio: dac: adi,ad5758: add AD5413
 > 
-> Is this a real thing?
-> Hmm
-> arch/hexagon/Kconfig:   select HAVE_PAGE_SIZE_256KB
-> arch/powerpc/Kconfig:   select HAVE_PAGE_SIZE_256KB
+> This commit adds the AD5413 DAC to the AD5758 devicetree binding, introduces
+> adi,ch-func and per-compatible schema conditionals, and documents the
+> interrupts, ldac-gpios, refin-supply, and reset-gpios properties.
 > 
-> > With PAGE_SHIFT == 18, MEMCG_CHARGE_BATCH becomes 1 and MEMCG_STOCK_LOW
-> > (MEMCG_CHARGE_BATCH / 2) truncates to 0.  On a second 1-page uncharge for
-> > the same non-root memcg on the same CPU, refill_stock() sees
-> > stock_pages > MEMCG_STOCK_HIGH and writes 0 to stock->nr_pages[i].
-> > 
-> > It then uncharges the pages without clearing stock->cached[i] or calling
-> > css_put(&memcg->css).  When that memcg is offlined,
-> > mem_cgroup_css_offline() -> drain_all_stock() checks
-> > is_memcg_drain_needed(), which skips slots with stock->nr_pages[i] == 0.
-> > 
-> > The dead memcg CSS reference then stays pinned indefinitely until other
-> > memcgs evict the slot or the CPU goes offline.
+> Link: https://lore.kernel.org/r/20261128235457.525425a5@jic23-hlaptop
 > 
-> yes, all correct. I will fold the following in
+> > diff --git a/Documentation/devicetree/bindings/iio/dac/adi,ad5758.yaml b/Documentation/devicetree/bindings/iio/dac/adi,ad5758.yaml
+> > index a9b040ac3dee1..dbf08e3939582 100644
+> > --- a/Documentation/devicetree/bindings/iio/dac/adi,ad5758.yaml
+> > +++ b/Documentation/devicetree/bindings/iio/dac/adi,ad5758.yaml
+> 
+> [ ... ]
+> 
+> > @@ -119,19 +151,36 @@ allOf:
+> >    - $ref: /schemas/spi/spi-peripheral-props.yaml#
+> >    - if:
+> >        properties:
+> > -        adi,dc-dc-mode:
+> > -          enum: [1, 3]
+> > +        compatible:
+> > +          contains:
+> > +            const: adi,ad5413
+> >      then:
+> >        properties:
+> > +        adi,dc-dc-mode: false
+> > +        adi,dc-dc-ilim-microamp: false
+> >          adi,range-microvolt: false
+> > +        adi,range-microamp: false
+> >        required:
+> > -        - adi,range-microamp
+> > +        - adi,ch-func
+> >      else:
+> >        properties:
+> > -        adi,range-microamp: false
+> > +        adi,ch-func: false
+> >        required:
+> > -        - adi,range-microvolt
+> > +        - adi,dc-dc-mode
+> > +  - if:
+> > +      properties:
+> > +        adi,ch-func:
+> > +          const: 1
+> > +      required:
+> > +        - adi,ch-func
+> > +    then:
+> > +      required:
+> > +        - avss-supply
+> >    - if:
+> > +      properties:
+> > +        compatible:
+> > +          contains:
+> > +            const: adi,ad5758
+> >        anyOf:
+> >          - properties:
+> >              adi,dc-dc-mode:
+> 
+> [Severity: Low]
+> Should adi,ad5413 be documented in a separate binding file (adi,ad5413.yaml)
+> instead of sharing adi,ad5758.yaml?
+> 
+> Five of the six vendor properties are mutually exclusive between the two
+> parts, leaving only adi,slew-time-us shared.  Combining them expands allOf
+> into five interlocking if/then blocks to disallow properties per compatible
+> and split the avss-supply and adi,dc-dc-mode rules.
+> 
+> A single schema also forces reset-gpios to document opposite logical polarity
+> conventions depending on compatible.  Splitting adi,ad5413 into its own
+> schema avoids these conditionals while keeping both devices in
+> drivers/iio/dac/ad5758.c, matching other IIO DAC bindings such as
+> adi,ad3530r.yaml / adi,ad5710r.yaml and adi,ltc2664.yaml / adi,ltc2672.yaml.
 
-I think it is more straightforward to have:
+Given the diff is pretty hard to read, I'm inclined to agree.
 
-#define MEMCG_CHARGE_BATCH MAX(SZ_256K >> PAGE_SHIFT, 2U)
-
-/* refill_stock() relies on nr_pages[] > 0 for reference counting */
-static_assert(MEMCG_STOCK_LOW != 0U);
-
-IMHO we should try to avoid breaking an invariant (MEMCG_STOCK_LOW > 0)
-that the existing implementation has relied on for correctness,
-at least when backporting patches to -stable.
-
-> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-> index 56bfb621034a..e9e9bef6520c 100644
-> --- a/mm/memcontrol.c
-> +++ b/mm/memcontrol.c
-> @@ -2327,6 +2327,17 @@ static void refill_stock(struct mem_cgroup *memcg, unsigned int nr_pages)
->  		if (unlikely(stock_pages > MEMCG_STOCK_HIGH)) {
->  			WRITE_ONCE(stock->nr_pages[i], MEMCG_STOCK_LOW);
->  			stock_pages -= MEMCG_STOCK_LOW;
-> +
-> +			/*
-> +			 * Odd page size configurations when MEMCG_STOCK_LOW
-> +			 * is 0 need to clean up the slot to not leak the slot
-> +			 * memcg ref. count. This should be compiled out by
-> +			 * default
-> +			 */
-> +			if (MEMCG_STOCK_LOW == 0) {
-> +				css_put(&cached->css);
-> +				WRITE_ONCE(stock->cached[i], NULL);
-
-Commit 30a397468e10 ("mm/memcontrol: publish null pointer before
-dropping css reference") changed the ordering.
-
-> +			}
->  		} else {
->  			WRITE_ONCE(stock->nr_pages[i], stock_pages);
->  			stock_pages = 0;
->  
-
--- 
-Cheers,
-Harry / Hyeonggon
+Rob
