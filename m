@@ -1,98 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798702610;
-	b=BiMpmCwOH79IvT8WtqHtEUAtPEjt7JssFQA8hfdcEXo5hycg3Yvbi+mR7fHaXgWY35qu
-	 I485ZbGrXsXIAyAWXIFoBSgxyG9lRifvD0BsflUaM0b76pVkk4arf75ZbJG5GT+BtCfNr
-	 3WOGoz2UUMG9eb3/Y0OBIgHdaR6i79CVt6jPbZbOYyr0Lp4bzvJiuucnkbDTnHTOpt+vc
-	 PtRiGtvTHBYNdgJHep8udTkOrE90KEz+UC9MIaXKOHkj3t2uTWdE+NeTlfDqVeH+5cBy/
-	 HOLFcDvadEGlHq6F3nSO2rDbVQ3YCazbJpRRsr+Oz8as4oZ4bEeTwRJXa8NSc5GO9mg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798702610;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=5DQBDvtxVCTE3Qoerrbim/Z9KQv37gg3RS5B+E59kpA=;
-	b=FehIW5b3N9TTUL/a/jtDXiz8nY9GLilaXZo0qYsEDLov9C2gN8VyPpnA4bNYAaDgeWFE
-	 P7oeJKEtJ6GMCbCFeMU4wGR50va98alSBLHkVDRaCj05jGPA15jhYmJekqVzhLBa+NXvb
-	 myky9uwruJpzmM5Uz5h7f8OuMDC3tRoTaiOqOi2x+03ArNsXGqBgVHWxyXH86aytZxAFM
-	 Fk3ske1Nnsbs/q2bfNFQviQ9xD9cXPdb5qx92eJ+Rl8rN45a7lcNYlGQB+h06dIki0byj
-	 hu1itcmrZgUWNGyjzAQqOC/zP9MzuAHLZIIvSj4dpkq4j/tetKROuRLBoNqBIj01pIg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ECRXYKKZ;
-	arc=none smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.138
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798702637;
+	b=MFmcJdRJdOuAWGHKlToZxq2N2Bv6ZBdQz9wIax4tI2QyymBb+Aq1+GMOBlbkcI7YiiB4
+	 i89w0W0nIamkB4Ve4/WXWEW+g3bE6NwBBxlge/9E9JY+c59zzpUQiUKwm9WUZbgJFMmLY
+	 HwkxBC2ro2wgQRBeVeTXOg7n3Rsfwdtf2jqKHeCwKWdeIFNHNp+VSsWhyB0ziFUbxUPmC
+	 RJVzESie5aiazUG+OudgHPgxBu4iI+px1bzy9cKIIMqgTb0udwghRN824DhPxi5/WSLuL
+	 eWLpXqK1/cPVyF836Gfecnnq+YXdK2uGBNFUsEfhQO3X9r2KhTUz+8cmbIUcJLAgSfw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798702637;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=wo5Giqfswi6+PMlqSj6WF9gTpRVBY8kpld6mlE7Dt5k=;
+	b=MpAC0PbzoMhgwLLYfpmOIMkXf+q0QLryycR1XdAlBJRos3x6Gilt/SZ8SsQ9+oBcWP25
+	 tWcGQrlMeCDE28foYUjMcL4SquEm7I49v/CmKpHpywqcyBz/GvvdDHA5WrDxW416AGBqZ
+	 GpcYwiPzYxb9ucsB3JZBd91lrjDUghGevts1By43rHC1jplZK7Ev7rmK7HKclj5DlnyBP
+	 yaBG3h0miaiFjmO7aNH8qPAkNC+4VYmvFQEc1zCE5PcPUmkXrCOq837Z346rXlvo9hm/9
+	 e+e+v5MuxLq7laM8wxj9FngqmcW707K/Ito2c8BBnPALQrTdtBgS38ps6ezsSdy+Ttg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amlogic.com;
+	spf=pass smtp.mailfrom=amlogic.com;
+	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=pktJYk7h;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.138
+Received: from TYDPR03CU002.outbound.protection.outlook.com (mail-japaneastazon11023138.outbound.protection.outlook.com [52.101.127.138])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4AA2606A683
-	for <sashiko-reviews@lists.linux.dev>; Thu, 31 Dec 2026 07:36:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4AA2606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53B8F606A683
+	for <sashiko-reviews@lists.linux.dev>; Thu, 31 Dec 2026 07:37:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53B8F606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ECRXYKKZ
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce1a6b24b52so4170931a12.3
-        for <sashiko-reviews@lists.linux.dev>; Wed, 30 Dec 2026 23:36:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798702609; x=1799307409; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5DQBDvtxVCTE3Qoerrbim/Z9KQv37gg3RS5B+E59kpA=;
-        b=ECRXYKKZZ2fHN/+EEEXDReXBUg4KC3eT69OXr1FSuVcbEJih2Mys2cp69fI302F9rg
-         pl0dGu22fOLmVwdmsK9XkCqLWgElOgCG8mHdp/Het1QUWi5IZTTy4fH70CcTl+Rszh+/
-         Vy3zBacG2cnRcEtrRUxqR/8KlOJ94bSfwLxlLYvDVv9Uldg6vn3kuoVbkgUWHH1UOsrs
-         VBLo3sy1C00FzqLSUvycd8mHDllxmJBrQ4sGfo2uGrcGDB1nDw47vUANGqJmLGreRYSj
-         Gw1CczzgFmnCGE99eP+uVo9P5gW/hXzQ6Qrn8OxwG+68pL8XDmbTFT0e/60CYmhOba6O
-         QDsQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798702609; x=1799307409;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5DQBDvtxVCTE3Qoerrbim/Z9KQv37gg3RS5B+E59kpA=;
-        b=CyfESQXiOa87gCLRmv1OiiBtGaJoXb1VSP/A6TZg7LD34xPDXHmYR6eo161DkTLSpg
-         MGFJQ+3rVCDSHgkJBpqtxFkfpUztsSvIulqWi+e/MQiI8m2Oa6PytN+YgCJ+4BkqWQy0
-         iR5iB6TqWOymviMcsQAcEd/0bI7ZNyjkTdcyx3O/P4jbs/lZqjzoezCo0O3gD3ny5k2E
-         misfflBj6S+xdLolNifgFVdo9N2rE/E7PckySjfuNZyVn79JxzLGmVkawAx4DxUzTwXV
-         v6vZFA5hHQYcJ6B1Hkf/ecnayTlbkAgNq+rDnX+h5c0CpEFOGGRHWVxhvdGYQYRgEWpI
-         aRQA==
-X-Gm-Message-State: AB4q+uF+NENpsNqFpO0xTr53h1T/ksOyUix51pJYcoCSYartB0gdUVfC
-	VUNMqj7m5gH0U+OfdMpxiyppMMRTIjX8BpSyMijZdt6GZIGUgOrGRtem63adBgz3lfg=
-X-Gm-Gg: AZFdTZcTJ0j7DSvhcKeVizVXoD1KzzMzckFQPjxT10+oNVL5KoTlMdU8fRRJheSiGAd
-	7ziQ8lZ9mYdAsumdYgQDOcvSykbm1YkfL84MsQYsUZb6gEgpBV671R+J4YHLJnvtiA6xywsEoIN
-	4polHe8BhuASgQn81njyjIugfipO+SgBHbYfFRexlpjMEL6GUPdzruaJufGtH4t6DeFMSJJEb2Q
-	elVIggPUKa3WVCj911/k67a2G93UFJYe429D6OGzbODCPPjspWYqSdJCPR8dB6Nkg6NrQP9OVcD
-	B1An2Ybin7dtnt4g4U2lKzfPXu2qRE3A6Y9z/NjFqqyECe8scRs7FdnM3hPLmCsuCli0q9zGTCi
-	TAdKCqt2D/DxasXz97CZQNa48S+5/aPIX0/uF0nuQRHQ5GferetjgBaWVMAEdY0TAppCuxn94t9
-	dFuxk5+Z/j7kdwnaIW3uqQB7kHDFLgzEJk5Y1pC/d6XZhrDefSyrh7/6/aHbSb0vFMF7brRj1lP
-	bIzqtRgw+DCx8ZPSnpv7M7jY0m2LISBDVQsBp3rv80VY2yiUXPdAIzKu4UcIbWRiBpsGi96Ekn7
-	R/jziO0c/Th7zVFnNY0LXyIUOSUXbItXpV0=
-X-Received: by 2002:a17:90b:44:b0:3b8:af5a:a9e5 with SMTP id 98e67ed59e1d1-3bbbb22701amr20841395a91.10.1798702608959;
-        Wed, 30 Dec 2026 23:36:48 -0800 (PST)
-Received: from dell ([82.117.226.23])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd1ef9af6sm25885463a91.1.2026.12.30.23.36.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 23:36:48 -0800 (PST)
-From: Yuansheng Yang <0xbeac@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=pktJYk7h
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=v8eMnFAdYGjRdFmq76mJuO0hd4h2OvdBothGAdS7Sp+Hrp0yPvq20dQRPy1aSpEe3nk8wo5XzmaGavb02WUYC2G7MqiUalvFCn3lXJ5AhDVOaZJsQfW6/uTE3Kcr6UoXLb6WVh1w24+LFoFV8p54Xwg1DhxP+W4yF6TyFcJvRWQvYgq2brTbfF3EkYdPL2lpu7MHKENQ2x3kA+DXtQKngulgAoDHIQjJVxdypk58cQ5jSbnwgEy8wv6gQFwEXa4YWewxoJPvDJZK0ObC+PETw1jso5bD7QQrizl4qgu7hj9q5cKxzpuYX5K6rmQ7LeIbCSsT3OVH6MKgCKzXZHtybw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=wo5Giqfswi6+PMlqSj6WF9gTpRVBY8kpld6mlE7Dt5k=;
+ b=Ho4HGY9xnsMo3Kcs15d/QJX0lb7Sh6MGJlwXRv0FTcHb9MR8B00Y40GjBXX+mH9074kswJsT8hxcb2R8qrfd3FgUB73nQ1AvyBiYpj/XRfAATFsUqqPRi7dnHFQx3KqTZ/pgCgsYq+33aD1GvlSzW7RRUSt/5ggOENI/P0ArS1eXiKGC3CYXNqZlp0KIbAtS30PZBhTAk8iZzglQAMZSFWZSpn2aKGAHTe4+1jYY+DbLcPESC/9Xrs9CRxV7ujpPzDQid1p4vgZqCdatGeVp3uHc4JhIX8KOeInSgQHtPZI9Bn1vo0Lq+D8E8NkLbxqM0nXOElnlnDNKkkibfndTzA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
+ dkim=pass header.d=amlogic.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=wo5Giqfswi6+PMlqSj6WF9gTpRVBY8kpld6mlE7Dt5k=;
+ b=pktJYk7hC5QmCT4rp0Yp0zS1PMy/43VBZDzXsRRutPnHPwQ4DbYvkDbi3t6I29fmVctGMpnW8nuYTEaOAnRu5uq5/A5+FuaJLIMem17YCXaSgN6ikxQz/2N1UN9SqoJxH2JV949Di/ZaPH0h2zj+3NBsrFhy1hLsZr+OxebbQTg/Iofltncld6e4yeawcEitIiVeiPPkE9AqiyBVH+STu7AebsqoD5vHZY3MoP+UJ07WeBKnautcj6pcN0ixsxIYVHf2l2Jid8+5hGq6MgF71uiozBSkfZtXyL+ERc9m3iNxi0HMYNEle0CQShDZhdFJVis5rlHQimJ4oyQL6FmRww==
+Received: from KL1PR03MB7149.apcprd03.prod.outlook.com (2603:1096:820:ca::7)
+ by SI3PR03MB9933.apcprd03.prod.outlook.com with HTTP via P2P; Thu, 31 Dec
+ 2026 07:37:13 +0000
+Received: from KL1PR03MB7149.apcprd03.prod.outlook.com
+ ([fe80::2f06:12a:fff0:6506]) by KL1PR03MB7149.apcprd03.prod.outlook.com
+ ([fe80::2f06:12a:fff0:6506%4]) with mapi id 15.21.0779.007; Thu, 31 Dec 2026
+ 07:37:13 +0000
+Message-ID: <506a98be-791e-4c2e-9728-aea7b4598db2@amlogic.com>
+Date: Thu, 31 Dec 2026 15:37:10 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFT v5 02/16] clk: divider: Reject a zero rate in
+ divider_get_val()
 To: sashiko-reviews@lists.linux.dev
-Cc: Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
-	Corentin Labbe <clabbe.montjoie@gmail.com>,
-	linux-crypto@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v2] crypto: atmel - quiesce hardware and free IRQ on remove and probe error
-Date: Thu, 31 Dec 2026 15:36:42 +0800
-Message-ID: <20261231073642.2235982-1-0xbeac@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <sashiko-outbox-293623@kernel.org>
-References: <20261231055319.2177693-1-0xbeac@gmail.com> <sashiko-outbox-293623@kernel.org>
+Cc: linux-clk@vger.kernel.org, linux-amlogic@lists.infradead.org,
+ devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org,
+ neil.armstrong@linaro.org
+References: <20261230-meson_refactor_n-v5-0-d2400c9284d9@amlogic.com>
+ <20261230-meson_refactor_n-v5-2-d2400c9284d9@amlogic.com>
+ <sashiko-outbox-292795@kernel.org>
+From: Jian Hu <jian.hu@amlogic.com>
+In-Reply-To: <sashiko-outbox-292795@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: SE2P216CA0146.KORP216.PROD.OUTLOOK.COM
+ (2603:1096:101:2c8::6) To KL1PR03MB7149.apcprd03.prod.outlook.com
+ (2603:1096:820:ca::7)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -102,78 +96,131 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-TrafficTypeDiagnostic: KL1PR03MB7149:EE_|SI3PR03MB9933:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: ea3175c9-264f-4e79-a543-b5299d541cea
+request-id: cde37fed-f50a-45de-c664-08df6710e29c
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|261223233116899003|376014|366016|1800799024|11063799006|56012099006|4143699003|261009223027099003|22082099003|18002099003|261026140227099003|261102123227099003|261028144727099003|261022105027099003|261021121427099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	A2qk/Fy0RNEC75hrR6f9qG/j3r5W1J1Hi8EKnbkiYZAN3kFPw0WZSsnBKQ2zRmyKqcWfrAZfeuFFaJG1VeCj5fSbHXRyUVAuCDPjsGDWmijPevtgESO9Cwmv8ah8TmQYZXQnxdveenlqxPEmPXf2ikt6p8MM2qjLsLknjVNu8122iNbmrRIBwqFp9w1nq/X88k7wGCalzD3ETSwsW1Em1Slhh0Pe/gcARKCuhk322mB/xJfGKrT7V6Hgl5wfSyQrpQ5+a1vqvYA5gUZaWVaXpcwBk5ROWUZ7G57dwoP74P5GbKOBNZDSLeeb3l6zpQBnAJmW+Ymq+4CbcvUhEEbqESX/XI10OPBIv/KfQMzh94qdEHY8Zaq3YzPGW20MPQMYqzBzNTLgmBwitEwfWyCl2aESYw5O50Kz1z0L5RDdfoJvoahd3enrvSlPVYCFKOQC4G11UESBs5Z8ifetKMkiUZOyMZic5uj0pZMBEkP6NykyAYl/yi6l9QOd91HD8JgUs1/vDKEC6ic/vOQ2BmVJCmaWvVR45HxymgKninf+foPb3Y63gdG5cofyHfhRuJcF5MtF8kDgbmjoEmXE1yrFUXKMXALAmq4r/qcw8pMYDdY=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(376014)(366016)(1800799024)(11063799006)(56012099006)(4143699003)(261009223027099003)(22082099003)(18002099003)(261026140227099003)(261102123227099003)(261028144727099003)(261022105027099003)(261021121427099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?REdTeWkzSTIrV2NVY09tWjIzM0NEdUVpdGJ0Nlk4NEowdjl1VUlxd1hiMUpL?=
+ =?utf-8?B?RytnMVZ3andpaUNBY0NFQU5uR2VqZWRuUVQzMGZObWJRVmxpRkZpbzFzd1Mw?=
+ =?utf-8?B?SDRVZFRhaXFJd0NwdDlLM0JLMHBwSjlTR3NlM3J6Zit4OVg0SExaUjVUNlFi?=
+ =?utf-8?B?MkcrN3d4Q0hiWGR5SEE1NlFmUmJ2ZVBkYmlzY3NGUkZZalBkeStybE50aklq?=
+ =?utf-8?B?Vm1WTEl4bWZRcWdsUGJPeEN0UUhtaTNzUjlSRnF0RHhxQWVFLytFbXlRNmRY?=
+ =?utf-8?B?YUxGY2NYYkRlbGQyL2N2ZmRMZDkzbEdwK0V6N3dDTHdHNDVOL1l3Y2x5THFI?=
+ =?utf-8?B?TGZLcXBQamFZRXZUL3hDTGdUZk9aRGVaOUpUaWsvQk1ZWUNIN1RqMjV4aGd2?=
+ =?utf-8?B?YVMxQjNtSkxCZjhHY0tyUkRrQzUrTXZvSDdrdnRWWmhRcFNHTSsxTGM3RXJo?=
+ =?utf-8?B?R3JzZ2pJcitPelo3T0RXdXIxUHBYYVcwV1pUSkh0YWdnWmFkNVJNVEY0YjVz?=
+ =?utf-8?B?TkZydVdEU2VlUDFLcmZnejhCWlFqZ01zVHpPZ0RjaVZQQktOS1RhUmRFRVQw?=
+ =?utf-8?B?RDg5Y25Jam9sTk85Z0Z6RU5OQWZOOThzMDROVVZzQ1VZWU40ZVpYOS8yeHBL?=
+ =?utf-8?B?WEpxa3NiendBUVRZV2tXTGlDdHNNOEI1RExkb0tnaVJIOFhFbGI3VDNEL29y?=
+ =?utf-8?B?dWMxbzdiVmRNY3N0TjdPeUZyalN6UzZKdFJzK3pJZGladTBhMTYzZndZM1l6?=
+ =?utf-8?B?aU1nM2VCM25QRUVuQWxTeHNkSStiS3ovMDdTOHN1M2RUQUhZcXdhQjF3Znc3?=
+ =?utf-8?B?RytZWmNuSHkxUElIZjhsVW5WUW5MdzQyWUVzTmRVd0ZJdjZ2dmlkZ1h5Tjhi?=
+ =?utf-8?B?cktTb28vUGI2WWZIclpJWWlYT2Fwc091RTRCUHFSK3BMc05tdTdIYXI4YmR4?=
+ =?utf-8?B?b2tORzhraStpb2lySjIvbDJ3ZWJVYTVCVE9WMVJaaXd4YkpLeU93SDF2Tk5y?=
+ =?utf-8?B?RlRHSmhNdW43TkdncktQZmQxc0tZWitKdm00RUJxMmY3ZGxFaDlyenNBeXIv?=
+ =?utf-8?B?NlowNzBUTnlzNDc0ZExmcEpQc0twV2ViMU0rbjZDMHh1U3JsMVRGY3ZlYWR5?=
+ =?utf-8?B?UjJNNVkwdkp0UkpFWk1vRnNza1hsRzl3ZWRqTGxTSWdaQjNWQ0M2QTFxUnhQ?=
+ =?utf-8?B?b0c0Q3JGQzhYWmZER1RwV016ME5rMzZtb215WEt4MkI1dElMQm9uNnNOQ0FN?=
+ =?utf-8?B?SzhEWWlQM0RheExkb0VoK0d3UW1mTThxVS8rZ0t6bnozeUp5V1N2YUNoRU5O?=
+ =?utf-8?B?ZzdiYmtocFFIVEJkVldLK0hkQUwyWnBaSmt2RnpaUHhHd2lIZGFyekFOU3Bo?=
+ =?utf-8?B?QUJCN2Ewa1dVYjNEeGdCcmdzWTg0aW10dFdsT2hRVXVuNnowaWVMNWFmd1Jx?=
+ =?utf-8?B?UW9jRXNCcTQ3dzQ5enRGRUZmY1VKMXlveE9TWjVGdWlSbjhNYlR0OGJndUVH?=
+ =?utf-8?B?WVRTS09pcVFCaCtqSzVJWlk3ZWtoMnpvVUhjaU1wZnpzVDdCNHJHZTJpVVZH?=
+ =?utf-8?B?akE1UzBPZzZoZDA1QWt0YytyNUcwRnk0YTNhcmNwS2F3OTUrTFAyNURScWNq?=
+ =?utf-8?B?R3Flbi91WUN2eUVienZjVmJlMkVZNWQzSC90eVMvalFOc1F6dGQvNFNDOTdE?=
+ =?utf-8?B?dDNZVmFsVVhrcTZ1d3IrZnJpbktERmF1NDgvRjFqQ3NhTVI3ZGNQTkxOVmxD?=
+ =?utf-8?B?UDBnNWdVL1o1S25nVWdIS1hnNEZCTjFnQ3FweGg4MndLcTdNSUdQb1hVQjBU?=
+ =?utf-8?B?cVdrUWdrSnc4SGxYRkd5MEhQM0RzUWMwbnNzT1oxbFNzK0gzU3FVM05mVmxB?=
+ =?utf-8?B?YmZ0NTJlaVE0QlczeDF6c0M3a3JrZ0pxSmVmWnpqT1NXY3pUZDNxRXVRT0xZ?=
+ =?utf-8?B?Q0V2R1htQllHbkxmU2txZzhOaFRUMlNKSzZiYklHRXUvQjRQOU1IZ0VGRys5?=
+ =?utf-8?B?UitWc3NadklQRk43bVZrTmpySXpwU1JhZG1POXlMNmo5aVltMW5OUkx0T1oz?=
+ =?utf-8?B?UFJSQWFkbjFneVVSYkg4dEd6M3Z3U254UnNQYjYvc2g5aXBMemZ4NndrbkZ4?=
+ =?utf-8?B?U1EwV0Ivc0hGeE8wRnFDWHl6eFphR2tDQi9lMzZKbjlBbnBMQ2daMEFxdDFP?=
+ =?utf-8?B?OGJqQ0ZyTEdOV0xQeXlSaTZPbzg2ZmVrS3BQUVZ2TEFrcVdvbHlLZDIvOE9N?=
+ =?utf-8?B?YlRhdXZFdkk1WGQvd0NDRFpHdFhTYW5Ed3hzWGZ6YkV4ZWJnbGdjZ2ZXcDBO?=
+ =?utf-8?B?a2NZMmppUWk1UXJzSSs4OGhxaHY2RW9pV2UwQXRsR0M5cjBuYmlnQT09?=
+X-OriginatorOrg: amlogic.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: cde37fed-f50a-45de-c664-08df6710e29c
+X-MS-Exchange-CrossTenant-AuthSource: KL1PR03MB7149.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 07:37:13.0619
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Xvoiq1i12DldMpy/HLp2qy04WeiOqDSmgTwyzXjelELXhVm+GHy0MxSeSVhWofX3YwrOocu1j6cEnQfe4iT7hg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SI3PR03MB9933
 
-Hi,
 
-Thanks for the detailed review. All 11 findings are valid and point to
-real problems with v2's late stopping and forced timeout-abort design:
+On 12/30/2026 8:31 PM, sashiko-bot@kernel.org wrote:
 
-- [High] crypto: atmel-sha - -ESHUTDOWN on stopping wedges atmel-aes
-  authenc
-- [Medium] crypto: atmel: authenc_schedule() ignores -ESHUTDOWN and
-  wedges AES
 
-Agreed. In v3, __atmel_sha_handle_queue() reports pre-enqueue rejection
-(-ESHUTDOWN / -ENOSPC) via an explicit rejected flag so
-atmel_sha_authenc_schedule() invokes cb(aes_dev, err, false), letting
-atmel_aes_authenc_init() clean up AES_FLAGS_BUSY and aes_dd->iclk via
-atmel_aes_complete() without double-calling the callback on synchronous
-paths.
+[ ... ]
 
-- [Medium] crypto: atmel: quiesce() polling loop and late stopping
-  starve remove
-- [Medium] crypto: atmel: early -ESHUTDOWN in dma_start() bypasses
-  complete()
-- [Medium] crypto: atmel: lockless stopping check races with
-  terminate_sync()
-- [Medium] crypto: atmel: quiesce() timeout abandons requests and DMA
-  maps
-- [Medium] crypto: atmel - missing stopping guards in SHA/TDES DMA and
-  PDC paths
+> [Severity: Medium]
+> Can returning -EINVAL here corrupt clock registers in callers that do not
+> check divider_get_val() for negative errors?
+>
+> Previously, when table is NULL and CLK_DIVIDER_POWER_OF_TWO is unset,
+> _is_valid_div() always returned true and the result was masked to width
+> bits.  Now a zero rate from clk_change_rate() returns -EINVAL (0xffffffea
+> as u32) to callers that store it unsigned and write it unmasked:
+>
+> drivers/clk/sprd/div.c:sprd_div_helper_set_rate() {
+>      ...
+>          val = divider_get_val(rate, parent_rate, NULL,
+>                                div->width, 0);
+>
+>          regmap_read(common->regmap, common->reg + div->offset, &reg);
+>          reg &= ~GENMASK(div->width + div->shift - 1, div->shift);
+>
+>          regmap_write(common->regmap, common->reg + div->offset,
+>                            reg | (val << div->shift));
+>      ...
+> }
+>
+> Writing an unmasked -EINVAL << shift into shared clock registers clobbers
+> adjacent gates, mux selectors, or sibling dividers.  Several other drivers
+> (including dsi_pll_14nm_postdiv_set_rate(), sg2042_clk_divider_set_rate(),
+> rzg3s_div_clk_set_rate(), and ccu_div_set_rate()) have the same issue.
+>
+> Callers of divider_get_val() should store the result in a signed int and
+> return early on negative values before modifying hardware registers.
 
-Agreed. Rather than polling with msleep(20) while open tfms can keep
-enqueuing and then forcibly aborting mid-transfer on timeout, v3 sets
-dd->stopping = true immediately under dd->lock to reject new external
-submissions while allowing active and already-queued requests to drain
-through their normal completion paths, waiting on a completion. Because
-in-flight transfers complete normally, the early -ESHUTDOWN returns in
-atmel_{aes,sha}_dma_start(), scattered mid-transfer stopping checks,
-and mid-transfer dmaengine_terminate_sync() are dropped, avoiding
-leaked DMA mappings, unrestored sg->length values, abandoned requests,
-and TOCTOU races on multi-fragment transfers.
 
-- [Medium] crypto: atmel: post-unlock tasklet_schedule() races with
-  quiesce()
-- [Medium] crypto: atmel: quiesce() misses in-flight handle_queue()
-  callers
-- [Medium] crypto: atmel: dmaengine_terminate_sync() is unsynced on
-  at_xdmac/hdmac
+I agree that callers of divider_get_val() must check for negative return 
+values before modifying hardware registers.
 
-Agreed. Verified that neither at_xdmac nor at_hdmac implements
-.device_synchronize. In v3:
-1. atmel_aes_complete(), atmel_sha_complete(), and
-   atmel_tdes_finish_req() move tasklet_schedule(&dd->queue_task) under
-   dd->lock and only schedule it when dd->queue is non-empty.
-2. dd->active tracks in-flight handle_queue() callers across
-   ctx->start(), async completion callbacks, and submitted DMA
-   callbacks (incremented before dmaengine_submit() and decremented at
-   the end of atmel_{aes,sha,tdes}_dma_callback() and
-   atmel_sha_dma_callback2()). quiesce() waits until stopping is set,
-   *_FLAGS_BUSY is clear, dd->queue is empty, and dd->active reaches 0
-   (with complete(&dd->quiesce_done) called outside dd->lock), so DMA
-   callbacks and process callers are fully synchronized without relying
-   on dmaengine_synchronize().
+This is a pre-existing issue in upstream callers. divider_get_val() can 
+return a negative error, but some callers store
 
-- [Medium] crypto: atmel: quiesce() *_FLAGS_BUSY check can underflow
-  iclk
+the result in an unsigned variable and use it without checking.
 
-Agreed. v3 drops the *_FLAGS_BUSY-based clock disable in quiesce(),
-tracks the active request's clock enable state explicitly with
-dd->clk_enabled, and releases SHA_FLAGS_BUSY via atmel_sha_complete()
-if atmel_sha_hw_init() fails in atmel_sha_authenc_start().
+I have submitted a separate series to fix the affected callers in the 
+clock drivers and the MSM DSI PHY driver:
 
-I will send v3 with these changes shortly.
+https://lore.kernel.org/all/20261229-clk-divider-get-val-checks-v1-0-7a2384e5ab56@amlogic.com/
 
-Thanks,
-Yuansheng
+This series needs to be applied before the N refactoring series to 
+ensure all affected callers handle the error correctly.
+
+The fixes are kept in a separate series so they can be reviewed and 
+merged independently.
+
+> --
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261230-meson_refactor_n-v5-0-d2400c9284d9@amlogic.com?part=2
+
+--
+
+Jian
+
