@@ -1,80 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798704716;
-	b=26aPt5TPTf1jSH4XkKNIGT8wHhnL3ETKpowK/hJwk3lJNyMDhRKMlUIXq6Y/Tr0zkcG1
-	 LwNXE2WYQqEkM7xPR9GTiTh3R6Q3zlYaCziT/81pg8PaQ+N9AnlIDgTePZe/sr8oegS9Q
-	 9rprW/gFTy+qCTVPHtTYEj9KthY9zeKtLYs/MnYIpAG4wW2Ot7EZfM0nuHIKdkOdUB/M+
-	 9n2Us0br7OrgJZZ4CgH9JfY78/zFuyqWM8/AvjbVY0H5Y58VVyOskh+UG8VEH13rh/COl
-	 rwCFzWVNKGjfh1d88W07ZZklium4R7mNNB8ette3z4GkFwtT2J3HUl7duAwgFY0r4sw==
+	t=1798712544;
+	b=Gn+sWc/MU1eU8Scy9z3Upuup3PlT3gqIuCTcqoUX8gXhzjg4WQ8elvG/XrjaTFquO4TC
+	 +40rII4ArHD8soEMb8sJm/eLV0/PzazoN3MqPw0f9WIiLH7Iqena6SPRnyW9vi9u8NKU0
+	 SwntP6C95DB2iULp78BrDBQhlNIjufV58Q+XpB1uh6Ug3wttai6W1YSVvXlHClTqBJLlR
+	 OIzrk9Bc6KuR6dwQS0T+e2e/WlWXDCw/pmAvIZO8bAMEHRpVj2fl4szZCVzhmT+yZRf3W
+	 jnXNVbj96YWWtB5KLp3nywqESh80EDcprTY1OC9BP/tV3+5sVC2Aeyk0YI1q0xJX/qA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798704716;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
-	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=k1IH0h2sd8q+nho8hxsIQTwGiihPeuVGizQGC92QzwI=;
-	b=mTRDovwxeQOyZ3Ij68GDFRd3g1yTRHAT998CgXoO0z88eYVTSlb1/Rg/bb4UPVL+nt/d
-	 GWE4iXLkhnZXkVTEbFxgSqvWDOnOyZuqjVrkiMqNZKyYEffqSZMvB8y4FAlBqIbhGC0HH
-	 DIgmH4ju89bhGdpvst9eMFW/mDQDAAoHf9EnFEiHANI84ba7aCtxo0EkiLzhcrDwR6sk7
-	 pVkvT8qcEplps+dzdMUmB7R2XVr0AEBieAl0SJ9vAIJbJ+cUJzR/cTIF2B5hNwSGwYSCu
-	 uHBDAm0JOk55PUt4BMonecu+/gazWgibyS5v9V549Ojn5ujl9Q6zvp0Q5rpj7VJRF4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798712544;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=A5MzdaQNtGiyP3oVanG90UCnJVJB3eAC8FOhWFc6ZoE=;
+	b=GlwxS5QcDKTNPnpjWGZGc0C49Mq7NEV7TZNiSErmriT9FKmtZhFka0leuKsCwNH7U0Up
+	 yxBTl1gNxkAXE2SKqWqhpYlXcA9jO5JTctkV2liZZuSjjheCtsGh9JslyylRrzw7o+V2p
+	 Dy0mJFNtks3jnESTAwED6PYcral2ShHIDhTS6FUyvtEzhuxjzFy0YkVMgxVAOdoNaTynN
+	 TA0yA5uhI7KG4no8qBLtviwpWoIvfogTP8tI8P0gWDqyPac0W0RBgbTAn2W2hJzt1p31r
+	 9t85UPf7j1I0vDLfVQbq9Y9AG8SraYrdqSHOBBeiq31cp62HuMSkbsejoWuBv5+JnSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=Swecxr14;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=MFHvSHsq;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2303606A31F;
-	Thu, 31 Dec 2026 08:11:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2303606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5611B606A683
+	for <sashiko-reviews@lists.linux.dev>; Thu, 31 Dec 2026 10:22:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5611B606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=Swecxr14
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BV8BreJ6668455, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1798704713; bh=k1IH0h2sd8q+nho8hxsIQTwGiihPeuVGizQGC92QzwI=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=Swecxr14MZr4l0soGdyuPAZfFuRAjHacCPBmB3z8O49/uT62Kro9jLWIWM1Yu6KxJ
-	 YELQ8lTDjJxWhXJV9RW/XPAO1lCmA5VtYnDWoHOwThuNvWsngg4VaFKnCX1Ct7WEDc
-	 Zv8H3twk9+meQ03tGxIsRBYXIU77Y9+4QtHJMdufNSoC4Fa7E0Qg4VvLOqbRbwvWMY
-	 q+o2FJ28eZsmxol4U6u4CrM1nwgqpS54Opq/flAmL5pJzXn2pPNeAcA6gOwyDiho+x
-	 BAAfSig1+hyxiqgG/HvQklH5ioLmb8AaKewWpf87vRTOEUdwqlBi0hQaIuiNMKWb1t
-	 7Kb4BgdQZ+WkQ==
-Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BV8BreJ6668455
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Thu, 31 Dec 2026 16:11:53 +0800
-Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
- RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 31 Dec 2026 16:11:53 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS05.realtek.com.tw (10.21.1.55) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 31 Dec 2026 16:11:52 +0800
-Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
- RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
- 15.02.2562.058; Thu, 31 Dec 2026 16:11:52 +0800
-From: Kailang <kailang@realtek.com>
-To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>
-CC: "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>
-Subject: RE: Speaker no sound on  HP Pavilion platform
-Thread-Topic: Speaker no sound on  HP Pavilion platform
-Thread-Index: Ad2Y8fG6y4ooATeXQ5SygPoMrFowWf//fVoA//9mNrA=
-Date: Thu, 31 Dec 2026 08:11:52 +0000
-Message-ID: <dfdfa1a09dfc44cf9753e60dfd74760c@realtek.com>
-References: <1d649bdcca8a44d592668e49299e098b@realtek.com>
- <sashiko-outbox-293650@kernel.org>
-In-Reply-To: <sashiko-outbox-293650@kernel.org>
-Accept-Language: zh-TW, en-US
-Content-Language: zh-TW
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=MFHvSHsq
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so71998675e9.2
+        for <sashiko-reviews@lists.linux.dev>; Thu, 31 Dec 2026 02:22:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1798712543; x=1799317343; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=A5MzdaQNtGiyP3oVanG90UCnJVJB3eAC8FOhWFc6ZoE=;
+        b=MFHvSHsqi0icfz1p0rxpRTI3M7URWWjdQecnTPrXZp6a6vBt45ugDy3XAcXZ6+MAik
+         AKQXEbWipBI0TFEshOsRa9s3yLn1ln+VQ04Ip60DLF0h/+/VK36P5C7OH7U0THNfs2e6
+         N+ZKHYYxgA6RoayzTezN1LoJzCnsLCZRMuWiizVlpEMkPK5t6/1LGSn3TpZgI2u6uHWW
+         MqXNRFXRLzTXkPBXaoD0pob4MPUOrWOMh6RbX3RVIbCZuHysjkscW229vjXMWS958Abu
+         ryrg7dH4JXwf9HTcPKIXWSBRn/kwRR0Mh4Oyoq8UsxHg0jdvjaWl+Eiv75cPkpq3JbWN
+         btXA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798712543; x=1799317343;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=A5MzdaQNtGiyP3oVanG90UCnJVJB3eAC8FOhWFc6ZoE=;
+        b=kebY+K16ulp2+CPaHyxUEUOqcii2Nq/VH8He5uvMDb5MMkPPUJPqQGaOtkSzf0W0VM
+         ht5NefjEsluFlA4wIJ75JZFIgx0M6a259LEXHW0z+aJF3VSmVIOA8npn/S/FARW8hiQk
+         IMyhtdraLJdmhQHbSalssW9B9uJRfM5AfBoLGcFHQwPoMqr+7nbJa3A3WW8Vcut/8qgq
+         yWIMICu/90VR94i76jKh2E71owy60oAUZZ3t8DvC8eejzEBjx8MPpRXLZm95sjTVBvHb
+         7fk4yl7cLF2dmkTyRRV7ZcpAuWnSVKHYJxqGIqKz3o/yOEIcOj5DcNPiPyAl7dNTdHfq
+         O0Mg==
+X-Gm-Message-State: AB4q+uGwxENaATYPrVIA+0CuPZ66eMVZVdHOx281K815xY3//JU/RlkD
+	rPFWWVV+cmnFRh5/Xl4jZAvabE6WTOpFEDWoWqCseHu0mA+cWa9MvNSuJII2tBu/akY6nmSpjfn
+	RNBAmIcA=
+X-Gm-Gg: AZFdTZcSYNMsVYW7arJe34QYhEGwewEO6R+s6hX2jMkt3Y1cMBOJ8k/GlgdQnRE0zYU
+	2FBHOYMT000XR4JC3Clb5CmkhrSWFbwxA7qPm6kA4W/3It8gW4oMoi3skyhdoyHdLBlwIfRGgUF
+	Sp5CnLWwydz17/Bw7qcpjz5TkGzKTbsc9owSQVFqckjz9KtUmMZ99ySuc9hewPy3k+9lhWvtFnf
+	hQNfqO3Nq1nyaaMCOhbdScpJfj97JtR0Jy1D0+Sjl99TDmUzJsHmDnbZLfwfowEwsPu8i/A4vWr
+	5mZD8rM/SgWraQ4Kg+OJVEKEtoL29LwsFMozwtm+XolPjpwuJB/Db4sCfnDI0GO/TshnfQ/KL22
+	Ps+CvxPGShsaYYgQAma0G4gR4q099Hh64w7Yoip65aTwazbTbU2mLGSRmDL4fuC+sfq6fryjBfc
+	v3ojgoo/ys3Y8k7NaBAXsL8ShMV74JNXy6MViHkSrZs8QeAza64reMNb2T9X/uA1hxDAhJb9OFo
+	PISaZmVdjKqR38f4mlFxPFi305KnXth1kiEPlORxH9R+F0ldegm7LONWgqQtLDTImXTkEteuoSP
+	28DUV5QyYAmE9bzYbCdJFiAtsmPuraR8eTtOPpWEafA8s8OvO0Fwk1AXI2eMZbY174MeklxRsOq
+	TOYsXvM1k
+X-Received: by 2002:a05:600c:4ecd:b0:4bb:5c92:ce22 with SMTP id 5b1f17b1804b1-4bdcf8b9332mr499782515e9.8.1798712542656;
+        Thu, 31 Dec 2026 02:22:22 -0800 (PST)
+Received: from localhost (109-81-35-19.rct.o2.cz. [109.81.35.19])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f6307sm1005147605e9.13.2026.12.31.02.22.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 02:22:22 -0800 (PST)
+Date: Thu, 31 Dec 2026 11:22:21 +0100
+From: Michal Hocko <mhocko@suse.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-mm@kvack.org, Robert Kolchmeyer <rkolchmeyer@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Roman Gushchin <guroan@gmail.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Muchun Song <muchun.song@linux.dev>
+Subject: Re: [PATCH 3/3] memcg: do not skip draining completely on contention
+Message-ID: <azYs3ZEvA5Rh_0tG@tiehlicka>
+References: <20261228175443.1531068-1-rkolchmeyer@google.com>
+ <20261230095927.237372-1-mhocko@kernel.org>
+ <20261230095927.237372-3-mhocko@kernel.org>
+ <sashiko-outbox-293835@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -84,54 +104,69 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-293835@kernel.org>
 
-PiBTaG91bGQgY2xlYXJpbmcgQ09FRiAweDBkIGJpdHMgMzoyIGJlIHNjb3BlZCB0byB0aGUgYWZm
-ZWN0ZWQgSFAgUGF2aWxpb24gbWFjaGluZXMgcmF0aGVyIHRoYW4gYXBwbGllZCB1bmNvbmRpdGlv
-bmFsbHkgaW4gYWxjMjI1X2luaXQoKT8NCkhQIG1hY2hpbmUgaGFzIG1hbnkgU1NJRHMuIENPRUYg
-MHgwZCBiaXRzIDM6MiBmb3IgMCB3YXMgdGhlIGRlZmF1bHQgdmFsdWUuDQpJIGhhdmUgYSBjaGFu
-Z2UgZm9yIHRoaXMuIA0KKwlpZiAoc3BlYy0+Y29kZWNfdmFyaWFudCA9PSBBTEMyNjlfVFlQRV9B
-TEMyMjUpDQorCQlhbGNfdXBkYXRlX2NvZWZfaWR4KGNvZGVjLCAweDBkLCAzPDwyLCAwKTsgLyog
-c3BlYWtlciB1bm11dGUgKi8NCg0KVGhhbmtzLg0KDQotLS0tLU9yaWdpbmFsIE1lc3NhZ2UtLS0t
-LQ0KRnJvbTogc2FzaGlrby1ib3RAa2VybmVsLm9yZyA8c2FzaGlrby1ib3RAa2VybmVsLm9yZz4g
-DQpTZW50OiBUaHVyc2RheSwgRGVjZW1iZXIgMzEsIDIwMjYgMjo1NCBQTQ0KVG86IEthaWxhbmcg
-PGthaWxhbmdAcmVhbHRlay5jb20+DQpDYzogbGludXgtc291bmRAdmdlci5rZXJuZWwub3JnDQpT
-dWJqZWN0OiBSZTogU3BlYWtlciBubyBzb3VuZCBvbiBIUCBQYXZpbGlvbiBwbGF0Zm9ybQ0KDQoN
-CkV4dGVybmFsIG1haWwgOiBUaGlzIGVtYWlsIG9yaWdpbmF0ZWQgZnJvbSBvdXRzaWRlIHRoZSBv
-cmdhbml6YXRpb24uIERvIG5vdCByZXBseSwgY2xpY2sgbGlua3MsIG9yIG9wZW4gYXR0YWNobWVu
-dHMgdW5sZXNzIHlvdSByZWNvZ25pemUgdGhlIHNlbmRlciBhbmQga25vdyB0aGUgY29udGVudCBp
-cyBzYWZlLg0KDQoNCg0KVGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBB
-SSByZXZpZXcgZm91bmQgMSBwb3RlbnRpYWwgaXNzdWUgdG8gY29uc2lkZXI6DQotIFtNZWRpdW1d
-IEFMU0E6IGhkYS9yZWFsdGVrOiBhbGMyMjVfaW5pdCgpIHVuY29uZGl0aW9uYWxseSBjbGVhcnMg
-Q09FRg0KICAweDBkIGdsb2JhbGx5DQotLQ0KDQpjb21taXQgNDI4OTcwYTMzMGI1NzhjYWYxY2Fi
-MDE2OWNkODMyMDJjZTAxYzI0Ng0KQXV0aG9yOiBLYWlsYW5nIDxrYWlsYW5nQHJlYWx0ZWsuY29t
-Pg0KDQpTcGVha2VyIG5vIHNvdW5kIG9uIEhQIFBhdmlsaW9uIHBsYXRmb3JtDQoNClRoaXMgcGF0
-Y2ggYWRkcyBhIHdyaXRlIGNsZWFyaW5nIGJpdHMgMzoyIG9mIHZlbmRvciBDT0VGIDB4MGQgYXQg
-dGhlIGVuZCBvZiBhbGMyMjVfaW5pdCgpIHRvIHVubXV0ZSBzcGVha2VycyBvbiB0d28gSFAgUGF2
-aWxpb24gQUxDMjk1IHBsYXRmb3Jtcy4NCg0KPiBkaWZmIC0tZ2l0IGEvc291bmQvaGRhL2NvZGVj
-cy9yZWFsdGVrL2FsYzI2OS5jIA0KPiBiL3NvdW5kL2hkYS9jb2RlY3MvcmVhbHRlay9hbGMyNjku
-Yw0KPiBpbmRleCA0YzBkYTk4Y2ZlNDI2Li5jN2E5Mzc5OWRjNTgyIDEwMDY0NA0KPiAtLS0gYS9z
-b3VuZC9oZGEvY29kZWNzL3JlYWx0ZWsvYWxjMjY5LmMNCj4gKysrIGIvc291bmQvaGRhL2NvZGVj
-cy9yZWFsdGVrL2FsYzI2OS5jDQo+IEBAIC02NTgsNiArNjU4LDcgQEAgc3RhdGljIHZvaWQgYWxj
-MjI1X2luaXQoc3RydWN0IGhkYV9jb2RlYyAqY29kZWMpDQo+ICAgICAgICAgICAgICAgYWxjX3Vw
-ZGF0ZV9jb2VmX2lkeChjb2RlYywgMHg0YSwgMyA8PCAxMCwgMCk7DQo+ICAgICAgICAgICAgICAg
-YWxjX3VwZGF0ZV9jb2VmZXhfaWR4KGNvZGVjLCAweDU3LCAweDA0LCAweDAwMDcsIDB4NCk7IC8q
-IEhpZ2h0IHBvd2VyICovDQo+ICAgICAgIH0NCj4gKyAgICAgYWxjX3VwZGF0ZV9jb2VmX2lkeChj
-b2RlYywgMHgwZCwgMzw8MiwgMCk7IC8qIHNwZWFrZXIgdW5tdXRlICovDQo+ICB9DQoNCltTZXZl
-cml0eTogTWVkaXVtXQ0KU2hvdWxkIGNsZWFyaW5nIENPRUYgMHgwZCBiaXRzIDM6MiBiZSBzY29w
-ZWQgdG8gdGhlIGFmZmVjdGVkIEhQIFBhdmlsaW9uIG1hY2hpbmVzIHJhdGhlciB0aGFuIGFwcGxp
-ZWQgdW5jb25kaXRpb25hbGx5IGluIGFsYzIyNV9pbml0KCk/DQoNCmFsYzI2OV9wcm9iZSgpIHVz
-ZXMgYWxjMjI1X2luaXQoKSBmb3IgZWlnaHQgY29kZWMgSURzIGFjcm9zcyBmb3VyIGZhbWlsaWVz
-IChBTEMyMTUsIEFMQzIyNSwgQUxDMjQ1LCBhbmQgQUxDMjg3KSwgYW5kIGFsY19pbml0KCkgcnVu
-cyBpdCBvbiBwcm9iZSBhbmQgcmVzdW1lIG9uIGFsbCBPRU0gcGxhdGZvcm1zLiAgQUxDMjY5X1RZ
-UEVfQUxDMjg3IGFuZCBBTEMyNjlfVFlQRV9BTEMyNDUgYWxyZWFkeSBkaXZlcmdlIGhlcmUgYnkg
-c2tpcHBpbmcgYWxjMjg1X2hwX2luaXQoKS4NCg0KRXhpc3RpbmcgSFAgUGF2aWxpb24gQUxDMjk1
-IGZpeGVzIGZvciBDT0VGIDB4MGQgKHN1Y2ggYXMNCkFMQzI5NV9GSVhVUF9IUF9QQVZJTElPTl9Y
-MzYwKSB1c2UgcGVyLW1hY2hpbmUgcXVpcmtzIGluIGFsYzI2OV9maXh1cF90YmwuDQpDbGVhcmlu
-ZyB0aGVzZSBiaXRzIGdsb2JhbGx5IHJpc2tzIGFmZmVjdGluZyBvdGhlciBjb2RlYyBmYW1pbGll
-cyBvciBub24tSFAgYm9hcmRzLCB3aGlsZSB0aGUgY29tbWl0IG1lc3NhZ2Ugb25seSBtZW50aW9u
-cyB0d28gSFAgbW9kZWxzLg0KDQpJZiB0aGlzIGdsb2JhbCBjaGFuZ2UgaXMgaW50ZW50aW9uYWwg
-YW5kIHNhZmUgYWNyb3NzIGFsbCBlaWdodCBjb2RlY3MsIHRoZSBjb21taXQgbWVzc2FnZSBzaG91
-bGQgc3RhdGUgdGhhdDsgb3RoZXJ3aXNlLCBjb25zaWRlciBzY29waW5nIGl0IHRvIHF1aXJrIGVu
-dHJpZXMgaW4gYWxjMjY5X2ZpeHVwX3RibCBvciBnYXRpbmcgaXQgYnkgY29kZWMgdmFyaWFudC4N
-Cg0KLS0NClNhc2hpa28gQUkgcmV2aWV3IMK3IGh0dHBzOi8vc2FzaGlrby5kZXYvIy9wYXRjaHNl
-dC8xZDY0OWJkY2NhOGE0NGQ1OTI2NjhlNDkyOTllMDk4YkByZWFsdGVrLmNvbT9wYXJ0PTENCg==
+On Thu 31-12-26 10:00:05, sashiko-bot@kernel.org wrote:
+> [Severity: Low]
+> Is 6d3d6aa22af3 ("mm: memcontrol: remove synchronous stock draining code")
+> the commit that introduced this bug?
+> 
+> That commit only folded the existing drain_all_stock_async() into
+> drain_all_stock().  The mutex_trylock(&percpu_charge_mutex) bailout came
+> from 26fe61684449 ("memcg: fix percpu cached charge draining frequency"),
+> and the one-shot drained guard in try_charge() was introduced by
+> b70a2a21dc9d ("mm: memcontrol: fix transparent huge page allocations under
+> pressure").
+> 
+> Should the opening sentence and Fixes tag point to:
+> 
+>   Fixes: b70a2a21dc9d ("mm: memcontrol: fix transparent huge page allocations under pressure")
+
+Yes, this is a better fit for the fixes tag indeed. I have fixed that up
+localy.
+
+> [Severity: Medium]
+> Can mem_cgroup_resize_max() fail immediately with -EBUSY when
+> drain_all_stock() contends on percpu_charge_mutex?
+> 
+> Unlike the v2 callers, mem_cgroup_resize_max() has no retry counter:
+> skipping continue falls straight into try_to_free_mem_cgroup_pages(), which
+> returns -EBUSY immediately if it reclaims 0 pages.  When the excess usage
+> is held only in per-CPU stocks with no reclaimable LRU pages, the shrink
+> fails on the first iteration without ever retrying drain_all_stock().
+> 
+> Even when reclaimable pages exist or the contending drainer already covers
+> this hierarchy, skipping continue regresses by entering reclaim before
+> re-checking page_counter_set_max().
+
+I do not see this patch would be changing the actual behavior much if at
+all in that respect. If we had a contention then we simply follow the
+same path.
+
+> [Severity: Medium]
+> Does returning false unconditionally on percpu_charge_mutex contention
+> defeat same-hierarchy drain coalescing?
+
+It doesn't change the existing behavior at all. It just allows user to
+retry which was not possible before.
+ 
+
+[...]
+
+> [Severity: Medium]
+> Can __GFP_NORETRY charges fail prematurely with -ENOMEM when
+> drain_all_stock() returns false?
+
+Again, not a new thing and the patch doens't make the behavior worse or
+different.
+ 
+> [Severity: Medium]
+> Do memory_high_write(), memory_max_write(), and try_charge_memcg() still
+> trigger premature reclaim or OOM on percpu_charge_mutex contention?
+
+Same reply here.
+-- 
+Michal Hocko
+SUSE Labs
