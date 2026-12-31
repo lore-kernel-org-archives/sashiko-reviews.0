@@ -1,99 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.177
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798703594;
-	b=nRgMNMvnzpYliFIUY6blg/yZQ2JU4D3LGinIQNhGTa/kX4GT4b/9nqOTnH1U2I34BJih
-	 2ux1d8KgXBoL6OAmXnC58WnPyYS5OZv0xZbfO8G0bh91Ex8iyx5kAAKCSOynt7bk6jjXS
-	 Figb/M6WawBXcY8SxyUneoJPryhIj/sbsxMBfiAVsPtRfiacLDPVi7gyWNyeMToMuOiUV
-	 LkJs03es+ILSmUNLpNSEClzKb/Y5dBrAIZoMFFt4QGdDtgtu92+BJ5HcSx7r59MNNtSFB
-	 L7EOOdBC8Ov1Zi1aosIdjAehUojGZZLcLfDgp8nW2/FTb3LVNFfOYRXzLiejV5JUT1A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798703594;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=cMlSDSH5y/bRdG81NEbLPsvdfGblIIPxapJO7bf/DCs=;
-	b=y9GB1OlMYqNR8i6QD40KieueMUMuOrZn88F6rPtz3j5CgEWMHMpvSEpximUSi9fH2Ekr
-	 e/uJRtKLeYCVSc1T3d7L2318ha5sXKH2wCHzR35dDN7YYOzHVluMAEWpMsNPzFO9YJd1P
-	 I0YWg0rVd4HPyo+5w6bXxe/NfkPbxLFN9nqYjjhKAlm9GXqLESbvO/ECfNhYFYmF4S6JV
-	 WxR78dR4jOfFRYXBeZmpyMgX44IdVFAkC/UV/7FTWMMdlGMVRJKSl2Dc+oscLGiUMZSjI
-	 IVb/Ws8CcGRYwAINHt/k3LVXK/vh013miOIzAs/M5NnpswcGvrmMVB6lHG5Ez2Fu0Pg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YDeFRqO9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.177
-Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com [209.85.160.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798704716;
+	b=26aPt5TPTf1jSH4XkKNIGT8wHhnL3ETKpowK/hJwk3lJNyMDhRKMlUIXq6Y/Tr0zkcG1
+	 LwNXE2WYQqEkM7xPR9GTiTh3R6Q3zlYaCziT/81pg8PaQ+N9AnlIDgTePZe/sr8oegS9Q
+	 9rprW/gFTy+qCTVPHtTYEj9KthY9zeKtLYs/MnYIpAG4wW2Ot7EZfM0nuHIKdkOdUB/M+
+	 9n2Us0br7OrgJZZ4CgH9JfY78/zFuyqWM8/AvjbVY0H5Y58VVyOskh+UG8VEH13rh/COl
+	 rwCFzWVNKGjfh1d88W07ZZklium4R7mNNB8ette3z4GkFwtT2J3HUl7duAwgFY0r4sw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798704716;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
+	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
+	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=k1IH0h2sd8q+nho8hxsIQTwGiihPeuVGizQGC92QzwI=;
+	b=mTRDovwxeQOyZ3Ij68GDFRd3g1yTRHAT998CgXoO0z88eYVTSlb1/Rg/bb4UPVL+nt/d
+	 GWE4iXLkhnZXkVTEbFxgSqvWDOnOyZuqjVrkiMqNZKyYEffqSZMvB8y4FAlBqIbhGC0HH
+	 DIgmH4ju89bhGdpvst9eMFW/mDQDAAoHf9EnFEiHANI84ba7aCtxo0EkiLzhcrDwR6sk7
+	 pVkvT8qcEplps+dzdMUmB7R2XVr0AEBieAl0SJ9vAIJbJ+cUJzR/cTIF2B5hNwSGwYSCu
+	 uHBDAm0JOk55PUt4BMonecu+/gazWgibyS5v9V549Ojn5ujl9Q6zvp0Q5rpj7VJRF4g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=realtek.com;
+	spf=pass smtp.mailfrom=realtek.com;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=Swecxr14;
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2084606A31F
-	for <sashiko-reviews@lists.linux.dev>; Thu, 31 Dec 2026 07:53:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2084606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2303606A31F;
+	Thu, 31 Dec 2026 08:11:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2303606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YDeFRqO9
-Received: by mail-qt1-f177.google.com with SMTP id d75a77b69052e-5607159eb85so96718221cf.3
-        for <sashiko-reviews@lists.linux.dev>; Wed, 30 Dec 2026 23:53:13 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798703593; cv=none;
-        d=google.com; s=arc-20260327;
-        b=NFCFjgg5XumExbjVCKQr/nrSRG7b8Sc/9n4Wx6WXX82+NwlajJ3g/cFCV89XQiLzm9
-         t4tQVOoQKgeOPcGKb06w/2JWU1EoRc0zYlPdUVI96KwwG1AWBWsqUh7sY3N9eLTVgd5y
-         yatztOg2ZBQ3abDLhapLuJVGXZpEWCZNh4FNRBsv4TlpwqCFNFmh8fMMCYUeUeUc7F/P
-         O9ok8MxRT12AvMQ7D7A5O5rCDRYQpjkH54aeub7yRz/Rs0iDeeVUeiS6+Z37VsZEoBOo
-         4UOcumKOyQ62NKciUX/cfJ8t5z1flW7bC2aMXxiGGbRjrJjmM/2ZOffphXOACRJRF/gv
-         XHPQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=cMlSDSH5y/bRdG81NEbLPsvdfGblIIPxapJO7bf/DCs=;
-        fh=d7cfnV0/qjDX7MN45c9gyxtLrjBkywXJNuBPrevr0L0=;
-        b=hT2ZhGDcZ/1w+CZTfzmaNujFQIkQGB6hDIXEuK8PWv8cHbowpa/tKZ3sYnwtRlAFIv
-         aBtAKXgEp/FliToAdKsLenCfp4dQYteHi808NkBpD8dr8jnrFy2ckX8tqVFi6wBhLiLD
-         vfQk+dcbHgWfb5oOMlXXgs9cm3V6Z0b6fG/SgRLuUNBGomlAgx2gV0vdMuISRMIrzdb3
-         +XaVQzWyJvMkU4bGXat4qjhVWWGz0tfgLhTVacIjHHXTRdi32YSLqwrVWWqX1/epMzBw
-         YvAri/zSP9i0gJqzJ4mfzjiFye1uQ0mind+nxx6X8e4zHLtuPtIuoK9Xsy7ZoLQh2+bg
-         Vf/Q==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798703593; x=1799308393; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=cMlSDSH5y/bRdG81NEbLPsvdfGblIIPxapJO7bf/DCs=;
-        b=YDeFRqO97oIz7e6mx8lllDgsLT3kDedMwet8fJ86MUgORNXXip4IHRXJFTt/rGcouP
-         LhrG2a7Zt8+65AAyWbKQHt19bsOnek/0DpFz1xZhH18JFPxgiEJp5iG4eNKdEFnFVW9W
-         DN0VvXJNAx3T6JGJzb3kMZduDXrN+jDXH6+SZUVFS6gtsmAxwFzHYl4f2p5MYBEKlFYa
-         +CO93TxLACM5jCg6o7n4/hllXHK2RcbaiFxm33RqKclR5EZnOG9x+TQWPXCJTfXvlN/d
-         cBwKLqslAaS5hmkTQg02M1pfvGepjlpFEoNUsyC4KPEIzDTuCCjxrjxAz6qcwn0nYEqs
-         jUXw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798703593; x=1799308393;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cMlSDSH5y/bRdG81NEbLPsvdfGblIIPxapJO7bf/DCs=;
-        b=ao4boLz5olMsMwYVXsRv6+dJvN/bCpBMAo5qwu8ffMtWEvs4fuv/EOHITBYx/iRf8O
-         19wGQxBbZNsDYUMM0IIaYac0OtZygwFvUY1GWBmTAWv+daWv3opeA2r59aUxx6X6j7ON
-         1qoiRl+yzROa3v4VGoXUGiABP37jAFM9bZVuR0Xe9FTQ4DqKQ6SuBqu8ncLScMmnf54e
-         GjogDRYU2qnKZtxC8tpohqHdblOCVX7qGD4BH8y0h35CuEvwsgmNdJZLVFUZZuuOhrai
-         fNFJU04/EsvDLKBEoCtH9UoxIxdtXaCYJFxp8IL7hEL2Q1aywUTt+OGTP4eEG2P2EhEw
-         oBzg==
-X-Gm-Message-State: AB4q+uE2ud2tm2XPgVyi756d+mp3dYxeYZvumN1pc0V1jdr5l7SBQGXN
-	5XD1zMsdKFcKcYHTF+pE/ILxZc+nhwi50wzugNYyPPuIn3xwgyWNlzdUdKziGXu/7eqfuQ9mkX1
-	L6S2J1ko7LOKNnCL5ab4phSXN4OKRRjl/CVxfIRLmrQ==
-X-Gm-Gg: AZFdTZd7+jGDRp/Nz+NNj69LZSHQ3H6i8S1Lqxm62sHJcVbz0GHpCXUIdd4Hp6EHr7g
-	929ps+VAupvCQAbuSvQNk5MuPIAyuGpCTZd5Mt1BKzn7JZYY2p/J3DlHhm8Te8sBePa6GzSZdRD
-	yr2xW7KkLMT+HdwG08kqjIyT9sQbpZgMg9ujqZQPQ2dxuHgl//m8/a3VJjUcaXiEhB4B82Bc1aO
-	ObWvwcQNcyvZtPcZuuaAS7atViTqBGDvmGwrfZYvZRK/6lOxPxy4ahbVBcuSOd/dLW8XjFM+gkp
-	mcILIWegZC78ONGJxeqpzE3aJpHb3w8Wlh5ke9jClXDtZz3YawJO+Iq2Fycvcxcl2+CpYQ0Ehw/
-	oSj7yeiDYLinGHBv7GSXBadJZDRMMMot0FYMZ6bC13Hm7QM85zu72rbLxbz4=
-X-Received: by 2002:a05:622a:305:b0:562:4f80:cce6 with SMTP id
- d75a77b69052e-5624f80cef2mr122184731cf.16.1798703592724; Wed, 30 Dec 2026
- 23:53:12 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=Swecxr14
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BV8BreJ6668455, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
+	t=1798704713; bh=k1IH0h2sd8q+nho8hxsIQTwGiihPeuVGizQGC92QzwI=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	b=Swecxr14MZr4l0soGdyuPAZfFuRAjHacCPBmB3z8O49/uT62Kro9jLWIWM1Yu6KxJ
+	 YELQ8lTDjJxWhXJV9RW/XPAO1lCmA5VtYnDWoHOwThuNvWsngg4VaFKnCX1Ct7WEDc
+	 Zv8H3twk9+meQ03tGxIsRBYXIU77Y9+4QtHJMdufNSoC4Fa7E0Qg4VvLOqbRbwvWMY
+	 q+o2FJ28eZsmxol4U6u4CrM1nwgqpS54Opq/flAmL5pJzXn2pPNeAcA6gOwyDiho+x
+	 BAAfSig1+hyxiqgG/HvQklH5ioLmb8AaKewWpf87vRTOEUdwqlBi0hQaIuiNMKWb1t
+	 7Kb4BgdQZ+WkQ==
+Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BV8BreJ6668455
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Thu, 31 Dec 2026 16:11:53 +0800
+Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
+ RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Thu, 31 Dec 2026 16:11:53 +0800
+Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+ RTKEXHMBS05.realtek.com.tw (10.21.1.55) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Thu, 31 Dec 2026 16:11:52 +0800
+Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
+ RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
+ 15.02.2562.058; Thu, 31 Dec 2026 16:11:52 +0800
+From: Kailang <kailang@realtek.com>
+To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>
+CC: "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>
+Subject: RE: Speaker no sound on  HP Pavilion platform
+Thread-Topic: Speaker no sound on  HP Pavilion platform
+Thread-Index: Ad2Y8fG6y4ooATeXQ5SygPoMrFowWf//fVoA//9mNrA=
+Date: Thu, 31 Dec 2026 08:11:52 +0000
+Message-ID: <dfdfa1a09dfc44cf9753e60dfd74760c@realtek.com>
+References: <1d649bdcca8a44d592668e49299e098b@realtek.com>
+ <sashiko-outbox-293650@kernel.org>
+In-Reply-To: <sashiko-outbox-293650@kernel.org>
+Accept-Language: zh-TW, en-US
+Content-Language: zh-TW
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -103,105 +84,54 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261230132311.3226013-1-r772577952@gmail.com> <sashiko-outbox-292887@kernel.org>
-In-Reply-To: <sashiko-outbox-292887@kernel.org>
-From: Jiaming Zhang <r772577952@gmail.com>
-Date: Thu, 31 Dec 2026 15:52:30 +0800
-X-Gm-Features: Aa3M54rF7xmh1FOagXXwgxsdkFNSNV0WbiIM3gekxiPGQp4VbAsYcAHDWUOvGLA
-Message-ID: <CANypQFbCnvTv2YAyUQCUTN4sQzNVJbHtW-m2SXBvFkcfrkd_Lw@mail.gmail.com>
-Subject: Re: [PATCH] printk: ringbuffer: annotate speculative reads in desc_read()
-To: sashiko-reviews@lists.linux.dev
-Cc: Petr Mladek <pmladek@suse.com>, John Ogness <john.ogness@linutronix.de>, printk@lists.linux.dev, 
-	Steven Rostedt <rostedt@goodmis.org>, Sergey Senozhatsky <senozhatsky@chromium.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-<sashiko-bot@kernel.org> =E4=BA=8E2026=E5=B9=B412=E6=9C=8830=E6=97=A5=E5=91=
-=A8=E4=B8=89 21:36=E5=86=99=E9=81=93=EF=BC=9A
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] printk: data_race() in desc_read() masks reopened descriptor
->   ABA race
-> --
->
-> commit 1356d403c213c9ca810d78ffcff87714da3a1592
-> Author: Jiaming Zhang <r772577952@gmail.com>
->
-> printk: ringbuffer: annotate speculative reads in desc_read()
->
-> This commit wraps the reads of desc->text_blk_lpos, info->seq, and
-> info->caller_id in desc_read() with data_race() to silence KCSAN data-rac=
-e
-> reports.
->
-> > diff --git a/kernel/printk/printk_ringbuffer.c b/kernel/printk/printk_r=
-ingbuffer.c
-> > index 46a79ec0940a7..8f109b7b271ac 100644
-> > --- a/kernel/printk/printk_ringbuffer.c
-> > +++ b/kernel/printk/printk_ringbuffer.c
-> > @@ -492,13 +492,13 @@ static enum desc_state desc_read(struct prb_desc_=
-ring *desc_ring,
-> >        * cannot be used because of the atomic_t @state_var field.
-> >        */
-> >       if (desc_out) {
-> > -             memcpy(&desc_out->text_blk_lpos, &desc->text_blk_lpos,
-> > -                    sizeof(desc_out->text_blk_lpos)); /* LMM(desc_read=
-:C) */
-> > +             data_race(memcpy(&desc_out->text_blk_lpos, &desc->text_bl=
-k_lpos,
-> > +                              sizeof(desc_out->text_blk_lpos))); /* LM=
-M(desc_read:C) */
-> >       }
->
-> [Severity: Medium]
-> Does wrapping the memcpy() of desc->text_blk_lpos in data_race() mask a r=
-eal
-> ABA and torn-read race on reopened descriptors rather than a benign KCSAN
-> report?
->
-> The commit message assumes a concurrent writer always changes the descrip=
-tor
-> ID so desc_read() will return desc_miss on the second state_var check.  T=
-hat
-> does not hold for desc_committed descriptors: desc_read() only exits earl=
-y
-> for desc_miss and desc_reserved, and does not remember that it started in
-> desc_committed.
->
-> CPU0 (reader)                     CPU1 (writer)
-> prb_read() -> desc_read()
->   read state_var: desc_committed
->   smp_rmb()
->                                   vprintk_store() -> prb_reserve_in_last(=
-)
->                                     desc_reopen_last()
->                                       state_var =3D desc_reserved (same i=
-d)
->                                     data_alloc()
->   memcpy(..., &desc->text_blk_lpos,   writes d->text_blk_lpos  <-- torn r=
-ead
->          ...)
->                                     prb_final_commit()
->                                       state_var =3D desc_finalized (same =
-id)
->   smp_rmb()
->   read state_var: desc_finalized
->   return desc_finalized  <-- stale/torn lpos accepted
->
-> When prb_read() passes that torn or stale desc.text_blk_lpos to copy_data=
-()
-> -> get_data(), get_data() can fire WARN_ON_ONCE() and return NULL (-ENOEN=
-T),
-> causing _prb_read_valid() to permanently skip the valid finalized record.=
-  If
-> data_realloc() wrapped the block, prb_read() can also return stale text.
->
-> Rather than hiding this race with data_race(), should desc_read() bail ou=
-t
-> early on desc_committed when desc_out is non-NULL, since every caller pas=
-sing
-> desc_out already rejects desc_committed?
->
-
-Thanks for the review.  I have already sent the v2 patch.
+PiBTaG91bGQgY2xlYXJpbmcgQ09FRiAweDBkIGJpdHMgMzoyIGJlIHNjb3BlZCB0byB0aGUgYWZm
+ZWN0ZWQgSFAgUGF2aWxpb24gbWFjaGluZXMgcmF0aGVyIHRoYW4gYXBwbGllZCB1bmNvbmRpdGlv
+bmFsbHkgaW4gYWxjMjI1X2luaXQoKT8NCkhQIG1hY2hpbmUgaGFzIG1hbnkgU1NJRHMuIENPRUYg
+MHgwZCBiaXRzIDM6MiBmb3IgMCB3YXMgdGhlIGRlZmF1bHQgdmFsdWUuDQpJIGhhdmUgYSBjaGFu
+Z2UgZm9yIHRoaXMuIA0KKwlpZiAoc3BlYy0+Y29kZWNfdmFyaWFudCA9PSBBTEMyNjlfVFlQRV9B
+TEMyMjUpDQorCQlhbGNfdXBkYXRlX2NvZWZfaWR4KGNvZGVjLCAweDBkLCAzPDwyLCAwKTsgLyog
+c3BlYWtlciB1bm11dGUgKi8NCg0KVGhhbmtzLg0KDQotLS0tLU9yaWdpbmFsIE1lc3NhZ2UtLS0t
+LQ0KRnJvbTogc2FzaGlrby1ib3RAa2VybmVsLm9yZyA8c2FzaGlrby1ib3RAa2VybmVsLm9yZz4g
+DQpTZW50OiBUaHVyc2RheSwgRGVjZW1iZXIgMzEsIDIwMjYgMjo1NCBQTQ0KVG86IEthaWxhbmcg
+PGthaWxhbmdAcmVhbHRlay5jb20+DQpDYzogbGludXgtc291bmRAdmdlci5rZXJuZWwub3JnDQpT
+dWJqZWN0OiBSZTogU3BlYWtlciBubyBzb3VuZCBvbiBIUCBQYXZpbGlvbiBwbGF0Zm9ybQ0KDQoN
+CkV4dGVybmFsIG1haWwgOiBUaGlzIGVtYWlsIG9yaWdpbmF0ZWQgZnJvbSBvdXRzaWRlIHRoZSBv
+cmdhbml6YXRpb24uIERvIG5vdCByZXBseSwgY2xpY2sgbGlua3MsIG9yIG9wZW4gYXR0YWNobWVu
+dHMgdW5sZXNzIHlvdSByZWNvZ25pemUgdGhlIHNlbmRlciBhbmQga25vdyB0aGUgY29udGVudCBp
+cyBzYWZlLg0KDQoNCg0KVGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBB
+SSByZXZpZXcgZm91bmQgMSBwb3RlbnRpYWwgaXNzdWUgdG8gY29uc2lkZXI6DQotIFtNZWRpdW1d
+IEFMU0E6IGhkYS9yZWFsdGVrOiBhbGMyMjVfaW5pdCgpIHVuY29uZGl0aW9uYWxseSBjbGVhcnMg
+Q09FRg0KICAweDBkIGdsb2JhbGx5DQotLQ0KDQpjb21taXQgNDI4OTcwYTMzMGI1NzhjYWYxY2Fi
+MDE2OWNkODMyMDJjZTAxYzI0Ng0KQXV0aG9yOiBLYWlsYW5nIDxrYWlsYW5nQHJlYWx0ZWsuY29t
+Pg0KDQpTcGVha2VyIG5vIHNvdW5kIG9uIEhQIFBhdmlsaW9uIHBsYXRmb3JtDQoNClRoaXMgcGF0
+Y2ggYWRkcyBhIHdyaXRlIGNsZWFyaW5nIGJpdHMgMzoyIG9mIHZlbmRvciBDT0VGIDB4MGQgYXQg
+dGhlIGVuZCBvZiBhbGMyMjVfaW5pdCgpIHRvIHVubXV0ZSBzcGVha2VycyBvbiB0d28gSFAgUGF2
+aWxpb24gQUxDMjk1IHBsYXRmb3Jtcy4NCg0KPiBkaWZmIC0tZ2l0IGEvc291bmQvaGRhL2NvZGVj
+cy9yZWFsdGVrL2FsYzI2OS5jIA0KPiBiL3NvdW5kL2hkYS9jb2RlY3MvcmVhbHRlay9hbGMyNjku
+Yw0KPiBpbmRleCA0YzBkYTk4Y2ZlNDI2Li5jN2E5Mzc5OWRjNTgyIDEwMDY0NA0KPiAtLS0gYS9z
+b3VuZC9oZGEvY29kZWNzL3JlYWx0ZWsvYWxjMjY5LmMNCj4gKysrIGIvc291bmQvaGRhL2NvZGVj
+cy9yZWFsdGVrL2FsYzI2OS5jDQo+IEBAIC02NTgsNiArNjU4LDcgQEAgc3RhdGljIHZvaWQgYWxj
+MjI1X2luaXQoc3RydWN0IGhkYV9jb2RlYyAqY29kZWMpDQo+ICAgICAgICAgICAgICAgYWxjX3Vw
+ZGF0ZV9jb2VmX2lkeChjb2RlYywgMHg0YSwgMyA8PCAxMCwgMCk7DQo+ICAgICAgICAgICAgICAg
+YWxjX3VwZGF0ZV9jb2VmZXhfaWR4KGNvZGVjLCAweDU3LCAweDA0LCAweDAwMDcsIDB4NCk7IC8q
+IEhpZ2h0IHBvd2VyICovDQo+ICAgICAgIH0NCj4gKyAgICAgYWxjX3VwZGF0ZV9jb2VmX2lkeChj
+b2RlYywgMHgwZCwgMzw8MiwgMCk7IC8qIHNwZWFrZXIgdW5tdXRlICovDQo+ICB9DQoNCltTZXZl
+cml0eTogTWVkaXVtXQ0KU2hvdWxkIGNsZWFyaW5nIENPRUYgMHgwZCBiaXRzIDM6MiBiZSBzY29w
+ZWQgdG8gdGhlIGFmZmVjdGVkIEhQIFBhdmlsaW9uIG1hY2hpbmVzIHJhdGhlciB0aGFuIGFwcGxp
+ZWQgdW5jb25kaXRpb25hbGx5IGluIGFsYzIyNV9pbml0KCk/DQoNCmFsYzI2OV9wcm9iZSgpIHVz
+ZXMgYWxjMjI1X2luaXQoKSBmb3IgZWlnaHQgY29kZWMgSURzIGFjcm9zcyBmb3VyIGZhbWlsaWVz
+IChBTEMyMTUsIEFMQzIyNSwgQUxDMjQ1LCBhbmQgQUxDMjg3KSwgYW5kIGFsY19pbml0KCkgcnVu
+cyBpdCBvbiBwcm9iZSBhbmQgcmVzdW1lIG9uIGFsbCBPRU0gcGxhdGZvcm1zLiAgQUxDMjY5X1RZ
+UEVfQUxDMjg3IGFuZCBBTEMyNjlfVFlQRV9BTEMyNDUgYWxyZWFkeSBkaXZlcmdlIGhlcmUgYnkg
+c2tpcHBpbmcgYWxjMjg1X2hwX2luaXQoKS4NCg0KRXhpc3RpbmcgSFAgUGF2aWxpb24gQUxDMjk1
+IGZpeGVzIGZvciBDT0VGIDB4MGQgKHN1Y2ggYXMNCkFMQzI5NV9GSVhVUF9IUF9QQVZJTElPTl9Y
+MzYwKSB1c2UgcGVyLW1hY2hpbmUgcXVpcmtzIGluIGFsYzI2OV9maXh1cF90YmwuDQpDbGVhcmlu
+ZyB0aGVzZSBiaXRzIGdsb2JhbGx5IHJpc2tzIGFmZmVjdGluZyBvdGhlciBjb2RlYyBmYW1pbGll
+cyBvciBub24tSFAgYm9hcmRzLCB3aGlsZSB0aGUgY29tbWl0IG1lc3NhZ2Ugb25seSBtZW50aW9u
+cyB0d28gSFAgbW9kZWxzLg0KDQpJZiB0aGlzIGdsb2JhbCBjaGFuZ2UgaXMgaW50ZW50aW9uYWwg
+YW5kIHNhZmUgYWNyb3NzIGFsbCBlaWdodCBjb2RlY3MsIHRoZSBjb21taXQgbWVzc2FnZSBzaG91
+bGQgc3RhdGUgdGhhdDsgb3RoZXJ3aXNlLCBjb25zaWRlciBzY29waW5nIGl0IHRvIHF1aXJrIGVu
+dHJpZXMgaW4gYWxjMjY5X2ZpeHVwX3RibCBvciBnYXRpbmcgaXQgYnkgY29kZWMgdmFyaWFudC4N
+Cg0KLS0NClNhc2hpa28gQUkgcmV2aWV3IMK3IGh0dHBzOi8vc2FzaGlrby5kZXYvIy9wYXRjaHNl
+dC8xZDY0OWJkY2NhOGE0NGQ1OTI2NjhlNDkyOTllMDk4YkByZWFsdGVrLmNvbT9wYXJ0PTENCg==
