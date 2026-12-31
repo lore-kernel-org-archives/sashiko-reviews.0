@@ -1,99 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.215.169
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1798688174;
-	b=vMirHxINwvy8bwcx0HEgq9wo6WrL90oo6p40KvuUgh7/2ksNAfux08uZhBeHjuPU0KBd
-	 ZTszaXOILeZg18S0PAgVQgCPm9VIGw9mavz9+yG6bp6I+iib5SFhIsOq7ZR1sbDc5szNl
-	 M3u7PPZCC3sag/MLQhnCmPR8OUDWN5/r8arkz367wO8086bf4Xxtw1GoM3++eBrZaowNh
-	 xBpfeByjqEkAO1eW6lEmMSwE6t1gYPFMGPhLb8dINU++xjoqCsj6IMhNu+x9yvAmLTTdT
-	 fGVsCheUdNQ0cdsYVNKineM8Zp/Em3e41ES12/tdi5JIbjJE/SZCZUQwGN7wq+rNwfA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798688174;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798696301;
+	b=FIQS0h/WeEEkrYuZOQcDd7Gya/UCrQPOL2Ia9ey1zPVgTy/w2U9o1D8LGNfzVGZ0SPw5
+	 dmw1D0JfdYQqpwrG2CdFABOqfA/5SlBhxjyeJaxLPD74tclIUqwmlChbXK2WepVVOVTdC
+	 9qh7wc3TmC6IbYIYnk3KAiwWO5cMSr3PBqf2FN3+rnQkWMU/4MkkQe1rKqe4twVImMcMc
+	 VqX6QhXeHiPe4EuBKceMdpemcQ5WoMmuE6DRyWLI4EquibXdpVDQIbgOomas/cgKYL4T4
+	 Eh/zZgpgEc+799R01FyElGJwJjHa5rGPBZIETTzUWkE/oRmeqZHHdmSEW/UJiGGrEgg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798696301;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=6sz2nhFSfsd9iMaF/9LbnJ4c1Prfd3CwpirHNJBjPKg=;
-	b=KYJfF7nORwnu3CyoF8BieT8cavLmISG0N/LJjmLZiq6X6/8xOfIP7wXTwKAdOevmT6+Z
-	 H0gCAY3bB0TJvuLrruz5AyKZe1mh8jqGZBfgGDcaEshyQ5jC0xp7YwhVLwYczyUdpfp/7
-	 WnUzIwerTQYH6XPT9YelWV4XgPhBe7q/NgZf7FplvOPmEMY5HYQ0aHcIPFus05VBQgqBc
-	 8KTrw8ubk3Fko06ZWLe67vmy+0qZoHSOlrOarBM3HDmFW8M2B9V2r7Yv7ROx7DKvkx8bU
-	 weNFgVMshD2pRfjoZ1QFbzmF/VbbtRpOtwQkKwrQzi055X70S3jjCUoFrXKki2xpkCw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=zLoV1YjyRi/v2SRDg9rH8glWOqWVSvJIL+QToXRVoQw=;
+	b=kM+yesZJfVPjQGD1U56d/Uy4ze022BF0TRbTpX1PpCuu5PJEGKePJYvoe3QZ5poorK/i
+	 2gD6keDWP44fO5RlUOdGvazz0uQZ7pwFmk7YesqyA0HJcSen717IcFtejsgDw4Hk59VbZ
+	 GnYMKG0BnBBHHUMsTtRYaHwklgDbqZXIRvq/L6p8+4KaGMdV23jYTgrBFwMwG/glmvQul
+	 bbU5bAgmlO+RoYxu9li5ebdp3WmRK11G0Ul0RByK+ZWndDqCmRONpOX8jS0UGeJ6RSlOM
+	 9x2RXo3bAFrXmLQlmg/vBWy6HOJ5RNVjif2FACMGblY08kh2LkfeHIqAlO1TSqysJeg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=syk2+onL;
-	arc=fail smtp.remote-ip=209.85.215.169
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RnFYfEcZ;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BBAB606A683
-	for <sashiko-reviews@lists.linux.dev>; Thu, 31 Dec 2026 03:36:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BBAB606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B0E7606A683
+	for <sashiko-reviews@lists.linux.dev>; Thu, 31 Dec 2026 05:51:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B0E7606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=syk2+onL
-Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce3fbd1c7a1so3269432a12.0
-        for <sashiko-reviews@lists.linux.dev>; Wed, 30 Dec 2026 19:36:14 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798688174; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Z7Svjj/YtRWppXkk05svMUyu/OiTXawi8k32oFTNNBkxz+bsSXXb4VI0WnjHFtAyYM
-         frZTDjPKy9Hq4xFR8Yq8lTMNpVTh+DCMShhaLa8GORDalCpffbDgMo3XEOzcGNb1aj4t
-         utw68KwFx9TcxgUyUU6R++OpYKXyvBY++h5Q1N1xetem50qbQIyIzdGpYluqvRWgH5Kx
-         3fAAIf+r73WTezEZDMWeFSKUcQVA8eZQwftQ/WRRCBB5EYtfs5g2sgi6yXNnsZtMWvb7
-         1KSYX3dPGjc0D3Tk9bQarU6nUdmlegZytOdEdksnQjdLS6oTv80RF49Ma1qiXtxjfVhn
-         /F2g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=6sz2nhFSfsd9iMaF/9LbnJ4c1Prfd3CwpirHNJBjPKg=;
-        fh=ImBAtSFJx4p7+1tGaFN+HDOFTxeG4nuwV38qmIH1trc=;
-        b=Iq7peYgtmT5eGy8kMi03YHdrOJ8QOsS7jBQ5CIa1iSFcyYx/5YkHCSJlzh5c4uoLgh
-         XpcdIaj3Jdcp6WxqWStDv0fgY3gaigJ72LmQoWmZSQ9BEYn78L8tEmKqiLpXNUD+3XZg
-         HBI6NXZqB/YXRpuzaXw88QRMdwA25JWZX3mi+LXu3ck6lQOSOyoFwWofPHP2kSgdr7zd
-         PoPSoAyo7VJ21k47ycGKxD+B5KI6dE4vAqpmLQQ1Qf+2Dup4DTWMa+506K3TCFz5305X
-         rIzQFlk4RzRXce6HQgiOG7pxS9U7OtB9JtBuu0YNYjMA2OZAoHIhrX/YBFQFGhOZawvU
-         JOqQ==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RnFYfEcZ
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-3282db206d3so13618149eec.0
+        for <sashiko-reviews@lists.linux.dev>; Wed, 30 Dec 2026 21:51:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798688174; x=1799292974; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6sz2nhFSfsd9iMaF/9LbnJ4c1Prfd3CwpirHNJBjPKg=;
-        b=syk2+onLx0NzlyiPPKoeci788S39L86Vb5fuygfqQ/AaWWk+ze6E3n9io+yCLyuZKQ
-         BKoS2AYZbpL7NE6VQECMHi2bek0L7ZupHxPBoEspYbqx5zCsJBnyWjwYRcg71gSY2vrk
-         vVNtUBBVCi8hxdxL+sdjyfIOyOd447nBDaq0LPwy8X0iJxnmdS/CdSA/MhOBNoG0AF9G
-         MWeku0YGrqWJyKpUmKB7mLgGKZRfTBChkp8e0hDtXU2mrB5kDOwfXJbP32Fq9gm/HdoB
-         Sx2TCEB/V8ICuSLremEbHGsAqesaaFvmyQBwzxomyY7lzwdAQyd7CtlHjc5MKdhP4CnW
-         wV8Q==
+        d=gmail.com; s=20260707; t=1798696300; x=1799301100; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zLoV1YjyRi/v2SRDg9rH8glWOqWVSvJIL+QToXRVoQw=;
+        b=RnFYfEcZAI34W9FEF8md3hSW0S2DBUE3HOa2bSEXUoKBmnIvWu2yBXDGYjP2JUwJ9K
+         8+qywg9CtGW9asxr7Ae2u0yK4RH+tERzRoK4PqUrdX2Vw/fCKlk0NRGpdEfnWm4/44dD
+         WO7CRKSt6kvKfHh6MznHGkRCSDla8jXHS2ERBwnYafrudh88vvKVqs1DKx81et75YK5z
+         71WVUmB56InHS8s+3wnt9CHyQlfKb9Ahye7gcv0ZcF+VwxO3HDEnGDw8xQzjxGk4SsIJ
+         JTyCWuNnnFBavoG4ycy1pVPFaAHHVUceEFvJeHxqCI7cOadpOmC4ckJL0g8lldkx6/g2
+         1Xkg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798688174; x=1799292974;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=6sz2nhFSfsd9iMaF/9LbnJ4c1Prfd3CwpirHNJBjPKg=;
-        b=PESyg9HjQX3nV40QMkK9qzFzxDbcwS5BAXCPIfej/U9rWGT+9AOEQKqnAMikYaqf26
-         RubGw+qQMFdga3tVhflZGmXOylfZh8APn9au+OPVAGVqVf5TCKx0vo1iR3oKc0ewZ5L0
-         HrSY0qqyh43lrF/5GNSSQ8VzWQCK6NGJkx/PfDhCv/7dqfIb9UbCZJrtlslDRNyDCfhX
-         Wuefw2XB1RHLmSzo5LBkXdIwFoCIx3YVH0RwVZa/og4MGWbeW8RLVA2foWwZweCGzT6t
-         L5EdvJ8hl9Fqwf3syi5DCchKdb3tQ58UN1O1ZUNLVaLbfgbUuyu03asBtbTcOHrwYLMQ
-         6K4A==
-X-Gm-Message-State: AB4q+uHznFvZhUeWuh9prYvuTE7Kmz4RTdcPt3sv821lfM7CJYGCWY3B
-	mH6WcB7OaMGXf6VUv1f0SQK7kxSl+LcEDXsk0fYuTwRNAswJkZ/W4ziErkOQrxWgtoQdfnm9no5
-	/yc1/zqsMiEpB3DE7bjVAApUcUHJ/MGdaeKrw
-X-Gm-Gg: AZFdTZcZTcj+pCvU6Jlvn/gXjghwBqStrbGRMFUKkMHynzMPFJF4V+zIbYbjpchUhwS
-	6/wkUFMy/2QxS+DHVR9pKQaR1hRCmqpC48tImxmFTARCa0UPVerECSlyl7oPuqgj3DMwVbDdXlR
-	w3FcvAt65HhIzL8or5RU6Tp0jMEDtXg7Uw4ZztMhGAZrNL+LCFB0CDwZGBIuG9effIjQdqM7SyA
-	YMNpwxKleOQGMN8khPsMIYc5AeE8N7fS7pHOPpYbeMT09JnpKfD/Kv7jrUMM6iOm0NfbqQzlvUU
-	IxNLXObSYBwKU0iXaTrouCByjvNsjRZ5Cifnhoesnm3igSne9dIhja8+Hxz7s5PbtspQgWHjn5i
-	NqCucf6TiY09paVxIQlFKd+SnM0xKHV+TRUMcXn1np2NuVOR8R/KYiWzwD/ayp8rz7/WgtyH3qW
-	kMlQIum/3wAciguqvQ2OvpS3nc62vfUu5dEXr12RdAIiSgmQL0IzIBmKRfl4ZoZB7y2+SCwA==
-X-Received: by 2002:a05:6a20:10ca:b0:42b:b79a:3459 with SMTP id
- adf61e73a8af0-430de3f3676mr24425406637.61.1798688173524; Wed, 30 Dec 2026
- 19:36:13 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798696300; x=1799301100;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zLoV1YjyRi/v2SRDg9rH8glWOqWVSvJIL+QToXRVoQw=;
+        b=iylp0nsQh9Agn6tStDvoLzQXDK8iPmXvGxvfBTJD+6EUISnIe/QA8ipJ3Q+VrFd2ri
+         4OqlDelySxzNyOooLFAHvLSXlkPh5Z+zTpgc/Knp8P706CQaC/tiBs/Me7X7ywbkbOT7
+         4Yy5fbNsII3lTh8cfX2a2pXEt3J/ImXczZeOkEi0+VZ13tMuIdRABAaIPfRoLp35GGjr
+         y8Lnsm6PXFVxnOzZuv7J6eubKphJnCcAXlkeboOrV9pxRRC9a49/zbZCGrbQclGXvO4v
+         mZeKYRuZ7Dew5VwujMVl5MseugcVx+ZEZWoD/FKK130s2JNnL1l12cP5Io2Xsui2erh0
+         0VXg==
+X-Gm-Message-State: AB4q+uE5Uz76Lt1n6FPbgw492w6b9vLhydQ2wA9dpkZb12mqmzzjqitI
+	tJnQmX5U7q47MMmGon/TbDJbcqz6ySN9R7mx9hr//7g4/PjkamzNbfpqMfSwtbefJ78=
+X-Gm-Gg: AZFdTZcTnMYQc63kA9fHy+Ev45zoSXceKszmZxYtNTTO297xLlAk5CZpDmdy2K5xdaJ
+	kiMNBktO4YdfAJNab4ymUBDpbpf6EFJoW0Nv48r5DcXChzu9EtfyFWMQEzPcmLMoNhQOtmGj6cv
+	ShCWJEe9myosZRtIGEDs2Bk+gviChaLDAEwN2PK8cKwadquMt7LvGZjqoSWiEkJRJzXDc+OzSKD
+	hH2QpINon6mwGnAT6oacHzALr5TOmgLUHC21hWz2geqDbXHMiXyG5g6fRFC3P80QgZYTZyrr8Ks
+	yxKhTnROqnv73H5WFBuNtTdhH+JwiPtkSoQ6EvhAyXbwC0860MF2n5PSEnXtR1IiR5FhGHy3PrV
+	Fp+KOTsbfYZqwZKRdFkQ8VZgN1QPvpECH0+ODwwgEVGAQedMqFdotRKYxpek/GIWRrIqUqA1g+9
+	Acu68FOGsFc5s760aMv0PSkAFrcNxLG6VkZOrodAf5mNwavKLRh8veAKZEtrgrDMCtRKFZUchZH
+	Hxy6bxSfriNalGL1ngAd9PjDL04m6qWOiULA+lYGuYC+kWq4t01N5eljvjMGtWXz9iQehh+Qy4T
+	aIwV7oLfcxnitBa1/MiywMQLG9E4k9TzyIM=
+X-Received: by 2002:a05:7300:2302:b0:377:678:2309 with SMTP id 5a478bee46e88-38b2790fa5fmr42575310eec.15.1798696299472;
+        Wed, 30 Dec 2026 21:51:39 -0800 (PST)
+Received: from dell ([82.117.226.23])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38bfd67a38asm90318100eec.3.2026.12.30.21.51.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 21:51:39 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Neal Liu <neal_liu@aspeedtech.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	linux-aspeed@lists.ozlabs.org,
+	linux-crypto@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH] crypto: aspeed - free IRQ before tasklet_kill() in aspeed_hace_remove()
+Date: Thu, 31 Dec 2026 13:51:32 +0800
+Message-ID: <20261231055132.2176587-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <sashiko-outbox-292995@kernel.org>
+References: <20261230153507.1757728-1-0xbeac@gmail.com> <sashiko-outbox-292995@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -103,46 +104,27 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261231031705.261930-1-phucduc.bui@gmail.com>
- <20261231031705.261930-2-phucduc.bui@gmail.com> <sashiko-outbox-293531@kernel.org>
-In-Reply-To: <sashiko-outbox-293531@kernel.org>
-From: Bui Duc Phuc <phucduc.bui@gmail.com>
-Date: Thu, 31 Dec 2026 10:36:01 +0700
-X-Gm-Features: Aa3M54phvQjD2dSrRU0dpjWOA6r6B5brgedKpMjhfAR2QeCoSBXsWGZREC41zis
-Message-ID: <CAABR9nG1p33ozR+zrZNLDrtZaa2oOi-Evm+sfShf0pVZQxj+cw@mail.gmail.com>
-Subject: Re: [PATCH v2 1/2] ASoC: codecs: es8328: Allow arbitrary SYSCLK in
- consumer mode
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, linux-sound@vger.kernel.org, robh@kernel.org, 
-	conor+dt@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-> [Severity: Medium]
-> Can es8328->provider still be false here when the link is actually in
-> provider mode?
->
-> During card init, snd_soc_card_init_pcm_runtime() calls
-> snd_soc_link_init() before snd_soc_runtime_set_dai_fmt().  Generic card
-> drivers invoke snd_soc_dai_set_sysclk() via simple_init_dai() in link
-> init, so es8328_set_sysclk() sees es8328->provider as false.
->
-> Because es8328_set_dai_fmt() does not re-validate the clock when enabling
-> provider mode, an unsupported SYSCLK is silently accepted with NULL
-> constraints.  Card init then succeeds and setup fails later in
-> es8328_hw_params() with a misleading "No MCLK configured" error.
->
+Hi,
 
-This Sashiko review is the same as the one from v1; I have already
-addressed it in detail in the v1 thread:
+Thanks for the review. The finding is valid:
 
-https://lore.kernel.org/all/CAABR9nEgetFz3zSRcQriwisoR9TpG3O+7R=fX-N+d4tkFEL+Pg@mail.gmail.com/
+> - [High] crypto: aspeed: freeing IRQ before crypto_engine_exit() breaks
+>   teardown
 
-I have kept the current approach because this change should not cause
-regressions on existing boards that are already operating correctly with
-their properly configured MCLK, as the existing SYSCLK validation in
-provider mode remains unchanged. This change only extends support for
-arbitrary SYSCLK frequencies in consumer mode.
+Agreed. aspeed_hace_unregister() does not drain requests already queued
+or executing on crypt_engine_hash and crypt_engine_crypto, and both
+engines depend on aspeed_hace_irq() -> done_task to finalize requests
+and clear engine->busy. Freeing hace_dev->irq before
+crypto_engine_exit() stalls crypto_engine_stop() for 10 seconds per busy
+engine, skips kthread_destroy_worker(), and leaks streaming DMA mappings
+while devres tears down the buffers and device state.
 
-If we want to improve early detection and reporting of invalid clock
-configurations when bringing up new boards, that can be addressed in
-separate commits.
+In v2, I will keep crypto_engine_exit() for both engines before
+free_irq(), tasklet_kill(), and clk_disable_unprepare(), and switch
+from devm_request_irq()/devm_free_irq() to plain request_irq() and
+free_irq() since aspeed_hace_remove() always frees the IRQ explicitly.
+
+Thanks,
+Yuansheng
