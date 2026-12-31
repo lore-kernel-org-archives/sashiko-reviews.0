@@ -1,93 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798737997;
-	b=m/QVg8qEnLDOLwtjT00E/tXXwtnCArIX0FwUCdW8himYpk610qynkyjHMQHk637OGmm3
-	 DnUXf2Uv7uS1WMIuHH90bcPK1ggIovpcX+944TKQLAk0CKRvuShIF9+5TP082pRIfE55b
-	 MahisTqpv1L42s+YK7HH1EgzsqkAnawGi6uj0zwvlBa2A9LGsXzRBihigh6qQiQxldeY2
-	 EI1ybcNT67bnHesM8nWYc2zlD47clJrpc9Y9BljWZW967RM9sEx7QeC6OrhUJlMv5Yjqx
-	 9LDWepwJW3Li4lky+mDRy/Vmq7lSU2ks/3GK9LFKEevDYDL2pl4a3OhWVEpf+kYPmMQ==
+	t=1798738539;
+	b=fTstEp3vpKtwL01gOdtK+jY8KKH+kZZgWT5xTqAU9h3VYh7dslEPp4UwXjYoY5RItbxM
+	 wk6XdDCEbDiF3PopU2qOCnCxfklYecxLr3L2Wzm1P1XHoyulKYJcHmTKo2mADDKkLCjXn
+	 xxrQv5DvWHthPvS5m1kdsjC5J3JTXOPWU/SRITzH0tvcG49QFOF/6+nrIboK662Z77E6v
+	 5ib4w9tlbfTunewinntACjKeCoaztZ9F3v91SlXhcQULIIDOikvxl9EWI2mR4RNFFfGKO
+	 c/BtwKuI11mfs1WbfQlAv8PPQ8EtqTrdm01py/N04r7l7LfySunoji8BBDHTpMSdOFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798737997;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=fjPprOKdTVbLAxT7AGuPu4OKsTKJw5Ra4KLnqx5QKPc=;
-	b=Tpm0bCzS8+/6hcDSYae9hXkf79XWUG98S2FKTMNy0ZHpbfBj8OknkU7TMaCWqu1vg+Ji
-	 6dP9qztARorxLgJSUf/tjjPgHBeTLa+df2PmyjvsHZMzI9XQnlkK6v12cs1nG36TMvPbE
-	 6TMkSWs7ILf+7jMO8dtKYru2qCTjZ0mgQ4/+2U26qF0FG7J15qMe9qA/IawkYySf2tH0y
-	 KGsk9HSrtOwOXQb3w5cUguNROg0SFmdfFrtUQX8cfs2l6NIVSfxR/NMOA2+7+ohSi45BX
-	 eucIQYiYs681LfSCPDuNp+MnlqBNeMgViNcUzyKS+p+KLRrb10PFsRnYaQAhCYm0p7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798738539;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=LEA+d1O7aVtMA0A3aBzMJbM8trpsFTqk4kFL5oEiRGI=;
+	b=DTZCwLhqUzODKAUQN2O3WqCRZoFJ3rpX0ukfIQo+Kt7eucCrl4uOJt5596pTNuntp5Mm
+	 5NYlsfvQIAEjAV9RP3TsJ00h/k/steJpX0Rl4+652q/+Wsrd2RsxMpKCt3OEja/BLCWgk
+	 bFydqTeYZ1w9XLOo5vBgKtdFC8/coVABvCDp3sqkXtDius+fe0QbffpGb6Xgv+2/w/tEy
+	 zs9MnaT7xyOXgKSjfhsm0Dx3UcDTsrwJvigTwFkWxJeGZ7M3rSvwZhFnGik3QBtnJPoUB
+	 Ud/UIZsfYqs5TDbmfwdZ2afbtur+nCuUIU+IENiCLKI3MP0IACP1UaG8D4zW+dhsRBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="GKV/j371";
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eVqd54ME;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5237C606A683
-	for <sashiko-reviews@lists.linux.dev>; Thu, 31 Dec 2026 17:26:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5237C606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A87E606A31F
+	for <sashiko-reviews@lists.linux.dev>; Thu, 31 Dec 2026 17:35:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GKV/j371
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4eff4ed9feaso942153f8f.2
-        for <sashiko-reviews@lists.linux.dev>; Thu, 31 Dec 2026 09:26:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798737996; x=1799342796; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=fjPprOKdTVbLAxT7AGuPu4OKsTKJw5Ra4KLnqx5QKPc=;
-        b=GKV/j371BBcX7YDvUj4DOSoLxcMemLPmqN7x7jxB+5Bn7mT0A5mE45BgAyCB1w41Bc
-         697JRG117ihrRyV1rTpfElW40g03JHlqi+rSzhq8BSN4AlQr37bd63103/bQ1/nAOJ0x
-         U9CgnYN+yvxXgnw4w5yH0fJWf0Gq6FKmlZkY86JXbooPP7JeS0qFdVUvPky9pkWCK2i5
-         woB3uyvC/aGtN1OhWkn/KmUysdUKf9jKnbty2ouzL4BU5kYyqekt5ZqkEm/SDYeU+EbB
-         8+eOCftgj6luG/mMegoDXGGH9i8pFAfN5vcrJBn2h7eItJpJSl7Twy3oFYO30FyK6dPt
-         MHOg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798737996; x=1799342796;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fjPprOKdTVbLAxT7AGuPu4OKsTKJw5Ra4KLnqx5QKPc=;
-        b=SDjYyAUf4A5hYhDgB0LHEDwB2s5vBKbd3F85Fb0cSeFbxYmnf7D931RmwT78bU2U0R
-         isyp3PfRjI7IKrm+9XBvSL6+zLWOXd60yWmixOQYuEJ5/jycYCWUHazZawLAfjqzmxad
-         5x0CfarLwYTXxeJwFVvqYlvPEKJxsOE/6sjXntKLanuKg2nZ3UZdak2xlCAoH3TvOKFl
-         XXGNjKzTbVRkyIUr320sZP3e913gICmh8qhC1vyZ5jk+ggBzX+rCW3mc+tpaGfKGRG36
-         zA6tiKILbvfGCjJh2MR8ySuYVgHqBPmem+7v65JM979nNAMk4hTnMDQ96/eWAxRHfwrs
-         TxUQ==
-X-Gm-Message-State: AB4q+uEFrS1RCFCXQLXhL2ozo9znWFNrWcXunkVO4nQKp+zjY6MsT+pu
-	E0OddbjnByJylicuhDKAO7oNA9XUmaPo9ICyy/JT0AK9sDTtYv/8UNRRjI+FqtUVYY1dMw==
-X-Gm-Gg: AZFdTZea+wLnrzOFa3DwiLRg/h+BQ3gQZXyY56nQWHPw7pOasIE1waONnCEX5mHHaTA
-	gGCJDWOG2e+zZsL6oi06aTsiLqhSZFmq7bp/OgJhfLgmx7OJ5bpYEvbH3gAPS/Oz/sVVnHjpxnx
-	zkf0D66gl6t3bqfwdlKV6ojFTD8svVZxGJojsaNOvPkZPM/Dq5TXlFA8r2vYha6FnpeQePD4fJB
-	dM8kt8Tveu/iB6ZOQPML5i1G4oImWUDC1mR9hhFRTJX5DpcSFP+aYSCI9PXoCGpHkBajl1hPmPv
-	Esu+vKGzimP4zY9wbwpGtAJiViFocP7v15BkXCIG7Y9y6P8d3LeXahLx5tutUgPy0kSWkec6IjE
-	zKW/JllmcQWZSk804kmWtyXUC0ZR9n8ny0eCloZ88TPXFOo+insW9TmUnKKw6MHTPobNGmFpnBq
-	ZcWlgkgk0BO0t0So1jGvJ0zbIX54ajGr8qvrDbkEP2jEYjLpz8EtjBg4TDJ9rMPsnbLzCGH4k82
-	OfqgD5qiGvBnsoIA3gjDXqrdYMgbaxJJFRJAj1ZCsdvRykzmFbOlUJkAJAcCku3O+Ph956em73a
-	WxVqE2u7F/m7415K9rtpUzrqlwdWEBlo/VbaoepXzAjsZJ789IFlf0Cw4fG2znpJWcZmLYE7GhL
-	27GmaAZXU7jvRkmMuSLwHASd077b4bdhqrV8zSjUjzF/Xzs1iH1A=
-X-Received: by 2002:a05:600c:e558:10b0:4bd:d38b:41f3 with SMTP id 5b1f17b1804b1-4bdd38b4648mr287099545e9.0.1798737995602;
-        Thu, 31 Dec 2026 09:26:35 -0800 (PST)
-Received: from aether.tail04ad90.ts.net ([5.176.99.166])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f95dcsm978389075e9.7.2026.12.31.09.26.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 09:26:35 -0800 (PST)
-From: =?UTF-8?q?Yi=C4=9Fit=20Turan?= <yigitturan29@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-usb@vger.kernel.org
-Subject: Re: [PATCH v2] usb: gadget: f_fs: fix use-after-free of the gadget in ffs_closed()
-Date: Thu, 31 Dec 2026 20:25:54 +0300
-Message-ID: <20261231172628.1718157-1-yigitturan29@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <sashiko-outbox-294105@kernel.org>
-References: <sashiko-outbox-294105@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eVqd54ME
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B93C21F000CA;
+	Thu, 31 Dec 2026 17:35:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798738539;
+	bh=LEA+d1O7aVtMA0A3aBzMJbM8trpsFTqk4kFL5oEiRGI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=eVqd54MEULlP/k6XtSB8asX2XpXZnpsWWwuBq5QCrXYt9/d4EguCggzz8nZ+sUA5U
+	 0n9GaU1sMsDljp+DxEIIZ9EsWpScn7pcgdrKLpf1uJBqSvVzBuFJL9d9A6G58DhKpG
+	 fh3tFe3wdqSQWWqIut5dMm6lRvv+zRI2GX+pLXFlowbIHpRedOW8Q3YNXFjuCAn4lL
+	 7fjrJbpcfWQ1+z/qGN1AJ5RqEyQB6y2tTf7tTptILZQSjmkcO8hmJziNu47lplCk9m
+	 pyVRSjoq+FsHQ8KhZZCWWW9Mq90m1FnWwD+7Hlmn3pXrlMfilCIv34/LngxCvE+ckv
+	 5ESAOQmxcIsMw==
+Date: Thu, 31 Dec 2026 17:35:37 +0000
+From: Harry Yoo <harry@kernel.org>
+To: Michal Hocko <mhocko@suse.com>
+Cc: sashiko-reviews@lists.linux.dev, linux-mm@kvack.org, 
+	Robert Kolchmeyer <rkolchmeyer@google.com>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Andrew Morton <akpm@linux-foundation.org>, Muchun Song <muchun.song@linux.dev>
+Subject: Re: [PATCH 1/3] memcg: make MEMCG_CHARGE_BATCH page size aware
+Message-ID: <azaMrG4OEoFftzsp@kernel.org>
+References: <20261228175443.1531068-1-rkolchmeyer@google.com>
+ <20261230095927.237372-1-mhocko@kernel.org>
+ <sashiko-outbox-293833@kernel.org>
+ <azYzsGozPa-4Mr_l@tiehlicka>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -97,23 +61,94 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <azYzsGozPa-4Mr_l@tiehlicka>
 
-> When a concurrent rmdir removes the function, configfs_rmdir() ->
-> unlink_group() -> unlink_obj() in fs/configfs/dir.c clears
-> item->ci_parent with a plain assignment ("item->ci_parent = NULL")
-> under subsys->su_mutex. Without a matching WRITE_ONCE() in
-> unlink_obj(), this triggers a KCSAN data race and does not prevent
-> store tearing on the write side.
+On Thu, Dec 31, 2026 at 11:51:28AM +0100, Michal Hocko wrote:
+> On Thu 31-12-26 10:00:02, sashiko-bot@kernel.org wrote:
+> > [Severity: Low]
+> > The "Cc: stable" trailer is missing an email address, which
+> > scripts/checkpatch.pl rejects and automated stable pickup can miss.
+> > Should this be "Cc: stable@vger.kernel.org"?
+> 
+> Fixed
+> 
+> > > diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
+> > > index 886ca2fe62106..a2703af7b71e8 100644
+> > > --- a/include/linux/memcontrol.h
+> > > +++ b/include/linux/memcontrol.h
+> > > @@ -360,7 +360,7 @@ struct mem_cgroup {
+> > >   * TODO: maybe necessary to use big numbers in big irons or dynamic based of the
+> > >   * workload.
+> > >   */
+> > > -#define MEMCG_CHARGE_BATCH 64U
+> > > +#define MEMCG_CHARGE_BATCH (SZ_256K >> PAGE_SHIFT)
+> > >  
+> > >  extern struct mem_cgroup *root_mem_cgroup;
+> > 
+> > [Severity: Medium]
+> > Can this leak offlined memcgs on CONFIG_PAGE_SIZE_256KB kernels?
+> 
+> Is this a real thing?
+> Hmm
+> arch/hexagon/Kconfig:   select HAVE_PAGE_SIZE_256KB
+> arch/powerpc/Kconfig:   select HAVE_PAGE_SIZE_256KB
+> 
+> > With PAGE_SHIFT == 18, MEMCG_CHARGE_BATCH becomes 1 and MEMCG_STOCK_LOW
+> > (MEMCG_CHARGE_BATCH / 2) truncates to 0.  On a second 1-page uncharge for
+> > the same non-root memcg on the same CPU, refill_stock() sees
+> > stock_pages > MEMCG_STOCK_HIGH and writes 0 to stock->nr_pages[i].
+> > 
+> > It then uncharges the pages without clearing stock->cached[i] or calling
+> > css_put(&memcg->css).  When that memcg is offlined,
+> > mem_cgroup_css_offline() -> drain_all_stock() checks
+> > is_memcg_drain_needed(), which skips slots with stock->nr_pages[i] == 0.
+> > 
+> > The dead memcg CSS reference then stays pinned indefinitely until other
+> > memcgs evict the slot or the CPU goes offline.
+> 
+> yes, all correct. I will fold the following in
 
-This was left untouched intentionally to keep this Cc: stable fix
-scoped to drivers/usb/gadget/function/ without pulling fs/configfs/
-changes into the same patch.
+I think it is more straightforward to have:
 
-If maintainers prefer to address the unmarked store for
-CONFIG_KCSAN_STRICT=y as well, I am happy to send a v3 as a 2-patch
-series adding WRITE_ONCE() in fs/configfs/dir.c first.
+#define MEMCG_CHARGE_BATCH MAX(SZ_256K >> PAGE_SHIFT, 2U)
 
-Thanks,
-Yiğit
+/* refill_stock() relies on nr_pages[] > 0 for reference counting */
+static_assert(MEMCG_STOCK_LOW != 0U);
+
+IMHO we should try to avoid breaking an invariant (MEMCG_STOCK_LOW > 0)
+that the existing implementation has relied on for correctness,
+at least when backporting patches to -stable.
+
+> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+> index 56bfb621034a..e9e9bef6520c 100644
+> --- a/mm/memcontrol.c
+> +++ b/mm/memcontrol.c
+> @@ -2327,6 +2327,17 @@ static void refill_stock(struct mem_cgroup *memcg, unsigned int nr_pages)
+>  		if (unlikely(stock_pages > MEMCG_STOCK_HIGH)) {
+>  			WRITE_ONCE(stock->nr_pages[i], MEMCG_STOCK_LOW);
+>  			stock_pages -= MEMCG_STOCK_LOW;
+> +
+> +			/*
+> +			 * Odd page size configurations when MEMCG_STOCK_LOW
+> +			 * is 0 need to clean up the slot to not leak the slot
+> +			 * memcg ref. count. This should be compiled out by
+> +			 * default
+> +			 */
+> +			if (MEMCG_STOCK_LOW == 0) {
+> +				css_put(&cached->css);
+> +				WRITE_ONCE(stock->cached[i], NULL);
+
+Commit 30a397468e10 ("mm/memcontrol: publish null pointer before
+dropping css reference") changed the ordering.
+
+> +			}
+>  		} else {
+>  			WRITE_ONCE(stock->nr_pages[i], stock_pages);
+>  			stock_pages = 0;
+>  
+
+-- 
+Cheers,
+Harry / Hyeonggon
