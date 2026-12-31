@@ -1,52 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.237
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.16.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798720924;
-	b=iYdR3RRvYyk6YQjGwghL8rB//3FVDnHnkJ5R3xCaaQyDXn05UMoTiKEEtuhhInweUwix
-	 +S9Hvk5eDPpvwj2O4LPpzbyoFY+HuCYo2k6fw6Eyf9grAZtj/pOqMt2VyKDzibKY0rjez
-	 tF2v+gvxB9w+uww/Za7LbaQ5ANPnGhcMU3+GubSDJBNZEpL04+MOQyQJHYPZMDndTnXwM
-	 CPYJIhgfud5EFl8Kk166SPMg6T5yBBLjZajeXsrDcPYCuTNy6e73BwAb2uSPYjMmsn1Xd
-	 kkbZKvgpjJigjjpidDQ6df+Z9cEYEhiVJ6I6Be48E0zSY1qOVtCgCP4lpiGmX9P2Hrg==
+	t=1798730298;
+	b=N52N2WP+TRtiAZBarHKACZvLaaChjukLd+aUclwgqWrRUjW4YF3mg2L3JltsAOryvW0Q
+	 cBSQxWkhRNa93I+ffXUY8pLjsljJxWxc9xpn5wrKhP0ubcY8EM7Sioyr/XuAa7LOXYUd1
+	 pPuxFG8Pk21YnUU1sFxM4DxQxKhRDhZ7B2C5/pobjvSfH5Zn8XxHfmYLi2E+Wlx2PcqgQ
+	 J9IdqRyJDSaJcFwYo9li3pg/H9J4fFWvRosMu7kgUy1CT6ySlaI1J2bOGCLL+lRohTf6P
+	 Wtf1w28c3LDiMvKWyBNegS1pHqDfoT9YJzVx5xzHl+YR7DEjoX+wM1ebYIG9//17ugw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798720924;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Message-Id:References:In-Reply-To:Subject:Cc:To:From:
-	 Date;
-	bh=Vgt+s9YySMKTMhH9BlC1XRqznAY3yT2TN/7AxucTXxE=;
-	b=5fTznUrXJ3ACtHMSoHJabNO4kcfp6KvMRHLTSvERvHDgcgexWO4+aD6GuwaPf1UssXbx
-	 vlSHQ8OLjovf0XhWuR+TtKZrRVP2aJACLV8ByIMYfOZ35U7V79y9lZg1fbyMZJmvo7pbD
-	 ZsjTyyG+yLep7bJ2yMGXlBv5u7NGbYCInvXn3ONRij4fxY2SUS1Qfor9e0kQkavXzCvJr
-	 Xgf1CboCJGxuFzhtOmW+UPDKLdjTfmln8ttOPeKcx7uXV2dYEUcBhpd2H1Vh9lBmZxZ3o
-	 PzC4wD8fFW31aWnTA4ydl35x4rasEuOvWWonikQtjkasXKpnSXGwgBKwXAssjMfXpqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798730298;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:Cc:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=0o7+L2ZMGeVB4CKt85wd8nQIuiEYwe8Hbr3clgf6a/c=;
+	b=aKwdQxVAwFJEBtpHtvLO8XHUxC/U8fNq5gimaarjDtIR5B50RDr7q0K4B5CdGeSy4RET
+	 Bv/+EHC/GA9aQoaWR+bL4bCFrI0ExDDqFmYI84MloGUjy40nZrUv96dfoUrODXHgUtCPq
+	 QS7Dam6G8i1BwjwofTAzHZRIWO/9z58uNBdo2jcWZISsUf5jQyYMzeM9zP0nP04PLgmK8
+	 UEXiGD39wVALFply9rRbHW4vIaBP2t5rNHqKQFXlTqac273v6qODJfDHrF3Cv6NotLh7S
+	 wAPWjiKk7YM/P501+HUnQ22v+byYLhF1zdz2P8qIVC1UeRUXdDIQ+5y0LouF6hGX8ZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=s2WD7q3w;
-	arc=none smtp.remote-ip=91.218.175.237
-Received: from out-237.mta0.migadu.com (out-237.mta0.migadu.com [91.218.175.237])
+	dmarc=pass header.from=soheyb.dev;
+	spf=pass smtp.mailfrom=cf-bounce.soheyb.dev;
+	dkim=pass header.d=soheyb.dev header.i=@soheyb.dev header.a=rsa-sha256 header.s=cf-bounce header.b=ZB0uxlqf;
+	dkim=pass header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=hWdzcL5I;
+	arc=none smtp.remote-ip=104.30.16.97
+Received: from bg-jh.cloudflare-smtp.net (bg-jh.cloudflare-smtp.net [104.30.16.97])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72DD2606A687
-	for <sashiko-reviews@lists.linux.dev>; Thu, 31 Dec 2026 12:41:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72DD2606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 010CF606A31F
+	for <sashiko-reviews@lists.linux.dev>; Thu, 31 Dec 2026 15:18:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 010CF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=soheyb.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.soheyb.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=s2WD7q3w
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=Vgt+s9YySMKTMhH9BlC1XRqznAY3yT2TN/7AxucTXxE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798720916; v=1; x=1799325716;
- b=s2WD7q3wSb674a2/BZB7GAi5SE4M6XnyvrfLcpJnvyi2GMbpw7+nwFh/0QkJnq3clgGA2MC9
- 53elfx0Cr1d6qu+hoCkIzSVU03QkbpiUARH6iQXQEEgX0UJ1RKSbnV3o28k1mowKZNIwU6PpKiN
- P6oFqzq6UZJzyp/bnu6OW3xI=
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 8a2613e8fbb03caf;
-	Thu, 31 Dec 2026 12:41:56 +0000
-X-Mizu-Trace-ID: 8a2613e8fbb03caf
-X-Migadu-Flow: FLOW_OUT
+	dkim=pass (2048-bit key) header.d=soheyb.dev header.i=@soheyb.dev header.a=rsa-sha256 header.s=cf-bounce header.b=ZB0uxlqf;
+	dkim=pass (2048-bit key) header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=hWdzcL5I
+DKIM2-Signature: i=1; m=1; t=1798730297; d=soheyb.dev; mf=PGIxYXVrc29ibWFn
+	Nnd1amxpZzNhZHY1amlsbjdnanNxaXJnNmd2eTI0dWdqZzRtcHNtbXFAY2YtYm91bmNlLnNv
+	aGV5Yi5kZXY+; rt=PHNhc2hpa28tcmV2aWV3c0BsaXN0cy5saW51eC5kZXY+; s=cf-bounce:
+	rsa-sha256:ISbXtUr7CasmJyqA+ZSJGVf8WULbAAp7QZ8Wld2QtI5/ITZyUb9s5P3PdDlNvpC5
+	b07kTMA4B8KNu7b6dvkaCTfP29t9ak2Y7qLEGYvVIoVxwkXC1zg3xXz2a64EzjV5D6e5kEX3
+	bV+JVsEeug6jwXM6aVcUWHtlTHcd+JOw/yafnFvKI6ngCbStwODRB96NHrW3vve9fTA91X5Z
+	kWYv/Egt0Z068hc/bTma7zMpXkaXyvP1XjjgHFq8aPmpEWZEyz674hxB4TmxLvFCAQliUBZz
+	93mqYmnKWqhD4fwevYc7BdeL+785OW+0JGDKrhDg6U4p5RBI2nzKavyghsQnvA==;
+Message-Instance: m=1; h=sha256:2i9q67mDF6IeQW0w8dyNTsS3ZyKziezG9aXRtec+
+	3Wg=:fTb28BXnmH4lK3qRLi6UTNRPRj8SZ8jKqex891q7ddI=;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=soheyb.dev; c=relaxed/relaxed;
+	h=References:In-Reply-To:Cc:To:Subject:Date:From:Feedback-ID:from:reply-to
+	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1798730297; x=1799335097; bh=
+	0o7+L2ZMGeVB4CKt85wd8nQIuiEYwe8Hbr3clgf6a/c=; b=ZB0uxlqfHhoUcUEYsFen8SKTYZG
+	cS7SoQ5N/nFSiJ0gweNL75WjB7FOfWIyyzh4fulz+ZG7YmuvtA6jY3F0g42OnLQT8KkSh414tYw
+	C6q0JzB9tW8pmwRyKrxphiEZblljLFU/ZbL2pgoo4MFp8E6se016bcbeTRxiLRpoHmRURwAN+5a
+	F561eNWM+ZzP1c3noagWxUbdKHb0rgOgb1ZOt/p5dm6G+sf3+aY6hbcfEreF5DABGIZ/7mv6n8L
+	uHxaSTXszmxj4AhxXt6GL/qmIum4lXrFgM8HuUBpucEvo+R+/Tk+hFW8KWaEZbcuL6e/n1K/38b
+	tvJGZjxE57G4UoQ==;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-smtp.net; c=relaxed/relaxed;
+	h=References:In-Reply-To:Cc:To:Subject:Date:From:Feedback-ID:from:reply-to
+	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1798730297; x=1799335097; bh=
+	0o7+L2ZMGeVB4CKt85wd8nQIuiEYwe8Hbr3clgf6a/c=; b=hWdzcL5ITn5kHWrj70it4qgVn9z
+	bMGCRYh8hJEkjuJyFA8FJKVx1dQAP3jrR+wWdcMPXzrOe3Da+r7GsFcLmgwMWOr0hqPWsjbxZvb
+	x72AkE56ABhxmal4BCvQGWCb2kBITM0LoCNSicQxowDaAmNtdfjjmYcrogo+HJ+fUp9xR2j9MdS
+	usTmRAZmvT8SF7qJkF00t5BY/7sn4VM0EaRoD+HX4ir0Qhpdc6CorxCgJnpJzzj6fArrOVi5cgn
+	bVJI6kDYFD79nr3rtSAEj28c8ZFqz0Nx8oGRuRGuoAO2z3u2TyWmfMUt+I72NbIUDPFQsmmmL3x
+	NJsFhrPZs6K4Rlg==;
+Feedback-ID: soheyb.dev:5:5:Cloudflare
+From: "Soheyb Boulaa" <commits@soheyb.dev>
+Message-ID: <RKe9qX7eGd665XFKRlmgEVB1NgaGgXZaQ1gD@soheyb.dev>
+Date: Thu, 31 Dec 2026 15:18:07 +0000
+Subject: Re: [PATCH v4 2/3] phy: exynos5-usbdrd: return the Exynos2200
+ high-speed phy init error
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-phy@lists.infradead.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <sashiko-outbox-294033@kernel.org>
+References: <20261231-phy-exynos2200-init-v4-0-c70b649173f1@soheyb.dev>
+ <20261231-phy-exynos2200-init-v4-2-c70b649173f1@soheyb.dev>
+ <sashiko-outbox-294033@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -55,45 +88,21 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Message-Id: <DNYXCLFVFOVK.2KFC5WYTV6FPS@alps1.migadu.com>
-References: <sashiko-outbox-293918@kernel.org>
-In-Reply-To: <sashiko-outbox-293918@kernel.org>
-Subject: Re: [PATCH v2 3/4] spmi: Add a GPIO bus controller
-Cc: <linux-arm-msm@vger.kernel.org>, <devicetree@vger.kernel.org>,
- <robh@kernel.org>, <conor+dt@kernel.org>, "Stephen Boyd"
- <sboyd@kernel.org>, "Abel Vesa" <abelvesa@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, "David Collins"
- <david.collins@oss.qualcomm.com>, <linux-kernel@vger.kernel.org>,
- <trijalsaha2012@gmail.com>
-To: <sashiko-reviews@lists.linux.dev>
-From: "Luka Gejak" <luka.gejak@linux.dev>
-Date: Thu, 31 Dec 2026 12:41:56 +0000
+Content-Transfer-Encoding: 7bit
 
-On 12/31/2026 01:21 PM, sashiko-bot@kernel.org wrote:
-> Does spmi_gpio_bus_park() release SDATA too early?
+> Does this error path leave the link controller out of reset when
+> inst->phy_cfg->phy_init() fails?
 
-Google's SPMI driver [1] also releases SDATA just before pulling SCLK
-low. I couldn't verify whether the specification requires SDATA to
-remain driven low through the falling edge, so I'd prefer to leave
-that as is unless there is a reason to change it.
+Yes, those bits stay set after a failed init, and the next init sets them
+again. The gs101 path unwinds the same way since commit 2ef1e78ef722
+("phy: samsung: usbdrd: propagate GS101 PIPE3 lock failures"): it isolates
+the phy and disables the supplies, and leaves its register writes.
 
-[ ... ]
+Vinod, Mani: I would leave this series as it is. Would you like the
+cleanup as a separate patch?
 
-> Is the 16-bit address byte order reversed here for extended long commands=
-?
-
-I think the address order is correct. Google's driver sends the upper
-byte first for both reads and writes. For example, the S5910 driver [2]
-reads register 0x020e to check the low power mode. Swapping the bytes
-would give 0x0e02, outside the range the driver allows.
-
-[1] https://android.googlesource.com/kernel/google-modules/soc/gs/+/refs/ta=
-gs/android-16.0.0_r0.3/drivers/spmi/spmi_bit_bang.c
-[2] https://android.googlesource.com/kernel/google-modules/soc/gs/+/refs/ta=
-gs/android-16.0.0_r0.3/drivers/misc/s5910/s5910.c
-
-Best regards,
-Luka Gejak
+-- 
+Soheyb Boulaa
+https://soheyb.dev
