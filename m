@@ -1,49 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.99
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798684112;
-	b=hfFMx5Bdr/HoNoYFbRneCdZnRb9OXp0xioirpYHAIbeoGSfM1Lb5m6pqoC111YZDWjew
-	 xbVK7Vl6nD6ZxJxt2c9tsTS3Plvbl1VX5ehzWaP5yG4L0iEBLYx2rsGoeoWHccdTg6NKN
-	 LkGh9B3/l0WtT62EEkcDy+DHqfjc7RipSRjB/fr0qztDBm2a6WWd3KPFhov7tA0U0pN6U
-	 IwXQK4rKle20fmGwCgOY9Iy9Y1O9S9N9YjER5SJh1kNvOGtcwnoncf6dfd1P1ADTniQ+J
-	 IPbWbNJrjXAsIr6Ai1euktn7uBKhwMzxMmLypwuNqgibxAonJmbAeCs852f/4l7M4gQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798684112;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=yYcoV3dAqjlvSjFy0ocMAnnCN5xurEkoZh9DoOQ/gG4=;
-	b=KBpehlUrANuRPXVg7En3UoyZ7yoBIbHLpitEFe+PwvxfBsBx1fbeX4X/jGU2ukRe+UFZ
-	 PXyUXxBi4Mn2vS/qQtGUxLbr5SlN8pKIq4QzXEWMyzQgLmJS0B9SZr5t3dRlLLeQ+fA6G
-	 sUEr3sKgWaWPjjFCC0EENFxXAjso+Jtuj5Mizd653/ZIaP/idqyxkO99CMIqVw0GIkKvg
-	 FktFWQPihQhC60doAwwBwH5pmHuXe7OGGpxDjPEWmiQWEZmuts1nLw43yCjxy/6oscXIP
-	 uOflQfJaM7OgwfaOJs05D2OWiuDuVKRn3nWLEahzgyhMWOp8D1Pg75RU9J0DDS4VakQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=pN+Xk+yW;
-	arc=none smtp.remote-ip=115.124.30.99
-Received: from out30-99.freemail.mail.aliyun.com (out30-99.freemail.mail.aliyun.com [115.124.30.99])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.215.169
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1798688174;
+	b=vMirHxINwvy8bwcx0HEgq9wo6WrL90oo6p40KvuUgh7/2ksNAfux08uZhBeHjuPU0KBd
+	 ZTszaXOILeZg18S0PAgVQgCPm9VIGw9mavz9+yG6bp6I+iib5SFhIsOq7ZR1sbDc5szNl
+	 M3u7PPZCC3sag/MLQhnCmPR8OUDWN5/r8arkz367wO8086bf4Xxtw1GoM3++eBrZaowNh
+	 xBpfeByjqEkAO1eW6lEmMSwE6t1gYPFMGPhLb8dINU++xjoqCsj6IMhNu+x9yvAmLTTdT
+	 fGVsCheUdNQ0cdsYVNKineM8Zp/Em3e41ES12/tdi5JIbjJE/SZCZUQwGN7wq+rNwfA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798688174;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=6sz2nhFSfsd9iMaF/9LbnJ4c1Prfd3CwpirHNJBjPKg=;
+	b=KYJfF7nORwnu3CyoF8BieT8cavLmISG0N/LJjmLZiq6X6/8xOfIP7wXTwKAdOevmT6+Z
+	 H0gCAY3bB0TJvuLrruz5AyKZe1mh8jqGZBfgGDcaEshyQ5jC0xp7YwhVLwYczyUdpfp/7
+	 WnUzIwerTQYH6XPT9YelWV4XgPhBe7q/NgZf7FplvOPmEMY5HYQ0aHcIPFus05VBQgqBc
+	 8KTrw8ubk3Fko06ZWLe67vmy+0qZoHSOlrOarBM3HDmFW8M2B9V2r7Yv7ROx7DKvkx8bU
+	 weNFgVMshD2pRfjoZ1QFbzmF/VbbtRpOtwQkKwrQzi055X70S3jjCUoFrXKki2xpkCw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=syk2+onL;
+	arc=fail smtp.remote-ip=209.85.215.169
+Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E1E5606A31F;
-	Thu, 31 Dec 2026 02:28:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E1E5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BBAB606A683
+	for <sashiko-reviews@lists.linux.dev>; Thu, 31 Dec 2026 03:36:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BBAB606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=pN+Xk+yW
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1798684108; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=yYcoV3dAqjlvSjFy0ocMAnnCN5xurEkoZh9DoOQ/gG4=;
-	b=pN+Xk+yWMjJvxq2X5kwC82tupEtIoqsXRKm/M0rJAfBjVyFzhQE6Vb57QJA8DEVp217IHSkgFIKmh8+hy5oYZH6hXSvvjxXeD18MbP24mTWKBYVkZJX12shQex5/kqseqrwZ3fqtiNZZXSN0PPJGFa59zzvSvvoat2knbDhn6fU=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R151e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038246;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=9;SR=0;TI=SMTPD_---0XJ6jw86_1798684107;
-Received: from 30.180.33.101(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XJ6jw86_1798684107 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Thu, 31 Dec 2026 10:28:28 +0800
-Message-ID: <cf33ae12-162b-4ed4-a38d-c71ea7ea2924@linux.alibaba.com>
-Date: Thu, 31 Dec 2026 10:28:26 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=syk2+onL
+Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce3fbd1c7a1so3269432a12.0
+        for <sashiko-reviews@lists.linux.dev>; Wed, 30 Dec 2026 19:36:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798688174; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Z7Svjj/YtRWppXkk05svMUyu/OiTXawi8k32oFTNNBkxz+bsSXXb4VI0WnjHFtAyYM
+         frZTDjPKy9Hq4xFR8Yq8lTMNpVTh+DCMShhaLa8GORDalCpffbDgMo3XEOzcGNb1aj4t
+         utw68KwFx9TcxgUyUU6R++OpYKXyvBY++h5Q1N1xetem50qbQIyIzdGpYluqvRWgH5Kx
+         3fAAIf+r73WTezEZDMWeFSKUcQVA8eZQwftQ/WRRCBB5EYtfs5g2sgi6yXNnsZtMWvb7
+         1KSYX3dPGjc0D3Tk9bQarU6nUdmlegZytOdEdksnQjdLS6oTv80RF49Ma1qiXtxjfVhn
+         /F2g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=6sz2nhFSfsd9iMaF/9LbnJ4c1Prfd3CwpirHNJBjPKg=;
+        fh=ImBAtSFJx4p7+1tGaFN+HDOFTxeG4nuwV38qmIH1trc=;
+        b=Iq7peYgtmT5eGy8kMi03YHdrOJ8QOsS7jBQ5CIa1iSFcyYx/5YkHCSJlzh5c4uoLgh
+         XpcdIaj3Jdcp6WxqWStDv0fgY3gaigJ72LmQoWmZSQ9BEYn78L8tEmKqiLpXNUD+3XZg
+         HBI6NXZqB/YXRpuzaXw88QRMdwA25JWZX3mi+LXu3ck6lQOSOyoFwWofPHP2kSgdr7zd
+         PoPSoAyo7VJ21k47ycGKxD+B5KI6dE4vAqpmLQQ1Qf+2Dup4DTWMa+506K3TCFz5305X
+         rIzQFlk4RzRXce6HQgiOG7pxS9U7OtB9JtBuu0YNYjMA2OZAoHIhrX/YBFQFGhOZawvU
+         JOqQ==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798688174; x=1799292974; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6sz2nhFSfsd9iMaF/9LbnJ4c1Prfd3CwpirHNJBjPKg=;
+        b=syk2+onLx0NzlyiPPKoeci788S39L86Vb5fuygfqQ/AaWWk+ze6E3n9io+yCLyuZKQ
+         BKoS2AYZbpL7NE6VQECMHi2bek0L7ZupHxPBoEspYbqx5zCsJBnyWjwYRcg71gSY2vrk
+         vVNtUBBVCi8hxdxL+sdjyfIOyOd447nBDaq0LPwy8X0iJxnmdS/CdSA/MhOBNoG0AF9G
+         MWeku0YGrqWJyKpUmKB7mLgGKZRfTBChkp8e0hDtXU2mrB5kDOwfXJbP32Fq9gm/HdoB
+         Sx2TCEB/V8ICuSLremEbHGsAqesaaFvmyQBwzxomyY7lzwdAQyd7CtlHjc5MKdhP4CnW
+         wV8Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798688174; x=1799292974;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=6sz2nhFSfsd9iMaF/9LbnJ4c1Prfd3CwpirHNJBjPKg=;
+        b=PESyg9HjQX3nV40QMkK9qzFzxDbcwS5BAXCPIfej/U9rWGT+9AOEQKqnAMikYaqf26
+         RubGw+qQMFdga3tVhflZGmXOylfZh8APn9au+OPVAGVqVf5TCKx0vo1iR3oKc0ewZ5L0
+         HrSY0qqyh43lrF/5GNSSQ8VzWQCK6NGJkx/PfDhCv/7dqfIb9UbCZJrtlslDRNyDCfhX
+         Wuefw2XB1RHLmSzo5LBkXdIwFoCIx3YVH0RwVZa/og4MGWbeW8RLVA2foWwZweCGzT6t
+         L5EdvJ8hl9Fqwf3syi5DCchKdb3tQ58UN1O1ZUNLVaLbfgbUuyu03asBtbTcOHrwYLMQ
+         6K4A==
+X-Gm-Message-State: AB4q+uHznFvZhUeWuh9prYvuTE7Kmz4RTdcPt3sv821lfM7CJYGCWY3B
+	mH6WcB7OaMGXf6VUv1f0SQK7kxSl+LcEDXsk0fYuTwRNAswJkZ/W4ziErkOQrxWgtoQdfnm9no5
+	/yc1/zqsMiEpB3DE7bjVAApUcUHJ/MGdaeKrw
+X-Gm-Gg: AZFdTZcZTcj+pCvU6Jlvn/gXjghwBqStrbGRMFUKkMHynzMPFJF4V+zIbYbjpchUhwS
+	6/wkUFMy/2QxS+DHVR9pKQaR1hRCmqpC48tImxmFTARCa0UPVerECSlyl7oPuqgj3DMwVbDdXlR
+	w3FcvAt65HhIzL8or5RU6Tp0jMEDtXg7Uw4ZztMhGAZrNL+LCFB0CDwZGBIuG9effIjQdqM7SyA
+	YMNpwxKleOQGMN8khPsMIYc5AeE8N7fS7pHOPpYbeMT09JnpKfD/Kv7jrUMM6iOm0NfbqQzlvUU
+	IxNLXObSYBwKU0iXaTrouCByjvNsjRZ5Cifnhoesnm3igSne9dIhja8+Hxz7s5PbtspQgWHjn5i
+	NqCucf6TiY09paVxIQlFKd+SnM0xKHV+TRUMcXn1np2NuVOR8R/KYiWzwD/ayp8rz7/WgtyH3qW
+	kMlQIum/3wAciguqvQ2OvpS3nc62vfUu5dEXr12RdAIiSgmQL0IzIBmKRfl4ZoZB7y2+SCwA==
+X-Received: by 2002:a05:6a20:10ca:b0:42b:b79a:3459 with SMTP id
+ adf61e73a8af0-430de3f3676mr24425406637.61.1798688173524; Wed, 30 Dec 2026
+ 19:36:13 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -53,134 +103,46 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] jbd2: use BH_Verified instead of NULL j_sb_buffer for
- superblock validity
-To: sashiko-reviews@lists.linux.dev, Jan Kara <jack@suse.cz>
-Cc: linux-ext4@vger.kernel.org, ocfs2-devel@lists.linux.dev, tytso@mit.edu,
- Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
- Andrew Morton <akpm@linux-foundation.org>, Heming Zhao <heming.zhao@suse.com>
-References: <20261231013641.1686263-1-joseph.qi@linux.alibaba.com>
- <sashiko-outbox-293475@kernel.org>
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
-In-Reply-To: <sashiko-outbox-293475@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261231031705.261930-1-phucduc.bui@gmail.com>
+ <20261231031705.261930-2-phucduc.bui@gmail.com> <sashiko-outbox-293531@kernel.org>
+In-Reply-To: <sashiko-outbox-293531@kernel.org>
+From: Bui Duc Phuc <phucduc.bui@gmail.com>
+Date: Thu, 31 Dec 2026 10:36:01 +0700
+X-Gm-Features: Aa3M54phvQjD2dSrRU0dpjWOA6r6B5brgedKpMjhfAR2QeCoSBXsWGZREC41zis
+Message-ID: <CAABR9nG1p33ozR+zrZNLDrtZaa2oOi-Evm+sfShf0pVZQxj+cw@mail.gmail.com>
+Subject: Re: [PATCH v2 1/2] ASoC: codecs: es8328: Allow arbitrary SYSCLK in
+ consumer mode
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, linux-sound@vger.kernel.org, robh@kernel.org, 
+	conor+dt@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
+> [Severity: Medium]
+> Can es8328->provider still be false here when the link is actually in
+> provider mode?
+>
+> During card init, snd_soc_card_init_pcm_runtime() calls
+> snd_soc_link_init() before snd_soc_runtime_set_dai_fmt().  Generic card
+> drivers invoke snd_soc_dai_set_sysclk() via simple_init_dai() in link
+> init, so es8328_set_sysclk() sees es8328->provider as false.
+>
+> Because es8328_set_dai_fmt() does not re-validate the clock when enabling
+> provider mode, an unsupported SYSCLK is silently accepted with NULL
+> constraints.  Card init then succeeds and setup fails later in
+> es8328_hw_params() with a misleading "No MCLK configured" error.
+>
 
+This Sashiko review is the same as the one from v1; I have already
+addressed it in detail in the v1 thread:
 
-On 12/31/26 9:46 AM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [High] jbd2: BH_Verified on superblock aliases ext4 metadata causing
->   OOB read
-> - [Low] jbd2: unconditional -EIO overwrite of writeback err in
->   jbd2_journal_destroy()
-> - [Low] jbd2: inaccurate commit message rationale for superblock writer
->   guards
-> --
-> 
-> commit 3d13539b196a515bcf4160a96c4c7e056068ce07
-> Author: Joseph Qi <joseph.qi@linux.alibaba.com>
-> 
-> jbd2: use BH_Verified instead of NULL j_sb_buffer for superblock validity
-> 
-> This commit replaces the NULL j_sb_buffer sentinel with the BH_Verified
-> buffer bit to track whether the journal superblock passed validation,
-> guarding superblock writes and teardown with buffer_verified().
-> 
->> The other two writers only run on a loaded journal, and
->> jbd2_journal_destroy() already checks the bit before calling
->> jbd2_mark_journal_empty(), so they need no extra guard.
-> 
-> [Severity: Low]
-> Is this rationale accurate for jbd2_mark_journal_empty() and
-> jbd2_journal_update_sb_log_tail()?
-> 
-> jbd2_journal_wipe() calls jbd2_mark_journal_empty() while asserting
-> !(journal->j_flags & JBD2_LOADED), and journal_reset() calls
-> jbd2_journal_update_sb_log_tail() during jbd2_journal_load() before
-> JBD2_LOADED is set.  They remain safe because jbd2_journal_wipe() runs
-> before journal_reset() can fail and journal_reset() returns -EINVAL
-> before updating the log tail, not because they only run on a loaded
-> journal.
-> 
->> diff --git a/fs/jbd2/journal.c b/fs/jbd2/journal.c
->> index 1351d6d012cc5..7833c62aadfad 100644
->> --- a/fs/jbd2/journal.c
->> +++ b/fs/jbd2/journal.c
-> 
-> [ ... ]
-> 
->> @@ -1492,6 +1491,7 @@ static int journal_load_superblock(journal_t *journal)
->>  		journal_fail_superblock(journal);
->>  		return err;
->>  	}
->> +	set_buffer_verified(bh);
->>  
->>  	journal->j_tail_sequence = be32_to_cpu(sb->s_sequence);
->>  	journal->j_tail = be32_to_cpu(sb->s_start);
-> 
-> [Severity: High]
-> Can setting BH_Verified on the journal superblock buffer bypass ext4
-> metadata verification and cause an out-of-bounds read?
-> 
-> For an internal ext4 journal, jbd2_journal_init_inode() shares
-> sb->s_bdev's buffer cache with ext4, where BH_Verified is already used as
-> an untyped flag indicating a block passed ext4 metadata checks (in
-> __read_extent_tree_block(), ext4_validate_block_bitmap(),
-> __ext4_read_dirblock(), and ext4_xattr_check_block()).
-> 
-> On a corrupted image whose journal inode extent tree has a second index
-> entry pointing to the journal superblock physical block,
-> ext4_setup_system_zone() -> ext4_protect_reserved_inode() maps that block
-> via __read_extent_tree_block(), sees buffer_verified(bh) set, and skips
-> __ext4_ext_check().  ext4_ext_binsearch() then interprets bytes 2..3 of
-> JBD2_MAGIC_NUMBER (0xc03b3998) as eh_entries = 0x9839 (38,969) and reads
-> ~228 KB past the 4 KB buffer.
-> 
-> Conversely, ext4 paths calling clear_buffer_verified() on an aliased
-> buffer will cause subsequent jbd2_write_superblock() calls to fail with
-> -EIO.  Tracking superblock validity in a journal->j_flags bit instead of
-> BH_Verified would avoid cross-layer aliasing.
-> 
+https://lore.kernel.org/all/CAABR9nEgetFz3zSRcQriwisoR9TpG3O+7R=fX-N+d4tkFEL+Pg@mail.gmail.com/
 
-This looks real, and seems we can't reuse BH_Verified here.
-Or we can introduce a new jbd2 flag, e.g. JBD2_SB_VERIFIED(0x040) to do
-this job.
-Hi Jan, what's your opinion?
+I have kept the current approach because this change should not cause
+regressions on existing boards that are already operating correctly with
+their properly configured MCLK, as the existing SYSCLK validation in
+provider mode remains unchanged. This change only extends support for
+arbitrary SYSCLK frequencies in consumer mode.
 
-Thanks,
-Joseph
-
-> [ ... ]
-> 
->> @@ -2186,7 +2193,8 @@ int jbd2_journal_destroy(journal_t *journal)
->>  	}
->>  
->>  	if (journal->j_sb_buffer) {
->> -		if (!is_journal_aborted(journal)) {
->> +		if (!is_journal_aborted(journal) &&
->> +		    buffer_verified(journal->j_sb_buffer)) {
->>  			mutex_lock_io(&journal->j_checkpoint_mutex);
->>  
->>  			write_lock(&journal->j_state_lock);
-> 
-> [Severity: Low]
-> Does keeping journal->j_sb_buffer non-NULL make the else branch
-> unconditionally overwrite err with -EIO?
-> 
-> Since journal_fail_superblock() no longer clears journal->j_sb_buffer,
-> journal->j_sb_buffer is always non-NULL here.  When
-> jbd2_check_fs_dev_write_error() returns a non-zero error right above this
-> block, it calls jbd2_journal_abort() and sets err = ret, so the else
-> branch always runs and overwrites err (such as -ENOSPC or -EROFS) with
-> -EIO, making err = ret dead code.
-> 
-> Also, after a journal_reset() failure with no writeback error,
-> jbd2_journal_destroy() now returns -EIO instead of 0, which is not
-> mentioned in the commit message.  Guarding the assignment with
-> "if (!err) err = -EIO;" would preserve the original writeback or
-> checkpoint error.
-> 
-
+If we want to improve early detection and reporting of invalid clock
+configurations when bringing up new boards, that can be addressed in
+separate commits.
