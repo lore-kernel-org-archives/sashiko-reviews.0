@@ -1,96 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798696342;
-	b=yNxD5l77FgCa6MRJvVg2zYzkD9oiTNbyB0vOCnoFCmh1+sQfzGJOv4TUgxrMS4/sVmeg
-	 QJlTc9JfGuZOws4Pn3aPF5/EfJkhisceJbJR60khIumYZqKP7XAy++nxnyLwtGHj6r07w
-	 tJlZ1EEuNXgFBpPNtv0T8A4KjsCZa47TYnh+MpR2maS4hcdAxHBZIXbWPolRkWPFzTi/J
-	 JTYseKDNJ7aoA9H2N4tXe2D1Q/DeHhCrMgT3IlPVi5CCC8uagV1z2odOj3PjulrgoTPnX
-	 HU11cv5Xt34lXh08b5j5Kuoc1m/VFmPBgViDftpgkTq3ADwZ1fYSZ77f1RaCvmj1mNg==
+	t=1798699057;
+	b=4mX71ZOXW+p8onUEsciQCJmWBrD6BkMnEkUO9HlyBSfAevp6Opl91+vJcJHKiIsYS3sM
+	 fwf4Yc/z+N/QmqAmLYtRRabnqAf13eMYEX/ZPO7gUMKkePyZFcsurdz/GDV8+VCIF/0yk
+	 abMpMWHl8ozO1x85VNX0bNlPcT5Xaq5592IaC22Vs6pE2gdZm1bEFFVWPa/JMFwisebxa
+	 mbwS2njDNhGG0mP8ZeY0q2haU74cziDL+7/dJs8QGgB1aKV1zuBjsX4/uwMjob9UV4aYV
+	 6iELkxvbdxi2pK4QXVg5qEA0WTuxhB8O+jf9ql+tQjlYOAx723dvsAlr+/nSMdUV93w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798696342;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798699057;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=34EJmXhk2IC2i/dH8MpcAbYYWMrcdsrULv6aSQ+MJu8=;
-	b=mtZno+Kr9pu3eWvIuA8FmPThh7MIdRdjWB5dNJXDlpOGS0hKriN3OtfVhZyk/FA9cdd6
-	 kMgqguIPVwotdKZ9Jo6xUZF/cA1uJ+A9m8oxX9janNOy4xwI9pUnDh9S0Ll09CCRZxT2d
-	 3hzAzxl3RaXvkTH13/zW0XgGF/lSqu1NZpkSyX3TtNtOcqFSN22FL1rrp2NXmv5eqsSx+
-	 i4+laWLOB4B0GxhZpTF0a64QMcC/+iWlsOghWrkxQeDzpi3kQ8rInuYUJ2Dfn3um7rY9F
-	 dUdSioj923mwm3ztwNGaEnVu1NBiFdkueDzUa6Phclvo3vqKKzyjq6jAaoBmhA9nzsA==
+	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
+	bh=WtZc7kFssMFgl5X5ukmJltNi1jK/DDdV2IsPF6VTj+U=;
+	b=vKKGpC000bEMwMhC/QmG0OUT+jyTux4Q0SHNuDTSbTpfnyKSEp+SbaJ0Wmb1oQYO/3Ps
+	 ejr3OoskjIsFqiZb1d2DewWV8TxmVg75v4UdandYLU6HIajo9N+G0kmod22WeHr55abZJ
+	 RXio28Fj8HnlWMde77sF72PSJ1qq94p5Fj5tUN4TnXN2a7CnzKkBn60+KBQvgubZQufW/
+	 CbJCoGD1xHERPd+fETWYXfmlEIpX29jXVB1jBKyhJqZmdjR6v+rHTHzkE1TmsTTlYOxcr
+	 XEbyqV28cS7Jf/evRWM3cNETU8KioGVschWhtQEuMDgQImkm3P7rY8giA91A2eVlmaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pD1tBzGd;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93E84606A684
-	for <sashiko-reviews@lists.linux.dev>; Thu, 31 Dec 2026 05:52:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93E84606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Bde6zx7v;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 42801606A31F
+	for <sashiko-reviews@lists.linux.dev>; Thu, 31 Dec 2026 06:37:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42801606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pD1tBzGd
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-386bd881d39so12929133eec.1
-        for <sashiko-reviews@lists.linux.dev>; Wed, 30 Dec 2026 21:52:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798696342; x=1799301142; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=34EJmXhk2IC2i/dH8MpcAbYYWMrcdsrULv6aSQ+MJu8=;
-        b=pD1tBzGdCW9dx5XysyHZ3MCjRWl/D7m4JVwTmwegq9i38g/g5nm18IrY/v90CnR5nE
-         AF9T26H1eqgrhPI7RmPEtZfq8OPnnjat7v3Und0L1JlM1CJ873Edb90qtQdhpQAYQf93
-         92qhccpIUWcZJMTutbcDUrsLuem2qexMFq735mssCkHWqrznmpLgGjSZgx5/f2ulaTiF
-         7xwcFzy/4vSfF1V2XswhMSlHVjRnSHj1jhOw1uWktWMF0J5QBmBOahwuyllwqbx1vBCk
-         +BSw/KuZfmZxDP17A6opqUdch5DDljHJVEJgIY1fUVE8p/BOdQrpPMwFel2WEVYftura
-         r4hg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798696342; x=1799301142;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=34EJmXhk2IC2i/dH8MpcAbYYWMrcdsrULv6aSQ+MJu8=;
-        b=zoNrEJAJKokM9N6TZ9eprV+WA4kxmd2ftfxYcCKrs4uhpcm4GYzN/MUnM5FYO/Pwru
-         8xJBTQK/hSkZ7HzKUJnKyQD2HeJzG0gowM1qE4pILmXAzMPgKD4vYOfJb1V4pJXUPBnV
-         IWA5S4TgYWThwCMht7NZX9lWMw0gDOUJBazTv5WgUir9x+aWyKLF8O31IsKSP7c0Vczg
-         vpSu4hmGafBkWzW34z2XYpk1VDte2yxQhI5j0d776NDkafZFUStvVFnaIc66feuIMIW5
-         h7JOPcuTyR4VCRd1Z9j6FzChUkZKwG19nZcUD8cNNHsX1AliXWZ4ohYmRzpvrAlKSO4W
-         +fwQ==
-X-Gm-Message-State: AB4q+uGGthOuYpwNhiQXAv4t3E14ZsKjirIuGiwVJXpkOpFhtaD0GuOl
-	EN7JzJB3xtEWq5OoosgiQedu3kcYhGZ6g1K1f1QemDv09u00FMVnF7We6yR2qSwcT+E=
-X-Gm-Gg: AZFdTZdz34X60r9dLUBMVKEMoNxswHntOhVf2IEwNMDN68QPMmY7ZdtwEM6aYs1dBPK
-	wLd78u5dtDHEQQp8PWzDjKEn+HbJC9t7o2/5VLZzDSR7ywjOsk6UQUOtmaucI84jF10n0cVIKPc
-	kHlIIZjlAJziMsDyFodpurBJFiKMXy0Dl1Ukqa/qb4nzrsO6qWU+wcu8zcPus+HFJkqfQUGVgDV
-	3UknyH4HC4wS3pfeZpWA0IY/hp3OvtxqDQm7v+EY/lB/QHNuCoXXW3rt5Jvan9Lusl8e8hj+AMI
-	seFPX+Z871ZuQ/8v5fzxSPWetm6Rg+JUbloOwgkGfMc+YH4769y3c+UXQn4Vr2m1o/Xx6WK1BQg
-	vDKyMxHPqEeY+UD419sdatnWJsES+xdDp/8q2RBsdnXQWVCN0teaz5Sfqx690JUdl8AN4JFiowU
-	Vp57a6iXQR5nbxB1Ehb6hR+w3gC5C+SUGkw2dN+WxADIHWQbbc7eu2s1HfpALYBBZnCME5sfxVR
-	VyZNXFmXRjSNiINWkKsozD174cjTb1c+pJn7wFDWy/Q8HotgmEXO/l0XTAhtCfcHnmnWCINUxOU
-	9uAwz4ruMfWBc+x+Yr8wfOEW09Pyyqgp64M=
-X-Received: by 2002:a05:693c:8809:20b0:38d:1c2:d943 with SMTP id 5a478bee46e88-38d01c2daf6mr27043589eec.29.1798696341563;
-        Wed, 30 Dec 2026 21:52:21 -0800 (PST)
-Received: from dell ([82.117.226.23])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm78013215eec.11.2026.12.30.21.52.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 21:52:21 -0800 (PST)
-From: Yuansheng Yang <0xbeac@gmail.com>
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Bde6zx7v
+Received: from weh-cvm-dev-vm.y50bckvjo0hefgfnzfztsfttff.phxx.internal.cloudapp.net (unknown [20.169.55.37])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 9EF1220B7168;
+	Wed, 30 Dec 2026 22:37:30 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 9EF1220B7168
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1798699050;
+	bh=WtZc7kFssMFgl5X5ukmJltNi1jK/DDdV2IsPF6VTj+U=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=Bde6zx7vofQw8R4r3b4zlVCgdPdNGAw3X8UzdtFtjl6VOAEOzeiHqqJ5Pwuu549XX
+	 L4yFde/cYzrdvtDwH2KlyZ+FGmt1ncQvwwudOaKE50gUQonAgSGmXWb5IgWieGhl8P
+	 wKoVL8O8pZouUQkcpmw6TLJpjQzOrvirT6pO9l6Y=
+From: Wei Hu <weh@linux.microsoft.com>
 To: sashiko-reviews@lists.linux.dev
-Cc: Krzysztof Kozlowski <krzk@kernel.org>,
-	Vladimir Zapolskiy <vz@mleia.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	linux-samsung-soc@vger.kernel.org,
-	linux-crypto@vger.kernel.org
-Subject: Re: [PATCH] crypto: s5p-sss - free IRQ before killing tasklets and disabling clocks
-Date: Thu, 31 Dec 2026 13:52:15 +0800
-Message-ID: <20261231055215.2176970-1-0xbeac@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <sashiko-outbox-293163@kernel.org>
-References: <20261230175202.1827173-1-0xbeac@gmail.com> <sashiko-outbox-293163@kernel.org>
+Cc: linux-hyperv@vger.kernel.org
+Subject: Re: [PATCH v9 02/13] mshv: retain memory regions until unmap succeeds
+Date: Thu, 31 Dec 2026 06:37:19 +0000
+Message-ID: <mshv-snp-v10-reply-p02-weh@linux.microsoft.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <sashiko-outbox-290232@kernel.org>
+References: <20261026141512.2987985-1-weh@linux.microsoft.com> <20261228101345.4087506-1-weh@linux.microsoft.com> <20261228101345.4087506-3-weh@linux.microsoft.com> <sashiko-outbox-290232@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -102,19 +61,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi,
+Thanks for the detailed review.
 
-Thanks for the review. The finding is valid:
+> - [Medium] mshv: 2M fallback in mshv_region_interval_invalidate() fails
+>   on 1G SLAT entries
+> - [Medium] mshv: incomplete quarantine for running VPs and
+>   faults_blocked TOCTOU
 
-> - [Low] crypto: s5p-sss: redundant devm IRQ wrapper with manual
->   devm_free_irq()
+The 2 MiB fallback is new in v9. The underlying problem is older: the
+MSHV notifier can let a blockable invalidation proceed when revocation
+fails. I'll keep the no-deposit fallback and the non-blockable rejection
+in v10. Removing the fallback would lose a revocation attempt when the
+split needs a deposit; allowing that deposit under the region locks would
+reintroduce the reclaim issue. Quarantine blocks new ioctls; it does not
+stop VPs that are already running or revoke their mappings. The remaining
+failure needs a separate MSHV fix.
 
-Agreed. Every exit path after requesting pdata->irq_fc now frees it
-manually (both err_algs, which err_hash falls through to, and
-s5p_aes_remove()), so devm_request_threaded_irq() adds unnecessary
-devres overhead.
+> - [Medium] mshv: TOCTOU race on faults_blocked in
+>   mshv_region_range_fault()
+> - [Medium] mshv: lost-update race on region->faults_blocked in
+>   mshv_unmap_user_memory()
 
-In v2, I will switch to plain request_threaded_irq() and free_irq().
+V10 rechecks faults_blocked under mreg_mutex before updating page records
+or installing mappings. Explicit unmap also saves and sets the flag under
+that mutex after draining in-flight faults, so rollback cannot overwrite a
+permanent block recorded by the notifier.
+
+> - [Medium] mshv: NULL deref in mshv_debugfs_partition_remove() after
+>   init unwind failure
+
+The debugfs remove helper now handles a missing stats entry. The driver
+still leaves the partition initialized if rollback finalization failed,
+so close can retry.
+
+> - [Medium] mshv: hv_unmap_vp_state_page() frees overlay page on error
+>   leaving dangling ptr
+
+V10 is based on a tree containing 9af123660076, which preserves the VP
+overlay backing after a failed unmap.
+
+> - [Medium] mshv: -EAGAIN deposit retries discard partial progress in
+>   movable regions
+
+The fault retry intentionally revalidates the host pages and mappings
+after dropping the region locks to allocate and deposit memory. An MMU
+invalidation can run in between. The earlier completion count is not
+enough to safely skip that prefix on retry.
+
+> - [Medium] mshv: redundant GPA unmaps before finalization in
+>   destroy_partition()
+
+On close, v10 skips the preliminary unmap for initialized non-SNP pinned
+RAM. It still checks finalization before releasing the backing and
+retains the backing if finalization fails. SNP, movable, pre-init, and
+MMIO handling are unchanged.
+
+> - [Low] mshv: unchecked hv_call_withdraw_memory() in
+>   mshv_partition_ioctl_initialize()
+
+Init unwind now also logs a failed memory withdrawal without replacing
+the original ioctl error.
 
 Thanks,
-Yuansheng
+Wei
