@@ -1,51 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.99.148.243
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798740314;
-	b=xUMCCPzJEzRfW8jFMi1dijg1J/t7PnELFq2d2Ovg86rrPu1S9tFqEA3mpPygNvH2HDv7
-	 RMLcpkVEFywrGQiKC4rD+n6g+pGmQpgMvf9XsW+kGQXq/K5vd6QC202Xa6AScEW2wNIK8
-	 c43JDuCZ/P9jjgtL3Ct9xaIhppk1vOR+uy6Lrbcd7zt+ofN8diIXHzrAVEY2SyVtGzaF5
-	 zOA3lYRFnAT1l2iZs1iHcDv6YO3yBPC8qVwKNT3sj3nQBpQ+TUndI7o+ETykVR8OEwSVp
-	 mNOC+xGxfZMebOUlf7Jy3H7er3/JIYPRRxqCvgROHVjeKwRsZsDvO5navKnc6i2qh8w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798740314;
-	h=DMARC-Filter:Received:DKIM-Signature:MIME-Version:Date:From:To:Cc:
-	 Subject:In-Reply-To:References:Message-ID:X-Sender:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=qT1NmHXEK9VET2m49Op9WsChOdb6ZN876vlDMSi0hYc=;
-	b=Ffz6dIpszONLwAP8IBJTtQMz5dU+WtXybAo4PfVZr3WRduJ+rQj8qTMrLua2u/WYKw/z
-	 2P2uvJH3FwB0DwCtHEWN4H7ZFLrTa2SLydy+KSsJQ7KatRfzh6nWa7t6Y8kHUw5J7A7IX
-	 VUHUXVW/iAELIADiw1vaEAo0YQ1WTorRLkzaJuZSdV1d4Yp5UtRoZjIoLX2PSWSjBWSxu
-	 6dNtwx1e6IdL2YnNgwEjzNyQt7ekxD94EdOhhEK4c2gLXhrt4aRHFZajy2F84foPTFNhA
-	 9GMgO0UqKWUstapxPFxpu7SJmBXNzfRs8qSGZGmUwiVyPV2cctTYGHziCd3U1zKTBXg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=thelittleman.net;
-	spf=pass smtp.mailfrom=thelittleman.net;
-	dkim=pass header.d=thelittleman.net header.i=@thelittleman.net header.a=rsa-sha256 header.s=20140415-thelittleman header.b=TzckgRbn;
-	arc=none smtp.remote-ip=91.99.148.243
-Received: from mail.thelittleman.net (mail.thelittleman.net [91.99.148.243])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798740425;
+	b=NJyRPOoa4FCT79ToUKDTVmp9ioZKi148q9BHlRD+eV82nSPbgs7UCN2biKqDnqrqhM8+
+	 MOH4uPYj4LEY1Vth/evDjI/6n8hR9uIpdi49V5F/SI4zLzEe3bivert3X9OJT4pK56vHY
+	 yn+UCJ0hjmq8g5IXhAMhGgjmm40Mmx0U3HIjvJ2xyhjn1Z/PxroxChVIa9e9qrJgkF/cj
+	 Sz9rsGKvE7jOmHVPI4pzedgziZMeg74qBd0Degz9LfCp4l+EIPzukkZP+3IETpRwQO8tt
+	 R6T8US4vCx0pHjbn6fwWoBheQh8SNO/5kN6YRY+zQvEUmHtoEAAEAZR+kFwiWtRIBXg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798740425;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=R7St6E2K984QYIioR/FY5giguKOzYFV8h2owhNy2L6Q=;
+	b=TwrbijSGeOJ0gqMpLRs8JMdPj97s0AnnQD3NUwTw/bGKIgwOC5LH4GU1jRzch4S2nD68
+	 76fCJArD5sYpH50mWdBzpVCoQu+RnPF3pVnxxmkuiABJudasPTHz7pF5PX2iMbBQsJ5qk
+	 qjATBaOxyixNxyYfk5Et5dqS6YEUpoNxhXAmwt9Yo60nUJ7AmA6Xtl9+BwtFC/ef+cqc2
+	 WltmDlw92QuVxzO25DAcRYVMS+JNG5vcKEKGkb8/cnBu7E6gvpxA2eebXGbA1dgpwBbfP
+	 Tedj/E+I64kcZveADHQDIua2cUUhrgnNDyqX58OrJP81+0j6lyt6wAxqc/ZimmdJXOg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DdLmsuQd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81513606A683
-	for <sashiko-reviews@lists.linux.dev>; Thu, 31 Dec 2026 18:05:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81513606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=thelittleman.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=thelittleman.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7E3C606A683
+	for <sashiko-reviews@lists.linux.dev>; Thu, 31 Dec 2026 18:07:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7E3C606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=thelittleman.net header.i=@thelittleman.net header.a=rsa-sha256 header.s=20140415-thelittleman header.b=TzckgRbn
-Received: from mail.thelittleman.net (localhost [127.0.0.1])
-	by mail.thelittleman.net (Postfix) with ESMTPSA id 47D395F541;
-	Thu, 31 Dec 2026 18:05:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=thelittleman.net;
-	s=20140415-thelittleman; t=1798740311;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=qT1NmHXEK9VET2m49Op9WsChOdb6ZN876vlDMSi0hYc=;
-	b=TzckgRbnhd8pGsx1kolEg71gYUnRp7IZGMKIhWHr7bbqyiOyyNPImhBnqWPVyN/q3koZ43
-	ryPeyKjQtT/p/SI3w7D7TBlTv/L/oIixcumeiwf83P1C9H/3HkQzquuo53L56pU1iI2ImS
-	NyLDfC0AZxnb4TwLaVGil/9bd3KZi6Y=
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DdLmsuQd
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c566cf8359cso1273253766b.0
+        for <sashiko-reviews@lists.linux.dev>; Thu, 31 Dec 2026 10:07:04 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798740423; cv=none;
+        d=google.com; s=arc-20260327;
+        b=hwJ8BVAVjyhY8hOw/6/8+JcDjSo54qslmnahbscmH4HJV9o4w+EtyS7OHR/UfxboKg
+         TYI2p+qTmn1y+SPgofzItMoGrJ0vobK+8zOut9rBgdxK5gx/6SoHRcvO+5risTDTO0IB
+         3Kk/8iR5Vcl+OcdCI6DwuFz4dHnJr3Exc+bObdt0JQB/CahAL0S9VDo2oXfxhn27NP30
+         9GEClFB7i3aQ6MwKsurlUooaYH9k7PyZvj0SWLIHs3MFTVeXjaD/WEeL7zlnexoblsoy
+         M70Fid2C8z4LiVeUb4oNXO+zaFr6rPtBUzwVQUTLXSYUsNz/n7DcbA3bugcZzVifnzPT
+         MPKg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=R7St6E2K984QYIioR/FY5giguKOzYFV8h2owhNy2L6Q=;
+        fh=r67KzIHHasoEniiHmNiHDjThdHYKyx9MCglQ69xKo2k=;
+        b=ClKZT1yWWH9tq3tgz+k2XqVOl1attUxFMYrv71ytKU65S+ZL0j7RuB52jSh7ChNyi0
+         sEx8UZvChirX+DQJykKYpSsW/NohsJZtehSqyZE6BraKejSfOdWr9iKRL5H3lIpjWgzX
+         +8hRKWg7rtXsDz/Vl+9prpOcW3TKYeM9anLIRUbvq5kgNQe0RWEG8B29qmjskN/Nvo6O
+         RlVPTMLkByI4uoSW+KPkEvN6uMcpd5+tag6hzSkSWHIFnzrejJClFEcyfgvub4X02fgz
+         PNrCganAt8ia6c/PffeZxxVrz5PSXZfFqOICCJshV+DM/Uc/vziuA9iDd2sh4tyjnbT/
+         pF2Q==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798740423; x=1799345223; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=R7St6E2K984QYIioR/FY5giguKOzYFV8h2owhNy2L6Q=;
+        b=DdLmsuQd8zNEv3Kfmo+WkY4spZafJtDHbOfpHmAvMBMMrjrm1cRYxoqEVD/+chrm71
+         YvEEWqT82lnqG0+lx/oI3YDmIFXPxjBpns6zp7dY9s8eoHI1Zm9do+zbaMbvPe6cT6y5
+         Mlvxun3X2qB9kvJFiCrlvEfUSVQYg6eFpth+oqLq/q3oWIjuA40R063HSt3SmnDzcrO2
+         U+vO0CleUcIMeP5qMJBLTvdA0i5kGdHb5YmUkcFj0znUErVJy/VVSczdPfa2FfwJDkng
+         UKuknjuZueN4YNVWygPYpA9/zCa5Gl9QW9nVLDp64tndIoUtr8rHWRsEtP7Mc9yksj2i
+         bgMA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798740423; x=1799345223;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=R7St6E2K984QYIioR/FY5giguKOzYFV8h2owhNy2L6Q=;
+        b=XmiUppCn2WWT5WCWKDMKHC/YF44Dgh9jKjq6U1o5noK477RyS4QCRI6Zmm7qGa6ESD
+         X4qawCAIcBNwjc6CBDwwqnTQk+zlzemISkTQaBlZ7cO9ojW7VIsSOqv4Ha1lLO2EAOUF
+         8miUBjaMQg5hg8c2+iZ2l4tCQN8CA+5byH/wBROfjUSEbkX8XhMqLbWSraeK9lru5mQ0
+         w2om/UCLCaO3lJfzKnUJ1xOEk0Uv/x//idvau9NppaQYYmWykqiR3vGU3cGmo1UHHIXX
+         V1GbLWMcS87rd3cmBSkalmWXfOWU5m+HnID8mzYL9feM8Eb9HWRp87adMb+DdGNu9ZDT
+         hvHQ==
+X-Forwarded-Encrypted: i=1; AL+hErHDxvbRZq7paR5xp/9YAUiKPIY1yCdIjXftiXCoHmEMf1HG98vnUSZmqY8/6TMGgeM8pnbWDeFDXmk7iIRJWWQ=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGBTyOH+zcEZMxx4ytAoXHejWKBej0G+4mPWZEZk0Qk7AWKwuO2
+	SkaU9pBNRGO4Mtwu+V3T5Qw/ZIbn3IITs76ohPkQQNMaQ1fNEVsCKynN0xBnOQcGOMetGPnw+eZ
+	k3hKxepAk3zQqzShcQOF7oThY6iL/zLc=
+X-Gm-Gg: AZFdTZdwATrlCXFK3jsdpVpYAGwgbnhMr/2cAWoypRTNVMQgs6Yc+KqjTe86SNY7Pda
+	SZyPA0E4H335wGqeFSKwW04QxlTTuzNaVWAyPWAtBmvttfGp9PH6+S76X56apjdBJ5Qr2ZEQNPj
+	kvYJus+KBPbqFWlgqtocjLCwY+nbaHMBXkd8/ZxCcvp+DE1wuasDjAy00zP1LQe9qEcOiAfRuHE
+	lFbf2OY1fhs088dPUv4cAhlOts7j0BKuQGfOM2++ErLq3BI0/1MbqYCevuB1dC764YLu2i6+iKQ
+	wR1bVyGDXlA3EeXSE8dm8TnWjivjOENUASbBYKIIAB+h0fskp8n4Yws8HpuMNqMVtLQ4C525L2C
+	VjFUrLmrrBYVitKRtxMG7bl1mo0dt6LRwab802YV8+N/R5QteZZchGkbvNoGyeCu4m3WwLx/2Vb
+	hU/DnaR0jIo+0iAGPR2//pm6T0Z+0M6to98thtT5Kpbs0E10z6h1uBtBwL23/LOky3w8X5mbJD1
+	DAGnXQqVrzZcDDNhGqxYvdLmCuctHGya+demKzMMTchzph/SuW9lEJydUQ=
+X-Received: by 2002:a17:907:c8c8:b0:c56:4081:c7e7 with SMTP id
+ a640c23a62f3a-c59ea7f8d3bmr1637320266b.21.1798740423105; Thu, 31 Dec 2026
+ 10:07:03 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -55,51 +105,28 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 12:05:11 -0600
-From: "David R. Hedges" <linuxdev844@thelittleman.net>
-To: sashiko-reviews@lists.linux.dev
-Cc: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, Lyude
- Paul <lyude.paul@maintainer.cc>, Danilo Krummrich <dakr@kernel.org>
-Subject: Re: [PATCH v2 5/6] drm/nouveau: don't drop HPD events while the HPD
- worker is pending
-In-Reply-To: <sashiko-outbox-292057@kernel.org>
-References: <20261229-nouveau-dp-fixes-v2-0-bd8c7074ad9e@thelittleman.net>
- <20261229-nouveau-dp-fixes-v2-5-bd8c7074ad9e@thelittleman.net>
- <sashiko-outbox-292057@kernel.org>
-Message-ID: <c8caacc0871bc7680aab20d213a2279d@thelittleman.net>
-X-Sender: linuxdev844@thelittleman.net
-Content-Type: text/plain; charset=US-ASCII;
- format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261231170206.3133-1-julien.barbot@gmail.com> <sashiko-outbox-294107@kernel.org>
+In-Reply-To: <sashiko-outbox-294107@kernel.org>
+From: Julien Barbot <julien.barbot@gmail.com>
+Date: Thu, 31 Dec 2026 19:06:37 +0100
+X-Gm-Features: Aa3M54o1VdKjSXerNVh9le3s5npzlN27Dgwi6wOHnzFsV2Tp6A3TdgFajQNwHR0
+Message-ID: <CAMGdRhH8e9T6JyFEGYOtopsn59fmEcYtVWEaWoqeLuzmFmwONg@mail.gmail.com>
+Subject: Re: [PATCH] Input: xpad - add support for SCUF Valor Wired Controller
+To: dmitry.torokhov@gmail.com
+Cc: linux-input@vger.kernel.org, sashiko-reviews@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-On 2026-12-29 08:31 +0000, sashiko-bot@kernel.org wrote:
+> Should 0x1b1c:0x3a35 also get USB_QUIRK_RESET_RESUME so it recovers across
+> suspend/resume?
 
-> Can an IRQ_HPD arriving behind a pending plug or unplug event now drop
-> hotplug detection at this commit?
+Do you prefer to have it in the usb driver or in xpad ?
+I would prefer in xpad. It would be a new flag for this specific
+controller (or other controllers with the same problems), that adds
+USB_QUIRK_RESET_RESUME, to the quirks field.
 
-Yes. At this commit, a plug followed by an IRQ_HPD leaves both bits
-pending and the worker takes the link check shortcut, where before the
-IRQ_HPD was dropped and the plug detected. Patch 6 doesn't depend on
-this one, as nouveau_dp_irq() already reports a sink count change as
-IRQ plus PLUG, so I'll swap the two in v3.
+Tell me what you prefer.
 
-> Can an IRQ_HPD after resume now cancel the full connector reprobe
-> requested by nouveau_display_hpd_resume()?
+Thanks,
 
-Yes, and part of it is older than this patch. The connector events
-are allowed again in nouveau_display_init(), before
-drm_atomic_helper_resume() trains the links, so an IRQ_HPD raised
-during the resume modeset already turned the reprobe into a link
-check. This patch extends that to anything that arrives before the
-worker runs.
-
-I'm adding a patch in v3, ahead of this one, in which
-nouveau_display_hpd_resume() sets a flag that the worker takes along
-with drm->hpd_pending. On that run, the worker runs connector
-detection for every connector, after the link check, if an IRQ_HPD is
-pending. I didn't use the plug or unplug bits for this: the
-follow-up series [1] restarts an active DP link on those, which would
-add a restart to every resume.
-
-[1] 
-https://lore.kernel.org/r/20261229-nouveau-dp-relink-v2-0-7dd29fe01bb8@thelittleman.net
+-- 
+Julien Barbot
