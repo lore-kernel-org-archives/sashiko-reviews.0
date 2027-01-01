@@ -1,87 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798782185;
-	b=XGwM/u2r9UB2acZtcv4mHsb4AIvtzUTi0AhW3tzrPHRSMVyzJtvn/NYHvfW7K1m6OmmT
-	 /sXbjePU7ADEMmTyXcXs0qaVBqoAxjuryBHPMq2ZlUl1E+Tle2Yy3XySPtfBl9tndvc0C
-	 SBQGubLSZ6r06i4VVDX6wHZ0Bd7lgR4+YHzVxgZC5zp1zq8MODD8Qy82cssmCILzQr3wF
-	 gy84T5zgBVmLG2Sr6KYaUVzTPy6uYhzkP+AkZp+HoJt4v3in1fPb6uy9msnaDj6H6uiMw
-	 Fq2J15o4OJMZxywYYIgsbwludpINll6z+6JpNFGJX4xAITHVlnV28dVzYT8jOzUk/mw==
+	t=1798783506;
+	b=Hu0y0EC5QShezzZWrnLEV9BSJGAfN+2vHq2/KwRJi/uDvX0FiHocS1arVifp90PEVw5k
+	 6h1dGaMCR4njbbDAKRVG62bA40RB2UZaLzWDZ0DP9BUUkapjgrfnmTnqLXSlEwAdNM3aE
+	 4MuJ57wrdZryWzDJW3LS6aztJUbsFesqh5Fp3GNloTdVzh7RGJNWMMl1yDoULtwoBZ0ka
+	 HjgVZ31kKbP+POIJLC/Lli6Sh/1ydExQrnQDnc0d9y2yNQMtILDvoeiregGW3Fn39DcPP
+	 Q1hzjxXSzjdprJOWjy7WawCnOAjhIq4u0dBh7kfZZafClUVeeWjO0Xubp6nQBLnSYBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798782185;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:To:Cc:References:Subject:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=zwOvLP0Q3/z8/QYBZhBndPxwLWYg302Va0aRMFK85wQ=;
-	b=Euf3DkoRzUkXTxj132QSjw4PD1fuyx1oQ7+mjoABQavLmocySG5NDZs51h1cp6W0jWGv
-	 Tm3bpst6+/3jFIYPN87Nw60VQeBVJ4pNJ8Oy2tKIXYfmSSjPBZYs8xmbTV5+L7UJcNMuQ
-	 IoEe59/xkFuEXi3x6Lo255SgdocT4riQiJWgbdoutcBVNGB3WBcVxCRipxIRF/J8TugrO
-	 7d3tV98opuDc11tfjT1OexXv8bs7q3eCQNfQHNF1/GVEDmxQqu+HgnKeaiFiQkC2Yt8GO
-	 DHSBIJf8gFBH3TiGIXl5D1NTWXSaiU6VN28QUHO4qB9uAc17nkYFeBdOucUYQJ+0Qkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798783506;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:X-Priority:
+	 X-Mailer:In-Reply-To:References:X-NTES-SC:Content-Transfer-Encoding:
+	 Content-Type:MIME-Version:Message-ID:X-Coremail-Locale:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=JaDIwASioE+Yizh2f9c5wgDeU+2n2LInlKYhgaZWuHA=;
+	b=24ryANzhf5deU1Bt7y439V2XanRtVUWiIi8b5akOSSsa+DL521/grP5Gb/AhBsmPCCDF
+	 ernyNGSgIFSg4BSrKjYAaNZn5fVZ5BSXy9MdWWEbcvsvzhM4DyAefKTDzv9RaJiPXwORo
+	 IG2UT/H7oUT/HhZBaDnRuQ7+4aKu9ENqJiSoIZXdSbzbSzWpzyQ0pGUb6PbhgswtJzMs4
+	 t+W0XZN7nr8V21jTcRj90HMY2CISyheyeEg8aiRUmgVqgaqDDuhh0S08+/ZLTXlTqPxa8
+	 /mBi2CKsKRBtoD+jHTIInCcAeFopcXeP/LOv2W1LpHjj2ZV54+vdMwFUbfOtcjX2F5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a0MppMav;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gRBYrLlw;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91345606A31F
-	for <sashiko-reviews@lists.linux.dev>; Fri,  1 Jan 2027 05:43:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91345606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C549606A31F
+	for <sashiko-reviews@lists.linux.dev>; Fri,  1 Jan 2027 06:05:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C549606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a0MppMav
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f0d66a36d5so14912545ad.0
-        for <sashiko-reviews@lists.linux.dev>; Thu, 31 Dec 2026 21:43:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798782184; x=1799386984; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:subject:references:cc:to:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zwOvLP0Q3/z8/QYBZhBndPxwLWYg302Va0aRMFK85wQ=;
-        b=a0MppMavxQyl3qWQK+h0cvEeYCzrb5skZ55qYKD0Klq4AXgWzpGfv5JAoEFQTxKz+0
-         skmsOCJ0+SkDxqRBq1aP06pnC3LUOHzY48cMEpbQa3RGKs9j9QngrxXgVMJuhTXNtnQ2
-         Mv5RRo1ornxNwXiXJmDEwD7cgDm4odKHTzo/LEnmRb+56dvjRF+0popGIGMhxS+L3ljo
-         XCQ5s7KExQQ72vjWBvtJW21/GFHJvvE5di5FKHkL+luk4DrsxEe6+IsqwPa2cYNzKSKE
-         3SGRB1OJIWy7pRVGPIvbdlGXjOlK/334MsPldcIXmwUwZvmECXNDKKVeGlqpnSKOfZsJ
-         J75A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798782184; x=1799386984;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:subject:references:cc:to:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zwOvLP0Q3/z8/QYBZhBndPxwLWYg302Va0aRMFK85wQ=;
-        b=q3VamkuN3F+iXfrrVKlrtyw6rSTsJa5XSpiU5LB0lFT6OMulhiR3YL8qq7JaJHCBGk
-         KrXPGpZn2k7WzRpxOabJxYM5+EqMqBGLC++3wcUqzEhpzOv5Xopko+cSIAOl0wxS6Uww
-         LQTKQ1Kzgx6Z5Ao86cl6TNq8glcvWobet9tY/9Sy219RVOEwIs0BDVqqOtO0pkF+qzks
-         Ooo40T/+i7Jha1lb2epnPeA50ibpb0xrPvhpOjWW1b364y2TJodqYjTjSjHcnGQccSVp
-         cmOITInDTfgTIU8Mesw2DwAfW1AJtEiKyOlx5xo7JBkecVmSeJEgoW3/pWZdAnFvnR5a
-         IQOA==
-X-Gm-Message-State: AB4q+uF8rq12FIf8kbVKZa7JmvexLkYS9kNblhocko4BThmnjY13Fzh8
-	qJjF4FUZ/Upg7bgFuobYjFCzvs0Hz3AHPx+U5si7oDl1KELSaVJVxGo9ktuuDZGD
-X-Gm-Gg: AZFdTZe13I1cYWOp2gdIJy1V+8my/pAWFlaQpivZ/MrG2FT8VRuUVES20F7BzHuLhMe
-	lN1ixqOGzqVdIe5QYLY6pDWHkjF7X1bhMSSJi/Rcl1D5YlWlyM4//efIQe3uLrsoYqJOC0nqcNz
-	j2cREY1feLVwKM9vi3yd7Kw/QDAdLXJ87oDhu2B0NZs6W/Zv384H+uuvK6UDfahKcnnSPQw2pLX
-	VSmr1b7U4J691c+CVsPDraN9XFz6rSUj4UwjDk9DBIkLBmWHqMvwsozm2impraG6sr0bsCRHfhf
-	P7DX/8U3LHu0pIf93juNobkoqdcNAVR9Zu6iDGJiwPQ0tgttbHJ5zCFJdGpHVXB/c7E0PRbllLT
-	wYo2vGA1urnIWAMnxRaXCtaBqmYRHKJgYySXpejTUVL0EQ+gaNx1esFFVwhCuSYMb8CXzJp9L+6
-	Rxhiob5iV+fWnWhkcodp1RgGQT4epFWc1b6PnFrZYt/lWHyNnJ7Yzb7Qq1j24mKo2So+7sgNNmc
-	MNZHkZeLY89xiJWwXXdC8+r9UCbV7KVqQiUl7+7qFn/fF9BwiLj11AbEnARA3Hw6heHuzbSev1B
-	QchN7Ax0W0FoOdCqlht7O1aOsTZ/6sv95952lw8CDzw9P9d8N/xcYQZoyysg6nkIbVC8EHAHQSY
-	YQePHZcV7BF+CpSgprKL7IA==
-X-Received: by 2002:a17:90b:4b89:b0:3b0:9e2c:9b55 with SMTP id 98e67ed59e1d1-3bbbaf64feamr43218199a91.2.1798782183838;
-        Thu, 31 Dec 2026 21:43:03 -0800 (PST)
-Received: from [192.168.29.105] ([49.36.209.215])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce472a28a66sm11493669a12.13.2026.12.31.21.43.01
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 31 Dec 2026 21:43:03 -0800 (PST)
-Message-ID: <b07f5896-cc76-4f68-846b-43c829468d10@gmail.com>
-Date: Fri, 1 Jan 2027 11:13:00 +0530
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gRBYrLlw
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Date:From:To:Subject:Content-Type:MIME-Version:
+	Message-ID; bh=JaDIwASioE+Yizh2f9c5wgDeU+2n2LInlKYhgaZWuHA=; b=g
+	RBYrLlwQhuGqV4dA6DhMFxABgxuXJP86N3RQyeByrgHvOIFbi41+vIVdxOdLvoom
+	ldZQxyafxg/G5RMl3y+OtciWAI7olQ5hLof9V5D5nKlxGaliOBuQik6eyPsPN811
+	z5fYtdWV1YRUMLiYIvSW9foEL4MUudIftly1083ro8=
+Date: Fri, 1 Jan 2027 14:04:48 +0800 (CST)
+From: =?GBK?B?wO7T07roIA==?= <dayou5941@163.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-raid@vger.kernel.org, yukuai@fygo.io
+Subject: Re:Re: [PATCH v6 3/12] md/raid10: checkpoint reshape before write
+ when reshape is frozen
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2023.4-cmXT build
+ 20260511(2e539873) Copyright (c) 2002-2027 www.mailtech.cn 163com
+In-Reply-To: <sashiko-outbox-294475@kernel.org>
+References: <20270101015837.38477-1-dayou5941@163.com>
+ <20270101015837.38477-4-dayou5941@163.com>
+ <sashiko-outbox-294475@kernel.org>
+X-NTES-SC: AL_Qu2SCvuTvEwj7ieeZekckk4Wjug8Wcexufwj34NTc+MGpTvx3AAGeV9YE0nd8eCMMj+jsDqZVTle1O9jZLB4uKDnZUK2bs+yLYmJwbCXyg==
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=GBK
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -91,29 +65,81 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: sashiko-reviews@lists.linux.dev, matthew.brost@intel.com
-Cc: intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-References: <sashiko-outbox-293922@kernel.org>
-Subject: Re: [PATCH v2] drm/xe/pagefault: Wake a worker which is asleep for a
- new page fault
-Content-Language: en-US
-From: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
-In-Reply-To: <sashiko-outbox-293922@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Message-ID: <3a0b0c6a.a85.1a2cfd9d300.Coremail.dayou5941@163.com>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID:lSgvCgD3l1ABQjdrQPWOAA--.31951W
+X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC+gE552s3QgGnRwAA3a
+X-Coremail-Antispam: 1U5529EdanIXcx71UUUUU7vcSsGvfC2KfnxnUU==
 
-> Can calling xe_pagefault_wake_worker() from inside a running worker bypass
-> flush_workqueue(xe->usm.pagefault_wq) during PCIe FLR preparation?
-
-Yes, but this isn't new. The worker already requeues itself after 20 ms,
-and the CT is still enabled here, so new faults can queue work too.
-
-> Does this unconditional xe_pagefault_wake_worker() call cause spurious worker
-> wakeups and double-queueing on normal multi-fault bursts?
-
-Yes. The worker then finds the queue empty and returns. Without this
-wakeup, requeued faults are serviced one by one: 16 faults of 20 ms take
-323 ms instead of 62 ms with 8 workers (on UML).
-
-Rahul
+CgoKCgoKCgoKCgoKCgoKCgpBdCAyMDI3LTAxLTAxIDEwOjI4OjA4LCBzYXNoaWtvLWJvdEBrZXJu
+ZWwub3JnIHdyb3RlOgo+VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBB
+SSByZXZpZXcgZm91bmQgMSBwb3RlbnRpYWwKPmlzc3VlIHRvIGNvbnNpZGVyOgo+LSBbSGlnaF0g
+bWQvcmFpZDEwOiBBQi1CQSBkZWFkbG9jayB3YWl0aW5nIG9uIHNiX3dhaXQgd2hpbGUgaG9sZGlu
+Zwo+ICB3YWl0X2JhcnJpZXIoKQo+LS0KPgo+Y29tbWl0IGQwODEzNGJhOGZjYjllMDlmZTI2YjZh
+ZWNjYWVhZmQwN2I1YzcyMTIKPkF1dGhvcjogTGkgWW91aG9uZyA8bGl5b3Vob25nQGt5bGlub3Mu
+Y24+Cj4KPm1kL3JhaWQxMDogY2hlY2twb2ludCByZXNoYXBlIGJlZm9yZSB3cml0ZSB3aGVuIHJl
+c2hhcGUgaXMgZnJvemVuCj4KPlRoaXMgY29tbWl0IHVwZGF0ZXMgcmFpZDEwX3dyaXRlX3JlcXVl
+c3QoKSB0byBjaGVjayBjb25mLT5yZXNoYXBlX3Byb2dyZXNzCj5hbmQgY29uZi0+cmVzaGFwZV9z
+YWZlIGluc3RlYWQgb2YgTURfUkVDT1ZFUllfUkVTSEFQRSBzbyB0aGF0IHdyaXRlcyB0byB0aGUK
+PnJlc2hhcGVkIHJlZ2lvbiBzdGlsbCBjaGVja3BvaW50IHJlc2hhcGVfcG9zaXRpb24gd2hlbiBy
+ZXNoYXBlIGlzIGZyb3plbi4KPgo+PiBkaWZmIC0tZ2l0IGEvZHJpdmVycy9tZC9yYWlkMTAuYyBi
+L2RyaXZlcnMvbWQvcmFpZDEwLmMKPj4gaW5kZXggOGEzYmZkMDQyMWQzNy4uNjJiYTg0NDI3Mjdh
+ZiAxMDA2NDQKPj4gLS0tIGEvZHJpdmVycy9tZC9yYWlkMTAuYwo+PiArKysgYi9kcml2ZXJzL21k
+L3JhaWQxMC5jCj4+IEBAIC0xMzQ0LDcgKzEzNDQsOCBAQCBzdGF0aWMgYm9vbCByYWlkMTBfd3Jp
+dGVfcmVxdWVzdChzdHJ1Y3QgbWRkZXYgKm1kZGV2LCBzdHJ1Y3QgYmlvICpiaW8sCj4+ICAJc2Vj
+dG9ycyA9IHIxMF9iaW8tPnNlY3RvcnM7Cj4+ICAJcmVndWxhcl9yZXF1ZXN0X3dhaXQobWRkZXYs
+IGNvbmYsIGJpbywgc2VjdG9ycyk7Cj4+ICAKPj4gLQlpZiAodGVzdF9iaXQoTURfUkVDT1ZFUllf
+UkVTSEFQRSwgJm1kZGV2LT5yZWNvdmVyeSkgJiYKPj4gKwlpZiAoY29uZi0+cmVzaGFwZV9wcm9n
+cmVzcyAhPSBNYXhTZWN0b3IgJiYKPj4gKwkgICAgY29uZi0+cmVzaGFwZV9zYWZlICE9IGNvbmYt
+PnJlc2hhcGVfcHJvZ3Jlc3MgJiYKPj4gIAkgICAgKG1kZGV2LT5yZXNoYXBlX2JhY2t3YXJkcwo+
+PiAgCSAgICAgPyAoYmlvLT5iaV9pdGVyLmJpX3NlY3RvciA8IGNvbmYtPnJlc2hhcGVfc2FmZSAm
+Jgo+PiAgCQliaW8tPmJpX2l0ZXIuYmlfc2VjdG9yICsgc2VjdG9ycyA+IGNvbmYtPnJlc2hhcGVf
+cHJvZ3Jlc3MpCj4KPltTZXZlcml0eTogSGlnaF0KPkNhbiB3YWl0aW5nIG9uIG1kZGV2LT5zYl93
+YWl0IHdoaWxlIGhvbGRpbmcgd2FpdF9iYXJyaWVyKGNvbmYpIGNhdXNlIGFuCj5BQi1CQSBkZWFk
+bG9jayB3aXRoIG1kX3NldF9yZWFkb25seSgpPwo+Cj5yZWd1bGFyX3JlcXVlc3Rfd2FpdCgpIGFj
+cXVpcmVzIHdhaXRfYmFycmllcihjb25mKSAoaW5jcmVtZW50aW5nCj5jb25mLT5ucl9wZW5kaW5n
+KSwgYW5kIHJhaWQxMF93cml0ZV9yZXF1ZXN0KCkga2VlcHMgaXQgaGVsZCB3aGlsZSBzbGVlcGlu
+Zwo+aW4gd2FpdF9ldmVudChtZGRldi0+c2Jfd2FpdCwgIXRlc3RfYml0KE1EX1NCX0NIQU5HRV9Q
+RU5ESU5HLCAuLi4pKS4KPkNsZWFyaW5nIE1EX1NCX0NIQU5HRV9QRU5ESU5HIHJlcXVpcmVzIHJh
+aWQxMGQgdG8gcnVuIG1kX2NoZWNrX3JlY292ZXJ5KCkgLT4KPm1kZGV2X3RyeWxvY2sobWRkZXYp
+IC0+IG1kX3VwZGF0ZV9zYigpLCB3aGljaCBuZWVkcyBtZGRldi0+cmVjb25maWdfbXV0ZXguCj4K
+PldpdGggdGhpcyBjaGFuZ2UsIFNUT1BfQVJSQVlfUk8gY2FuIGRlYWRsb2NrIHdpdGggYSBjb25j
+dXJyZW50IHdyaXRlCj5vdmVybGFwcGluZyBbcmVzaGFwZV9zYWZlLCByZXNoYXBlX3Byb2dyZXNz
+KS4gIG1kX3NldF9yZWFkb25seSgpIHN0b3BzIHRoZQo+c3luYyB0aHJlYWQgKGNsZWFyaW5nIE1E
+X1JFQ09WRVJZX1JFU0hBUEUgd2hpbGUgcmVzaGFwZV9wcm9ncmVzcyBhbmQKPnJlc2hhcGVfc2Fm
+ZSBzdGlsbCBkaWZmZXIpLCB0YWtlcyBtZGRldi0+cmVjb25maWdfbXV0ZXggd2l0aG91dCBzdXNw
+ZW5kaW5nCj5JL08sIGFuZCBjYWxscyBfX21kX3N0b3Bfd3JpdGVzKCkgLT4gcmFpZDEwX3F1aWVz
+Y2UobWRkZXYsIDEpIC0+Cj5yYWlzZV9iYXJyaWVyKGNvbmYsIDApOgo+Cj5DUFUwICh3cml0ZXIp
+ICAgICAgICAgICBDUFUxIChTVE9QX0FSUkFZX1JPKSAgICAgcmFpZDEwZAo+ICAgICAgICAgICAg
+ICAgICAgICAgICAgbWRfc2V0X3JlYWRvbmx5KCkKPiAgICAgICAgICAgICAgICAgICAgICAgICAg
+c3RvcF9zeW5jX3RocmVhZCgpCj4gICAgICAgICAgICAgICAgICAgICAgICAgIG1kZGV2X2xvY2tf
+bm9pbnRyKCkKPnJhaWQxMF93cml0ZV9yZXF1ZXN0KCkKPiAgd2FpdF9iYXJyaWVyKGNvbmYpCj4g
+ICAgICAgICAgICAgICAgICAgICAgICAgIF9fbWRfc3RvcF93cml0ZXMoKQo+ICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgIHJhaXNlX2JhcnJpZXIoKQo+ICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgIDwtLSB3YWl0cyBucl9wZW5kaW5nPT0wCj4gIHNldCBNRF9TQl9DSEFOR0VfUEVORElORwo+
+ICB3YWl0X2V2ZW50KHNiX3dhaXQsIC4uLikKPiAgPC0tIHdhaXRzIGZvciByYWlkMTBkCj4gICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgbWRfY2hlY2tfcmVj
+b3ZlcnkoKQo+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgbWRkZXZfdHJ5bG9jaygpCj4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICA8LS0gcmVjb25maWdfbXV0ZXgKPiAgICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBoZWxkIGJ5IENQVTEKPgo+QmVmb3JlIHRo
+aXMgcGF0Y2gsIHN0b3Bfc3luY190aHJlYWQoKSBjbGVhcmluZyBNRF9SRUNPVkVSWV9SRVNIQVBF
+IGtlcHQKPndyaXRlcyBvdXQgb2YgdGhlIHNiX3dhaXQgcGF0aC4gIE5vdyB0aGUgYXJyYXkgZGVh
+ZGxvY2tzIHBlcm1hbmVudGx5IHdoaWxlCj5ob2xkaW5nIG1kZGV2LT5yZWNvbmZpZ19tdXRleCwg
+YmxvY2tpbmcgYWxsIHN1YnNlcXVlbnQgSS9PIGFuZCBhcnJheQo+bWFuYWdlbWVudC4KPgo+U2hv
+dWxkIHJhaWQxMF93cml0ZV9yZXF1ZXN0KCkgZHJvcCB0aGUgYmFycmllciB3aXRoIGFsbG93X2Jh
+cnJpZXIoY29uZikKPmJlZm9yZSB3YWl0aW5nIG9uIG1kZGV2LT5zYl93YWl0IGFuZCByZS1hY3F1
+aXJlIGl0IGFmdGVyd2FyZD8KCj4KClRoYW5rcyBmb3IgdGhlIHJldmlldy4KCldhaXRpbmcgZm9y
+IHRoZSBzdXBlcmJsb2NrIHVwZGF0ZSB3aGlsZSBob2xkaW5nIHRoZSBiYXJyaWVyCmlzIGFuIGV4
+aXN0aW5nIHByb2JsZW0gaW4gcmFpZDEwX3dyaXRlX3JlcXVlc3QoKS4gSG93ZXZlciwKdGhpcyBw
+YXRjaCBleHRlbmRzIHRoZSBjaGVja3BvaW50IHBhdGggdG8gd3JpdGVzIGFmdGVyIHJlc2hhcGUK
+aGFzIGJlZW4gaW50ZXJydXB0ZWQsIHdoaWNoIGNhbiBleHBvc2UgdGhlIGRlYWRsb2NrIHdpdGgK
+bWRfc2V0X3JlYWRvbmx5KCkgZGVzY3JpYmVkIGFib3ZlLgoKQSByZWxhdGVkIGRlYWRsb2NrIHdh
+cyBhZGRyZXNzZWQgYnkgcGF0Y2ggMTQgb2YgdjUsIHdoaWNoIHdhcwpkcm9wcGVkIGZyb20gdjYg
+YmVjYXVzZSB0aGUgcHJvcG9zZWQgZml4IHJlcXVpcmVzIGFkZGl0aW9uYWwKc3luY2hyb25pemF0
+aW9uIG9mIHJlc2hhcGUgY2hlY2twb2ludHMuCgpJIHdpbGwgZHJvcCB0aGlzIHBhdGNoIGZyb20g
+dGhlIG5leHQgcmV2aXNpb24gYW5kIGFkZHJlc3MKdGhlc2UgcmVsYXRlZCBjaGVja3BvaW50IGFu
+ZCBzeW5jaHJvbml6YXRpb24gaXNzdWVzIGluIGEKc2VwYXJhdGUgc2VyaWVzLgoKVGhhbmtzLApM
+aSBZb3Vob25nCgo+LS0gCj5TYXNoaWtvIEFJIHJldmlldyChpCBodHRwczovL3Nhc2hpa28uZGV2
+LyMvcGF0Y2hzZXQvMjAyNzAxMDEwMTU4MzcuMzg0NzctMS1kYXlvdTU5NDFAMTYzLmNvbT9wYXJ0
+PTMK
