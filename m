@@ -1,61 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798783506;
-	b=Hu0y0EC5QShezzZWrnLEV9BSJGAfN+2vHq2/KwRJi/uDvX0FiHocS1arVifp90PEVw5k
-	 6h1dGaMCR4njbbDAKRVG62bA40RB2UZaLzWDZ0DP9BUUkapjgrfnmTnqLXSlEwAdNM3aE
-	 4MuJ57wrdZryWzDJW3LS6aztJUbsFesqh5Fp3GNloTdVzh7RGJNWMMl1yDoULtwoBZ0ka
-	 HjgVZ31kKbP+POIJLC/Lli6Sh/1ydExQrnQDnc0d9y2yNQMtILDvoeiregGW3Fn39DcPP
-	 Q1hzjxXSzjdprJOWjy7WawCnOAjhIq4u0dBh7kfZZafClUVeeWjO0Xubp6nQBLnSYBg==
+	t=1798786516;
+	b=YKIlp74kwD5xiKnDoIubdPajGUDDoWxd61utByhO1HotlJfgCS3+VsYiXwwswI8X3Lyq
+	 UQPMlxczA1swwx0XviYiZrzx2+ZX4F1oEO+tSVuDQs4MtPY6ygvWK9mJNp9QoIpmOszQ6
+	 b6Ht/48k6jGEmmz7OLX1cD++/8GTy+/tcFw4GlZ7vsyC1LQkkNOI9Npik5wyM8yTrBz4e
+	 gI7l465yM2c4ipznqVO0tlD0zO5R/cOifg52YUgTMtdGbdj9sEDGoY9TXN7pfeDqOr9l3
+	 3M4D4eZJWf6hHAHSpHsRxlSmWHmFez1BpO2JPnva1WPFa2N93pxCoLmJbnaERT6ccaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798783506;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:X-Priority:
-	 X-Mailer:In-Reply-To:References:X-NTES-SC:Content-Transfer-Encoding:
-	 Content-Type:MIME-Version:Message-ID:X-Coremail-Locale:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=JaDIwASioE+Yizh2f9c5wgDeU+2n2LInlKYhgaZWuHA=;
-	b=24ryANzhf5deU1Bt7y439V2XanRtVUWiIi8b5akOSSsa+DL521/grP5Gb/AhBsmPCCDF
-	 ernyNGSgIFSg4BSrKjYAaNZn5fVZ5BSXy9MdWWEbcvsvzhM4DyAefKTDzv9RaJiPXwORo
-	 IG2UT/H7oUT/HhZBaDnRuQ7+4aKu9ENqJiSoIZXdSbzbSzWpzyQ0pGUb6PbhgswtJzMs4
-	 t+W0XZN7nr8V21jTcRj90HMY2CISyheyeEg8aiRUmgVqgaqDDuhh0S08+/ZLTXlTqPxa8
-	 /mBi2CKsKRBtoD+jHTIInCcAeFopcXeP/LOv2W1LpHjj2ZV54+vdMwFUbfOtcjX2F5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798786516;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Content-Disposition;
+	bh=s4mH+2ih0EBPv0KANslb0y1F5glYWU6oOuN58DdIEBs=;
+	b=ZD/S/FQGSVAENzQorrqUs6UrIyclQZNiIqvcov/InifxSSNL/eUG7YAYKIAWEP/pgws4
+	 umYYrjNNDwI6rYz5qP9A2CNVMVzhHTUHDGwTCVOmlHDSueK7dquzxc4jCos4yhomhSyb0
+	 bkMx05YsLh75ByMsPt6mSlLol1D/Po7/OlarwDd2zfQ4wwIG0nTWd+usvuNewK2A/eRd6
+	 3QxEXlCGFK5K0pQczfNC4FMT+uhgoJWErM9+2zxJ66P7RVVbvP3uJiBXK8uTSA66M9FJ/
+	 kwBeIFMNgyYg7WEg7WKfcF1wsgUyEP6M67EseLFi7pKneQsYRFxkKg1hiK7QdnTP72w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gRBYrLlw;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ccNyCVC1;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C549606A31F
-	for <sashiko-reviews@lists.linux.dev>; Fri,  1 Jan 2027 06:05:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C549606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D56F606A683
+	for <sashiko-reviews@lists.linux.dev>; Fri,  1 Jan 2027 06:55:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D56F606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gRBYrLlw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Date:From:To:Subject:Content-Type:MIME-Version:
-	Message-ID; bh=JaDIwASioE+Yizh2f9c5wgDeU+2n2LInlKYhgaZWuHA=; b=g
-	RBYrLlwQhuGqV4dA6DhMFxABgxuXJP86N3RQyeByrgHvOIFbi41+vIVdxOdLvoom
-	ldZQxyafxg/G5RMl3y+OtciWAI7olQ5hLof9V5D5nKlxGaliOBuQik6eyPsPN811
-	z5fYtdWV1YRUMLiYIvSW9foEL4MUudIftly1083ro8=
-Date: Fri, 1 Jan 2027 14:04:48 +0800 (CST)
-From: =?GBK?B?wO7T07roIA==?= <dayou5941@163.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-raid@vger.kernel.org, yukuai@fygo.io
-Subject: Re:Re: [PATCH v6 3/12] md/raid10: checkpoint reshape before write
- when reshape is frozen
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2023.4-cmXT build
- 20260511(2e539873) Copyright (c) 2002-2027 www.mailtech.cn 163com
-In-Reply-To: <sashiko-outbox-294475@kernel.org>
-References: <20270101015837.38477-1-dayou5941@163.com>
- <20270101015837.38477-4-dayou5941@163.com>
- <sashiko-outbox-294475@kernel.org>
-X-NTES-SC: AL_Qu2SCvuTvEwj7ieeZekckk4Wjug8Wcexufwj34NTc+MGpTvx3AAGeV9YE0nd8eCMMj+jsDqZVTle1O9jZLB4uKDnZUK2bs+yLYmJwbCXyg==
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=GBK
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ccNyCVC1
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38431138772so10171412eec.1
+        for <sashiko-reviews@lists.linux.dev>; Thu, 31 Dec 2026 22:55:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798786515; x=1799391315; darn=lists.linux.dev;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=s4mH+2ih0EBPv0KANslb0y1F5glYWU6oOuN58DdIEBs=;
+        b=ccNyCVC1Jvt8bD+OG0dP5pYbvY8b7JgFIk19ZlmfzHifelPro9hUpGPEcuwpFLz56i
+         EHgGFpWQ4KWwEC8Hv+rTrh1vcHxq6vTAov+O4rxqLMen0FXzCxVk53UrJAp0zYt6u1Ir
+         m0Dk1tgE/+4lFEqUfpfq0Mk4k6jBht0+uwUxZ1vy6i9Ir8BJFcaJjkUP2jhjs/34uxBx
+         l7wyYrekIckmv/UIDoKqKQSg+XRIMaRrN/QbAKku34AEbz4g1nfbr9tD9b0Sv16/S6fF
+         L7DszmUd7k2ZrrInqQWOxRTkZLW+OD45b1bzQPiDPzYJZH7o9Jmm3JARf95cjhbXoQ5u
+         9Jsw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798786515; x=1799391315;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=s4mH+2ih0EBPv0KANslb0y1F5glYWU6oOuN58DdIEBs=;
+        b=d2p/NTd2igB0RNlMBtLOrpWAcUtMOXvrDwOhdatXW97NquA1sZCpIApJkVXwmsZ+iO
+         DLa6XcvEaqLKM2fYX2q+k6OlyTWavRKpPlZ9uJ7USwAU1H2ceFR7QC9CNzjBDUZEX1OZ
+         uyz4PstJ/OEgE6xJrZGjfuzLQoBkRT4RMgdOlaf0UjiGYJJPdi55WzL/ZvOZFXQCKonG
+         9eyOzbF8uEEqq1+qQFkhT4s/GD5Ku+q2EGQEPOVYe/MH3I/Xx27fEL2P8c2p+J4ClOWi
+         aS3zQ8bKO6ZG5WSY/15DQdWSP+vK8oFU+lHCYYXxhVB7VYjEIzXPLGIaTxr4z9xwUrTs
+         U4Yw==
+X-Forwarded-Encrypted: i=1; AL+hErEWmY3T5MZ3DTiLjHVQjsiQ5TJ+GMaGWy3yhOXCWZ8xYn2qAKaK+h3cNYVg0E3AvFqDfDnjCFMQh2EzOqGOJa4=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFz9waCJOzHlMFM8jNe56JRwRcnpahoFrbDtdC9TFXPCFZsYPe3
+	Y5f5wqzodEAnEsb97+KXzXmsl21FTmIYNj0zCLZ8BB02hSHIsHcu1NPb
+X-Gm-Gg: AZFdTZd+kH4PtR0aDbYsx+d+1XhFb0tWkmIoBnKecDm2y45L5VcrX0GuRNqPZL7LZUF
+	uFkrHHLLyTZr9By3NnGjb1Ss7Ih1rJBRo3g2dr+17ZTLndhmGlqqbhL1gL26UU8EyJf2NiMgeMw
+	GKKPXFJETFI1B5ddNii0fnPzB09+tsHxcG3Rr4KYyWiGE6AwhCvhaEvtyuM2LZLY43S89qGDoBs
+	wHYrrgFUp0xebaBMD4YhH0OzOExCWZvkLjV2Sv8Qb4EkRr4kQvV3D2uzXfAwKeH5Dv6rwpcUjqV
+	DY6ACZV7ZWMELKcn6CfLGgErN07bmBtbP+gnucL6cEUiHVwTIpsnuIrHqIR4K7g736QnQtlXWV7
+	0abp2tTr/pdiqrTm49Xr3XJexuzUhzTMJFakPvtLy5sHc2zvOJ8HJp0VnmnnxY3G8FTfgxkI+xV
+	/xFF5eTmgMBWGyoUIz4WmcGPxQTwqnaTKgBZVUuyCGkFDFzj11VdZ3bzA95EUwpoAYHD/NdQ6GI
+	AKBaffgKvV+qDDZeuPPp1V+xc6inG8TiC3NYz3zseOW28e/+tLNDLubATQESFT8saGVsR7UEjXR
+	lniiUCdmG9F8RikiWe9z9lrDZo43l4ZaeFy3DdBu+X9CvImLGs8Uwz6T28x1giwLS1qKKoMR+5a
+	UOQvSWgv+VH1YMow=
+X-Received: by 2002:a05:7300:fd13:b0:382:c1cf:163b with SMTP id 5a478bee46e88-38b27a91a5cmr48925509eec.32.1798786515430;
+        Thu, 31 Dec 2026 22:55:15 -0800 (PST)
+Received: from localhost ([2a00:79e0:2ebe:8:1b41:9285:a955:108a])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d243a58afsm76822448eec.27.2026.12.31.22.55.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 22:55:14 -0800 (PST)
+Date: Thu, 31 Dec 2026 22:55:14 -0800
+Message-ID: <fc41db3e6f8c500bfb72379fef5e91e0@gmail.com>
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: Julien Barbot <julien.barbot@gmail.com>
+Cc: linux-input@vger.kernel.org,
+	sashiko-reviews@lists.linux.dev
+Subject: Re: [PATCH] Input: xpad - add support for SCUF Valor Wired Controller
+In-Reply-To: <CAMGdRhH8e9T6JyFEGYOtopsn59fmEcYtVWEaWoqeLuzmFmwONg@mail.gmail.com>
+References: <20261231170206.3133-1-julien.barbot@gmail.com> <sashiko-outbox-294107@kernel.org> <CAMGdRhH8e9T6JyFEGYOtopsn59fmEcYtVWEaWoqeLuzmFmwONg@mail.gmail.com>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -65,81 +99,32 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <3a0b0c6a.a85.1a2cfd9d300.Coremail.dayou5941@163.com>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID:lSgvCgD3l1ABQjdrQPWOAA--.31951W
-X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC+gE552s3QgGnRwAA3a
-X-Coremail-Antispam: 1U5529EdanIXcx71UUUUU7vcSsGvfC2KfnxnUU==
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-CgoKCgoKCgoKCgoKCgoKCgpBdCAyMDI3LTAxLTAxIDEwOjI4OjA4LCBzYXNoaWtvLWJvdEBrZXJu
-ZWwub3JnIHdyb3RlOgo+VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBB
-SSByZXZpZXcgZm91bmQgMSBwb3RlbnRpYWwKPmlzc3VlIHRvIGNvbnNpZGVyOgo+LSBbSGlnaF0g
-bWQvcmFpZDEwOiBBQi1CQSBkZWFkbG9jayB3YWl0aW5nIG9uIHNiX3dhaXQgd2hpbGUgaG9sZGlu
-Zwo+ICB3YWl0X2JhcnJpZXIoKQo+LS0KPgo+Y29tbWl0IGQwODEzNGJhOGZjYjllMDlmZTI2YjZh
-ZWNjYWVhZmQwN2I1YzcyMTIKPkF1dGhvcjogTGkgWW91aG9uZyA8bGl5b3Vob25nQGt5bGlub3Mu
-Y24+Cj4KPm1kL3JhaWQxMDogY2hlY2twb2ludCByZXNoYXBlIGJlZm9yZSB3cml0ZSB3aGVuIHJl
-c2hhcGUgaXMgZnJvemVuCj4KPlRoaXMgY29tbWl0IHVwZGF0ZXMgcmFpZDEwX3dyaXRlX3JlcXVl
-c3QoKSB0byBjaGVjayBjb25mLT5yZXNoYXBlX3Byb2dyZXNzCj5hbmQgY29uZi0+cmVzaGFwZV9z
-YWZlIGluc3RlYWQgb2YgTURfUkVDT1ZFUllfUkVTSEFQRSBzbyB0aGF0IHdyaXRlcyB0byB0aGUK
-PnJlc2hhcGVkIHJlZ2lvbiBzdGlsbCBjaGVja3BvaW50IHJlc2hhcGVfcG9zaXRpb24gd2hlbiBy
-ZXNoYXBlIGlzIGZyb3plbi4KPgo+PiBkaWZmIC0tZ2l0IGEvZHJpdmVycy9tZC9yYWlkMTAuYyBi
-L2RyaXZlcnMvbWQvcmFpZDEwLmMKPj4gaW5kZXggOGEzYmZkMDQyMWQzNy4uNjJiYTg0NDI3Mjdh
-ZiAxMDA2NDQKPj4gLS0tIGEvZHJpdmVycy9tZC9yYWlkMTAuYwo+PiArKysgYi9kcml2ZXJzL21k
-L3JhaWQxMC5jCj4+IEBAIC0xMzQ0LDcgKzEzNDQsOCBAQCBzdGF0aWMgYm9vbCByYWlkMTBfd3Jp
-dGVfcmVxdWVzdChzdHJ1Y3QgbWRkZXYgKm1kZGV2LCBzdHJ1Y3QgYmlvICpiaW8sCj4+ICAJc2Vj
-dG9ycyA9IHIxMF9iaW8tPnNlY3RvcnM7Cj4+ICAJcmVndWxhcl9yZXF1ZXN0X3dhaXQobWRkZXYs
-IGNvbmYsIGJpbywgc2VjdG9ycyk7Cj4+ICAKPj4gLQlpZiAodGVzdF9iaXQoTURfUkVDT1ZFUllf
-UkVTSEFQRSwgJm1kZGV2LT5yZWNvdmVyeSkgJiYKPj4gKwlpZiAoY29uZi0+cmVzaGFwZV9wcm9n
-cmVzcyAhPSBNYXhTZWN0b3IgJiYKPj4gKwkgICAgY29uZi0+cmVzaGFwZV9zYWZlICE9IGNvbmYt
-PnJlc2hhcGVfcHJvZ3Jlc3MgJiYKPj4gIAkgICAgKG1kZGV2LT5yZXNoYXBlX2JhY2t3YXJkcwo+
-PiAgCSAgICAgPyAoYmlvLT5iaV9pdGVyLmJpX3NlY3RvciA8IGNvbmYtPnJlc2hhcGVfc2FmZSAm
-Jgo+PiAgCQliaW8tPmJpX2l0ZXIuYmlfc2VjdG9yICsgc2VjdG9ycyA+IGNvbmYtPnJlc2hhcGVf
-cHJvZ3Jlc3MpCj4KPltTZXZlcml0eTogSGlnaF0KPkNhbiB3YWl0aW5nIG9uIG1kZGV2LT5zYl93
-YWl0IHdoaWxlIGhvbGRpbmcgd2FpdF9iYXJyaWVyKGNvbmYpIGNhdXNlIGFuCj5BQi1CQSBkZWFk
-bG9jayB3aXRoIG1kX3NldF9yZWFkb25seSgpPwo+Cj5yZWd1bGFyX3JlcXVlc3Rfd2FpdCgpIGFj
-cXVpcmVzIHdhaXRfYmFycmllcihjb25mKSAoaW5jcmVtZW50aW5nCj5jb25mLT5ucl9wZW5kaW5n
-KSwgYW5kIHJhaWQxMF93cml0ZV9yZXF1ZXN0KCkga2VlcHMgaXQgaGVsZCB3aGlsZSBzbGVlcGlu
-Zwo+aW4gd2FpdF9ldmVudChtZGRldi0+c2Jfd2FpdCwgIXRlc3RfYml0KE1EX1NCX0NIQU5HRV9Q
-RU5ESU5HLCAuLi4pKS4KPkNsZWFyaW5nIE1EX1NCX0NIQU5HRV9QRU5ESU5HIHJlcXVpcmVzIHJh
-aWQxMGQgdG8gcnVuIG1kX2NoZWNrX3JlY292ZXJ5KCkgLT4KPm1kZGV2X3RyeWxvY2sobWRkZXYp
-IC0+IG1kX3VwZGF0ZV9zYigpLCB3aGljaCBuZWVkcyBtZGRldi0+cmVjb25maWdfbXV0ZXguCj4K
-PldpdGggdGhpcyBjaGFuZ2UsIFNUT1BfQVJSQVlfUk8gY2FuIGRlYWRsb2NrIHdpdGggYSBjb25j
-dXJyZW50IHdyaXRlCj5vdmVybGFwcGluZyBbcmVzaGFwZV9zYWZlLCByZXNoYXBlX3Byb2dyZXNz
-KS4gIG1kX3NldF9yZWFkb25seSgpIHN0b3BzIHRoZQo+c3luYyB0aHJlYWQgKGNsZWFyaW5nIE1E
-X1JFQ09WRVJZX1JFU0hBUEUgd2hpbGUgcmVzaGFwZV9wcm9ncmVzcyBhbmQKPnJlc2hhcGVfc2Fm
-ZSBzdGlsbCBkaWZmZXIpLCB0YWtlcyBtZGRldi0+cmVjb25maWdfbXV0ZXggd2l0aG91dCBzdXNw
-ZW5kaW5nCj5JL08sIGFuZCBjYWxscyBfX21kX3N0b3Bfd3JpdGVzKCkgLT4gcmFpZDEwX3F1aWVz
-Y2UobWRkZXYsIDEpIC0+Cj5yYWlzZV9iYXJyaWVyKGNvbmYsIDApOgo+Cj5DUFUwICh3cml0ZXIp
-ICAgICAgICAgICBDUFUxIChTVE9QX0FSUkFZX1JPKSAgICAgcmFpZDEwZAo+ICAgICAgICAgICAg
-ICAgICAgICAgICAgbWRfc2V0X3JlYWRvbmx5KCkKPiAgICAgICAgICAgICAgICAgICAgICAgICAg
-c3RvcF9zeW5jX3RocmVhZCgpCj4gICAgICAgICAgICAgICAgICAgICAgICAgIG1kZGV2X2xvY2tf
-bm9pbnRyKCkKPnJhaWQxMF93cml0ZV9yZXF1ZXN0KCkKPiAgd2FpdF9iYXJyaWVyKGNvbmYpCj4g
-ICAgICAgICAgICAgICAgICAgICAgICAgIF9fbWRfc3RvcF93cml0ZXMoKQo+ICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgIHJhaXNlX2JhcnJpZXIoKQo+ICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgIDwtLSB3YWl0cyBucl9wZW5kaW5nPT0wCj4gIHNldCBNRF9TQl9DSEFOR0VfUEVORElORwo+
-ICB3YWl0X2V2ZW50KHNiX3dhaXQsIC4uLikKPiAgPC0tIHdhaXRzIGZvciByYWlkMTBkCj4gICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgbWRfY2hlY2tfcmVj
-b3ZlcnkoKQo+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgbWRkZXZfdHJ5bG9jaygpCj4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICA8LS0gcmVjb25maWdfbXV0ZXgKPiAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBoZWxkIGJ5IENQVTEKPgo+QmVmb3JlIHRo
-aXMgcGF0Y2gsIHN0b3Bfc3luY190aHJlYWQoKSBjbGVhcmluZyBNRF9SRUNPVkVSWV9SRVNIQVBF
-IGtlcHQKPndyaXRlcyBvdXQgb2YgdGhlIHNiX3dhaXQgcGF0aC4gIE5vdyB0aGUgYXJyYXkgZGVh
-ZGxvY2tzIHBlcm1hbmVudGx5IHdoaWxlCj5ob2xkaW5nIG1kZGV2LT5yZWNvbmZpZ19tdXRleCwg
-YmxvY2tpbmcgYWxsIHN1YnNlcXVlbnQgSS9PIGFuZCBhcnJheQo+bWFuYWdlbWVudC4KPgo+U2hv
-dWxkIHJhaWQxMF93cml0ZV9yZXF1ZXN0KCkgZHJvcCB0aGUgYmFycmllciB3aXRoIGFsbG93X2Jh
-cnJpZXIoY29uZikKPmJlZm9yZSB3YWl0aW5nIG9uIG1kZGV2LT5zYl93YWl0IGFuZCByZS1hY3F1
-aXJlIGl0IGFmdGVyd2FyZD8KCj4KClRoYW5rcyBmb3IgdGhlIHJldmlldy4KCldhaXRpbmcgZm9y
-IHRoZSBzdXBlcmJsb2NrIHVwZGF0ZSB3aGlsZSBob2xkaW5nIHRoZSBiYXJyaWVyCmlzIGFuIGV4
-aXN0aW5nIHByb2JsZW0gaW4gcmFpZDEwX3dyaXRlX3JlcXVlc3QoKS4gSG93ZXZlciwKdGhpcyBw
-YXRjaCBleHRlbmRzIHRoZSBjaGVja3BvaW50IHBhdGggdG8gd3JpdGVzIGFmdGVyIHJlc2hhcGUK
-aGFzIGJlZW4gaW50ZXJydXB0ZWQsIHdoaWNoIGNhbiBleHBvc2UgdGhlIGRlYWRsb2NrIHdpdGgK
-bWRfc2V0X3JlYWRvbmx5KCkgZGVzY3JpYmVkIGFib3ZlLgoKQSByZWxhdGVkIGRlYWRsb2NrIHdh
-cyBhZGRyZXNzZWQgYnkgcGF0Y2ggMTQgb2YgdjUsIHdoaWNoIHdhcwpkcm9wcGVkIGZyb20gdjYg
-YmVjYXVzZSB0aGUgcHJvcG9zZWQgZml4IHJlcXVpcmVzIGFkZGl0aW9uYWwKc3luY2hyb25pemF0
-aW9uIG9mIHJlc2hhcGUgY2hlY2twb2ludHMuCgpJIHdpbGwgZHJvcCB0aGlzIHBhdGNoIGZyb20g
-dGhlIG5leHQgcmV2aXNpb24gYW5kIGFkZHJlc3MKdGhlc2UgcmVsYXRlZCBjaGVja3BvaW50IGFu
-ZCBzeW5jaHJvbml6YXRpb24gaXNzdWVzIGluIGEKc2VwYXJhdGUgc2VyaWVzLgoKVGhhbmtzLApM
-aSBZb3Vob25nCgo+LS0gCj5TYXNoaWtvIEFJIHJldmlldyChpCBodHRwczovL3Nhc2hpa28uZGV2
-LyMvcGF0Y2hzZXQvMjAyNzAxMDEwMTU4MzcuMzg0NzctMS1kYXlvdTU5NDFAMTYzLmNvbT9wYXJ0
-PTMK
+Hi Julien,
+
+On Thu, Dec 31, 2026 at 07:06:37PM +0100, Julien Barbot wrote:
+> > Should 0x1b1c:0x3a35 also get USB_QUIRK_RESET_RESUME so it recovers across
+> > suspend/resume?
+>
+> Do you prefer to have it in the usb driver or in xpad ?
+> I would prefer in xpad. It would be a new flag for this specific
+> controller (or other controllers with the same problems), that adds
+> USB_QUIRK_RESET_RESUME, to the quirks field.
+>
+> Tell me what you prefer.
+
+I applied your xpad patch.
+
+As for USB_QUIRK_RESET_RESUME, drivers/usb/core/quirks.c is the right
+place for it. It is a device-level USB quirk, and keeping it in USB core
+means it covers the whole device regardless of which driver binds to it.
+xpad only sets it for XTYPE_XBOX360W because there are too many vendors
+of wireless 360 receivers to duplicate that whole list in USB core.
+
+Thanks.
+
+-- 
+Dmitry
