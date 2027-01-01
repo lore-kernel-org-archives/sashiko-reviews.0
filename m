@@ -1,93 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798811873;
-	b=DAqc7q0WAynI28fqsxu+vFhoEYRMIqWDj553EqUhAr1pSID5aEmUM/oBuzPLxdIk5sYH
-	 OeOCwWJzAJ/Ny5zdU6UV1bejAWLyR1U6EF2m7IaglAH9d8NE9b/xiFl/V8LaHunPihDfa
-	 2ymvHGwf9wjKS6AS+W8O2W+RgHYGfM6PJTC5smesUO9hvpObFODiPbr3iH4jH1idCLOSv
-	 RcF6D9xkJryrPlxjMyvaJOAeOacw6He/UGSMaEqYP9+Frd0B9rt+DsS4YcSy2rDGuP0uO
-	 lol6UOSUO06B4vHPHSTfwrP67PzFTN1uUvGiqRiO/lJhjEIt68zBrD6XnYWIXnZeICQ==
+	t=1798813202;
+	b=ICquWUdnZ3CeCvLwcRs45saEIhwn5UTn+8Ny+dVTRZtBdOrD5XNCspKETaPAu2D02vfJ
+	 zM7sh5xn6Vh96IPDgUw9Mv/V2ACBHvXBiYZMpIOyNeZU0PoMXaeytHoCiSPr/rGVg6nXs
+	 iImoutIaAe0z8jbBmksZrVuhQhpwSIUsfgBwXU4YxDbhd3P0GnRz/TcPoVqXbH60I+it1
+	 DXqHmTMA37TeBAV7t+Lz4uJ/8QPfwLmXsSnttPReMbsJ9fzgZtPn/5dd1SkJJoHmA6T49
+	 KeK74ThqiZukkJDvUIE2v4h5IU3YQMy5+/G5zYJOpS/GWHBx25JUpMiOKwuyf+kGuNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798811873;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=PwIbLfS3qGtsNi4QXbSjGEVuY79b6bJxrWMEl5SXcQw=;
-	b=YrdZSKLX4rDPv8LE8yuKbLxCS9WEP8CzI7VWESGQaEL2cFQ8qoWri4UjKmUtyGlu7aCe
-	 BBpjUBvroKwj3AjhW++KTvqvR8xLvbAcWPEkfIwssfg/pRwjYiBbVdesh5y41EfQRMIbR
-	 wIlooK7WWrFzYS3EVH/YzP5k0PB7LZUGzt09vKEApMaRf92X3UF3bXbePraSqAXA2+8hT
-	 NGKiO6KjChRkknmnJz8zS/GAz/og/+kn+wKXzsUjWo8Bppq9CCj/urIwz9WXGES0BkmmY
-	 fiWGQa/z6Ri/uSpV4GioOm1oK1VDNE6tbvpjJ260WsgOXPupsfG7wGcyrEslzgueeiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798813202;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-TM-AS-GCONF:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=cdIwTOfMoSfWI1n6JlG+OZsbmxGeBe9HWRvnVZkJFO8=;
+	b=QlSpcVFZ7fnyksWhCLXZOVvCeZP/xBoLw4KJx94MN3ddkukHMrxlZPcGDy/mQ8rfs2b4
+	 zgZ2zJSQ4aZ3BeQ3JW3hzQZ30lQPfBo7xurHW5oz8h889P0bcnY+Y2LRsqpG8ndUP1Aob
+	 Wt44vSvwdNrputvWqxDz0L7RBkKdTF17W8jDPlCpzUVPkc8Y/tCf/h6WE7ecNqBm1mMxT
+	 9EQtMR1cP82yfnkDPW+6ckJdh8vsW6qMOIOZfwCASWkzv+d7XXzIQ2hv2dAePPwIH+f35
+	 CG/+nUTP9tdKhqYJpq+DlFwa1veVj4uP+CsGgnZ3kD6KA+quyBRQ2c5mBagLbm0Vs4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HdvmuA9M;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=eJd7tGB0;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D981B606A31F
-	for <sashiko-reviews@lists.linux.dev>; Fri,  1 Jan 2027 13:57:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D981B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74F83606A31F
+	for <sashiko-reviews@lists.linux.dev>; Fri,  1 Jan 2027 14:20:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74F83606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HdvmuA9M
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38a3a7cb097so16402743eec.0
-        for <sashiko-reviews@lists.linux.dev>; Fri, 01 Jan 2027 05:57:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798811872; x=1799416672; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PwIbLfS3qGtsNi4QXbSjGEVuY79b6bJxrWMEl5SXcQw=;
-        b=HdvmuA9MqDQCmGrnlISyBPbAf3UsakIEJsTFxBXaDz2zYJE/Z8r5lt3evPnKvc3bdS
-         z1SODIeWFta4FoFabilitpKK5UHszZyoTr1DByiCJDWKeLyCjkmVtY/nzje6bTXwVBp4
-         oOkvUQBUNC5FX/wvN6Wr49ekvOwcWKpmFye8BewiQrrZDA6xHKxWnYaQK9BzVNS/iz4J
-         rp0agCHnxXZd0zTJcr7t4cw6/2I05etlLL3J0W63MHePHlkswFw5yyB+969CwP3JEPBI
-         FxBGt98X2iRYwVVgMIEp4I8Snp+Owyto7r+RoBYKgD2YtT1A8pDUTSTkn23FT8XJnnbs
-         lbzQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798811872; x=1799416672;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PwIbLfS3qGtsNi4QXbSjGEVuY79b6bJxrWMEl5SXcQw=;
-        b=Mu4V//4w19nRXXC3zqUwitLTz+eLU3/zkT/ZS4bKo04gejJp+nhK1Z3bbxrVk7aMYF
-         mAJV4pmRGi3qIcw64U1hBr09nL5tPzbA5049GG/zLzNlsiWDsQ1t1ZfZfsAy9BQo4rQR
-         Mbhrxc8zsDSEYUsKG32gJtL+aM8i8xUbMGXzyzbmcHh+GMZLQRRU3Xi7Zp0qWP2qv/zp
-         a892yqfdFgWHrkSxM6mZeM7ruVB9AyA+BZxak2x6aU7vu640V5varIK7EPelHAvVqdoe
-         j+2eGq2Wm7ODYRL1dVxLHYfqx4nw+HXmGOMMrjGi7pWExVbE07paBM5EYEVAcd+s2r/k
-         nFyg==
-X-Gm-Message-State: AB4q+uEUSLHsjxFyFxjMjVseB38MLBm5mQalBQDTeiwoezOy1pcnCxVB
-	LzaZVNMEHAnGivdkQe6F1UjpWqx2xeBtLF7xM+hlK8bSQb6dIv5Ow7wA/50f
-X-Gm-Gg: AZFdTZfhlfyPPiNdvjw9F/RW6mqHV7tddccNN5m98+ZBhpfcqxc8O8c/cnmB76rVONd
-	+wkkhvQ6D2G+SrVUNFRwvqwCjd6owrfkb2XBm3NmmXrxxmZQs5Wr/Ga67elp2CEI8AmTJwKwms8
-	AWTR6JEUH2FkfJnJL62RCdVNqgmV5xNX6TrQ13NtBMFd5ieS8iutgW7CdrD+0oTDC0lTbaAweNt
-	zWQUcMf8TTVC5lHZ7r/ECZ/oa/HYyrp6Y9CuJqIK20hBWwIDACRbESNW2L7FA4VjIUk0llRNTCy
-	t0tA6I6ZqkR6XVDL2DABqTFpxXqKYlm1/uVssLPBXxzfntxrZ7ZC+BsBsrSMcrwZBjoreKnZOa/
-	kllXyekgDpxypnVFBLt4Oog9UUtsxWcWiKwN515dZoiJlZV9qEzGO4Fk9s/lG3zDkWBjiHpX1wI
-	QujT3fYeDSk7vWckXp86O7QkKCNBz0MXnmxCr7hJE7oUiCX55pbC1JevXMrR6cyU5Jz+faw2RbU
-	2CNoGh0iD+gy239L6ka8t5wKk1ypLtWb5QAxGRraJoP9VoCIPOePly3SPoaTxfhpqRpG9Ak8zBB
-	v0Qmhp86uckfBbTR36j+PTplikqSsRpyswvha8qQfHvTl7JYTZ6I7WKkmDv7Og==
-X-Received: by 2002:a05:7301:1691:b0:38a:a854:b6fb with SMTP id 5a478bee46e88-38b2787ec1bmr48242272eec.10.1798811871890;
-        Fri, 01 Jan 2027 05:57:51 -0800 (PST)
-Received: from CONGTHANH ([2001:ee0:8202:a50d:9dc4:e2c:3c5a:e940])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c452cdfcaesm105372053c88.2.2027.01.01.05.57.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 05:57:51 -0800 (PST)
-From: Nguyen Cong Thanh <congthanh.ml.2509@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: robh@kernel.org,
-	tomeu@tomeuvizoso.net,
-	dri-devel@lists.freedesktop.org
-Subject: Re: [PATCH 2/2] accel: ethosu: Use a soft reset on job timeout
-Date: Fri,  1 Jan 2027 20:57:44 +0700
-Message-ID: <20270101135744.637440-2-congthanh.ml.2509@gmail.com>
-X-Mailer: git-send-email 2.51.0.windows.2
-In-Reply-To: <sashiko-outbox-294712@kernel.org>
-References: <20270101122322.637080-1-congthanh.ml.2509@gmail.com> <20270101122322.637080-3-congthanh.ml.2509@gmail.com> <sashiko-outbox-294712@kernel.org>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=eJd7tGB0
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 701B0Vsr3709224;
+	Fri, 1 Jan 2027 14:20:00 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=cdIwTO
+	fMoSfWI1n6JlG+OZsbmxGeBe9HWRvnVZkJFO8=; b=eJd7tGB0Z1jxB4oV+xwUgG
+	BYbliKcj3g7KgVzvmfD9d9Knl98EmfbEWNS6Hj5FJ9lD18eXS6o1s9u8VS26JrRs
+	S0ewu7Vfb0D6J/KkmCEFTrcAb3oxR2aFL2XtZNMyj9xqO3bsbLeZTgvKMXl/cJHe
+	nEQD5h89PnjlKwbmlTGj8TLgNOuOFszXrHDqqMP3aekINpYWdxxnPQ6jMi9G6S2T
+	iXhJHyk6U02Ondrkvcfklj6IDf1rLi4ZX5+6v/iDBsLCRGL0AKDy8fQCzINySAsc
+	v7QYnj2b6f4fh6juD4Lvde1hdKNo0u2jpA0s1E06C932wqRgEuO88iVJ+gLd++kw
+	==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt30j5byh-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 01 Jan 2027 14:19:59 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 701AnKMV2116159;
+	Fri, 1 Jan 2027 14:19:59 GMT
+Received: from smtprelay02.dal12v.mail.ibm.com ([172.16.1.4])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jvpqusdr0-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 01 Jan 2027 14:19:59 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
+	by smtprelay02.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 701EJwFV30081728
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 1 Jan 2027 14:19:58 GMT
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 66C1B5805C;
+	Fri,  1 Jan 2027 14:19:58 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id A54DB5805A;
+	Fri,  1 Jan 2027 14:19:56 +0000 (GMT)
+Received: from li-fbf77acc-29ba-11b2-a85c-e8e934f50a46.ibm.com (unknown [9.39.27.61])
+	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTPS;
+	Fri,  1 Jan 2027 14:19:56 +0000 (GMT)
+Date: Fri, 1 Jan 2027 19:49:52 +0530
+From: Gautam Menghani <gautam@linux.ibm.com>
+To: sashiko-reviews@lists.linux.dev, linuxppc-dev@lists.ozlabs.org
+Cc: kvm@vger.kernel.org
+Subject: Re: [PATCH v4 4/4] KVM: PPC: Book3S HV: Refcount VPA L2 latency
+ counter enablement
+Message-ID: <aze1mNOAPiEEtFhg@li-fbf77acc-29ba-11b2-a85c-e8e934f50a46.ibm.com>
+References: <20270101131508.215467-1-gautam@linux.ibm.com>
+ <20270101131508.215467-5-gautam@linux.ibm.com>
+ <sashiko-outbox-294741@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -97,12 +93,113 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-294741@kernel.org>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAxMDA1NSBTYWx0ZWRfX3o1N/SRy6XUD
+ zFA1nDXky5abMQhx071haJhquDs2ydvXoyrZosUicvtmPe/Y5jTj2/Vw+On/KpsTAJa6/VpfmDW
+ J0pqTk3bcGSFKfXAJzivL70U+MwNOLU=
+X-Proofpoint-GUID: gRQpvOnt7YIytVLOMCZHRWStZ2PiY6Na
+X-Proofpoint-ORIG-GUID: gRQpvOnt7YIytVLOMCZHRWStZ2PiY6Na
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAxMDA1NSBTYWx0ZWRfX/1leKNGkkZqI
+ hhqKnF2h5MeS5bc6YThQIxy7jTrxgU19M+NEqxy2eDF/l4+FUwJjBPCUdtA8TRRIugmtjA20Vi7
+ u9KWgOA5ByijJWDzEb1VlzdCAMQU+WgR0Kf9kV4eD85AFdVU5TN5F9OSTibZrnlmvWiP/3UhM6G
+ CbhTbY60qorQlquoPbjrOcLqhRk3g2xFcrEBy77WEjiQKfJteYM5vmKmYM2xWsKbgEKIs6Ih8bz
+ +TmgV0Mc9uwBcDGgufLwQ88MNDOMl5+Ks6E9pkUUN+BJcg9JLpPHaoAsPx4I186lrBvT06x9NHA
+ jVziK8hfYjGPgjKTg/yweip5nvcxOafnmjAXhk4h0ELiN1Gr5FhqMGmVFlmjzNDLogAnFUPctIK
+ TBNu3DDHpZUiVgVTLuHYGTRJzJol/LetjNKe3d24Fct5nIwogpXT3+herBW/yQxqBVvoBLHPCB8
+ hPeuaeN0NAR4RpPCaGQ==
+X-Authority-Analysis: v=2.4 cv=ScFi5fRu c=1 sm=1 tr=0 ts=6b37b610 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=8nJEP1OIZ-IA:10 a=YY_-XKmoFe4A:10 a=6gVrcd9FczAA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22
+ a=c92rfblmAAAA:8 a=VnNF1IyMAAAA:8 a=VwQbUJbxAAAA:8 a=H_zZRYI2jXuuNcyQcTYA:9
+ a=3ZKOabzyN94A:10 a=wPNLvfGTeEIA:10 a=GvGzcOZaWPEFPQC_NcjD:22
+ a=NWVoK91CQySWRX1oVYDe:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2027-01-01_03,2026-12-30_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 suspectscore=0 malwarescore=0 priorityscore=1501 bulkscore=0
+ lowpriorityscore=0 adultscore=0 impostorscore=0 spamscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2701010055
 
-On Fri, 01 Jan 2027 12:42:07 +0000, sashiko-bot@kernel.org wrote:
+On Fri, Jan 01, 2027 at 01:58:54PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] KVM: PPC: l2_counters_ctrl refcnt imbalance across DLPAR CPU
+>   hotplug
+> --
+> 
+> commit c583fe0890814e20d582a7572b70b12e797241f2
+> Author: Gautam Menghani <gautam@linux.ibm.com>
+> 
+> KVM: PPC: Book3S HV: Refcount VPA L2 latency counter enablement
+> 
+> This commit adds per-CPU reference counting under a per-CPU raw spinlock to
+> kvmhv_set_l2_counters_status(), so lppaca_of(cpu).l2_counters_enable is only
+> toggled on 0 <-> 1 transitions.
+> 
+> > diff --git a/arch/powerpc/kvm/book3s_hv.c b/arch/powerpc/kvm/book3s_hv.c
+> > index 42848ddefb569..fbda3434b3cd1 100644
+> > --- a/arch/powerpc/kvm/book3s_hv.c
+> > +++ b/arch/powerpc/kvm/book3s_hv.c
+> > @@ -4143,20 +4143,39 @@ static DEFINE_PER_CPU(u64, l1_to_l2_cs);
+> [ ... ]
+> >  void kvmhv_set_l2_counters_status(int cpu, bool status)
+> >  {
+> > +	struct l2_counters_ctrl *ctrl;
+> > +	unsigned long flags;
+> > +
+> >  	if (!firmware_has_feature(FW_FEATURE_LPAR))
+> >  		return;
+> > -	if (status)
+> > -		lppaca_of(cpu).l2_counters_enable = 1;
+> > -	else
+> > -		lppaca_of(cpu).l2_counters_enable = 0;
+> > +
+> > +	ctrl = per_cpu_ptr(&l2_counters_ctrl, cpu);
+> > +	raw_spin_lock_irqsave(&ctrl->lock, flags);
+> > +	if (status) {
+> > +		if (ctrl->refcnt++ == 0)
+> > +			WRITE_ONCE(lppaca_of(cpu).l2_counters_enable, 1);
+> > +	} else {
+> > +		if (ctrl->refcnt > 0 && --ctrl->refcnt == 0)
+> > +			WRITE_ONCE(lppaca_of(cpu).l2_counters_enable, 0);
+> > +	}
+> > +	raw_spin_unlock_irqrestore(&ctrl->lock, flags);
+> >  }
+> 
 > [Severity: Medium]
-> Can ethosu_reset() race with concurrent pmu_regs MMIO from perfmon
-> ioctls?
+> Can DLPAR CPU hotplug leave ctrl->refcnt imbalanced now that
+> kvmhv_set_l2_counters_status() requires paired enable and disable calls per
+> CPU?
+> 
+> kvmhv_counters_tracepoint_regfunc() and kvmhv_counters_tracepoint_unregfunc()
+> still iterate for_each_present_cpu(cpu) without CPU hotplug exclusion, while
+> pseries_add_processor() and pseries_remove_processor() mutate
+> cpu_present_mask on pSeries LPARs.
+> 
+> If a CPU is hot-added while the kvmppc_vcpu_stats tracepoint is enabled and
+> vpa_pmu_add() takes a reference on that CPU, unregistering the tracepoint
+> visits the newly present CPU and decrements ctrl->refcnt to 0, prematurely
+> clearing lppaca_of(cpu).l2_counters_enable while vpa-pmu is still active.
+> 
+> Conversely, if a CPU is hot-removed while the tracepoint is enabled,
+> kvmhv_counters_tracepoint_unregfunc() skips it and leaks ctrl->refcnt,
+> leaving l2_counters_enable stuck at 1 across re-addition since vpa_init()
+> does not clear it.
+> 
+> Since smp_setup_pacas() allocates lppaca_ptr for every possible CPU at boot,
+> using for_each_possible_cpu(cpu) in both tracepoint callbacks would keep
+> per-CPU refcounts paired across hotplug.
 
-This race is not new. The current code power cycles the NPU without taking
-perfmon_state.lock either. I'd rather fix it in a separate patch.
+DLPAR operations are not supported on an LPAR with KVM enabled. So this
+scenario will never arise.
+
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20270101131508.215467-1-gautam@linux.ibm.com?part=4
