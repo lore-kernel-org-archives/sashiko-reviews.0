@@ -1,74 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.27.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.137.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798793919;
-	b=EIiyc7XtOL1Y5CwCEOuY/Yr7rFgEGKMrcmojpUCSSpRI19OIAbEQ2gua+ZQT/B/oqgeM
-	 xtvvQJfMChaYyukujBIpJrHnZx177kGQsKPKWN4kNH3zFf48yFzi3mBAlqHzlWZ/n+U9H
-	 0qZeakl32VT1TadzdxuMad/nmdTtMJ9XvsHIoxivu/h6a5/FQJ2BklL3cWemH/mCyVq5P
-	 UeJEBvnKvKiH47yq8Z/Mbkt1WLCrYL1iNVKzpQR45OSu8/YOdwH+Iq7/VJrA9xTm9zYSD
-	 hwaDjgbOyzF1mOJdElYUi1amjOkXRYE2JlkFP3vFNf9c4it6KFunVZu3l6PCLG6n6RA==
+	t=1798798524;
+	b=mj03f5kfLaABlJjClLF64b8/f6DVWD+DONUiqI2RlPN1lqGoQOPd8HpYwJzU3Ejo5Xtw
+	 5rDD62jwX3w3zEI+acvT2vC8EOBnoDD3Yy5JjO4eGFazuyI0y6yYdNlHGvlMq0S1rX/G7
+	 KrxWB5xaghxr6wqaPkyx37Qrkq6IyHANtqDy8Sv8af6qNy5s95UgsrDpiiSdtJtiroPK5
+	 mIgz/Gw4MZdM+e1AUE/4LX1ZIzGtWs1IThCmJ8yeq2zoCMVGk+9f3nrG3Up/VfI/nWioQ
+	 PGaxkIHP6W91Y+qV5gkzAsmYH5lfdHsmg0hZQVikglivf96CYC+q+uhadot+7DU9vXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798793919;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-Virus-Scanned:From:To:
-	 Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Feedback-ID:X-SES-Outgoing;
-	bh=EUktq6cOSB1bOBAxcOqPsWsRnjR540qF7sSlbWGTvnI=;
-	b=WuHyKHdTDmxYCWqExsn0F6nw+iaSnt+tQerlSqsg6fbPCSY4/3EMsrK/J51cPjz8mdqp
-	 CE2hhNGiQJeD2HkFAHUGM370cGVbpUI2LloWrnEiyq1jXvhRCKSQIw4E2g1vfI9GHk85k
-	 sIUxWwaxjw/ajcIKSsZj1rfytS7MaZ96fdp/S0I/qedDSndF0JSWVmmhtMJ2WaQvZP+kK
-	 7OqMAVDWesKEVU2Eq4CZbBpn0hHF7q520wKaOFuwlanH9u7tjiElUvES4OZVSzEq0+pMc
-	 /F8njvRnINgoYT/74+b2OephfsbHDH4NaX9HfXQaJFznJZZyazgBEdlkFDm5kwkkjgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798798524;
+	h=DMARC-Filter:Received:DKIM-Signature:From:In-Reply-To:Content-Type:
+	 References:Date:Cc:To:MIME-Version:Message-ID:Subject:User-Agent:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=Pzd3ztSAq8kkJsAFfp4xAQ0h9wGnlPetX4cTEKldFl8=;
+	b=ihLnYgHerQg2wbgMCg/ymcXuJc1aV6MCvyNlJ8PebVQ29E5MjbFWACpqopYA1Zavnia/
+	 Imz3nen7LVr0wiCsrBFsat/4AEchII04DAGuqWUfnX40Mbat/9mUHlHejU5oeGJ/sZTsj
+	 fRpzmLxmUNz5PjG2SvN/87cfnrpPzazqRcnWx8TUBTs8Sl1Jrtxzwrz0+kI2daeB6z410
+	 4P0iNkldpwNe6VHRgL51MiU/2B4LOWhLVCISw1HZgEooe0o9gAWlkJzdKaQgfbO5zy0nL
+	 dVH4u15c+3dpEBmjoMOAuFcjlBtNwJhnWcvCXt01eZAnNqbqek11gln9TpNkElJMhvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=retsim.com;
-	spf=pass smtp.mailfrom=us-west-2.amazonses.com;
-	dkim=pass header.d=retsim.com header.i=@retsim.com header.a=rsa-sha256 header.s=abaygg6onarqet2uti4t4yyiczbpngnf header.b=d6HKtT+M;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=lU897yAt;
-	arc=none smtp.remote-ip=54.240.27.34
-Received: from a27-34.smtp-out.us-west-2.amazonses.com (a27-34.smtp-out.us-west-2.amazonses.com [54.240.27.34])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=parahub.io;
+	spf=pass smtp.mailfrom=parahub.io;
+	dkim=pass header.d=parahub.io header.i=@parahub.io header.a=rsa-sha256 header.s=dkim header.b=LVaSY1sK;
+	arc=none smtp.remote-ip=144.76.137.108
+Received: from mail.parahub.io (parahub.io [144.76.137.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64DF6606A686
-	for <sashiko-reviews@lists.linux.dev>; Fri,  1 Jan 2027 08:58:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64DF6606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=retsim.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=us-west-2.amazonses.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E16C606A31F
+	for <sashiko-reviews@lists.linux.dev>; Fri,  1 Jan 2027 10:15:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E16C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=parahub.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=parahub.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=retsim.com header.i=@retsim.com header.a=rsa-sha256 header.s=abaygg6onarqet2uti4t4yyiczbpngnf header.b=d6HKtT+M;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=lU897yAt
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=abaygg6onarqet2uti4t4yyiczbpngnf; d=retsim.com; t=1798793918;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=EUktq6cOSB1bOBAxcOqPsWsRnjR540qF7sSlbWGTvnI=;
-	b=d6HKtT+MrE+aZa/mXw8Ph6twc0fml0N7JK6Gf3pgLsuHR7U8mQ8+bWCkvVpG/M9i
-	Ao6xFHSjulOjGQ/JpRnhoBQ/A/6BkPr6e/je0BS092QHpe6VfKKRPIXk25CRBFtRbCp
-	sxldfdgXFlqUgx2o/f6xFdB3EPg+sdHwpAlh6mwE=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798793918;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:Feedback-ID;
-	bh=EUktq6cOSB1bOBAxcOqPsWsRnjR540qF7sSlbWGTvnI=;
-	b=lU897yAtuqvRjc/jizFrjgX2k77pLXKSb3as3BGOwBpHemKosWnioCpIydnFAwf9
-	kxtbLrLA6vczzBqXVAI8LUpLuRwajdrldFkO2Z0HuD+aoVU0HHSVa5O0BhlzB3CWAZX
-	yUDeyQXSSjb+cCBWoDQoSXg62tLso2QCIV1aXClQ=
-X-Virus-Scanned: Debian amavis at 
-From: Lewis Lakerink <lewis@retsim.com>
+	dkim=pass (2048-bit key, unprotected) header.d=parahub.io header.i=@parahub.io header.a=rsa-sha256 header.s=dkim header.b=LVaSY1sK
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPA id BF4D81E44A8;
+	Fri, 01 Jan 2027 10:15:13 +0000 (WET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=parahub.io; s=dkim;
+	t=1798798514; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=Pzd3ztSAq8kkJsAFfp4xAQ0h9wGnlPetX4cTEKldFl8=;
+	b=LVaSY1sKmdyFikB3h0gqfqaNHzR3zW2+BBCuZQkUJ7/yfl1CwtnZ43Co8LH6rfWk/QtZxa
+	mQnEqZeTr10cA3APV3GLEkkyFCMS9Uqm1V6TEqovWbbXAWxavRAgz1TEFgceXnk15+k/r0
+	S5h+If2/7vEQgcDG2wJXstX1f7rbdUCyXJAwfU8ZFQkj2Lg8wmeFvh+CjxI0xvnXjn6IpA
+	gvTdmFSeZIDLoJwU9kcmvpmhJHGTjwDzR7Xa9I9JThjO7R3Vs9bdJ4m2xYkbQ6IKGXhIeg
+	vI9QDlxFmaPOz0k8kExuwrq9wkPhsOFO99etqzKjrB5NBED0d4aL/4rcQxdMOQ==
+From: "Andrey" <norn@parahub.io>
+In-Reply-To: <sashiko-outbox-284047@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+References: <3a140f8f-2549-ac0c-77ac-5152fa42efc9@parahub.io> <sashiko-outbox-284047@kernel.org>
+Date: Fri, 01 Jan 2027 10:15:13 +0000
+Cc: marek.lindner@mailbox.org, sw@simonwunderlich.de, antonio@mandelbit.com, sven@narfation.org, b.a.t.m.a.n@lists.open-mesh.org, linus.luessing@c0d3.blue
 To: sashiko-reviews@lists.linux.dev
-Cc: Lewis Lakerink <lewis@retsim.com>, Liam Girdwood <lgirdwood@gmail.com>, 
-	Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
-	Takashi Iwai <tiwai@suse.com>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	Darren Ye <darren.ye@mediatek.com>, 
-	Cyril Chao <Cyril.Chao@mediatek.com>, 
-	Venkat Yadlapati <venkat.yadlapati@yahoo.com>, 
-	linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, 
-	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH 2/2] ASoC: mediatek: mt8196: Turn off the AFE in system sleep
-Date: Fri, 1 Jan 2027 08:58:38 +0000
-Message-ID: <010101a2d078f8f1-9fd19cd0-66ba-4ea5-a866-ddcb7f4aa367-000000@us-west-2.amazonses.com>
-X-Mailer: git-send-email 2.53.0.697.g625c4fb2daa
-In-Reply-To: <sashiko-outbox-294548@kernel.org>
-References: <20270101-upstream-mt8196-afe-v1-0-77616eb9d3d5@retsim.com> <20270101-upstream-mt8196-afe-v1-2-77616eb9d3d5@retsim.com> <sashiko-outbox-294548@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -78,54 +60,72 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Feedback-ID: ::1.us-west-2.jZ+gdeR9TqNTaB6Dq50UPG8S0IjuYZETsFsi7SlhF6Q=:AmazonSES
-X-SES-Outgoing: 2027.01.01-54.240.27.34
+Message-ID: <31c73666-3069-ea0a-7730-2b027cdcda3f@parahub.io>
+Subject: =?utf-8?q?Re=3A?= [PATCH batadv] =?utf-8?q?batman-adv=3A?= keep state 
+ consistent when suppressing protocol broadcasts
+User-Agent: SOGoMail 5.12.14
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: None
 
-On Fri, 01 Jan 2027 07:40:12 +0000, sashiko-bot@kernel.org wrote:
-> Can mtk_afe_suspend() and mtk_afe_resume() race with runtime PM here?
+On Tue, 22 Dec 2026 09:09:21 +0000, sashiko-bot@kernel.org wrote:
+> - [High] batman-adv: route update before suppression regresses failov=
+er
+>   and bonding
 
-Yes. I can't hit it normally on my MT8196 Chromebook, but it does happen
-if I use a test module to leave the AFE on with no stream open, and hold
-up the card's resume work for 500 ms. The clocks are disabled twice, and
-the next time the Chromebook sleeps with a stream open the AFE stays on,
-because afe->suspended is still set.
+The review is right about this patch alone:
+https://sashiko.dev/#/patchset/3a140f8f-2549-ac0c-77ac-5152fa42efc9@par=
+ahub.io?part=3D1
 
-In v2 I'll hold a runtime PM reference from mtk_afe_suspend() to
-mtk_afe_resume(). I tried that, and it passes the same test.
-mtk_afe_suspend() will also do nothing unless the AFE is active, which
-should cover the race on the suspend side, but I haven't tested that
-one.
+The AI assistant reproduced it in virtual machines. The mesh is a ring =
+of
+four nodes, A - U - B - O - A.
 
-I don't think the race can happen the way it's described here though, by
-closing a stream within pmdown_time. The in-tree cards that use these
-helpers only have DPCM links, and those send the stop event as soon as
-the stream is closed. I tried it with a headphone link that has the
-default 5 second pmdown_time, and the AFE was off as soon as I closed
-the stream.
+- When the link A - O is removed, A and O often cannot reach each other=
+ for
+  7 to 9 seconds. Without the patch it is less than one second.
+- In some cases, packets bounce between A and U for 4 to 6 seconds.
+- Bonding uses only one of two equal ways.
 
-> Does a failed mtk_afe_resume() cause an unbalanced clk_disable_unprepare() on
-> the APLL clocks?
+> Running only batadv=5Fv=5Fogm=5Fmetric=5Fupdate() on suppressed inter=
+faces, or
+> fixing metric-less router handling in batadv=5Fv=5Fneigh=5Fcmp() and
+> batadv=5Fv=5Fogm=5Froute=5Fupdate(), would avoid them.
 
-Yes, those are the APLL warnings I mentioned in the cover letter. From
-reading the code, it isn't specific to system sleep. The same thing
-would happen whenever mtk_apll_event() fails to turn the APLL on, so
-I'll leave it out of this series.
+With the first one, packets can still bounce when U and B have lost ano=
+ther
+interface before.
 
-> Could a failed mtk_afe_resume() leak MT8196_POWER_DOMAIN_AUDIO in the
-> powered-on state?
+The second one avoids these problems. But an outdated metric can still
+block the route to O after O was restarted, as in the current code.
 
-Only if nothing is playing or recording, and then only until the AFE is
-next used. Otherwise DAPM tries to resume the AFE again straight away,
-and if that fails too, genpd_runtime_resume() turns the domain off. With
-a stream playing, I made the resume fail just once, and then every time
-in another sleep. The domain was off after the stream was gone in both
-cases.
+This RFC patch handles a router without a metric in
+batadv=5Fv=5Fogm=5Froute=5Fupdate(), and it also removes the outdated m=
+etric:
 
-I don't think it's worth handling when nothing is playing or recording,
-since the resume has already failed by then.
+"batman-adv: bat=5Fv: drop the metric for suppressed OGMs"
+https://patchwork.open-mesh.org/project/b.a.t.m.a.n./patch/7e28b4e9-0b8=
+8-1e0e-4593-72abaff41a8d@parahub.io/
 
-I'll wait for other feedback before I send v2.
+With both patches, none of these problems is left in the same tests.
 
-Thanks,
-Lewis
+> - [Medium] batman-adv: OGM2 processing on 0-neighbor interfaces slows
+>   unicast lookups
+
+Yes, a node with one idle interface keeps three routes for an originato=
+r
+instead of one. I did not measure the lookups. With both patches it is =
+one
+route again.
+
+So the two patches belong together.
+
+One loop of about 5 seconds stays possible, when the interfaces of the =
+ring
+have more than one neighbor. It also happens without any of these patch=
+es.
+
+Regards,
+Andrey
+
+(Drafted with the assistant, as before.)
+
