@@ -1,87 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798786531;
-	b=CV/iw3dLcWh8nmhIpV1BtPZQ3F7G0kWRyhEcMTCS2MfpmS67nGkZU6VdVGQXzFljnLX4
-	 l3IwFfCsF9os5eJk6mtZEfplVPpSBYrSGv3qT6oe2BCnwjEe2F3jURdUNVdWjt5YGJyex
-	 yc1xkvgxv+tao+9F830+piAfg+fdnxP0HXZCRHNveDiIKGULvfgRGjgYLm/csMGCaPDrq
-	 dG7Z31++gNGRAR1BdVlJXuMtYZtrSWddj96rnBqFgiqJGoSP6O5fGwbefPNFKFtrJzCGa
-	 uZxF7btfWMXKuDlKEZLxJ4wQIgmqBMIB0KmIWK9737tATMsu6jEGUeJIBrHcBzb6P8A==
+	t=1798791065;
+	b=vefESwW60SRtJ1X9xC6idypEVi8gvBk6APISiEiFiokCqikTyToabYEtSELx+n1wgPlY
+	 hbJcypJlyeRtV1RsDVZaf7FU90+Lonc4FcoPEd93nkHPi+RZab16zzOcBIPvQxXzpoN8f
+	 ruSt4EGhw3WLhX/dZGXi7pmXMTxWm5glmiiCvC+SgRTXQRgMGcxtGG8JboP+ymlEOcNDm
+	 WhJFem/DnzzLlO5Vhojt1ntBmZmRL29CkrTB1VsgULeiY9VZ/TKMtjJu6ZLT3Ra6ciSw9
+	 /oTVKM7lfKKnvKSvGNbQJT5kTBXfsoQblDrnS1ZFaxxyJVP3WlYGOS42jyLQWcPY08Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798786531;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:To:Cc:References:Subject:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=S9cDK27aW4rdRp2IoWeOsR6a1Xzb1qiLq2YPVwFVqPE=;
-	b=skn//mKAKc52octbgTf6bfR6Q9oJAh2z0E8kprbGkLcu0LdQZOQoRIW5xsMlD18VhmQv
-	 oHa2Q3e7R2J0yh2/aA8UMOraLeLyeqysRNXqh/WzPuo7UUe3qO9W4/f3HzJ0hlTPfvfZ0
-	 SACZv9p74IoS/oe4QtwNex4aWODHs1MlmbUpG6hmCGEGrXIDEXvrL3aHOd3AU3uCpAfRu
-	 uM5GQwRKSF3JIZ6GIHUXRUj1ExpClnsXfP39sDVR/pDgN94WsOyENTEQ/lW+jRLRosGNw
-	 qfML0NILQ2gaHIkOt70gVwopqN/Rzg4EZPBgs+c5suTbuhDdTce1N1YSfsJ38s6RXYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798791065;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=ZX7VAhe5gVP8B1WD8osdeANDW3c4FOLqoJj7ljaxqWE=;
+	b=ABA9OLIWOeA3F20euFWObjpJxrLAayHhZsxqhCgE4ocIHX4Cuep+26tjo4NrLJ2HcoVB
+	 az8alOFcJgKXXosrOyJo+y6DnEKItOoyf79FQhcdykw2X3CUkFDgTG5E1baIt9dE15juP
+	 ekCHMORcPAoElwV1vkfaBsE9Mgqd76llqYImmUQ5Ds+pIDzHk+w7i144Wqu3dtI18yjCl
+	 +BiJeWEe+KtBsjROkIGE+Llk7k58h1rqVt0ex+EVlqlwPzr+0DKbWcvjv6QixmsNIh32x
+	 XuIaW1K1M6PEfr/JHOGgdtyFnjAQluAvBdO3yFDpE+UOt891wFSKa+aRkkIb5zT6iow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bX4uNAg3;
-	arc=none smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=fn5W3WjE;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44563606A683
-	for <sashiko-reviews@lists.linux.dev>; Fri,  1 Jan 2027 06:55:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44563606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EE8F606A31F;
+	Fri,  1 Jan 2027 08:11:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EE8F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bX4uNAg3
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f71ffb62ffso8449015ad.3
-        for <sashiko-reviews@lists.linux.dev>; Thu, 31 Dec 2026 22:55:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798786530; x=1799391330; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:subject:references:cc:to:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=S9cDK27aW4rdRp2IoWeOsR6a1Xzb1qiLq2YPVwFVqPE=;
-        b=bX4uNAg3nI9dNRYmqPtgaxLHdogCgyFiqneevw3e0lGApwyQtEysMqkKhKkU8dzOmj
-         pZeHqJgo4ivuoqQ08bZu4Dmy+nvXpaTyFOYAIZEDe4BpNBT2doOIjnwtF2wN2ims6j7j
-         PmUQwawB6ufCO8e0G1CIoJk3jndGYJHzqCyr8I1FIcw+Oaphl/hrQnjtOYErJ7zV+xgP
-         aRlO899oN8sB27OL34aCjnFUWk1ApvDqey/w5fIybKOjCATsOlJC6F4xU2rs0og/KxnG
-         ELfckSQT6/xVkF/AR6aOL0H/ew8PaabTlXtZ2ZoO0T14C6O7BtnlSdc3wReg4BRom6j2
-         M8DQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798786530; x=1799391330;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:subject:references:cc:to:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=S9cDK27aW4rdRp2IoWeOsR6a1Xzb1qiLq2YPVwFVqPE=;
-        b=wERKPxXlGzy6VfTkTAafz0olfaD06PSJKc6ZMp46hFeG+S1r5ogHWF0hkiv6Hmw/NK
-         wqF/QuS/dZaOlynUrfZHc2YAKMRubh7h+AsBoeuYNLFXAN+wPdROMbOTbk+rRr42Y9hO
-         qM/iadcrmAWqDfmGbfwCaAHGOnMlhN0431plK0ij6E0tSwsnhlfJ/3LCRpJ4dHX0zRPK
-         q5GVseg4d5GDQK+Nz6Lcy6YQ/ZXSwRF/yowRt2xq5rEStYSVJzth5VTWBaVp7bghxz5F
-         vf9kgXe9CPXY2cyHVc8Qmi9n3HHWapNsPBjaaaRVyl/NVQQ/lnmsBcluOPy97/GN8r09
-         3Dyw==
-X-Gm-Message-State: AB4q+uE3oCfH3o1Mo5XtWSAAGyIWTfFc7vXnvEPBjiJ9I5yXHm8/4NNW
-	VYWyaIYNqFYjVUf1GbehSSgAjnaIOvXYF3z3Wtzo+Rb2vSZAPaHINXW0LAXayrfs
-X-Gm-Gg: AZFdTZcUi/MQ66CXxD2bwEmlVEum1BFcc0Q4sfAoiBDHR7ZCRdYHl/r304C6K8mFW2a
-	p/HIUDXUO7AzOlozvyJR6fBLNAsi110ZNbcjeuH5Q/5qI9aF8bKbZo/hYTWXT/nhS3D48ggHu83
-	3RyNH9ULWcGs0kiIjx/5J+rNjOPcG6Cmy+qEq6HZa1zXaH1bSrw7m8pzxUjUDOKt1jM3cnLzZ0p
-	xaJ/Qtb8YuuT3HrDt7L4KZzvMYIc7XxhPTdBK/gD7pjgozVtRc2tvX9BoLdlka1dM5+xan1XP55
-	eFAwfLni2Xy/IWD/2XjdXpilVLbMC4ukPDCdPq3ZvD269BsynaQtRYCd2NINvWaWCrgxG1SflPq
-	gYuao1H3ULhNy3JwOJKVGGWMIIOD42KL7MW6CJlBMZmlC66Go5UzX3oeJwWG7oHdYaAf6k3Dd+L
-	fJDzCBLP43mZGOldSJ21D/RguO339/8T4io0k48cLzjUbKbomWeszZWsGyE30aBdKXG/xygjicS
-	qa/Z6lc6GdaItz800X0Wed9ERloPNJNPe3zjDTW+nprOCoE28W1KG+YCDsWaU5M8m1WR0pz4KFt
-	IcGJWyOQTQo15ZppRweml0gMbO9poRNu4SkVnA6J5AoMzo2Gc/KZBvp7xaFKcrRd/OFVcqEjQ6K
-	PqOFufxa8LDpWbsH5MGKkrg==
-X-Received: by 2002:a17:902:ef4e:b0:2f7:2cbc:754e with SMTP id d9443c01a7336-2f77233b52fmr409274365ad.3.1798786530550;
-        Thu, 31 Dec 2026 22:55:30 -0800 (PST)
-Received: from [192.168.29.105] ([49.36.209.215])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f8a62b0abcsm24598095ad.55.2026.12.31.22.55.27
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 31 Dec 2026 22:55:30 -0800 (PST)
-Message-ID: <79f3801f-cdde-4044-8209-095d953439e7@gmail.com>
-Date: Fri, 1 Jan 2027 12:25:24 +0530
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=fn5W3WjE
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 70170Hi63189625;
+	Fri, 1 Jan 2027 08:10:58 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=ZX7VAhe5gVP8B1WD8osdeANDW3c4FO
+	LqoJj7ljaxqWE=; b=fn5W3WjEL0x0UJtvlEdUEMTPJPX8NMuhRWzonipnjMJogX
+	AREcJM6h7LX+bz/M2WOm6S5VCdpSgEcuu6bKuSAC5XoOIwR7Yl+9wZJvw/SFjtMH
+	gakSxswSfivQ6sEyq275a9xK/wkJ1X37FGzTkv6w9rKUtt9uKfeOVgDWQfEx2RGn
+	OaDsmA7Zq9B+QC1WOWvMZxWlz1NvphRaBOyQyEJ/Ezy8T3IKHTWYTkEtwS/c9ZCP
+	/H5rv/Ow++fBuGyUSW1lf6BjNA4jwUw7TF3MYq83xe24eSYG+a0CkBV4TVuQSR5F
+	RWm6/hs/0YUpbCXRBjFrcMyfbHzUVaF8H6u9Hm9g==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt5a4mne3-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 01 Jan 2027 08:10:57 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 70170Vup2827845;
+	Fri, 1 Jan 2027 08:10:57 GMT
+Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jx7cjr5cn-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 01 Jan 2027 08:10:57 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
+	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 7018Atlc36176154
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 1 Jan 2027 08:10:55 GMT
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 9A04858063;
+	Fri,  1 Jan 2027 08:10:54 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 6331B58056;
+	Fri,  1 Jan 2027 08:10:53 +0000 (GMT)
+Received: from li-fbf77acc-29ba-11b2-a85c-e8e934f50a46.ibm.com (unknown [9.39.27.61])
+	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTPS;
+	Fri,  1 Jan 2027 08:10:53 +0000 (GMT)
+Date: Fri, 1 Jan 2027 13:40:49 +0530
+From: Gautam Menghani <gautam@linux.ibm.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: kvm@vger.kernel.org
+Subject: Re: [PATCH v3 2/3] powerpc/perf: Update prev_count of event to get
+ accurate values
+Message-ID: <azdfaxPa7XvIovJD@li-fbf77acc-29ba-11b2-a85c-e8e934f50a46.ibm.com>
+References: <20261106153136.330165-1-gautam@linux.ibm.com>
+ <20261106153136.330165-3-gautam@linux.ibm.com>
+ <sashiko-outbox-201715@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -91,35 +92,69 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: sashiko-reviews@lists.linux.dev, nat@pixelcluster.dev, dev@lankhorst.se,
- mripard@kernel.org
-Cc: dri-devel@lists.freedesktop.org, cgroups@vger.kernel.org, tj@kernel.org,
- hannes@cmpxchg.org, mkoutny@suse.com
-References: <sashiko-outbox-294534@kernel.org>
-Subject: Re: [PATCH] cgroup/dmem: Respect protection if only the root cgroup
- is shared
-Content-Language: en-US
-From: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
-In-Reply-To: <sashiko-outbox-294534@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-201715@kernel.org>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAxMDAzMSBTYWx0ZWRfX/QS2gT7wziqI
+ WxlmhDxksVhEMY6OzX5UovDzxR23/f/Muo63E6jWWN2ifikpvFneM1cBs9LPpbJaoiDX0K/oWku
+ CE243FgJRWR+2nw2LLywoGyy4RPKcj0bKGZqULiVvm7aldJgjwo3bDOdD4Sc9sJfLPcrQiwp1Z6
+ N4C8r/nADVz3/HfNce0ZHe4wVBFFmF209rdtyvmigu+h+ziM4kCVcUCsVNgxwlTDbJpVCt/DzU/
+ p2E1FGionyK1CY9xtH14gOnpySusxdOsgCOMZneoHXFX6bvAYRnfRDYNG/fPQRhdBadxsutbdU1
+ BiQ3a2UEUOtiCzAbT3XPROEIKBk0nqOCa3XzQTUlwbe+ba7C6SCg5euosu7FVP7q4+GNoTARJ0r
+ fbx4D3eZ6glQ1MDadK9TQX6OVkXpfo3uLVS1CKcnX6/cWGG9BR4prWXyxgblKNoO3HkUn4AzFpj
+ KHCjz8Ql4KOqn82i/OQ==
+X-Proofpoint-GUID: pCS-sb5ce3EIVSqgOuLYVkLslWMB20jw
+X-Authority-Analysis: v=2.4 cv=epNKXYpX c=1 sm=1 tr=0 ts=6b375f91 cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=kj9zAlcOel0A:10 a=YY_-XKmoFe4A:10 a=6gVrcd9FczAA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22
+ a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8 a=2sZJuFfe44l2p38JSIgA:9 a=CjuIK1q_8ugA:10
+ a=NWVoK91CQySWRX1oVYDe:22
+X-Proofpoint-ORIG-GUID: pCS-sb5ce3EIVSqgOuLYVkLslWMB20jw
+X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAxMDAzMSBTYWx0ZWRfX0DyDP2hbJUSo
+ WgP+MiXib9BCPO298DXLod1yBIRYQFaYTW4fS9pxXe79Rw/QN3fxpo3LmTLAX8NeE1yFG0pi84x
+ b+nZRUPmuk1lymx4ZGTkDoxGC7aJkvE=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2027-01-01_02,2026-12-30_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 lowpriorityscore=0 phishscore=0 suspectscore=0 bulkscore=0
+ impostorscore=0 clxscore=1011 adultscore=0 priorityscore=1501 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2701010031
 
-> Does removing this early return introduce a full root CSS tree walk per
-> buffer object during TTM eviction?
+On Fri, Nov 06, 2026 at 03:40:07PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] powerpc/perf: dead store to prev_data from local64_read() in
+>   vpa_pmu_read()
+> --
+> 
+> commit e6b6a01ca205d4ad136547505bcf1dcf984b82ba
+> Author: Gautam Menghani <gautam@linux.ibm.com>
+> 
+> powerpc/perf: Update prev_count of event to get accurate values
+> 
+> This commit updates event->hw.prev_count in vpa_pmu_read() using
+> local64_xchg() so that consecutive counter reads accumulate only the delta
+> since the last read.
+> 
+> > diff --git a/arch/powerpc/perf/vpa-pmu.c b/arch/powerpc/perf/vpa-pmu.c
+> > index 01d9196fcb0f6..3296877eb317b 100644
+> > --- a/arch/powerpc/perf/vpa-pmu.c
+> > +++ b/arch/powerpc/perf/vpa-pmu.c
+> > @@ -132,6 +132,7 @@ static void vpa_pmu_read(struct perf_event *event)
+> >  
+> >  	prev_data = local64_read(&event->hw.prev_count);
+> >  	new_data = get_counter_data(event);
+> > +	prev_data = local64_xchg(&event->hw.prev_count, new_data);
+> 
+> [Severity: Low]
+> Can the earlier local64_read(&event->hw.prev_count) call be dropped now
+> that local64_xchg() unconditionally overwrites prev_data before it is
+> used?  Because local64_read() expands to a volatile READ_ONCE() load, the
+> compiler cannot elide the redundant read on every vpa_pmu_read() call.
+> 
 
-It brings it back. Before 3d33e9c726d6, limit_pool was NULL if no limit
-was hit, and the walk started at the root as well.
-
-> Since page_counter_calculate_protection() only depends on counter and
-> counter->parent, walking just the pool_parent() ancestor chain from
-> limit_pool down to test_pool would avoid both the full tree scan and the
-> unrelated cacheline writes.
-
-Yes, I have a separate patch which does that and doesn't write emin and
-elow. I'd keep this one small for stable.
-
-I also tested this patch with dmem.low instead of dmem.min. On v7.4, 51M
-and 60M of 307M are left in two runs, with the patch all 307M.
-
-Rahul
+Yes that's valid. Will fix in v4.
