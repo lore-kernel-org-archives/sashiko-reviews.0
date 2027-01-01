@@ -1,61 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798771970;
-	b=qiTRudL+OEROspUqljdU31O0cn7WiO1OAeannv1xsA2s45yeYUh4mIgSGoOMYF+PIBjd
-	 oxNsqQWk55gafnn0aiGJilttMlwFYik7/vVw9KgOK1Xth7VgOVfUuvSs6lFlE5ziy2tPF
-	 ik3386/Q46DF+eUX4dx2oObrHwJTe5bCf63Hnl9ZiI1bZwnCX1WR9Xx+F6C1WZiH0Z1lZ
-	 e3wqT2Rk8MOq80z3N1Pjvu/tp7lwqLj9/zgYaBEkE/6aGJvU5PQIHpmdfougMnHdfwyyl
-	 /ot/Hj8NK2VWlxBQ9VZjaO/kgfDvqsJhPOeF4WNOZ4Ss1oSYLUwLWSWvLn5vILvgTWQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798771970;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:X-Priority:
-	 X-Mailer:In-Reply-To:References:X-NTES-SC:Content-Transfer-Encoding:
-	 Content-Type:MIME-Version:Message-ID:X-Coremail-Locale:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=kvgm4pPmCLhc/KeaEB17kqDkrFx8YBq5NQ7Kc+4VFVA=;
-	b=WOTVEsqhq1tveWtnN9BSg4EWyEOCUMoI0FJ0yVA9yDZV3aINr43ioGr9xFo5gEchJey7
-	 +EyuZe90NUNob85TnZrXWPgs/jWX9SfVrK7eU6o8D4x6L0i0iGozxqnCjB9VcoY6fOhv1
-	 xgR6Ex+eyMClTvzpBupDEqu8DK/LC+svelhzsESFgtovbyo5jSQo0gvB+fRBDDtzWSMIY
-	 FjqyViFB92AhhNL1Qf7cfT/5YRMg36uqVLPheRzZRXnTM5zjcfOi6oM1rFerSGO4R8Gfy
-	 kQInLWtXOY1f2XOqvf+sSdV+91HC2+7MqWQpZjvq/V/3AI1xg1iQw9fU5ifmPFyTQog==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=WeH2PIIk;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798773335;
+	b=G2LyGzVN5sRDTEKlA3WA7UGNPQ/HH54c69O0Lwewc1CV6SfpEroF9Fi7CHnRWnsabnrN
+	 hEndPbwHsQY8iGaQ9RG+C1fTSPMweIsWPwLdJytfN7jnmcW3t17YaGSzB7xrqqB0dUk0z
+	 UzTJ2xgOA3bG4ReuaPxE4H5p7GDfHAt7zngRnXS6HvT+XVIDNZWWJX2RybI/nY5BjJS4t
+	 jHVLYM+5M4aqmtWmYjMuDK3OXYxaHGolS99cUIfrktYjisoYdei3WBCIVT+EApbMgt/X5
+	 QOWAbl413CYUzB24DgjaXlLAcovYlrI5Y8Fpj0e/U5AtxvxSu5mvBXBb6z9Ah0O5oow==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798773335;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Content-Type;
+	bh=cuos2ClIvS3dwkaUVRg7xA1KhnOxZ08Gf0P+fnpuAPo=;
+	b=yVrXwpIS3Jhyusv3zF+YVDyBPxtjGR70kSueZp7FbXbn0Gn7PTqHAB/RgkpaoIjmDwNX
+	 0YBLlUYRKj3tH9tcFK+boe5+a2I11i/XkmYFUZj9g49lQtAQlRnlb1OwiE9/8aebt1HKd
+	 VBKOOXJJrcpK/RzLQ6nuvIotSXGILurWypCx73ancim3cPCiiQB8PIadx6RHCDx8b7/gF
+	 EnvPKyy4MmUrNwEAtO9qCtGWe2zL0uY9lpi5lruoleQ7yc7SB4aslx8zE0g7ncN9P4s81
+	 sxIZh4BVSZcqpMlREez69WuPZ/46yXbzIcJlDaI21rco25RtZUqLmQ7mpD9EUyC1gyw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zXaraBkA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.50
+Received: from mail-lf1-f50.google.com (mail-lf1-f50.google.com [209.85.167.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52A97606A31F
-	for <sashiko-reviews@lists.linux.dev>; Fri,  1 Jan 2027 02:52:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52A97606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56DE4606A683
+	for <sashiko-reviews@lists.linux.dev>; Fri,  1 Jan 2027 03:15:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56DE4606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=WeH2PIIk
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Date:From:To:Subject:Content-Type:MIME-Version:
-	Message-ID; bh=kvgm4pPmCLhc/KeaEB17kqDkrFx8YBq5NQ7Kc+4VFVA=; b=W
-	eH2PIIkp35xzGJiS0lpq/C0T42NaAUmqRBB7271X36EqBK33ETVwe0s8gkh3mt8I
-	bxIf7c77Rn7Lis1BUF6y4Pf3pW5VVQ6gz+Q7DOn3VK5fNDi8GkslZ0TnrnhObFE5
-	pKuBtLWV44K25eo2g5XTt1lojmwogbwsClfgAQoFZE=
-Date: Fri, 1 Jan 2027 10:52:35 +0800 (CST)
-From: =?GBK?B?wO7T07roIA==?= <dayou5941@163.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-raid@vger.kernel.org, yukuai@fygo.io
-Subject: Re:Re: [PATCH v6 4/12] md/raid10: reject discard when reshape is
- frozen
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2023.4-cmXT build
- 20260511(2e539873) Copyright (c) 2002-2027 www.mailtech.cn 163com
-In-Reply-To: <sashiko-outbox-294471@kernel.org>
-References: <20270101015837.38477-1-dayou5941@163.com>
- <20270101015837.38477-5-dayou5941@163.com>
- <sashiko-outbox-294471@kernel.org>
-X-NTES-SC: AL_Qu2SCvucvkEu4yeeZ+kckk4Wjug8Wcexufwj34NTc+MGpTvx3AAGeV9YE0nd8eCMMj+jsDqZVTle1O9jZLB44pImkQ+fAFl8KgHqCVCJrA==
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=GBK
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zXaraBkA
+Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c5c708750fso5375268e87.1
+        for <sashiko-reviews@lists.linux.dev>; Thu, 31 Dec 2026 19:15:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798773333; cv=none;
+        d=google.com; s=arc-20260327;
+        b=VwFsYOq/oLBoTXgJ65YT0GpwTpdaXlPahX0Ak3Swx1S3Sd9aaXQBlKujQYy8o2Ytwx
+         FQbUOsKIv1dcP1wskR9vAwMvB3fLnLq9ucoUGIlB7OiJKSvkaidJ+WyBHEWMt+AjQtPd
+         ouvthdE1jNd16m1YYOV1EszX9pWGidj4KBBmjbmddrNtwkwOzDNAJpU+AHxO5fXrecd4
+         4rBYbzfGfPtNbgqJOxIv62LQ2aBk66ZIX7L0R6kyZbFAsc72LjyIsM13XmoQKjg8nyZr
+         sIUi5MRSRQK12qBMxDt6FwrF1kWn1xMETnI0qDgSVPqa9wK0SCpnfMBFIUos2cLr5Y3S
+         miOQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :dkim-signature;
+        bh=cuos2ClIvS3dwkaUVRg7xA1KhnOxZ08Gf0P+fnpuAPo=;
+        fh=UuEIBvKRIq7mzKoTdrHfg8oBqEUwLmUXvEdzs9U2/e8=;
+        b=lX1qwQp5s5zxuCbv5nJcc5kvyUnOutMAzC5Vw197+mn+Nad9uwhyQ9q8iXCif1hzfH
+         a9toxomjf/fcvrqz6zN3M2IpDs2goypH9mGPcyTJ58mfgE+yMZ84hkqi8y387uYCTPmR
+         SnJbjyX1fCsaVCqMKvn0mCU1F+TKxY5f74Pn4zUGnag67fl/kTudyaLVtGkmic9o63C2
+         iAMg+oiZsKLwswkzt7ouXWr9xDlNlEri0EqUQrK5bOpa483N7JXKbdjhlWK0GIsuE5ZK
+         AX9F+wd/WsyYnnsBiAhLK4tDxLeq9dpuHjMEF2DyO4rJTDdpAowePdNw6nIT1bBqUpZU
+         eB5A==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798773333; x=1799378133; darn=lists.linux.dev;
+        h=content-type:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cuos2ClIvS3dwkaUVRg7xA1KhnOxZ08Gf0P+fnpuAPo=;
+        b=zXaraBkAy4IpJ6X+2wiiiJGylEQcTwidQaFuWUicxM6HjYxSylT/NdngKTbxNrclYl
+         YS6/WZp7Eqne8Hox0m4AnZD86kMaIHL/BIEBgGosTo7YtPnLjNKwshWesJWs7l5kr/QC
+         nd7+k0lMTnrg0yVOILnSRw4BKwIN2sYiuT0IxYdWhUNUjYHA5EEPlF+QI+079gnJAtvK
+         ARwJ2UIQ4oHia2vsF4iJ1VkwXisf3qSHnB8jUzDfhPt9SOZpjUGu403xUlL0H9SLPZbj
+         E1rqZ8/0CxfQ7CpAyraXvSPiW6S20rmE7d0k+WBWtKSpMxmSXQ5/csSI9I7p6bh/UPYJ
+         YqbQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798773333; x=1799378133;
+        h=content-type:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cuos2ClIvS3dwkaUVRg7xA1KhnOxZ08Gf0P+fnpuAPo=;
+        b=TA4NVPmE9fQymHkFpkQ9SlUNr7e0idux9xk6+AsZ2HoWPIDlRZYaL/FdIgqI5CySv7
+         HKstE/1k4fsDmyJLIv5Zi0VYMJR0XZmiQ9/heeNyhkgyGAuziapp5jLsCR9VesQuclpd
+         hivcfrXcueAAyIibrGzAfKHWgzEVLC6wDKvj2pLn6L8pbFkd0QYdjIxkErXTcK4dLtm1
+         btJGb4Ch8XmXpPdv5ils9KutKwi6YZTcLNztnJ9Jo6i48kM3LoYSY5pQX5IQrTbOUd0r
+         voJ80Oukbvq71aIYOqmiHDSOus5S7x+4TRAT4LcTnQS292sRbxGAyHakmI1qa0Uzw9U9
+         Kwhg==
+X-Gm-Message-State: AB4q+uGoeJFjabGbsCdp3BuL4IOi0epwMoriRlCUf4nWDPJoRoIp9gxl
+	/HhBSthrf9YgKXFFZueqH10gdkoc6BZMburqWFLZ73wu4iNG/7iGydbRwPhQvOF9EaubIyf945e
+	X8Ejq59jdmHCQi6E2Ca2SGHONbO+5Flja+QbyxfxH8A==
+X-Gm-Gg: AZFdTZftq1yCln08qlgZcTmh5c8DmSUHYPcJ3N9Csm9m7goqx2dSEEAnNHfn04PDwGZ
+	lh7b8p5AfCItS4ZBrsZq38oaVGpFuB6SojqL4fxNrMMGoY517P9Z7Ohh0sy6AzMTsedqwpqzl6X
+	U9jxq5lOzq4WHO/OAMdkKGuyEPOyXRbpxJYNXKUFxThjoZoTAvFuxEsDiqu5Hj/oM58c7mZtViO
+	H4OaOpMH7Qmy/hAGekHNh0sP9ycRbqKFlnwe23dtvaEuM0SYYpS++zmItr1E1Uvsvi5BEkmsY02
+	eo+364SS9bzbcWjVyGBOc+92K16o2bsUrlf00cL77aooMnLLC4YC+VJVNwhNLZiw8BF79O3aCuO
+	NSIxTJzAoSmaEQ2sKKwTD7enGRxkaYvcbIcpIlJOBu/2ke5Qu7fYLLOfj
+X-Received: by 2002:a05:6512:31d0:b0:5c5:7258:1459 with SMTP id
+ 2adb3069b0e04-5c5a40130b6mr7326016e87.53.1798773333164; Thu, 31 Dec 2026
+ 19:15:33 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -65,73 +102,16 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <1c17ba38.574.1a2cf29d83b.Coremail.dayou5941@163.com>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID:lSgvCgD3VwDzFDdr1u2OAA--.31839W
-X-CM-SenderInfo: 5gd103ivzuiqqrwthudrp/xtbC+hPpmGs3FPOwCgAA3Z
-X-Coremail-Antispam: 1U5529EdanIXcx71UUUUU7vcSsGvfC2KfnxnUU==
+References: <20270101020735.35066-2-jonathanzwierlein@gmail.com> <sashiko-outbox-294459@kernel.org>
+In-Reply-To: <sashiko-outbox-294459@kernel.org>
+From: Jonathan Zwierlein <jonathanzwierlein@gmail.com>
+Date: Fri, 1 Jan 2027 03:15:21 +0000
+X-Gm-Features: Aa3M54ocC2dQ11Dkbs5AbWMp1-K0rakgij0DIvfbycxotsaTgTw-y3yFfyoSWUI
+Message-ID: <CAP0cSYEywWoJS5fEAjabN09kW3+-8tmPrLeq=-mpg+Xd3ZO7eQ@mail.gmail.com>
+Subject: Re: [PATCH] ALSA: hda/realtek: Enable mute LED on HP Pavilion Gaming
+ Laptop 15-ec2xxx
+To: sashiko-reviews@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-CgoKCgoKCgoKCgoKCgoKCgpBdCAyMDI3LTAxLTAxIDEwOjI0OjA3LCBzYXNoaWtvLWJvdEBrZXJu
-ZWwub3JnIHdyb3RlOgo+VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBB
-SSByZXZpZXcgZm91bmQgMSBwb3RlbnRpYWwKPmlzc3VlIHRvIGNvbnNpZGVyOgo+LSBbTG93XSBt
-ZC9yYWlkMTA6IG9uZS1zaWRlZCBSRUFEX09OQ0UoY29uZi0+cmVzaGFwZV9wcm9ncmVzcykgcmFj
-ZXMKPiAgd2l0aCBwbGFpbiB3cml0ZXMKPi0tCj4KPmNvbW1pdCBjNzBmYmJmM2I5MTBhMzU3NDNl
-NmRkNDJhMGJmNzgxNDMzOTJmODIyCj5BdXRob3I6IExpIFlvdWhvbmcgPGxpeW91aG9uZ0BreWxp
-bm9zLmNuPgo+Cj5tZC9yYWlkMTA6IHJlamVjdCBkaXNjYXJkIHdoZW4gcmVzaGFwZSBpcyBmcm96
-ZW4KPgo+VGhpcyBjb21taXQgYWRkcyBhIGNvbmYtPnJlc2hhcGVfcHJvZ3Jlc3MgIT0gTWF4U2Vj
-dG9yIGNoZWNrIGFsb25nc2lkZQo+dGhlIE1EX1JFQ09WRVJZX1JFU0hBUEUgY2hlY2tzIGluIHJh
-aWQxMF9oYW5kbGVfZGlzY2FyZCgpIHNvIHRoYXQKPmRpc2NhcmQgcmVxdWVzdHMgc3RpbGwgZmFs
-bCBiYWNrIHRvIHJhaWQxMF93cml0ZV9yZXF1ZXN0KCkgd2hlbiBhCj5yZXNoYXBlIGlzIGZyb3pl
-bi4KPgo+PiBkaWZmIC0tZ2l0IGEvZHJpdmVycy9tZC9yYWlkMTAuYyBiL2RyaXZlcnMvbWQvcmFp
-ZDEwLmMKPj4gaW5kZXggNjJiYTg0NDI3MjdhZi4uMzJlNTUzYjQ3MGMzNyAxMDA2NDQKPj4gLS0t
-IGEvZHJpdmVycy9tZC9yYWlkMTAuYwo+PiArKysgYi9kcml2ZXJzL21kL3JhaWQxMC5jCj4+IEBA
-IC0xNTgzLDcgKzE1ODMsOCBAQCBzdGF0aWMgaW50IHJhaWQxMF9oYW5kbGVfZGlzY2FyZChzdHJ1
-Y3QgbWRkZXYgKm1kZGV2LCBzdHJ1Y3QgYmlvICpiaW8pCj4+ICAJdW5zaWduZWQgaW50IGVuZF9k
-aXNrX2luZGV4Owo+PiAgCXVuc2lnbmVkIGludCByZW1haW5kZXI7Cj4+ICAKPj4gLQlpZiAodGVz
-dF9iaXQoTURfUkVDT1ZFUllfUkVTSEFQRSwgJm1kZGV2LT5yZWNvdmVyeSkpCj4+ICsJaWYgKHRl
-c3RfYml0KE1EX1JFQ09WRVJZX1JFU0hBUEUsICZtZGRldi0+cmVjb3ZlcnkpIHx8Cj4+ICsJICAg
-IFJFQURfT05DRShjb25mLT5yZXNoYXBlX3Byb2dyZXNzKSAhPSBNYXhTZWN0b3IpCj4+ICAJCXJl
-dHVybiAtRUFHQUlOOwo+PiAgCj4+ICAJd2FpdF9iYXJyaWVyKGNvbmYpOwo+PiBAQCAtMTU5Miw3
-ICsxNTkzLDggQEAgc3RhdGljIGludCByYWlkMTBfaGFuZGxlX2Rpc2NhcmQoc3RydWN0IG1kZGV2
-ICptZGRldiwgc3RydWN0IGJpbyAqYmlvKQo+PiAgCSAqIENoZWNrIHJlc2hhcGUgYWdhaW4gdG8g
-YXZvaWQgcmVzaGFwZSBoYXBwZW5zIGFmdGVyIGNoZWNraW5nCj4+ICAJICogTURfUkVDT1ZFUllf
-UkVTSEFQRSBhbmQgYmVmb3JlIHdhaXRfYmFycmllcgo+PiAgCSAqLwo+PiAtCWlmICh0ZXN0X2Jp
-dChNRF9SRUNPVkVSWV9SRVNIQVBFLCAmbWRkZXYtPnJlY292ZXJ5KSkKPj4gKwlpZiAodGVzdF9i
-aXQoTURfUkVDT1ZFUllfUkVTSEFQRSwgJm1kZGV2LT5yZWNvdmVyeSkgfHwKPj4gKwkgICAgUkVB
-RF9PTkNFKGNvbmYtPnJlc2hhcGVfcHJvZ3Jlc3MpICE9IE1heFNlY3RvcikKPj4gIAkJZ290byBv
-dXQ7Cj4KPltTZXZlcml0eTogTG93XQo+Q2FuIHRoZSBsb2NrbGVzcyBSRUFEX09OQ0UoY29uZi0+
-cmVzaGFwZV9wcm9ncmVzcykgaGVyZSByYWNlIHdpdGggcGxhaW4KPndyaXRlcyB0byBjb25mLT5y
-ZXNoYXBlX3Byb2dyZXNzIGFuZCB0cmlnZ2VyIEtDU0FOIHdhcm5pbmdzPwo+Cj5Ob25lIG9mIHRo
-ZSB3cml0ZXJzIHRvIGNvbmYtPnJlc2hhcGVfcHJvZ3Jlc3MgdXNlIFdSSVRFX09OQ0UoKS4gIFdo
-ZW4gYQo+ZnJvemVuIHJlc2hhcGUgcmVzdW1lcywgbWRfc3RhcnRfc3luYygpIHNraXBzIG1kZGV2
-X3N1c3BlbmQoKSBhbmQgc3RhcnRzCj50aGUgc3luYyB0aHJlYWQgd2hpbGUgcmFpZDEwX2hhbmRs
-ZV9kaXNjYXJkKCkgaXMgYmV0d2VlbiBjaGVja2luZwo+TURfUkVDT1ZFUllfUkVTSEFQRSBhbmQg
-cmVhZGluZyBjb25mLT5yZXNoYXBlX3Byb2dyZXNzOgo+Cj5DUFUwICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgQ1BVMQo+cmFpZDEwX2hhbmRsZV9kaXNjYXJkKCkKPiAgdGVzdF9iaXQoTURf
-UkVDT1ZFUllfUkVTSEFQRSkKPiAgLyogY2xlYXI6IHJlc2hhcGUgaXMgZnJvemVuICovCj4gICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgbWRfc3RhcnRfc3luYygpCj4gICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICBzZXRfYml0KE1EX1JFQ09WRVJZX1JFU0hBUEUpCj4g
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAuLi4KPiAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgIHJlc2hhcGVfcmVxdWVzdCgpCj4gICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgIGxvd2VyX2JhcnJpZXIoY29uZikKPiAgUkVBRF9PTkNFKGNvbmYt
-PnJlc2hhcGVfcHJvZ3Jlc3MpCj4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-IGNvbmYtPnJlc2hhcGVfcHJvZ3Jlc3MgKz0gLi4uCj4gICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgIDwtLSBkYXRhIHJhY2UKPgo+QmVjYXVzZSByZXNoYXBlX3JlcXVlc3QoKSB1
-c2VzIHVubG9ja2VkIGNvbXBvdW5kIHVwZGF0ZXMgKCs9IC8gLT0pIGFmdGVyCj5sb3dlcl9iYXJy
-aWVyKGNvbmYpLCBLQ1NBTiByZXBvcnRzIGEgZGF0YSByYWNlIGV2ZW4gd2l0aCBkZWZhdWx0Cj5z
-ZXR0aW5ncy4gIE9uIGNsdXN0ZXJlZCBhcnJheXMsIHJhaWQxMF91cGRhdGVfcmVzaGFwZV9wb3Mo
-KSBhbmQKPnJhaWQxMF9zdGFydF9yZXNoYXBlKCkgYWxzbyByYWNlIHdpdGggYm90aCBjaGVja3Mg
-d2l0aG91dCBXUklURV9PTkNFKCkuCj4KPlVzaW5nIFdSSVRFX09OQ0UoKSBvbiB0aGUgd3JpdGVy
-cyB0byBjb25mLT5yZXNoYXBlX3Byb2dyZXNzIChpbmNsdWRpbmcKPnJlc2hhcGVfcmVxdWVzdCgp
-LCBlbmRfcmVzaGFwZSgpLCByYWlkMTBfc3RhcnRfcmVzaGFwZSgpLCBhbmQKPnJhaWQxMF91cGRh
-dGVfcmVzaGFwZV9wb3MoKSkgd291bGQgcGFpciB3aXRoIHRoZXNlIFJFQURfT05DRSgpIGNhbGxz
-LgoKPgoKVGhhbmtzIGZvciB0aGUgcmV2aWV3LgoKVGhlIGV4aXN0aW5nIHdyaXRlcnMgb2YgY29u
-Zi0+cmVzaGFwZV9wcm9ncmVzcyB1c2UgcGxhaW4KYWNjZXNzZXMsIGFuZCB0aGVyZSBhcmUgYWxy
-ZWFkeSBvdGhlciBsb2NrbGVzcyByZWFkZXJzIGluCnJhaWQxMC4KClRoaXMgcGF0Y2ggYWRkcyB0
-d28gbW9yZSByZWFkZXJzIGFuZCB1c2VzIFJFQURfT05DRSgpIGZvcgp0aGVtLiBIb3dldmVyLCBJ
-IGFncmVlIHRoYXQgdGhlIGNvcnJlc3BvbmRpbmcgd3JpdGVycyBzaG91bGQKYWxzbyBiZSByZXZp
-ZXdlZCBhbmQgYW5ub3RhdGVkIHdoZXJlIG5lY2Vzc2FyeS4KCkkgdGhpbmsgaXQgd291bGQgYmUg
-YmV0dGVyIHRvIGFkZHJlc3MgdGhlIGxvY2tsZXNzIGFjY2Vzc2VzCnRvIHJlc2hhcGVfcHJvZ3Jl
-c3MgY29uc2lzdGVudGx5IGluIGEgc2VwYXJhdGUgcGF0Y2guCgpUaGFua3MsCkxpIFlvdWhvbmcK
-Cj4tLSAKPlNhc2hpa28gQUkgcmV2aWV3IKGkIGh0dHBzOi8vc2FzaGlrby5kZXYvIy9wYXRjaHNl
-dC8yMDI3MDEwMTAxNTgzNy4zODQ3Ny0xLWRheW91NTk0MUAxNjMuY29tP3BhcnQ9NAo=
+That is true, I missed ALC245_FIXUP_HP_MUTE_LED_V2_COEFBIT. I have
+sent a V2 of the patch now.
