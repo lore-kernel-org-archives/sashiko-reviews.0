@@ -1,71 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.94.85.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798820948;
-	b=k8yx8s0v9na3PL+Ns2N+FBP7zAkoaa4O8Jq6fa+G8ts5uhWwrJRjCJXhsQy1hdktsEwW
-	 1zi+uXyI5hn50w8i2zCKTplgwNw6vBTmBhzc+oxLSrjQSJ0zQymz2S0do/PVM9GKwQobI
-	 a0sBWx5Jc7mMstzQJbiiUnKpsE0fF6VyTxS9nNEQCY64KmaZ9Tpr2ITA/YcaEYenQ6/OC
-	 3W9OHNQbRb/2fk8sMP1wuGiiAPvzDt+mKdzb1EMF16sM6PGvCLjtdnzcAKZrTLuAHCF15
-	 +dsSDPtzPmFLi2RoqeD3Slq7YW8CHDNAIcetrMJVvQQGmEdtmwtDmTixy4SuQSAZAxQ==
+	t=1798825209;
+	b=hdetlOTJzlcWv/jetcRS/gdKmbpE2CaKShroupAF9gGQZJORrHv10Pd0/+eaQy+IScnf
+	 Q6bkIK2xlmwpHyRJ2Tp7XcqYHCrDjrx5bm/LUbp+sROW4urUg7cLv8/R1opQZwmvRaP6U
+	 dBjsqXpkmIpm7QK+A5K6HLLzVjHAezpFTyMlYKDU6DyaPOVZRaKPWNeT1Yd0ROo8pvGwG
+	 W4gb1y4wzxsnFtfusUiHkZIQSbXTULDHMd6BedN8vvZ1XylQRHH5EG2FmHu8amQcoMSQY
+	 E16StJ5tblTxr12vX5kQ94kpGqcxwfZ8zBFIdyRYhvG1jZQ3srjRlpdjr7JTOjffmhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798820948;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Message-ID:
-	 In-Reply-To:References:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Priority:Importance:X-Mailer:
-	 X-Originating-Client:X-Rspamd-Queue-Id;
-	bh=ADng3Znf8CgDL14f0w9xH9fQ2QeXF8QWhVjfc1SVHFE=;
-	b=TbuEoqVbCLFZXZAP1X+uJTucvkJtAif1ZUs0G235NUK5cjJMB9E/kZtXYewXcIbRrANW
-	 ctPq1NJUuTdctzCEBp2eva4KlgZZR/YfuUekSzamtOhkiu04AgODa6TRcjH9wGBVuV2bI
-	 pgrK98Oo7u4EaX0i53sI3Dv7MmTq9Ir+9G5zEQ2kb+m9HvgQPC/Fw9P8+4QtF+mRswgEF
-	 vpFTJkZMFIdA3ir1LaHK4/SyfyXtdo6GqiHhmHguBVitKzbLmjlk0qToOYNk3+d/61XPz
-	 QqwpnqOt6vHuem/0PJ/eY55Fj39ouANBrhz/M3i7sMecna0UHcEh5JvIAZf6Qs973iw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798825209;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Synology-Virus-Status:
+	 X-Synology-Spam-Status:X-Synology-Spam-Flag;
+	bh=wEWZtx3gx4QZKcqYp2z18ogaELidzHD5B/jM/pDMqxc=;
+	b=bqU70AX3pYxGjTdB6tKBJ9ubte5aBu/Gknh6Lt41q9mCTK+INrlcwNxjz/+e5bqrFTX3
+	 S6xEe8El9FT4RU274rp1mlhxdu09LqFfLqcF1DTQL8D3LOC/17JXQ6RYd4HhI8/zxXPSF
+	 wYLiAtG8sE4z/YY56VjENWtj5eSSM8Y7/9SEK8lHAruvoWOQ5zmln1Z0QkR+x4kEHrzOK
+	 IG6annBvHDFrOYjP+nd1agPQwObdxjA8dVOIyvoaGDe9GVSuhgvYZLVWRlU3mJoo1UfNO
+	 KO6TTkNX2GTJ1+n8h2i/Fb2g8mhQSnJawuCQ0yC/V5KpmANOYXzoOic/+xdbctuGcSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hsal.es;
-	spf=pass smtp.mailfrom=hsal.es;
-	dkim=pass header.d=hsal.es header.i=@hsal.es header.a=rsa-sha256 header.s=MBO0001 header.b=sM5jSJO3;
-	arc=none smtp.remote-ip=80.241.56.152
-Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
+	dmarc=pass header.from=embeddedsolutions.hr;
+	spf=pass smtp.mailfrom=embeddedsolutions.hr;
+	dkim=pass header.d=embeddedsolutions.hr header.i=@embeddedsolutions.hr header.a=rsa-sha256 header.s=default header.b=hk1yxD9O;
+	arc=none smtp.remote-ip=85.94.85.137
+Received: from embeddedsolutions.hr (mail.embeddedsolutions.hr [85.94.85.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F826606A683
-	for <sashiko-reviews@lists.linux.dev>; Fri,  1 Jan 2027 16:29:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F826606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hsal.es
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hsal.es
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0A15606A31F
+	for <sashiko-reviews@lists.linux.dev>; Fri,  1 Jan 2027 17:40:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0A15606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=embeddedsolutions.hr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=embeddedsolutions.hr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hsal.es header.i=@hsal.es header.a=rsa-sha256 header.s=MBO0001 header.b=sM5jSJO3
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4k18QK5W9WzKvwD;
-	Fri, 01 Jan 2027 17:28:57 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hsal.es; s=MBO0001;
-	t=1798820937;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ADng3Znf8CgDL14f0w9xH9fQ2QeXF8QWhVjfc1SVHFE=;
-	b=sM5jSJO3d4vOgwjQPm4DQkk6rnn9g+PQGzfC2Oa6r3dzyWdFEQYXFGr4EM5n3JH54C/rRG
-	MFmoOiOxYZhb/nWiIId+WIrh+GDfV0OBVup/k+s7yQTjR/JPBQpq7qVAKAQyhylD1Q5fln
-	Z8ruFZ/wjifz3HTd7FA78M++z5o/y/0iQfRhhgGbc87s4Pwadh8V9yNXNl0hULMJZSYSsK
-	Mo+5neqC0UX99SFYy+hgOqSbpxt8zIe546//SA2KqkfCnJd6z8EhbkmrbOeSlNPQF5/+g9
-	Gc68oFOZdBgB+7VrNftU9/E0l6WZWBQMHWI18IL3JQj26qlPbbguz9qdul4b3w==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of hugo@hsal.es designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=hugo@hsal.es
-Date: Fri, 1 Jan 2027 16:28:57 +0000 (WET)
-From: Hugo Sales <hugo@hsal.es>
-To: sashiko-reviews@lists.linux.dev, sashiko-bot@kernel.org
-Cc: linux-pci@vger.kernel.org, "bhelgaas@google.com" <bhelgaas@google.com>,
-	"lukas@wunner.de" <lukas@wunner.de>
-Message-ID: <1072678948.266196.1798820937328@app.mailbox.org>
-In-Reply-To: <sashiko-outbox-294283@kernel.org>
-References: <20261231-pciehp-no-hotadd-in-suspend-v1-1-f177211a5855@hsal.es>
- <sashiko-outbox-294283@kernel.org>
-Subject: Re: [PATCH] PCI: pciehp: Don't add devices while the port is being
- suspended
+	dkim=pass (1024-bit key, unprotected) header.d=embeddedsolutions.hr header.i=@embeddedsolutions.hr header.a=rsa-sha256 header.s=default header.b=hk1yxD9O
+Received: from Minowboard.voljatel.hr (unknown [192.168.1.66])
+	by embeddedsolutions.hr (Postfix) with ESMTP id 6486B4563B78;
+	Fri,  1 Jan 2027 18:40:04 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=embeddedsolutions.hr;
+	s=default; t=1798825204;
+	bh=wEWZtx3gx4QZKcqYp2z18ogaELidzHD5B/jM/pDMqxc=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=hk1yxD9OiW1eBkpog6QYHzKsr3YmzoU+PFls9lX0ysaNRlslfjtscfty2D4ZN9iGS
+	 +eLplrbGwuclU9utcp43WookNUJgVdbg+LxlGYHdU12PFqk40uLZUospJluiowwCZf
+	 FCCg3xppXJEsiCxToIErZ409qT5eBvsHzKyCv66g=
+From: Darko Tominac <darko@embeddedsolutions.hr>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-ext4@vger.kernel.org,
+	Theodore Ts'o <tytso@mit.edu>
+Subject: Re: [PATCH] ext4: don't invalidate folios when delayed allocation fails
+Date: Fri,  1 Jan 2027 18:40:04 +0100
+Message-Id: <20270101174004.1533197-1-darko@embeddedsolutions.hr>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <sashiko-outbox-294876@kernel.org>
+References: <20270101165056.1470493-1-darko@embeddedsolutions.hr> <sashiko-outbox-294876@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -75,30 +63,25 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Priority: 3
-Importance: Normal
-X-Mailer: Open-Xchange Mailer v8.54.538
-X-Originating-Client: open-xchange-appsuite
-X-Rspamd-Queue-Id: 4k18QK5W9WzKvwD
+Content-Transfer-Encoding: 8bit
+X-Synology-Virus-Status: no
+X-Synology-Spam-Status: score=0.899, required 8, ARC_NA 0, FROM_HAS_DN 0, RCPT_COUNT_THREE 0, TO_DN_SOME 0, TO_MATCH_ENVRCPT_ALL 0, MIME_GOOD -0.1, __THREADED 0, BROKEN_CONTENT_TYPE 0, R_MISSING_CHARSET 0.5, MID_CONTAINS_FROM 0.5, RCVD_COUNT_ZERO 0, FROM_EQ_ENVFROM 0, MIME_TRACE 0, __NOT_SPOOFED 0, NO_RECEIVED -0.001
+X-Synology-Spam-Flag: no
 
-On 12/31/2026 9:39 PM WET, sashiko-bot@kernel.org wrote:
-> [Severity: Low]
-> Does this lockless READ_ONCE(ctrl->state) introduce a KCSAN data race with
-> plain writes to ctrl->state?
+On Fri, Jan 01, 2027 at 05:11:06PM +0000, sashiko-bot@kernel.org wrote:
+> Should mpage_discard_folio() leave mpd->start_pos pointing at the last
+> discarded folio?
 
-The race is benign. state is a single byte, and no_hotadd is set under
-state_lock before the wait, so a hot-add has either already set
-POWERON_STATE or sees no_hotadd. By default, KCSAN doesn't report this
-either (CONFIG_KCSAN_ASSUME_PLAIN_WRITES_ATOMIC=y).
+Right, it shouldn't. I only set it there because mpage_submit_folio()
+warns otherwise, and then never put it back.
 
-> Using WRITE_ONCE() for updates to ctrl->state and updating the @state_lock
-> comment in drivers/pci/hotplug/pciehp.h would keep the lockless read paired
-> cleanly.
+I tried it with 64 pages that can't be allocated. The tracepoint shows
+just the last one, and writeback_index ends up at 63 instead of 0. Nothing
+gets lost, writeback still finds the other pages when it wraps around,
+but the trace is simply wrong.
 
-pciehp already reads state without the lock in a few other places, so I'd
-rather not change all the writes in this patch. Bjorn, Lukas, I can add
-WRITE_ONCE() and update the comment in a v2 if you prefer that.
+Will fix it in v2. I'll wait a few days first in case there are more
+comments.
 
-Hugo
+Thanks,
+Darko
