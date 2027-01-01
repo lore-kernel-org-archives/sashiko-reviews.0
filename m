@@ -1,88 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.27.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798791180;
-	b=gF7cuWIso5K9F8qeFuY89vwJrsYY7dOCrJ74ahdFUVGbv3YaQrdx9gD/I19ZIVou/LY8
-	 EvaA0N7tKIIoxJ4EZ0k0YFuEy+T7bzXYlJa1BqtaeDxQl5JSBPKAwFcwTIf99oCElBGYp
-	 nkSew5AVmXQ8fSC2TMe4c97Ljo3DfGyFcPuyd1TwOALbl1avY6oCVV4xqWHG7pXAh+CDm
-	 CeAv0RwmhMkXlW1h6jpQLY6H8jrgr0ITgVh+0sd84mYT1PvjTPJtCTLWbGHvZ83U/O2l7
-	 VdOPUTp2VDSvcEBgs1R9v7U/X1vD+4kzi/xVhWIBNhDt0mqw/aWhSFdSWlEvi0EUitw==
+	t=1798793914;
+	b=ZEdoNP2lBTU0+CxR6IXj/80wkIprt6cub1NsEJ06HJcQnglBuAMT5XqwmszXOxynTH8S
+	 UtW8aUICZjxQnEuHU/dnK0fGa4c5w81EXfFFQUn4V0yMqgQ1Up6dmURUCu44MQcG4lyHv
+	 gLcBNZQYmFHAQNTqgufeRcSF2N6Z8NPAVUTA8p2hUcMHOs9WM9u9K+gv5jBXHoXt5y1UB
+	 KPBShhoLvddXEqAWYEbuXnWzgrsaHDJlCvuPEKx3CjbYd88Wgjx7u2g8X4QaZA9Ac0pH5
+	 YcLWX+5/pjotI79VV9XXgqO27WTyC3oPgyCAtM79CIKk4qsN6PlFI3+8lcAcYgkky9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798791180;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=naVM7ghvXrg5O5W9HN490tVnkftFoKMqnPvsXiTIZGE=;
-	b=cgod2iwD5ZW7oAb0lWGypE6fbKICAyRn6cguhf4o/IJckSpzo1Z4a5Ge9OeXkPFRyxEW
-	 8WqzVRz71aOav/OV+45NYI2y2U0V0Z0K5NicFGt1sr8Q3m6r1qQgzMnIvrDW+e+3kP43G
-	 TEtz8DLK1AMtOgVu576ErnTrpRRrmbQENy0sLCG+a9CJrtL+xDS0AZvNwKlv2atvHItME
-	 hbAB6mIbR5V9849SNRH+6otzLH9fXNPOi4i9nERC+cdmizYPVOkw1/ydmBMwykLG8fBk8
-	 Gb2uM6usvMjTVqvU7uCfmAoxk8r+W+Bgyg1zTGyEBpPn3iFRy/95rEeXPZ70ebWFtaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798793914;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-Virus-Scanned:From:To:
+	 Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Feedback-ID:X-SES-Outgoing;
+	bh=FsdYNh6pi/1hEuYBsB/cuFyoa4CE0R/zzfoRa2N3QQ4=;
+	b=pFS/9En0VhKQnokETmwW543ebtYgkw+k2DsjRFRrrYsh9pz+i0r12ecTT3H7zgz50Yk/
+	 bgvahsYN+bsmnEV2cQBxbnCSYx6LcOJIATP/spoo7JhDgzaZ3ftqXFM6Mn2RRYtxI7baz
+	 exI/JRnBApA7FMKfExpDJw6AkKLnwWeTHt9MEWbz0InfdMBcQ5BgcfzoeutS3Qz7CyUNx
+	 a/AquC7/kDStQxfoAnsLJBliEhjR3w0AuuuSVa5T71Z74l0xB3rO38+Ea14j3sBEwHtbw
+	 XvKoimQi6QGr+5Isf3dUvtn9FMDX/Bxg0H30B3Jzf9f8AscRrBN9cdhchPITv2C23vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=XxzfcjEe;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=retsim.com;
+	spf=pass smtp.mailfrom=us-west-2.amazonses.com;
+	dkim=pass header.d=retsim.com header.i=@retsim.com header.a=rsa-sha256 header.s=abaygg6onarqet2uti4t4yyiczbpngnf header.b=HJcgpGmf;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=nHFscEok;
+	arc=none smtp.remote-ip=54.240.27.116
+Received: from a27-116.smtp-out.us-west-2.amazonses.com (a27-116.smtp-out.us-west-2.amazonses.com [54.240.27.116])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0C37606A31F;
-	Fri,  1 Jan 2027 08:12:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0C37606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B40A8606A31F
+	for <sashiko-reviews@lists.linux.dev>; Fri,  1 Jan 2027 08:58:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B40A8606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=retsim.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=us-west-2.amazonses.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=XxzfcjEe
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 70170Tg33246151;
-	Fri, 1 Jan 2027 08:12:58 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=naVM7ghvXrg5O5W9HN490tVnkftFoK
-	MqnPvsXiTIZGE=; b=XxzfcjEezsitlnAKxz26DKhv1axeWE6mtPnk9h+jD7vqYm
-	5gcu8sX8aJxeXCG9xfz3C6x1Fv2Hu2yGWC3kCpoSVKG3axpafAEnZBbU7RGXNn2u
-	dQTti728Z/PBzY07sGt8LLZrI8FpwoqhRvQbaVcc2e5RqlRGUjtx1HxmnZWH1fL/
-	2lhVblyVKnkOKutoDsng7TovG9mkMjeVNiNAo4q2HEBEL6LKZMdYsU8eyosPFhI3
-	tPWaeh6cAdCTJ2xVcYCNFvc9Q/TQzTVXOsRM9LvSc718wtCa2/ECQIdWtNfBQbRh
-	zKbZWuEJuYPtEuRwj619JITXYxdAVj9yO0N3Q76g==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt30j4k0t-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 01 Jan 2027 08:12:58 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 7016nO9Y295873;
-	Fri, 1 Jan 2027 08:12:58 GMT
-Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jx4yr8hus-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 01 Jan 2027 08:12:58 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
-	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 7018CvPV19857968
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 1 Jan 2027 08:12:57 GMT
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 3497858056;
-	Fri,  1 Jan 2027 08:12:57 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id D69D458052;
-	Fri,  1 Jan 2027 08:12:55 +0000 (GMT)
-Received: from li-fbf77acc-29ba-11b2-a85c-e8e934f50a46.ibm.com (unknown [9.39.27.61])
-	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTPS;
-	Fri,  1 Jan 2027 08:12:55 +0000 (GMT)
-Date: Fri, 1 Jan 2027 13:42:52 +0530
-From: Gautam Menghani <gautam@linux.ibm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=retsim.com header.i=@retsim.com header.a=rsa-sha256 header.s=abaygg6onarqet2uti4t4yyiczbpngnf header.b=HJcgpGmf;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=nHFscEok
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=abaygg6onarqet2uti4t4yyiczbpngnf; d=retsim.com; t=1798793913;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=FsdYNh6pi/1hEuYBsB/cuFyoa4CE0R/zzfoRa2N3QQ4=;
+	b=HJcgpGmfrVaYoeBo/qLaNJaw8ZLPvBq7cummfw1VV+gCNpZLHRyEo5z9LRM+ja/m
+	mBxNxLjqB89Vw9h0WeWJr0IBPGv/NYx8dOcawDM/TjVSxOAzWiRQIDSxmf6+EEgWN7P
+	9IIYDLLFNTATZGy3MgjkQ9YUqFKtbX6vwNTUZZuA=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798793913;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:Feedback-ID;
+	bh=FsdYNh6pi/1hEuYBsB/cuFyoa4CE0R/zzfoRa2N3QQ4=;
+	b=nHFscEok1FOcKACE5oe7f0ZNToGZ2Dq6zGHA6cTYpbFcc3iGHxw6aSDB5RQUBRou
+	VBtpDlu0qBmji3HhSGhEM9/dw4jQmg40GVl23vJY+WMbR6SW5X3fTpAJ1TjYRthl2N/
+	4HfBI5jrygOe0uktzwVT72UebWHYgvDbhSycw7A8=
+X-Virus-Scanned: Debian amavis at 
+From: Lewis Lakerink <lewis@retsim.com>
 To: sashiko-reviews@lists.linux.dev
-Cc: kvm@vger.kernel.org
-Subject: Re: [PATCH v3 3/3] KVM: PPC: Book3s HV: Ensure reliable usage of
- latency counters
-Message-ID: <azdfoAfiQHewcMxA@li-fbf77acc-29ba-11b2-a85c-e8e934f50a46.ibm.com>
-References: <20261106153136.330165-1-gautam@linux.ibm.com>
- <20261106153136.330165-4-gautam@linux.ibm.com>
- <sashiko-outbox-201736@kernel.org>
+Cc: Lewis Lakerink <lewis@retsim.com>, Liam Girdwood <lgirdwood@gmail.com>, 
+	Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
+	Takashi Iwai <tiwai@suse.com>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+	Darren Ye <darren.ye@mediatek.com>, 
+	Cyril Chao <Cyril.Chao@mediatek.com>, 
+	Venkat Yadlapati <venkat.yadlapati@yahoo.com>, 
+	linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, 
+	linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH 1/2] ASoC: mediatek: common: Handle a failed resume in mtk_afe_resume()
+Date: Fri, 1 Jan 2027 08:58:33 +0000
+Message-ID: <010101a2d078e29d-28ac24e9-dc09-4463-91a9-fbec3bcbf2a0-000000@us-west-2.amazonses.com>
+X-Mailer: git-send-email 2.53.0.697.g625c4fb2daa
+In-Reply-To: <sashiko-outbox-294549@kernel.org>
+References: <20270101-upstream-mt8196-afe-v1-0-77616eb9d3d5@retsim.com> <20270101-upstream-mt8196-afe-v1-1-77616eb9d3d5@retsim.com> <sashiko-outbox-294549@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -92,119 +78,27 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-201736@kernel.org>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAxMDAzMSBTYWx0ZWRfXy0yg/BKPBfH2
- IRwHZqUHF4cvlNQKhC3nNl9BU7DHaLxctVcr6jJsPtgFY6olTMJYPt3aSZa6BjpR5CU2SeCtzox
- d1KvvXVXCJ6ZZXvr3MxeAzipnZWpC70=
-X-Proofpoint-GUID: 73D-mdo8Lk7z0sX0Sfca6ZWCNtv3oR5L
-X-Proofpoint-ORIG-GUID: 73D-mdo8Lk7z0sX0Sfca6ZWCNtv3oR5L
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAxMDAzMSBTYWx0ZWRfX6JEV0FHBNzOJ
- JR0aebBRp+npaPuBz6SHGwParZk6iOYqQOQGUTE3MZwQBv72KOAZdNyjWxbe8FFqwkHj906DVxt
- /ZcxD/cJk5CbDG3PjRBrawAREq/t7teD+IzL+p4CyzRm/BSn8LsCykMNfUt+5OTcjSAuyOxlhiX
- ENDGDm1gpgPcNLuIk2FvxL/vaRAAL3r9H5TE28NttNpNO4AOZb0kmDJ9qredoxbEzlqVRyinqky
- kpH/mpgJ1JKj7mMAO5PwjKp4la7sONKPgDGruU35grMqYizz04Tu1VIZ0V4De5pjkgd757S6DR8
- i8bZAQCOkPGpTZrSKnfE8Mzq2wZG2a8XadaqGepT7+bUG8IgWc9OGjWbMajFgvT1a9aBNiG2xDd
- YmfMyUJBklDAXsRwwb5a4ISrh4aC53wrCiPhOr/TCRDmpimEgrJKHE92fR4+K9BgOiOpdM9lMnR
- EIXR5C2ld/TNP4k7G2g==
-X-Authority-Analysis: v=2.4 cv=ScFi5fRu c=1 sm=1 tr=0 ts=6b37600a cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=kj9zAlcOel0A:10 a=YY_-XKmoFe4A:10 a=6gVrcd9FczAA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22
- a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8 a=6Ty1A5fuvr88wd2YzMgA:9 a=CjuIK1q_8ugA:10
- a=NWVoK91CQySWRX1oVYDe:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2027-01-01_02,2026-12-30_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1011 suspectscore=0 malwarescore=0 priorityscore=1501 bulkscore=0
- lowpriorityscore=0 adultscore=0 impostorscore=0 spamscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2701010031
+Content-Transfer-Encoding: 8bit
+Feedback-ID: ::1.us-west-2.jZ+gdeR9TqNTaB6Dq50UPG8S0IjuYZETsFsi7SlhF6Q=:AmazonSES
+X-SES-Outgoing: 2027.01.01-54.240.27.116
 
-On Fri, Nov 06, 2026 at 03:50:26PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] KVM: PPC: Book3S HV: u8 overflow in
->   kvmhv_set_l2_counters_status()
-> - [Medium] KVM: PPC: Book3S HV: l2_counters_enable underflow across CPU
->   hotplug
-> --
-> 
-> commit c5caaeddc35ba638841a3b81b1767bed8f97a3e3
-> Author: Gautam Menghani <gautam@linux.ibm.com>
-> 
-> KVM: PPC: Book3s HV: Ensure reliable usage of latency counters
-> 
-> This commit replaces the boolean assignment of l2_counters_enable in
-> kvmhv_set_l2_counters_status() with spinlock-protected increments and
-> decrements so the kvmppc_vcpu_stats tracepoint and vpa-pmu driver can
-> enable VPA latency counters concurrently.
-> 
-> > diff --git a/arch/powerpc/kvm/book3s_hv.c b/arch/powerpc/kvm/book3s_hv.c
-> > index 5fa6f93548add..e1bde3c6b0c4e 100644
-> > --- a/arch/powerpc/kvm/book3s_hv.c
-> > +++ b/arch/powerpc/kvm/book3s_hv.c
-> > @@ -4142,14 +4142,19 @@ int kvmhv_get_l2_counters_status(void)
-> >  		get_lppaca()->l2_counters_enable;
-> >  }
-> >  
-> > +static DEFINE_RAW_SPINLOCK(l2_counters_lock);
-> >  void kvmhv_set_l2_counters_status(int cpu, bool status)
-> >  {
-> > +	unsigned long flags;
-> > +
-> >  	if (!firmware_has_feature(FW_FEATURE_LPAR))
-> >  		return;
-> > +	raw_spin_lock_irqsave(&l2_counters_lock, flags);
-> >  	if (status)
-> > -		lppaca_of(cpu).l2_counters_enable = 1;
-> > +		lppaca_of(cpu).l2_counters_enable++;
-> 
-> [Severity: Medium]
-> Can lppaca_of(cpu).l2_counters_enable overflow here?
-> 
-> In struct lppaca, l2_counters_enable is a u8, while vpa_pmu_event_init()
-> places no upper bound on how many perf_sw_context events can be opened and
-> scheduled on the same CPU via vpa_pmu_add().  When 256 consumers enable
-> the counters on one CPU, l2_counters_enable wraps to 0, causing the
-> hypervisor to stop accumulating VPA latency counters and
-> kvmhv_get_l2_counters_status() to return 0 while active consumers are
-> running.
+On Fri, 01 Jan 2027 07:40:32 +0000, sashiko-bot@kernel.org wrote:
+> Does calling pm_runtime_set_suspended() here leak the generic PM domain
+> on drivers attached to a genpd, such as mt8173-afe-pcm?
 
-Yes, this is an edge case. Will fix in v4.
+From reading the code, only if nothing is playing or recording, and then
+only until the AFE is next used. There's more on that in my reply to
+patch 2.
 
-> 
-> >  	else
-> > -		lppaca_of(cpu).l2_counters_enable = 0;
-> > +		lppaca_of(cpu).l2_counters_enable--;
-> > +	raw_spin_unlock_irqrestore(&l2_counters_lock, flags);
-> >  }
-> >  EXPORT_SYMBOL(kvmhv_set_l2_counters_status);
-> 
-> [Severity: Medium]
-> Could lppaca_of(cpu).l2_counters_enable underflow across CPU hotplug?
-> 
-> kvmhv_counters_tracepoint_regfunc() and
-> kvmhv_counters_tracepoint_unregfunc() both iterate over
-> for_each_present_cpu(cpu) without CPU hotplug callbacks:
-> 
-> arch/powerpc/kvm/book3s_hv.c:kvmhv_counters_tracepoint_regfunc() {
-> 	for_each_present_cpu(cpu) {
-> 		kvmhv_set_l2_counters_status(cpu, true);
-> 	}
-> 	return 0;
-> }
-> 
-> If a CPU is hot-added via pseries_add_processor() while the
-> kvmppc_vcpu_stats tracepoint is enabled, disabling the tracepoint
-> decrements l2_counters_enable on that CPU from 0 to 255 (or drops an
-> active vpa_pmu event's reference), leaving the VPA counters enabled after
-> all users exit.  Conversely, hot-removing a CPU while the tracepoint is
-> active skips the decrement on that CPU when the tracepoint is later
-> disabled.
+> Can toggling pm_runtime_disable() and pm_runtime_enable() here race with
+> a concurrent snd_pcm_open() on another stream?
 
-No, cpus cannot be hotplugged / hotunplugged in the host if an LPAR has KVM enabled.
-So this scenario will never arise.
+In theory, but only around the moment the resume fails. Without this
+patch runtime PM thinks the AFE is on until every stream is closed, so
+any stream opened in that time is left with the AFE off too.
+
+pm_runtime_set_suspended() needs runtime PM to be disabled, so I'll
+leave it as it is.
+
+Thanks,
+Lewis
