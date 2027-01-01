@@ -1,55 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798798664;
-	b=v6WmtWbhOLy+QazsW4Ni6SdH09f0Aut3rghAGvTJLJJmJKphjvbeZPNfssGiSVJz8jR7
-	 ndFtN4V2TrsD++mPjzDnIGrV7VZvhO4IApWmJEMw/RvamoUXZLG0+18NM++DDNd1Fqhwg
-	 k1dsygOM5OQJ6HAQDZgSkoBd+e+FWsLduZUJgQWkoM8N1ZQTAD9NDxjn/GOYmdrZ5018a
-	 GndQQKTMLKOtb+TQCB/E5lbL12lZbAWCALj0EeCazSkMjKvVSIUqs5mMoGTgqqrit9qRE
-	 RBo46xKupi3lBrCn7CRMATPlENPv79QmjnZ/xnPeygq8UVgMfD2SX8m46DE8hfA0DEg==
+	t=1798801496;
+	b=qKTh0jCZBFeWWmZptBqxC8FhuqZ9XYYwq8sdAGltvXnM/pkkuMXBTaoC9WxgswMnpAYn
+	 yS7OQ+ytd5AssfPPVCk0djRR/RD32ygJ9v6S5kQ7rR4imIk2f8ml+EtPvcUrbwMGRkz5D
+	 cFsngcUnr/P64fLGq3O5YEe/xVJlY/rrD3PcCpxxe6Ou/wp9Qni7viHJNVgPqQZdLyrE9
+	 BKEFWEhoy6SWZDE/SqdnqfHp2tVCy47dJE2r9NeXuVoLe8TW2RtyTTMpqRMod1kxD3l3+
+	 +5DSrzd43FKaHJQ9TARqbG+mLfHCb7t1K2tQ11iCHugMm60714A7e2QOEGANosu18rA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798798664;
-	h=DMARC-Filter:Received:Received:Date:X-CM-HeaderCharset:From:To:Cc:
-	 Subject:X-Priority:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:X-CM-CTRLDATA:Content-Type:MIME-Version:
-	 Message-ID:X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:
-	 X-Coremail-Antispam;
-	bh=OzI3MN/lO9GpoGsy28ng1J5VwFiO725Of1hgP18cXHU=;
-	b=2jb+3haUWH0DhzmPaMRpTXHybxwJtvv2wxsbhP39Le67bUOOwgLssj5bJClnUlFEerD0
-	 cBEKeIErvtJP7fnKB0KyEX+X47BE8R4xHO7d9v/wlcvxNfZ9aNIGLZs1xHrlH55Bxt1Es
-	 QDsOLSwIhc59/rA6CKyHKVGywOG22/I9pXt/TxmIY1PqeGRK2uIoDKzKczTWq33A+KrV1
-	 PVqrk6nJ86epQT9dzvokAVjaDtb4S4gqAkyqw3j3nq2hxB/GfsQidkWIChDcvJAoQMSOG
-	 QzdmCDQWii9e8O71nuAB54SMPuJZrr6Z76rciy+PR5OBAk3scJcrwJ+zmw3jFN0zxhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798801496;
+	h=Received:DKIM-Signature:Date:From:To:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=UkSQ2IS7/bDrVENdvWTDyzW6iTetDeq6JCiyjIpEoBw=;
+	b=yM2A+mrMFLOMPVG+4UyOU2fFkE3TesyJthKeFJF1jqPLvwdjlpNoq7pL/vHtiWs6FAT4
+	 0aQFgisK+A5H5TkwvQwG5AqblLW4EOngQgB4fp6aY+DrTkyJhtXNSkXEHt66aXZXS1+gd
+	 g7R8pT+yuAsvWHwqPrzZEZDEAY/F+lOytOx1FAc8vR6CYThVpCp3FuMkpHqkZKxt5yWcY
+	 W3ermCE+OkPLwkbMtuT91/etBoC43DNiT5lvWFwWzSluEjFgD3UZA7WdhwhvT4EYHsf3N
+	 hXchSFBeOzifdYeAVdfsZwB3mY7Y50HZwIlmiocdgtKNDuHGtum4VmorECL/I4FQVaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E6B5C606A31F
-	for <sashiko-reviews@lists.linux.dev>; Fri,  1 Jan 2027 10:17:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6B5C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [218.93.99.165])
-	by gateway (Coremail) with SMTP id _____8DxVrU+fTdrWQ0uAA--.29141S3;
-	Fri, 01 Jan 2027 18:17:34 +0800 (CST)
-Received: from chenhuacai$loongson.cn ( [218.93.99.165] ) by
- ajax-webmail-front1 (Coremail) ; Fri, 1 Jan 2027 18:17:34 +0800 (GMT+08:00)
-Date: Fri, 1 Jan 2027 18:17:34 +0800 (GMT+08:00)
-X-CM-HeaderCharset: UTF-8
-From: =?UTF-8?B?6ZmI5Y2O5omN?= <chenhuacai@loongson.cn>
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VSBh6YQy;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92BDF606A31F
+	for <sashiko-reviews@lists.linux.dev>; Fri,  1 Jan 2027 11:04:56 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VSBh6YQy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A42FD1F000CA
+	for <sashiko-reviews@lists.linux.dev>; Fri,  1 Jan 2027 11:04:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798801496;
+	bh=UkSQ2IS7/bDrVENdvWTDyzW6iTetDeq6JCiyjIpEoBw=;
+	h=Date:From:To:Subject:References:In-Reply-To;
+	b=VSBh6YQy7ObVkYBafWNBSQiuxgWcIVawSfacL7wy3Af8tV48cR4/wLJldBvTJczUS
+	 NDHauTRDBjxjOWJKWhCE329duR2PGn74Nwx/2t/Ayxujd9SewDZlgYqqrDH+H10uIq
+	 QWgFQP+Rg+8V/hM8nF7emUww/b7rps0IxW7uEgY2WAEXFaVwoebMrB/KSQP+BQbZwE
+	 +/JUFQoOZb9IIJHZGwJRtj7THFjJPouYPqywfU2OE/AXsPdFQ4oEb3k8fLtL1pxjxq
+	 ZtXb1cXNkgntZ+QTkoySyuOFDkGj29PsbEVMlBn6y32pbTFXxaCgLlhizwFZrGJxza
+	 voniI1viZK9ZA==
+Date: Fri, 1 Jan 2027 13:04:52 +0200
+From: Mike Rapoport <rppt@kernel.org>
 To: sashiko-reviews@lists.linux.dev
-Cc: linux-gpio@vger.kernel.org, chenhuacai@kernel.org
-Subject: Re: Re: [PATCH] gpio: loongson-64bit: Normalize labels in
- loongson_gpio_chip_data
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2024.3-cmXT6 build
- 20250609(354f7833) Copyright (c) 2002-2027 www.mailtech.cn loongson
-In-Reply-To: <sashiko-outbox-292819@kernel.org>
-References: <20261230124346.3230485-1-chenhuacai@loongson.cn>
- <sashiko-outbox-292819@kernel.org>
-Content-Transfer-Encoding: base64
-X-CM-CTRLDATA: Ormv32Zvb3Rlcl90eHQ9NTExNjo2MTg=
-Content-Type: text/plain; charset=UTF-8
+Subject: Re: [PATCH 29/39] mempool: don't export mempool_free_bulk() to
+ modules
+Message-ID: <azeIVAC-0H8kLrSg@kernel.org>
+References: <20261230-mm-drop-unused-exports-v1-0-2b0dde337b57@kernel.org>
+ <20261230-mm-drop-unused-exports-v1-29-2b0dde337b57@kernel.org>
+ <sashiko-outbox-294217@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -59,132 +57,26 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <3a580efd.cb4c.1a2d0c13a88.Coremail.chenhuacai@loongson.cn>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID:qMiowJBxj+A+fTdrtcEBAA--.1092W
-X-CM-SenderInfo: hfkh0x5xdftxo6or00hjvr0hdfq/1tbiAgETBms3GYQBdAABsj
-X-Coremail-Antispam: 1Uk129KBj93XoW3GF45tFW7ZFWUtF1UtFy3WrX_yoW7WFWUpr
-	ZIvw1rKr1rJF13CryDZr17CFWIk395tF9FvFsrK34Svr9Iqwn8XFWUAF15ua9rArWUAr1D
-	XrZ8KFZrX3WDC3cCm3ZEXasCq-sJn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
-	0xBIdaVrnRJUUUBYb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r106r15M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_
-	Jr0_Gr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27wAqx4
-	xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0Ex4A2jsIE14v2
-	6r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACY4xI67k04243AV
-	AKzVAKj4xxM4xvF2IEb7IF0Fy26I8I3I1l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Y
-	z7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zV
-	AF1VAY17CE14v26r1Y6r17MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4l
-	IxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCw
-	CI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UMVCEFcxC
-	0VAYjxAxZFUvcSsGvfC2KfnxnUUI43ZEXa7IU8njjPUUUUU==
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-294217@kernel.org>
 
-SGksIFNhc2hpa28sCgo+IC0tLS0t5Y6f5aeL6YKu5Lu2LS0tLS0KPiDlj5Hku7bkuro6IHNhc2hp
-a28tYm90QGtlcm5lbC5vcmcKPiDlj5HpgIHml7bpl7Q6MjAyNi0xMi0zMCAyMDo1NDowNCAo5pif
-5pyf5LiJKQo+IOaUtuS7tuS6ujogIkh1YWNhaSBDaGVuIiA8Y2hlbmh1YWNhaUBsb29uZ3Nvbi5j
-bj4KPiDmioTpgIE6IGxpbnV4LWdwaW9Admdlci5rZXJuZWwub3JnCj4g5Li76aKYOiBSZTogW1BB
-VENIXSBncGlvOiBsb29uZ3Nvbi02NGJpdDogTm9ybWFsaXplIGxhYmVscyBpbiBsb29uZ3Nvbl9n
-cGlvX2NoaXBfZGF0YQo+IAo+IFRoYW5rIHlvdSBmb3IgeW91ciBjb250cmlidXRpb24hIFNhc2hp
-a28gQUkgcmV2aWV3IGZvdW5kIDMgcG90ZW50aWFsCj4gaXNzdWVzIHRvIGNvbnNpZGVyOgo+IC0g
-W0hpZ2hdIGdwaW86IGxvb25nc29uLTY0Yml0OiByZW5hbWluZyBjaGlwIGxhYmVscyBicmVha3Mg
-dXNlcnNwYWNlIEFCSQo+ICAgYW5kIHN0YWJsZSBydWxlcwo+IC0gW01lZGl1bV0gZ3BpbzogbG9v
-bmdzb24tNjRiaXQ6IHVuZGlzY2xvc2VkIExTN0EyMDAwIHJlbmFtZSBhbmQKPiAgIG9mZi1ieS1v
-bmUgbnVtYmVyaW5nCj4gLSBbTG93XSBncGlvOiBsb29uZ3Nvbi02NGJpdDogbWlzc2luZyBGaXhl
-cyB0cmFpbGVycyBmb3IgZHVwbGljYXRlIGxhYmVsCj4gICBmaXhlcwo+IC0tCj4gCj4gY29tbWl0
-IDEzZTIxMWE0MDM4NzUzNWJiNGMzNTNmNGJiMDE4MmFjOTc1YjYzNzEKPiBBdXRob3I6IEh1YWNh
-aSBDaGVuIDxjaGVuaHVhY2FpQGtlcm5lbC5vcmc+Cj4gCj4gPiBncGlvOiBsb29uZ3Nvbi02NGJp
-dDogTm9ybWFsaXplIGxhYmVscyBpbiBsb29uZ3Nvbl9ncGlvX2NoaXBfZGF0YQo+ID4KPiA+IExT
-MkswNTAwIGhhcyB0d28gZ3JvdXBzIG9mIEdQSU9zIGFuZCBMUzJLMjAwMCBoYXMgdGhyZWUgZ3Jv
-dXBzIG9mIEdQSU9zLgo+ID4gSG93ZXZlciwgYWxsIGdyb3VwcyBvZiB0aGUgc2FtZSBTT0NzIGhh
-dmUgdGhlIHNhbWUgbGFiZWxzLCB3aGljaCBtYXkKPiA+IGNvbmZ1c2UgZ3Bpb19kZXZpY2VfZmlu
-ZF9ieV9sYWJlbCgpLiBTbyB1c2UgZGlmZmVyZW50IGxhYmVscyBmb3IgdGhlbS4KPiA+IFVudGls
-IG5vdyB0aGVyZSBpcyBubyBjb25zdW1lcnMgdXNlIGdwaW9fZGV2aWNlX2ZpbmRfYnlfbGFiZWwo
-KSBvbiB0b3AKPiA+IG9mIHRoaXMgZHJpdmVyLCBzbyB3ZSBoYXZlIHRoZSBjaGFuY2UgdG8gY2hh
-bmdlIGxhYmVscy4KPiA+Cj4gPiBCVFcsIGNoYW5nZSAibHMya19ncGlvL2xzN2FfZ3BpbyIgdG8g
-ImxzMmsxMDAwX2dwaW8vbHM3YTEwMDBfZ3BpbyIgZm9yCj4gPiBjb25zaXN0ZW5jeS4KPiA+Cj4g
-PiBDYzogPHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+Cj4gPiBTaWduZWQtb2ZmLWJ5OiBIdWFjYWkg
-Q2hlbiA8Y2hlbmh1YWNhaUBsb29uZ3Nvbi5jbj4KPiAKPiBbU2V2ZXJpdHk6IExvd10KPiBJZiB0
-aGUgZHVwbGljYXRlLWxhYmVsIGNoYW5nZXMgYXJlIGtlcHQgYXMgYSBidWcgZml4LCBzaG91bGQg
-dGhpcyBpbmNsdWRlCj4gRml4ZXMgdGFncyBmb3IgdGhlIGNvbW1pdHMgdGhhdCBpbnRyb2R1Y2Vk
-IHRoZSBkdXBsaWNhdGUgbGFiZWxzPwo+IAo+ICAgRml4ZXM6IDNmZWI3MGE2MTc0MCAoImdwaW86
-IGxvb25nc29uOiBhZGQgbW9yZSBncGlvIGNoaXAgc3VwcG9ydCIpCj4gICBGaXhlczogNDRmZTc5
-MDIwYjkxICgiZ3BpbzogbG9vbmdzb24tNjRiaXQ6IEFkZCBtb3JlIGdwaW8gY2hpcCBzdXBwb3J0
-IikKT0ssIEkgd2lsbCBhZGQgdGhlbS4KCj4gCj4gPiBkaWZmIC0tZ2l0IGEvZHJpdmVycy9ncGlv
-L2dwaW8tbG9vbmdzb24tNjRiaXQuYyBiL2RyaXZlcnMvZ3Bpby9ncGlvLWxvb25nc29uLTY0Yml0
-LmMKPiA+IGluZGV4IDE5N2Y4MjFkNTI3NzkuLmQyZDBiMjQxNTQ3N2MgMTAwNjQ0Cj4gPiAtLS0g
-YS9kcml2ZXJzL2dwaW8vZ3Bpby1sb29uZ3Nvbi02NGJpdC5jCj4gPiArKysgYi9kcml2ZXJzL2dw
-aW8vZ3Bpby1sb29uZ3Nvbi02NGJpdC5jCj4gCj4gWyAuLi4gXQo+IAo+ID4gQEAgLTM5Nyw4ICsz
-ODgsMTcgQEAgc3RhdGljIGNvbnN0IHN0cnVjdCBsb29uZ3Nvbl9ncGlvX2NoaXBfZGF0YSBsb29u
-Z3Nvbl9ncGlvX2xzMmswNTAwX2RhdGExID0gewo+ID4gIAkuaW50ZW5fb2Zmc2V0ID0gMHg5OCwK
-PiA+ICB9Owo+ID4gIAo+ID4gK3N0YXRpYyBjb25zdCBzdHJ1Y3QgbG9vbmdzb25fZ3Bpb19jaGlw
-X2RhdGEgbG9vbmdzb25fZ3Bpb19sczJrMTAwMF9kYXRhID0gewo+ID4gKwkubGFiZWwgPSAibHMy
-azEwMDBfZ3BpbyIsCj4gPiArCS5tb2RlID0gQklUX0NUUkxfTU9ERSwKPiA+ICsJLmNvbmZfb2Zm
-c2V0ID0gMHgwLAo+ID4gKwkuaW5fb2Zmc2V0ID0gMHgyMCwKPiA+ICsJLm91dF9vZmZzZXQgPSAw
-eDEwLAo+ID4gKwkuaW50ZW5fb2Zmc2V0ID0gMHgzMCwKPiA+ICt9Owo+IAo+IFtTZXZlcml0eTog
-SGlnaF0KPiBEb2VzIHJlbmFtaW5nIHRoZXNlIGNoaXAgbGFiZWxzIGJyZWFrIHVzZXJzcGFjZSBB
-Qkk/Cj4gCj4gbG9vbmdzb25fZ3Bpb19pbml0KCkgYXNzaWducyBjaGlwX2RhdGEtPmxhYmVsIHRv
-IGdwaW9fY2hpcC5sYWJlbCwgd2hpY2gKPiBncGlvbGliIGV4cG9zZXMgdG8gdXNlcnNwYWNlIHRo
-cm91Z2ggR1BJT19HRVRfQ0hJUElORk9fSU9DVEwgKHVzZWQgYnkKPiBsaWJncGlvZCB0b29scykg
-YW5kIC9zeXMvY2xhc3MvZ3Bpby9ncGlvY2hpcE4vbGFiZWwuICBDaGVja2luZyBvbmx5IGZvcgo+
-IGluLWtlcm5lbCBncGlvX2RldmljZV9maW5kX2J5X2xhYmVsKCkgY2FsbGVycyBtaXNzZXMgdXNl
-cnNwYWNlIGNvbnN1bWVycwo+IHRoYXQgbWF0Y2ggY2hpcHMgYnkgbGFiZWwuCkkgaGF2ZSBjaGVj
-a2VkIGxpYmdwaW9kIGl0c2VsZiBhbmQgaXQgaGFzIG5vIHJlZmVyZW5jZSB0byBncGlvLWxvb25n
-c29uLTY0Yml0LiBBbmQgdGhlcmUgaXMgbm8gcHVibGljIHVzZXJzcGFjZSBjb25zdW1lcnMgYXQg
-bGVhc3QgaW4gcG9wdWxhciBMaW51eCBkaXN0cmlidXRpb25zLgoKPiAKPiBJbiBwYXJ0aWN1bGFy
-LCBsczJrX2dwaW8gYW5kIGxzN2FfZ3BpbyBoYXZlIGJlZW4gZXhwb3NlZCBzaW5jZSBjb21taXQK
-PiA3OTQ0ZDNiN2ZlODYgKCJncGlvOiBsb29uZ3NvbjogYWRkIGdwaW8gZHJpdmVyIHN1cHBvcnQi
-KSB3aXRoIG5vCj4gZHVwbGljYXRlcywgc28gcmVuYW1pbmcgdGhlbSBicmVha3MgQUJJIGZvciBu
-byBmdW5jdGlvbmFsIGJlbmVmaXQuCj4gUmVuYW1pbmcgdGhlIG11bHRpLWdyb3VwIGxhYmVscyBh
-bHNvIGFsdGVycyBuYW1lcyBpbiByZWxlYXNlZCBrZXJuZWxzLgpUaGVyZSBpcyBubyBpc3N1ZSBy
-ZXBvcnRzIGFib3V0IHRoZSBkdXBsaWNhdGUgbmFtZXMsIGl0IGlzIGFsc28gYSBwcm9vZiB0aGF0
-IHRoZXJlIGlzIG5vIHB1YmxpYyBjb25zdW1lcnMuCgo+IAo+IFNpbmNlIG5vIGNvbnN1bWVyIGN1
-cnJlbnRseSBoaXRzIHRoZSBkdXBsaWNhdGUtbGFiZWwgaXNzdWUgYW5kIHRoZSBwYXRjaAo+IGlu
-Y2x1ZGVzIGNvc21ldGljIHJlbmFtZXMsIENjOiA8c3RhYmxlQHZnZXIua2VybmVsLm9yZz4gYWxz
-byBkb2VzIG5vdAo+IG1lZXQgdGhlIHN0YWJsZSBrZXJuZWwgcnVsZXMgYW5kIHdvdWxkIGJyZWFr
-IHVzZXJzcGFjZSBsYWJlbHMgYWNyb3NzCj4gc3RhYmxlIHVwZGF0ZXMuCldlIHRyZWF0IHRoZSBj
-dXJyZW50IGlzc3VlIGFzIGEgYnVnLCBzbyBpdCBzaG91bGQgQ2Mgc3RhYmxlLgoKPiAKPiBbIC4u
-LiBdCj4gCj4gPiAgLyogTFM3QTIwMDAgY2hpcHNldCBHUElPICovCj4gPiAgc3RhdGljIGNvbnN0
-IHN0cnVjdCBsb29uZ3Nvbl9ncGlvX2NoaXBfZGF0YSBsb29uZ3Nvbl9ncGlvX2xzN2EyMDAwX2Rh
-dGEwID0gewo+ID4gLQkubGFiZWwgPSAibHM3YTIwMDBfZ3BpbyIsCj4gPiArCS5sYWJlbCA9ICJs
-czdhMjAwMF9ncGlvMCIsCj4gPiAgCS5tb2RlID0gQllURV9DVFJMX01PREUsCj4gPiAgCS5jb25m
-X29mZnNldCA9IDB4ODAwLAo+ID4gIAkuaW5fb2Zmc2V0ID0gMHhhMDAsCj4gPiAgCS5vdXRfb2Zm
-c2V0ID0gMHg5MDAsCj4gPiAgCS5pbnRlbl9vZmZzZXQgPSAweGIwMCwKPiA+ICB9Owo+ID4gIAo+
-ID4gIC8qIExTN0EyMDAwIEFDUEkgR1BJTyAqLwo+ID4gIHN0YXRpYyBjb25zdCBzdHJ1Y3QgbG9v
-bmdzb25fZ3Bpb19jaGlwX2RhdGEgbG9vbmdzb25fZ3Bpb19sczdhMjAwMF9kYXRhMSA9IHsKPiA+
-IC0JLmxhYmVsID0gImxzN2EyMDAwX2dwaW8iLAo+ID4gKwkubGFiZWwgPSAibHM3YTIwMDBfZ3Bp
-bzEiLAo+ID4gIAkubW9kZSA9IEJJVF9DVFJMX01PREUsCj4gPiAgCS5jb25mX29mZnNldCA9IDB4
-NCwKPiA+ICAJLmluX29mZnNldCA9IDB4OCwKPiA+ICAJLm91dF9vZmZzZXQgPSAweDAsCj4gPiAg
-fTsKPiAKPiBbU2V2ZXJpdHk6IE1lZGl1bV0KPiBTaG91bGQgdGhlIExTN0EyMDAwIGxhYmVscyBt
-YXRjaCB0aGUgMS1iYXNlZCBEVCBjb21wYXRpYmxlIG51bWJlcmluZwo+IGluc3RlYWQgb2YgdXNp
-bmcgMC1iYXNlZCBzdWZmaXhlcz8KSW4gRFQgY29tcGF0aWJsZXMsIGxzMmswNTAwIGFuZCBsczJr
-MjAwMCBhcmUgMC1iYXNlZCB3aGlsZSBsczdhMjAwMCBpcyAxLWJhc2VkLgoKPiAKPiBJbiBsb29u
-Z3Nvbl9ncGlvX29mX21hdGNoW10sIGxvb25nc29uLGxzN2EyMDAwLWdwaW8xIG1hcHMgdG8KPiBs
-b29uZ3Nvbl9ncGlvX2xzN2EyMDAwX2RhdGEwIGFuZCBsb29uZ3NvbixsczdhMjAwMC1ncGlvMiBt
-YXBzIHRvCj4gbG9vbmdzb25fZ3Bpb19sczdhMjAwMF9kYXRhMS4gIFVzaW5nIGxzN2EyMDAwX2dw
-aW8wIGFuZCBsczdhMjAwMF9ncGlvMQo+IG1ha2VzIGxzN2EyMDAwX2dwaW8xIHJlZmVyIHRvIGxv
-b25nc29uLGxzN2EyMDAwLWdwaW8yIChBQ1BJIEdQSU8pLgpZb3UgYXJlIHRhbGtpbmcgYWJvdXQg
-RFQsIHdoeSByZWZlciB0byBBQ1BJIEdQSU8/IEJ1dCBhbnl3YXksIGJvdGggMC1iYXNlZCBhbmQg
-MS1iYXNlZCBhcmUgYWNjZXB0ZWQgZm9yIG1lLgoKPiAKPiBBbHNvLCB0aGUgY29tbWl0IG1lc3Nh
-Z2UgbWVudGlvbnMgcmVuYW1pbmcgTFMySzA1MDAgYW5kIExTMksyMDAwIGxhYmVscywKPiBidXQg
-b21pdHMgdGhpcyBMUzdBMjAwMCBsYWJlbCBjaGFuZ2UuClllcywgY29tbWl0IG1lc3NhZ2Ugc2hv
-dWxkIGJlIGNoYW5nZWQuCgpIdWFjYWkKCj4gCj4gLS0gCj4gU2FzaGlrbyBBSSByZXZpZXcgwrcg
-aHR0cHM6Ly9zYXNoaWtvLmRldi8jL3BhdGNoc2V0LzIwMjYxMjMwMTI0MzQ2LjMyMzA0ODUtMS1j
-aGVuaHVhY2FpQGxvb25nc29uLmNuP3BhcnQ9MQoNCg0K5pys6YKu5Lu25Y+K5YW26ZmE5Lu25ZCr
-5pyJ6b6Z6Iqv5Lit56eR55qE5ZWG5Lia56eY5a+G5L+h5oGv77yM5LuF6ZmQ5LqO5Y+R6YCB57uZ
-5LiK6Z2i5Zyw5Z2A5Lit5YiX5Ye655qE5Liq5Lq65oiW576k57uE44CC56aB5q2i5Lu75L2V5YW2
-5LuW5Lq65Lul5Lu75L2V5b2i5byP5L2/55So77yI5YyF5ous5L2G5LiN6ZmQ5LqO5YWo6YOo5oiW
-6YOo5YiG5Zyw5rOE6Zyy44CB5aSN5Yi25oiW5pWj5Y+R77yJ5pys6YKu5Lu25Y+K5YW26ZmE5Lu2
-5Lit55qE5L+h5oGv44CC5aaC5p6c5oKo6ZSZ5pS25pys6YKu5Lu277yM6K+35oKo56uL5Y2z55S1
-6K+d5oiW6YKu5Lu26YCa55+l5Y+R5Lu25Lq65bm25Yig6Zmk5pys6YKu5Lu244CCIA0KVGhpcyBl
-bWFpbCBhbmQgaXRzIGF0dGFjaG1lbnRzIGNvbnRhaW4gY29uZmlkZW50aWFsIGluZm9ybWF0aW9u
-IGZyb20gTG9vbmdzb24gVGVjaG5vbG9neSAsIHdoaWNoIGlzIGludGVuZGVkIG9ubHkgZm9yIHRo
-ZSBwZXJzb24gb3IgZW50aXR5IHdob3NlIGFkZHJlc3MgaXMgbGlzdGVkIGFib3ZlLiBBbnkgdXNl
-IG9mIHRoZSBpbmZvcm1hdGlvbiBjb250YWluZWQgaGVyZWluIGluIGFueSB3YXkgKGluY2x1ZGlu
-ZywgYnV0IG5vdCBsaW1pdGVkIHRvLCB0b3RhbCBvciBwYXJ0aWFsIGRpc2Nsb3N1cmUsIHJlcHJv
-ZHVjdGlvbiBvciBkaXNzZW1pbmF0aW9uKSBieSBwZXJzb25zIG90aGVyIHRoYW4gdGhlIGludGVu
-ZGVkIHJlY2lwaWVudChzKSBpcyBwcm9oaWJpdGVkLiBJZiB5b3UgcmVjZWl2ZSB0aGlzIGVtYWls
-IGluIGVycm9yLCBwbGVhc2Ugbm90aWZ5IHRoZSBzZW5kZXIgYnkgcGhvbmUgb3IgZW1haWwgaW1t
-ZWRpYXRlbHkgYW5kIGRlbGV0ZSBpdC4gDQoNCg0K
+On Thu, Dec 31, 2026 at 07:49:04PM +0000, sashiko-bot@kernel.org wrote:
+> > diff --git a/mm/mempool.c b/mm/mempool.c
+> > index 6c9f89c3f48ed..0709bb227a91f 100644
+> > --- a/mm/mempool.c
+> > +++ b/mm/mempool.c
+> > @@ -702,7 +702,6 @@ unsigned int mempool_free_bulk(struct mempool *pool, void **elems,
+> >  
+> >  	return freed;
+> >  }
+> > -EXPORT_SYMBOL_GPL(mempool_free_bulk);
+> 
+> [Severity: Low]
+> Should EXPORT_SYMBOL_GPL(mempool_alloc_bulk_noprof) be removed as well?
 
+Yep.
+
+-- 
+Sincerely yours,
+Mike.
