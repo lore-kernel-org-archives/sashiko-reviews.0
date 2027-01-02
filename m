@@ -1,93 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.203
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798896872;
-	b=wrMjGbgRS9WAB+2qKGztdBPIJpZtqG1BC1n3PMawEe+6oqhM2ePeYWMhS9T/99WGSKtT
-	 G8UHczxNLisVcMfifADNNoVhkEekM2R+qMJXkvC6jXOt8F2dYbj1OIYgaZiWW9fJeZtwr
-	 yS0QkfDgv0zunmVSzYaSXNqIURpoysUHCxUHYElDzeqlOBubdGqj+97y9IRB93QGrY/Uy
-	 PyGcVBDJsDrXNMDBbttnIqWLtq92S1Wom5+Kfr3FhYM45XEn33t1AagmW7L1ur8vu7elk
-	 m9TdDRTpx9UMGL0BnJBWtf9nmhhTk60BZhuAs+SgGRMnPuGtjv78EMqMkEb5pOIBQ8Q==
+	t=1798896875;
+	b=1FlnhuO72RZfscVKnMY9UwAmaZAEivKJVBkV4x36i007sS1apMgUuijM+Y6jsJN5cDxY
+	 odBrKV3XvOd544SZMrgW6WmvC3Zf352REo2ugPUryC3IyuIZYCVjwzyzOSzH0dh98QdzO
+	 RVvLCRqF/tD76UJFiLwX30p7PwO2xDUNr8urBflorxbgmjZWp4nT3QBtCuqNsPdDHZ669
+	 ymudZFyDdQeLnoh6iyRenloQW8zuD0nSjfiiMlagOuRDJFThr8aviHaM6t1uXRor4kd1j
+	 3AmbdGHY412u+IQN2VGLWHUE5RzWtQMuY0Pytp6UYACnzFIwDVm8pHfahnwumDhadbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798896872;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798896875;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=zLkbJAqzMFYW5Mrk1YHSYDMR0r9peMwwViY7uyllU6o=;
-	b=c3OQBjKsBUaJhGgaUeR0QsamIfqSh/VFFx6PARQaxFQH+CkQURXyhccDndzNz2YLulfI
-	 x8gG47LjaHlapm72TMFbt+Cw1Ngsb8brlOMDXDs1VTcb8Hf1pOzu/e3tJgfUxsYxYavS3
-	 WIeuSHDWbdoKo2ulTtqJ0hArHZ2U3xc1AWfXoZL21QRkcUL4tdRd3tIjFBiUXT8R1XoEo
-	 n5bmyPV14zn7B1omoHtsotsUsxGK5ccEbJ/e6uFF9Bk/XpkgHmorVIWfp939qg3AC4HVR
-	 09Cxjvu6bQ8l1lCVt0ZLWIIJpqZbLLe4lp+NJR8pQeChyO+b5Pw5OeJ6jKCSMLxzx1g==
+	bh=QxByw4W9RezY+XOb/UUjzo2DG2pjVVmSNDEmkmJX2d8=;
+	b=HGcfyAKe3SrEoZb01dQJ+Zzw6mehL0989uiDoqVHhJq0NKYo/SjHLTiRmvKP52naKbdV
+	 Uv/9wKKT/20RD+LXDJMBT2xMKUxsQakJbDs4Zcr5xfyaGiwuZJuaIG6SpBSpxF0kqoCDO
+	 hGlAMiARvM6WIlgWoPMwIUuJVPY/iSTpu4ZGp450xQl861gIU5okYAbYd72HckYane3Jw
+	 B42PsmC4VimswGUNZSXHhmdW6tnJygdKoa/mPx/PdaVnH/uZllPZ4jD8w9GLGmGJcRhM+
+	 F+ezrzduYB6rpK75OO99o/TrOOhFWEHhfvglkzzXEfKYdVVcmtBM7hcAuG1wLRCegnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="XvJe/jcf";
-	arc=none smtp.remote-ip=74.125.231.136
-Received: from mail-oo2-f8.google.com (mail-oo2-f8.google.com [74.125.231.136])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sDrE3FJc;
+	arc=none smtp.remote-ip=74.125.231.203
+Received: from mail-oi2-f11.google.com (mail-oi2-f11.google.com [74.125.231.203])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BCFA606A684
-	for <sashiko-reviews@lists.linux.dev>; Sat,  2 Jan 2027 13:34:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BCFA606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67D0D606A683
+	for <sashiko-reviews@lists.linux.dev>; Sat,  2 Jan 2027 13:34:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67D0D606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XvJe/jcf
-Received: by mail-oo2-f8.google.com with SMTP id 46e09a7af769-868850a710aso634540a34.0
-        for <sashiko-reviews@lists.linux.dev>; Sat, 02 Jan 2027 05:34:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sDrE3FJc
+Received: by mail-oi2-f11.google.com with SMTP id 5614622812f47-591a460c1c0so2091885b6e.0
+        for <sashiko-reviews@lists.linux.dev>; Sat, 02 Jan 2027 05:34:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798896871; x=1799501671; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1798896874; x=1799501674; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=zLkbJAqzMFYW5Mrk1YHSYDMR0r9peMwwViY7uyllU6o=;
-        b=XvJe/jcf1PRX15O9GsriP5OJFxuQ2JJye5r06okzmYDLuHGFpU3msmMSb8taerhObm
-         qJ3bj/d+gRT3ghFajP+pgxnbpcMJgAuRDZqD6Lybu5yOGWVUwwzm4VyNPoZkK3JNk/Ll
-         GApBDeQmpvKMcji6mnqQQb2xx1p7SS0gYUisChvXhAv2Yi8DqOMd75ab9QRSkgyxCW55
-         Cp/tas6WHtO3RY4BnlWRkfnQLYabQJzy8nX+J0rhJtFpjN3IBApGfzSHd3vZgg+yrbNA
-         FzbnD7AM61cWCFlsGx3xzxYaKNgJvk7Gjprqm3UxzfphsTm3t+7c3Cubr//AVFhGkOLK
-         N16g==
+        bh=QxByw4W9RezY+XOb/UUjzo2DG2pjVVmSNDEmkmJX2d8=;
+        b=sDrE3FJcd31kYqyYb/IZCUv5ZteGLqK9JM0TXmjEFGHH5mLonwLSM960Yzcg6YYSQ4
+         2TREGIWxxvaBBAE8CiDQ9zLDB3yKX9KxwAgAhDNNrcYh9o7jOJtpFCKpQqk3KRxmzDCG
+         lfqQTD9o2RiWKK6871F7LhjZy8BEP/EfK5lLa+kzHQgYL0taZd/c1YWKfWtlayZl8VRW
+         wsdAmXFPZveUv3NMsma/lOmFZZyOn5rIplVFz2OblqAVdMnPMYYskXAhb4rg43Xg1yVZ
+         SoaaWexctG6jwLix8tZ324bOK+gAHhgVdeOS+LDWHR0FM1Bibn/zgljqW2Kmq+GDKGYL
+         6zXQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798896871; x=1799501671;
+        d=1e100.net; s=20260707; t=1798896874; x=1799501674;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=zLkbJAqzMFYW5Mrk1YHSYDMR0r9peMwwViY7uyllU6o=;
-        b=jibyR0G00nVOWP/1sX+iXV2MMq4DmlhUeRtq9YEnKdymi+/Ce/mDPS5TK4BWhxyoDI
-         6hIhEepuVwyz/Vo+B5DlPUlBrqhxwKBv64664D7D3fSnVAyLbbSRZ6aJ7sfTXKqX6CBK
-         ffPUnbnAQ2Ucp2ZTkfhXHFKy7oDiur9RaknFKs6Bs5NK37UokNaXsP8XJEtLBKABidFZ
-         z/Ef25NAimCZKGkibHJ5bFhjcrRAL5KNKVv7qjNX3auMZLshd+bwXa3TV45h3tKLps7W
-         dIrVghM21lclK2oExxdPiJ3fU/4KWbf56dSBTjGXe3lbirftkxfIVWgiJ3XKepWyAIPg
-         hFsQ==
-X-Gm-Message-State: AB4q+uEabFGr0a+HS/A1S051zfS/Wezx6LiC2/WMpsEBmzqRHVcQevNq
-	gFltN+iSzI9u3K1JYHbCvFsD+SPnbeNpKhiZqqSiFtIp4QPU5ajPj67MA27TqiBgHY4=
-X-Gm-Gg: AZFdTZe2SG5voIBtVGuJ78e6Tep+pWrNFMT9xIrqobZaIALVR+Zlrc7ZpsNJXw3+oY4
-	8A/XWpeZvz0UEVP8sY8Sr7jJxwIVwz7vOuC4oN6eJSXDrNh4kuZcXf6GaO6VDJFGgDAIN4GZjhU
-	P9PIzHZC9KxICbwvzAZTU/KWxa5gkUwzh4R0YbElE/IY1FDbqc64wBvDrS0+WSuvzw7Nch9gYsT
-	a8g/lJAI817BjBuzlB8n1SBASsgpgXZsi192prU/qjgCPJAVJmxWixftJS9jNjmoDE7vbroyDpG
-	RuU5Rz+8wWPDMavmRvWIRh/GuUV1QrlWh6bwMV4CNS5eCSL/UVXT9sCTY2rkNHU+7tBPFMR68we
-	rnSyGvWEleln+sHh4bwUlXDdkz4hMUq+yj1L2IYLixogRCKD0voNfsrO//OeFZ9/mdp2fgz8ivG
-	9HlEuyoy9udBMOGFgEYzbPuta1yl44NY/iOU74g5RbFgSs4hPKQxVXoucqPXDvvTxx9aG9XSkg8
-	Fo1L0oln99QirRSfkJoGIofozw/vD4PTEU1bbgXoOEYfXezE0bxcmwifsb+Ep7p6tNHDQ+zebnr
-	kWRcmwfyF/kmozUEWvLpdDj9CsUPwfT3W6/gA3pE7pPC/lTRSFR5OIi6Z//NQh/6XTd/j36M8LQ
-	XoBL7vERZonRkSsJcpC1ucPm56Zcgv++mDUHNP8550fjaJiGHm0h5xcmb
-X-Received: by 2002:a05:6830:270b:b0:866:5447:78e5 with SMTP id 46e09a7af769-86683fd9596mr29806003a34.6.1798896871126;
-        Sat, 02 Jan 2027 05:34:31 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:2::])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1ab7besm40307661a34.5.2027.01.02.05.34.29
+        bh=QxByw4W9RezY+XOb/UUjzo2DG2pjVVmSNDEmkmJX2d8=;
+        b=QDZf3UeGcPLim9nLTznMxFMW5WUmt0nkXO1jgiQS69ek/v9CM1uCj5Etx+02tsb8pu
+         OmNRmT1y98kv+zYSjmtjGPuCu78T0NM4xba65EplnBt015ug97imCom386fkXPvt8ffq
+         lCsZKJ662rMRSGxE7yYpgzdBa6C60iiyPmHoZUs6bNnJQR+hrBcYRsz0CVTiqq6lvwz3
+         sl2+NeThpoyfsQTnEDFSgs45hbXaDX5BgYExs1UVAqTiIjyhDYco/MfYxKb4zlA6rH8w
+         02uwaf8H4IYvLTk74IxPGmCFFiMJCxRSUAwLPK1LP/oLK/zXaCEqBmqRvHcvE/JA8miY
+         zW7g==
+X-Gm-Message-State: AB4q+uGcfwlKhpMfLyWW2Fh3vctFqhYQaPsBMMq+4a8zvJ/HqQ3fx5ZI
+	SOLSr8qq3O7T115xhl3Lpq6g8PE6bb3K8n9ZiMwW5WFpSLx7NkpUu8FYCmZk64rgQ3A=
+X-Gm-Gg: AZFdTZe04/dmgLZ2TcjZwERgS2XYdifjzVPOsU569eB/+4fpsRgFunWoF+fVGdNfonN
+	7lkGiOqaZgduPuAX5os1DcqPdY8N0wxPoRjfpewyifWMvgt1uqA4rpzY3xExDpfUzkdIaoXshnj
+	K59yiEF4LatUAcJ/M5rqDclq4S3ZkTUNPintYdjyX/mu/ahSY25q5L0gPhMcjPXjAIji8Wz+GiK
+	gLxNH2pA00vLhMuAlhvxBREvxip24CPEOOofpopg6XYNqFXdDl3qAP99rfnjkQc8N4mt5Pxd+X3
+	48/KlUjPy+AJBoFqePCGWwg/CDKBtbj/zvtkDB50qBNCUcL8dQ2F11dNmkfiA3AGWmbCWGuBApD
+	m9fd4NpiIdVQtsmdX6poMArTUL2Aad2DLadqmk5WtSvQrmzyI4Qc/dYEe10yKWnjgJG4W128658
+	V3WDt52kTPw1FV93HWWrJND4R7Vp7wcN7NjrRl9YeKvjYfgcTxMCfZ9OovqB66Gtcc8CI+W9xS9
+	OP9TLkiOc5+FTbnzm6BFWD0zB8NBzeynuTnYyQEDdAlgX/0cWhF+os7EXSygBYA1Led8y3w4eGl
+	LhjLIgPYIjikrbizXGj9dO8WzpNsxzmqKBvmy02FNzi+7jVpRy1Cv3FhnhGm00YL8fflaYSQ/o1
+	LmIWqhOyw7Da1fjJvdjP489iRzcJUaWhf57z9j+V0E3qW5yWajPG2fWkb
+X-Received: by 2002:a05:6808:14c2:b0:580:87c6:877 with SMTP id 5614622812f47-589a2d4062cmr30791805b6e.26.1798896874194;
+        Sat, 02 Jan 2027 05:34:34 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:6::])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-587d1da5a05sm28088152b6e.1.2027.01.02.05.34.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 05:34:30 -0800 (PST)
+        Sat, 02 Jan 2027 05:34:32 -0800 (PST)
 From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: bpf@vger.kernel.org
-Subject: Re: [PATCH bpf-next v3 07/10] libbpf: Support overwritable ring buffers in the record API
-Date: Sat,  2 Jan 2027 14:34:29 +0100
-Message-ID: <20270102133429.801732-25-memxor@gmail.com>
+Subject: Re: [PATCH bpf-next v3 09/10] libbpf: Add ring__new() and ring__free()
+Date: Sat,  2 Jan 2027 14:34:31 +0100
+Message-ID: <20270102133431.801732-26-memxor@gmail.com>
 X-Mailer: git-send-email 2.53.1
-In-Reply-To: <sashiko-outbox-293052@kernel.org>
-References: <cover.1798645332.git.memxor@gmail.com> <4e05a3a6cb476401a94f1a06f2d0a61b95ad0c69.1798645332.git.memxor@gmail.com> <sashiko-outbox-293052@kernel.org>
+In-Reply-To: <sashiko-outbox-293044@kernel.org>
+References: <cover.1798645332.git.memxor@gmail.com> <602f792f392f5c9c4a6a6f251e3f3d69ea04862a.1798645332.git.memxor@gmail.com> <sashiko-outbox-293044@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -100,42 +100,15 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Wed Dec 30, 2026 at 5:17 PM CET, sashiko-bot wrote:
+On Wed Dec 30, 2026 at 5:11 PM CET, sashiko-bot wrote:
 > [...]
-> Can ringbuf_overwrite_next() reuse the cached r->prod_pos instead of
-> loading r->producer_pos with smp_load_acquire() on every call?
+> Should the error return paths in ring__new() use libbpf_err_ptr() instead
+> of assigning errno directly and returning NULL?
 
-It could, but the check after the header load has to read producer_pos
-anyway, so dropping the first load mostly moves the cache miss to the
-second one. Starting each call from a fresh producer position also
-means there is no cached value that can go stale after the consumer is
-lapped or after ring__rewind(), which keeps this path easier to reason
-about.
-
-> [...]
-> Separately, ring__invalidated() calls smp_rmb() right before
-> ringbuf_pos_valid(), which executes another smp_load_acquire(r->producer_pos)
-> and discards prod_pos (and similarly in ring__release() after loading len).
-> A plain READ_ONCE(*r->producer_pos) suffices there on weakly-ordered CPUs.
-
-True for ring__invalidated(). ringbuf_overwrite_next() does need the
-acquire in the helper, though, because the producer position loaded
-there decides whether the next header can be read. I'd rather keep one
-helper for the check than have two flavours of it. It costs an acquire
-load instead of a plain one on arm64 and nothing on x86.
-
-> [...]
-> Can this unbounded retry loop livelock under high-rate producers?
-
-I don't think so. A pass is retried only when a new reservation lands
-between a handful of loads, and the loop is done as soon as one pass
-gets through, like a seqcount reader. Reading the oldest record of a
-full ring is a race with the producers by design in this mode, and the
-caller's own loop around ring__invalidated() has the same property
-with a much longer window.
-
-If the retries were bounded, ring__next() would return NULL on a ring
-that still has records and the caller would have to loop instead, so
-the spinning would only move up a level.
+I followed ring_buffer__new() and user_ring_buffer__new() in the same
+file here, they both return errors as "return errno = EINVAL, NULL;".
+libbpf_err_ptr() does the same thing, it sets errno and returns NULL,
+so there is no difference in behaviour and I'd rather keep the
+constructors in this file consistent.
 
 > [...]
