@@ -1,47 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798889822;
-	b=R8BcoWQpz6v2MWtDUs5Kec2ffiZZ088r4VNAHQ8oBtahOBxDKuDutQGVi8Zm0/bMqy6Q
-	 n6WxI6TGVKODzXPC/wNHq5dJs7ReM29ovBPFvno/e9UPKS8ZeU5TP3K56EfpjKJrIoQLA
-	 8cVchHHyUFmOgMfKX1hL+FneX2tM7rAzGwBR0qzXX8HkK0ih6g+2CUdi4xvBRYN74Dktb
-	 bU6lnUP5HmD6pqpTgddTHOXU8ShsFC2/CB6CZ94EFMjCSzXPqBB92IGEXjM00aRIvGTVT
-	 OIxiihsbSE3HrCGCcBzZszesv4MRM5IbUQNshANzhWVejn2IA1YpHtPj69lX2tkeHHg==
+	t=1798893479;
+	b=XLnUnrH+LwLPN3aHW3bakYwivpdMpQN41qrzrZl6677g51fB4q8mCmmhkXNwgCS7X6xW
+	 GyOZSHuDaUkyoyYy0rJMly5w1yMMH8mhx5t0gBP2vI2MgOIY9RzZ2U+SK/0ydTjOHSzkM
+	 LpH6wsNl/dU5U9xB7JQkFgHVwiPEdQbDAkKeySWjwqJP/cCSYVvddd1sfS+Xn9qieycZZ
+	 GPtEsRA/8uNT8809XE1sqwTPDooR4526NvmrBsbrh8aRmy9Gg7qrW0P96CkjHcT5w7UoI
+	 alfSL8BaVRnlrzM1R8axAIhfdp+4+jUDepiSYJzfEtfqLdsjrn0AAWnY5EwXEdOtA5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798889822;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:DKIM-Signature;
-	bh=tMmOb+kfrvX/DSFWuoGlsvJr42A5ORbZ0X0FlgLSBpY=;
-	b=gyM8NwxuXCHDdfD8acAg3x5kJmVsjipA/fnMOsIoTi/fpPRXIJeVHY7dz50fiQUR+j0w
-	 hNc8GHGtX16rWrz1MauzZqMMO+OI/9o9UFVpaX2TcfNe/MJxA+fiVxlE9+3NoY3lFYFmK
-	 5wBGjDFTMKO37YfEbpOxx6iYHrmVj/QgAI8gVRtbuGSguhBKtVfm1L0LtI3YnwIslNOO1
-	 NKqPqE0TK76YcnEba3XlybCLZHOapUHui/gM3lKmRkVRR/33eSnHq4isNu4Ml+BaLrAZg
-	 g6DbvlJZuvjg1xyzZab2U2GWOzLv3JVrGHXVciPT1En5sb79fC639DHrnREbjivb8Qg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798893479;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=chigdwGFWhLuw28ifwuI318IppocR+HnSLMJ94g6brM=;
+	b=NKMSlUvyxIzzk8GjJaef6zkBVQwE3b118e/54Y7JPMzK5DwXJFU921HsC8D3+lnBClYQ
+	 8X9dXkPt/mw8r16/dN3db35FGh823/MsEWqfMIRnrmBgGFGhR009smaMIfKfPCp+tsagV
+	 IXmWdjlG8gAC9qUe4ENeAwGGGj21le91zGD1sdLXwLZPVOxgV6NFxov0PArD0uIqCdsfl
+	 KzPVSKDCGfGNBRTTn1cCY+j/dQTZhY+EUpDveouWAFC3HSv8vfuUoJRVvBS6RGW94cCdK
+	 xC7w5disloXoYw6pINIOvK60yp+bpgXeTgbACK9u+oShWhfhoubOxSz0HOyZjvastQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=molgen.mpg.de;
-	spf=pass smtp.mailfrom=molgen.mpg.de;
-	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b="lJ/u9oLB";
-	arc=none smtp.remote-ip=141.14.17.11
-Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vXeYCPjx;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D56B9606A31F;
-	Sat,  2 Jan 2027 11:37:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D56B9606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82DAA606A685
+	for <sashiko-reviews@lists.linux.dev>; Sat,  2 Jan 2027 12:37:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82DAA606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=lJ/u9oLB
-Received: from [192.168.2.221] (p5dc554f8.dip0.t-ipconnect.de [93.197.84.248])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 1DD6E4C0E00F26;
-	Sat, 02 Jan 2027 12:36:56 +0100 (CET)
-Message-ID: <207faac7-9100-4f97-bb83-ec44d4ae9473@molgen.mpg.de>
-Date: Sat, 2 Jan 2027 12:36:54 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vXeYCPjx
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bf4d6d11e4so6311485e9.2
+        for <sashiko-reviews@lists.linux.dev>; Sat, 02 Jan 2027 04:37:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798893478; x=1799498278; darn=lists.linux.dev;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=chigdwGFWhLuw28ifwuI318IppocR+HnSLMJ94g6brM=;
+        b=vXeYCPjx5WcrRpvUBNk6Vrb6DeFNZWz864USzGFA6NuWtL4lIDsH8E9B3/u9MUfFYL
+         Im9D6OZgSxgcRWOsEO/OCjxviXRnOxM9zpsJ9ei+nJpmHVG45CZnstHOblxlbnBZbiL3
+         iTyL+QiF+wfdHK6jc0O9kvouYGkaYQM1/EWk9uDFU5515qeqr21DyoEbK+3DBxoBLPp/
+         3KxU8e+ep+9rZpw30ajyXxto1WHbNCwu6RYo2P1ZWrp0wYs1skXibohtVqAd9Iu8wWt/
+         4iXqn2hM1u08YX3WLGANR1V3Voo9G2sUVp7mt0scYP9bwh9a1OoyAv5w6a3dhfCNj4JL
+         CXlQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798893478; x=1799498278;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=chigdwGFWhLuw28ifwuI318IppocR+HnSLMJ94g6brM=;
+        b=tSEKqVv80fud7g9Lm+EPShOv68WtwgtRpt4F1ReIX543EmMwyKsY0XEfNLLTVMxWZA
+         GV1CqwlKawkcFses9dMz/cbHTa2TATvddpS1N0kiAdiK4lbW5mrlLHxUBXhbylE6/MvK
+         Pf/EdN0u50+XvjY9udT+4ZF0iO9QbbAYEGuCKuAIZ34K17DhGhbfursNJSNpKS8H4wU6
+         GPigDRWFjcSkbZFzCBsSTtzm8Rx641DXc5cT0S/pv7YIrmmWq38Kf2PEjn4X3DwbztG7
+         N0F28XfXP2ZzRaTyBpncPYppknnH7Dw3DHU36I/aKMQYQcQeQid8zfMbbn77vW/TuEyt
+         CXRA==
+X-Gm-Message-State: AB4q+uHipOflYni/GKCzsQHzTJYkDmnUsPvXYAtMu53KWgsyNfIbnLjj
+	YIYrcBecR/YIh9KXXvFwDxBUM3b0Xwxw868hLx+MT/E0yICNaKdGYuqU
+X-Gm-Gg: AZFdTZeT/6VURtkbVTpeBDd1eWZhFXxZREOGpakmzx6zMVObedB5HiyY83P1RZAiq8K
+	W+Kn3c2jkRaDxl8Dzn5ubmxSJCdsAuaDWuDqzxNLT1UWznxMcZe5Nxg7CwT5HwwtxFAzjehws1o
+	box8V9t2hLPKgN7LmedNDHsr7X8j66yBVwbS3SxRJDr/x/BeywLD/YDKdjXwRM/4Dd2zHSz6rKV
+	rG7LaKWNVUVtjBArHGS0zcSBTbAq38wtKrgVBq+JCx3vHxczBKCodo3/DPTRi4DS0nm/1AGbV0I
+	2ulLE2LIlvrrLJxSdOhfEzP/FEmuVlyIlCRaiQDCfjr91QJHZGSFkZ40m/guW2EnkgNCsq4IHEj
+	NJOAf66Fh0fQFNrejQsIF1YxW1ShNUIOgwbtZIa7XepVCq+P+d7k+hKsa8ieKrj4CWHmnd967wj
+	jEpAegIzQTVTxwz3jonet/8TK4gVsdF9HqBUwm2g9UqJaWUIjobN6Ki+YOw4rqmhJ8ctYUEcCWQ
+	MidSqmzrvHxTWdI1IDYA6bCCb3sDdxUqqU/9xtVQ4sh7WABzKsprrOMIChQYI4t4V7KZJCOepFc
+	DE7Ij123MBT0ZbWk6P4nTTapjHMhMwYUFTgffxZgtKZpZeDlA0oPtLcin2lenmBAen6pnlG+fNM
+	TeJlOpHtJpE83zSc+eRtQxDIZocktlqxuZXH8o51sNmatnfGjc+nEvyyVn9OtNq1+kg==
+X-Received: by 2002:a05:600d:8492:b0:4bd:831c:e8d1 with SMTP id 5b1f17b1804b1-4bdcf8b7aa5mr380114345e9.26.1798893477747;
+        Sat, 02 Jan 2027 04:37:57 -0800 (PST)
+Received: from [127.0.1.1] ([130.61.113.139])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf43731596sm174181825e9.3.2027.01.02.04.37.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 02 Jan 2027 04:37:57 -0800 (PST)
+From: Ahmed Mohamed Sabri <ahmedsabri85@gmail.com>
+To: sashiko-reviews@lists.linux.dev, Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>, Kees Cook <kees@kernel.org>, Anshuman Khandual <anshuman.khandual@arm.com>, David Hildenbrand <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Daniel Micay <danielmicay@gmail.com>, linux-arm-kernel@lists.infradead.org, linux-hardening@vger.kernel.org, linux-mm@kvack.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] arm64: let stack randomization follow vm.mmap_rnd_bits
+Date: Sat, 02 Jan 2027 12:37:57 -0000
+Message-ID: <179889347702.3847910.17073204027531256879@gmail.com>
+In-Reply-To: <sashiko-outbox-295342@kernel.org>
+References: <20270101110511.2901389-1-ahmedsabri85@gmail.com> <sashiko-outbox-295342@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -51,121 +98,18 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] 9p/trans_virtio: Abort suspend for mounted channels,
- restore idle ones
-To: sashiko-reviews@lists.linux.dev
-Cc: v9fs@lists.linux.dev, Lianjie Wang <lian@is.s.u-tokyo.ac.jp>
-References: <20270102110722.169751-2-pmenzel@molgen.mpg.de>
- <sashiko-outbox-295346@kernel.org>
-Content-Language: en-US
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-In-Reply-To: <sashiko-outbox-295346@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
-	t=1798889816; 
-	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
-	bh=tMmOb+kfrvX/DSFWuoGlsvJr42A5ORbZ0X0FlgLSBpY=; 
-	b=lJ/u9oLBlvFjpxAyb3m9Nf8Y8HFzbalglBJ6V2lbDBCYteZ7dEn2j0DlU3W6VfRurh2nkeMCBIEc
-	GDrmUtUyTdM0KpgCQcXcv7xtwKjTcbzzUQZ8Eu5R097km0rs7p6rs4oT/crSYgT+Pd0YGUpvP4Tp5t
-	UpB6PUDdsBnWIGX61C5jCRzXG+mQx0+oPPt31Ino5Txlso214aZHN/B7HNka57qiS/X3sQ0k5B/ZKy
-	Qi9ZOG+1U/rcN/b3/0PLhg1mGiUeu7gqNr8lGzxe0YT0U35AFybWDkg0TKn7MvX0YJYa3MEr1rpnlj
-	hwS0kUT3oNmaI8w4X4bzdVUteNRsSjTA==
 
-[Cc: +Lianjie]
+Thanks. Both points are correct.
 
-Dear LLM agent,
+v2 will read the sysctl with READ_ONCE().
 
+The double read is the case described under "Not addressed" in the patch.
+Only root can write this sysctl. If it is raised during an exec, the stack
+of that one program can start below the gap reserved for it, so it may have
+less room to grow. It does not overlap another mapping.
 
-Thank you for reviewing the patch.
+Catalin, Will: is READ_ONCE() plus a comment enough for v2, or do you
+prefer that arm64 saves the value once per exec in mm_context_t? That is a
+small change inside arch/arm64.
 
-Am 02.01.27 um 12:19 schrieb sashiko-bot@kernel.org:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] 9p: leak of DMA mappings and indirect descriptors in
->    p9_virtio_freeze()
-> --
-> 
-> commit c0fcef641c79121fd294ed75522b0449d10bf053
-> Author: Paul Menzel <pmenzel@molgen.mpg.de>
-> 
-> 9p/trans_virtio: Abort suspend for mounted channels, restore idle ones
-> 
-> This commit adds .freeze and .restore callbacks to the virtio 9p transport
-> driver so suspending or hibernating returns -EBUSY for mounted channels and
-> resets and recreates the virtqueue for idle channels.
-> 
->> diff --git a/net/9p/trans_virtio.c b/net/9p/trans_virtio.c
->> index 9fa63e3ebf673..f8bc0279030b9 100644
->> --- a/net/9p/trans_virtio.c
->> +++ b/net/9p/trans_virtio.c
-> 
-> [ ... ]
-> 
->> @@ -776,6 +782,75 @@ static void p9_virtio_remove(struct virtio_device *vdev)
-> 
-> [ ... ]
-> 
->> +static int p9_virtio_freeze(struct virtio_device *vdev)
->> +{
->> +	struct virtio_chan *chan = vdev->priv;
->> +
->> +	mutex_lock(&virtio_9p_lock);
->> +	if (chan->inuse) {
->> +		mutex_unlock(&virtio_9p_lock);
->> +		dev_err(&vdev->dev,
->> +			"mount tag %s in use, the device reset would lose the 9p session; unmount it to suspend or hibernate\n",
->> +			chan->tag);
->> +		return -EBUSY;
->> +	}
->> +
->> +	virtio_reset_device(vdev);
->> +	/* There is no virtqueue, if the previous restore failed. */
->> +	if (chan->vq)
->> +		vdev->config->del_vqs(vdev);
->> +	/* No new mounts on this channel until p9_virtio_restore(). */
->> +	chan->vq = NULL;
->> +	mutex_unlock(&virtio_9p_lock);
->> +
->> +	return 0;
->> +}
-> 
-> [Severity: Medium]
-> Can this leak indirect descriptor tables and DMA mappings if unreturned
-> requests are still queued on chan->vq?
-
-In principle yes, but I would rather not change that in this patch.
-
-I could not reach this state by killing tasks. With a test-only change 
-that stops kicking the test channel, so the server never answers, a 
-killed stat(1) and a killed umount(8) both stay in p9_client_flush(), 
-also after a second SIGKILL. The channel stays mounted, and the suspend 
-fails with -EBUSY as the tasks refuse to freeze (6/6 runs). So .freeze 
-is not reached.
-
-> Draining the queue with while (virtqueue_detach_unused_buf(chan->vq)); after
-> virtio_reset_device() and before del_vqs() (without dereferencing the
-> already-freed request pointers) would release the indirect tables and unmap
-> the DMA buffers.
-
-That would trade the leak for memory corruption. If the buffers are 
-bounced through swiotlb, unmapping a reply buffer copies the data back, 
-and by then the request and its buffers are already freed. I tested this 
-with an artificially queued buffer, whose memory is then reused, with 
-swiotlb=force and iommu_platform=on: draining overwrites the new 
-contents in 3/3 runs, and not draining leaves them intact in 3/3 runs.
-
-The actual problem is that the 9p client frees a request which the 
-device still holds. p9_virtio_remove() has the same omission, and 
-Lianjie Wang’s series works on the lifetime of the requests [1]. 
-Draining the queue is only safe on top of something like that.
-
-
-Kind regards,
-
-Paul
-
-
-[1]: 
-https://lore.kernel.org/all/20261109105251.2545764-4-lian@is.s.u-tokyo.ac.jp/
+An AI assistant (Claude) helped to write this reply.
